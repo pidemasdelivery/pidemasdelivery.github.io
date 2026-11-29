@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libro de Reclamaciones · Pidemás Delivery</title><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon-32.png"><style>
+body{margin:0;background:#FFF9F5;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1F1A17}
+.w{max-width:720px;margin:0 auto;padding:28px 20px 56px}
+.logo{display:block;width:170px;height:auto;margin:4px 0 22px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+.f{font-size:14px;color:#6B5E55;margin:0 0 22px}
+h2{font-size:18px;margin:26px 0 8px}
+p,li{font-size:16px;line-height:1.6;color:#3B302A}
+ul,ol{padding-left:22px;margin:6px 0}
+.card{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:16px 18px;margin:16px 0}
+a{color:#C4410C;font-weight:700}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:14px;background:#C4410C;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:16px}
+
+.emp{font-size:14px;color:#6B5E55;line-height:1.6;border-top:1px solid #F1E4DA;margin-top:32px;padding-top:16px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 18px;font-size:14px}
+.fld{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.fld label{font-size:15px;font-weight:700;color:#1F1A17}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;border:1.5px solid #F1E4DA;border-radius:14px;padding:12px 14px;background:#FFFFFF;color:#1F1A17}
+.fld textarea{min-height:110px;resize:vertical}
+.opc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opc label{display:flex;align-items:center;gap:8px;border:1.5px solid #F1E4DA;border-radius:14px;padding:12px;font-weight:700;background:#fff}
+.err{background:#FDECEA;color:#B42318;border-radius:12px;padding:12px 14px;font-weight:700;margin:12px 0}
+.ok{background:#E6F4EA;border:1px solid #BFE3C8;border-radius:18px;padding:16px 18px;margin:16px 0}
+.mini{font-size:13px;color:#6B5E55}
+@media print{.np{display:none}}
+</style></head><body><div class="w">
+<a href="/"><img class="logo" src="/logo-pidemas-pe.svg" alt="pidemas.pe"></a>
+<div class="nav np"><a href="/terminos/">Términos</a> · <a href="/devoluciones/">Cambios y devoluciones</a> · <a href="/privacidad/">Privacidad</a></div>
+<h1>Libro de Reclamaciones</h1>
+<p class="f">Conforme al Código de Protección y Defensa del Consumidor (Ley N.° 29571).</p>
+<div class="card"><b>GRUPO PIDEMAS E.I.R.L.</b><br>RUC 20614781468<br>Domicilio: Piura, Perú<br><span class="mini">Fecha: <span id="hoy"></span></span></div>
+<form id="fr" class="np" novalidate>
+<h2>1. Tus datos</h2>
+<div class="fld"><label for="nombre">Nombre y apellidos</label><input id="nombre" maxlength="120" autocomplete="name"></div>
+<div class="opc" style="grid-template-columns:110px 1fr"><div class="fld" style="margin:0"><label for="doc_tipo">Documento</label><select id="doc_tipo"><option>DNI</option><option>CE</option><option>Pasaporte</option><option>RUC</option></select></div><div class="fld" style="margin:0"><label for="documento">Número</label><input id="documento" inputmode="numeric" maxlength="20"></div></div>
+<div class="fld"><label for="domicilio">Domicilio</label><input id="domicilio" maxlength="250" autocomplete="street-address"></div>
+<div class="fld"><label for="telefono">Celular</label><input id="telefono" type="tel" inputmode="tel" maxlength="20"></div>
+<div class="fld"><label for="correo">Correo</label><input id="correo" type="email" maxlength="120" autocomplete="email"></div>
+<div class="fld"><label style="flex-direction:row;display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="menor" style="width:20px;height:20px"> Soy menor de edad</label></div>
+<div class="fld" id="apoW" style="display:none"><label for="apoderado">Nombre del padre, madre o apoderado</label><input id="apoderado" maxlength="120"></div>
+<h2>2. Lo que contrataste</h2>
+<div class="opc"><label><input type="radio" name="bien" value="producto"> Producto</label><label><input type="radio" name="bien" value="servicio" checked> Servicio</label></div>
+<div class="fld"><label for="pedido_ref">N.° de pedido (opcional)</label><input id="pedido_ref" maxlength="40" placeholder="Ej. 3F2A91C0"></div>
+<div class="fld"><label for="monto">Monto reclamado en S/ (opcional)</label><input id="monto" inputmode="decimal" maxlength="10"></div>
+<div class="fld"><label for="descripcion">Descripción del producto o servicio</label><input id="descripcion" maxlength="500" placeholder="Ej. Delivery de comida del 28/11"></div>
+<h2>3. Tu reclamo o queja</h2>
+<div class="opc"><label><input type="radio" name="tipo" value="reclamo" checked> Reclamo</label><label><input type="radio" name="tipo" value="queja"> Queja</label></div>
+<p class="mini"><b>Reclamo:</b> no estás conforme con el producto o servicio. <b>Queja:</b> no estás conforme con la atención recibida.</p>
+<div class="fld"><label for="detalle">Detalle</label><textarea id="detalle" maxlength="3000" placeholder="Cuéntanos qué pasó"></textarea></div>
+<div class="fld"><label for="pedido_consumidor">¿Qué solicitas?</label><textarea id="pedido_consumidor" maxlength="2000" placeholder="Ej. la devolución de mi dinero"></textarea></div>
+<div id="err" class="err" style="display:none"></div>
+<button class="b" id="env" type="submit" style="width:100%;border:0;cursor:pointer">Enviar</button>
+<p class="mini">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el Indecopi. Te responderemos en un plazo no mayor a 15 días hábiles.</p>
+</form>
+<div id="okW" style="display:none"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var hoy=new Date().toLocaleDateString('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'long',year:'numeric'});$('hoy').textContent=hoy;
+$('menor').addEventListener('change',function(){$('apoW').style.display=this.checked?'flex':'none'});
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+$('fr').addEventListener('submit',async function(ev){ev.preventDefault();var e=$('err');e.style.display='none';
+  var r=function(n){var x=document.querySelector('input[name='+n+']:checked');return x?x.value:''};
+  var d={nombre:$('nombre').value,doc_tipo:$('doc_tipo').value,documento:$('documento').value,domicilio:$('domicilio').value,telefono:$('telefono').value,correo:$('correo').value,menor:$('menor').checked,apoderado:$('apoderado').value,bien:r('bien'),pedido_ref:$('pedido_ref').value,monto:$('monto').value.replace(',','.'),descripcion:$('descripcion').value,tipo:r('tipo'),detalle:$('detalle').value,pedido_consumidor:$('pedido_consumidor').value};
+  var faltan=[['nombre','tu nombre'],['documento','tu documento'],['domicilio','tu domicilio'],['telefono','tu celular'],['correo','tu correo'],['descripcion','la descripción'],['detalle','el detalle'],['pedido_consumidor','qué solicitas']].filter(function(x){return !String(d[x[0]]).trim()});
+  if(faltan.length){e.textContent='Completa '+faltan.map(function(x){return x[1]}).join(', ')+'.';e.style.display='block';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo.trim())){e.textContent='Revisa tu correo.';e.style.display='block';return}
+  if(d.monto&&!(Number(d.monto)>=0)){e.textContent='El monto debe ser un número.';e.style.display='block';return}
+  if(d.menor&&!d.apoderado.trim()){e.textContent='Escribe el nombre de tu padre, madre o apoderado.';e.style.display='block';return}
+  var b=$('env');b.disabled=true;b.textContent='Enviando…';
+  try{var res=await fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/pd_registrar_reclamo',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU'},body:JSON.stringify({d:d})});
+    var j=await res.json();if(!res.ok)throw new Error((j&&j.message)||'No se pudo enviar');
+    $('fr').style.display='none';var w=$('okW');w.style.display='block';
+    w.innerHTML='<div class="ok"><h2 style="margin-top:0">✓ '+(d.tipo==='queja'?'Queja':'Reclamo')+' registrado</h2><p style="margin:0">Hoja N.° <b>'+esc(j.numero)+'</b> · '+esc(hoy)+'</p></div>'+
+      '<div class="card"><p><b>Consumidor:</b> '+esc(d.nombre)+' · '+esc(d.doc_tipo)+' '+esc(d.documento)+'<br><b>Domicilio:</b> '+esc(d.domicilio)+'<br><b>Celular:</b> '+esc(d.telefono)+' · <b>Correo:</b> '+esc(d.correo)+(d.menor?'<br><b>Apoderado:</b> '+esc(d.apoderado):'')+'</p>'+
+      '<p><b>Bien contratado:</b> '+esc(d.bien)+(d.pedido_ref?' · Pedido '+esc(d.pedido_ref):'')+(d.monto?' · S/ '+esc(d.monto):'')+'<br>'+esc(d.descripcion)+'</p>'+
+      '<p><b>Detalle:</b> '+esc(d.detalle)+'</p><p style="margin:0"><b>Pedido:</b> '+esc(d.pedido_consumidor)+'</p></div>'+
+      '<p>Guarda esta constancia. Te responderemos a tu correo o celular en un plazo no mayor a 15 días hábiles.</p>'+
+      '<button class="b np" type="button" onclick="window.print()" style="border:0;cursor:pointer;width:100%">Guardar o imprimir constancia</button>';
+    window.scrollTo(0,0);
+  }catch(x){e.textContent=String(x.message||x)||'No se pudo enviar. Inténtalo de nuevo.';e.style.display='block';b.disabled=false;b.textContent='Enviar'}
+});
+})();
+</script>
+<div class="emp"><b>GRUPO PIDEMAS E.I.R.L.</b> · RUC 20614781468<br>Domicilio: Piura, Perú<br>Correo: <a href="mailto:pidemasdeliverypiura@gmail.com">pidemasdeliverypiura@gmail.com</a> · WhatsApp: <a href="https://wa.me/51986233533">986 233 533</a></div>
+</div></body></html>
