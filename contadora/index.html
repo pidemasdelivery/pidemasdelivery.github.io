@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FFF9F5">
+<meta name="theme-color" content="#FFFFFF">
 <title>Contabilidad · Pidemás</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Contabilidad">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -16,19 +20,48 @@
 html,body{margin:0;background:#FFF9F5;color:#1F1A17;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:#9A330A}
-.top{position:sticky;top:0;z-index:5;background:#FFF9F5;border-bottom:1px solid #F1E4DA;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0}
-.top .r{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.top img{height:20px}.top .sp{flex:1}
-.top .tt{max-width:980px;margin:10px auto 0}
-.top .tt small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B5E55}
-.top .tt b{display:block;font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav{max-width:980px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
-.nav::-webkit-scrollbar{display:none}
-.nav button{flex:0 0 auto;border:1.5px solid #F1E4DA;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;cursor:pointer;color:#4A3F38}
-.nav button.on{background:#C4410C;border-color:#C4410C;color:#fff}
-.nav button .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#FDEBDF;color:#C4410C;font-size:12px;font-weight:800;text-align:center}
-.nav button.on .n{background:#fff}
-main{max-width:980px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+
+
+
+
+
+
+
+
+
+
+
+
+main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom,0px))}
+.hd{position:sticky;top:0;z-index:5;background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px}
+.hr{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.av{flex:0 0 46px;height:46px;border-radius:50%;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.ht{flex:1;min-width:0}.ht small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B5E55}
+.ht b{display:block;font-size:22px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:0 0 46px;height:46px;border-radius:14px;border:1.5px solid #F1E4DA;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1F1A17}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid #F1E4DA;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.bn button{all:unset;cursor:pointer;flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6B5E55;font-size:12.5px;font-weight:700}
+.bn button i{position:relative;width:58px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.bn button.on{color:#C4410C}.bn button.on i{background:#FDEBDF}
+.bn em{position:absolute;top:-2px;right:6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#C4410C;color:#fff;font:800 10.5px/17px Inter,sans-serif;font-style:normal;text-align:center}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #F1E4DA;border-radius:20px;padding:16px;margin:0 0 12px;color:#9A8578}
+.tile i{flex:0 0 46px;height:46px;border-radius:14px;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center}
+.tile span{flex:1;min-width:0}.tile b{display:block;font-size:17px;color:#1F1A17}.tile small{display:block;font-size:14px;color:#6B5E55;margin-top:2px}
+.login{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login form{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+.lgo{width:min(234px,62vw);align-self:center;display:block}
+.lsub{margin:-4px 0 10px;text-align:center;color:#6B5E55;font-size:15.5px;font-weight:500}
+.li,.lpw{width:100%;min-height:52px;border-radius:14px;border:1.5px solid #F1E4DA;background:#fff;font-size:16px}
+.li{padding:0 14px;outline:none}.li:focus,.lpw:focus-within{border-color:#E2A07E}
+.lpw{display:flex;align-items:center;padding:0 6px 0 14px}.lpw input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:16px;height:48px}
+.lpw button{all:unset;cursor:pointer;padding:8px 10px;color:#9A330A;font-weight:800;font-size:15px}
+.lrec{display:flex;align-items:center;gap:10px;color:#4A3F38;font-size:15px;cursor:pointer}
+.lrec input{width:24px;height:24px;border-radius:50%;accent-color:#C4410C;margin:0}
+.lbtn{height:50px;border:0;border-radius:14px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 18px rgba(196,65,12,.25);margin-top:6px}
+.lbtn:disabled{opacity:.6}
+.lfoot{display:flex;align-items:center;justify-content:center;gap:8px;color:#4A3F38;font-size:14px;margin-top:8px}.lfoot svg{color:#15803D}
+.lhelp{text-align:center;color:#8A7B70;font-size:13px;margin:0}
+.err{color:#B42318;background:#FDECEC;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;text-align:center}
 .cd{background:#fff;border:1px solid #F1E4DA;border-radius:20px;padding:16px;margin:0 0 14px;display:flex;flex-direction:column;gap:12px}
 .lbl{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6B5E55;margin:4px 4px 10px}
 .cd .lbl{margin:0}
@@ -70,12 +103,12 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-i
 .seg button{border:1.5px solid #F1E4DA;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer}
 .seg button.on{background:#1F1A17;border-color:#1F1A17;color:#fff}
 .tot{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}
-.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.login .cd{width:100%;max-width:400px;padding:24px}
-.login img{height:28px;align-self:center;margin:4px 0}
-.login h1{margin:0;text-align:center;font-size:22px}
-.login p{margin:0;text-align:center;color:#6B5E55;font-size:14.5px}
-.err{color:#B42318;font-weight:700;font-size:14px;text-align:center}
+
+
+
+
+
+
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F1A17;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14.5px;z-index:50;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .toast.mal{background:#B42318}
 .load{color:#6B5E55;font-weight:600;text-align:center;padding:30px}
@@ -89,7 +122,8 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-i
 <script src="/a/pd-docs-8c9575d3f2.js"></script>
 <script>
 (function(){
-const db=supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU');
+const EMB=/[?&]desde=admin\b/.test(location.search);
+const db=supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',EMB?{auth:{storageKey:'pidemas-admin-sesion',persistSession:true,autoRefreshToken:false}}:{auth:{storageKey:'pidemas-contadora-sesion',persistSession:true,autoRefreshToken:true}});
 const app=document.getElementById('app');
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -224,27 +258,53 @@ function vHonorarios(){const D=S.D,f=S.f;
     ${x.estado==='pendiente'?`<button class="b s r" data-a="hdel:${x.id}">Borrar</button>`:''}</div></div>`).join('')}</div>`:`<div class="vacio">Todavía no hay recibos registrados.</div>`;
   return h}
 
-const TABS=[['inicio','Inicio',vInicio],['boletas','Boletas',vBoletas],['pagos','Sueldos pagados',vPagos],['personal','Personal y contratos',vPersonal],['tributos','Tributos y deudas',vTributos],['honorarios','Honorarios',vHonorarios]];
+const NI={
+  inicio:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  boletas:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/>',
+  pagos:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h3"/>',
+  tributos:'<path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 8h4M10 12h4"/>',
+  mas:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/><path d="M17 4v6M14 7h6"/>'};
+const ico=(d,w)=>`<svg viewBox="0 0 24 24" width="${w||24}" height="${w||24}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+function vMas(){const f=(a,t,sub,d)=>`<button class="tile" data-a="${a}"><i>${ico(d,22)}</i><span><b>${t}</b><small>${sub}</small></span>${ico('<path d="m9 6 6 6-6 6"/>',20)}</button>`;
+  const hp=S.D?S.D.h.filter(x=>x.estado==='pendiente').length:0;
+  return f('tab:personal','Personal y contratos','Datos de los motorizados y contratos en PDF','<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/>')
+    +f('tab:honorarios','Honorarios',hp?hp+' por pagar':'Recibos y pagos de la contadora','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>')
+    +(EMB?'':f('salir','Cerrar sesión','Salir de Contabilidad en este equipo','<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>'))
+    +`<div class="fin">${E((S.perfil&&S.perfil.nombre_completo)||'')}<br>GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</div>`}
+const TABS=[['inicio','Inicio',vInicio,'inicio'],['boletas','Boletas',vBoletas,'boletas'],['pagos','Sueldos pagados',vPagos,'pagos'],['tributos','Tributos y deudas',vTributos,'tributos'],['mas','Más',vMas,'mas'],['personal','Personal y contratos',vPersonal,'mas'],['honorarios','Honorarios',vHonorarios,'mas']];
+const NAV=[['inicio','Inicio'],['boletas','Boletas'],['pagos','Sueldos'],['tributos','Tributos'],['mas','Más']];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 function pintar(){
   if(!S.yo)return;
   const D=S.D;const nPend=D?D.d.filter(x=>x.estado==='pendiente').length:0;
   const t=TABS.find(x=>x[0]===S.tab)||TABS[0];
-  const y=window.scrollY;
-  app.innerHTML=`<div class="top"><div class="r"><img src="/logo-pidemas-pe.svg" alt="pidemas.pe"><span class="sp"></span><button class="b s" data-a="recargar">Actualizar</button><button class="b s" data-a="salir">Salir</button></div><div class="tt"><small>Contabilidad</small><b>${E(t[1])}</b></div>
-    <nav class="nav">${TABS.map(x=>`<button class="${x[0]===S.tab?'on':''}" data-a="tab:${x[0]}">${x[1]}${x[0]==='tributos'&&nPend?`<span class="n">${nPend}</span>`:''}</button>`).join('')}</nav></div>
-    <main>${D?t[2]():'<div class="load">Cargando…</div>'}<div class="fin">${E((S.perfil&&S.perfil.nombre_completo)||'')} · GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</div></main>`;
-  window.scrollTo(0,y);const on=app.querySelector('.nav .on');if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:'center',block:'nearest'})}catch(_){}}
-function login(msg){app.innerHTML=`<div class="login"><form class="cd" id="fl"><img src="/logo-pidemas-pe.svg" alt="pidemas.pe"><h1>Contabilidad</h1><p>Entra con el correo y la contraseña que te dio Pidemás.</p>
-  <div class="fld"><label for="le">Correo</label><input id="le" type="email" autocomplete="username" required></div>
-  <div class="fld"><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required></div>
-  ${msg?`<div class="err">${E(msg)}</div>`:''}<button class="b o" type="submit">Entrar</button><p style="font-size:13px">¿Olvidaste tu contraseña? Escribe a soporte@pidemas.pe</p></form></div>`;
-  document.getElementById('fl').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;b.textContent='Entrando…';
+  const y=window.scrollY,nom=String((S.perfil&&S.perfil.nombre_completo)||'').trim(),ini=(nom.charAt(0)||'C').toUpperCase();
+  const fh=new Date().toLocaleDateString('es-PE',{timeZone:'America/Lima',weekday:'long',day:'numeric',month:'short'}).replace('.','').toUpperCase();
+  const sub=t[3]==='mas'&&t[0]!=='mas';
+  app.innerHTML=`<header class="hd"><div class="hr">${sub?`<button class="ib" data-a="tab:mas" aria-label="Volver">${ico('<path d="M15 18l-6-6 6-6"/>',22)}</button>`:`<span class="av">${E(ini)}</span>`}
+      <div class="ht"><small>${S.tab==='inicio'?E(fh):'Contabilidad'}</small><b>${S.tab==='inicio'?'Hola, '+E(nom.split(' ')[0]||'contadora'):E(t[1])}</b></div>
+      <button class="ib" data-a="recargar" aria-label="Actualizar">${ico('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',22)}</button></div></header>
+    <main>${D?t[2]():'<div class="load">Cargando…</div>'}</main>
+    <nav class="bn">${NAV.map(([k,l])=>`<button class="${t[3]===k?'on':''}" data-a="tab:${k}"><i>${ico(NI[k],24)}${k==='tributos'&&nPend?`<em>${nPend}</em>`:''}</i><span>${l}</span></button>`).join('')}</nav>`;
+  window.scrollTo(0,y)}
+function login(msg){app.innerHTML=`<div class="login"><form id="fl" autocomplete="on"><img class="lgo" src="/logo-pidemas-pe.svg" alt="pidemas.pe"><p class="lsub">Ingresa al panel de contabilidad</p>
+  ${msg?`<div class="err">${E(msg)}</div>`:''}
+  <input class="li" id="le" type="email" inputmode="email" autocomplete="username" placeholder="Correo" required>
+  <div class="lpw"><input id="lp" type="password" autocomplete="current-password" placeholder="Contraseña" required><button type="button" id="lver">Mostrar</button></div>
+  <label class="lrec"><input type="checkbox" id="lrec" checked><span>Mantener sesión iniciada</span></label>
+  <button class="lbtn" type="submit">Ingresar</button>
+  <div class="lfoot">${ico('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',20)}<span>Acceso solo para contadoras</span></div>
+  <p class="lhelp">¿Olvidaste tu contraseña? Escribe a soporte@pidemas.pe</p></form></div>`;
+  document.getElementById('lver').onclick=()=>{const p=document.getElementById('lp'),b=document.getElementById('lver');p.type=p.type==='password'?'text':'password';b.textContent=p.type==='password'?'Mostrar':'Ocultar'};
+  document.getElementById('fl').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;b.textContent='Ingresando…';
+    try{if(document.getElementById('lrec').checked)localStorage.removeItem('pdContaTemporal');else{localStorage.setItem('pdContaTemporal','1');sessionStorage.setItem('pdContaViva','1')}}catch(_){}
     const r=await db.auth.signInWithPassword({email:document.getElementById('le').value.trim().toLowerCase(),password:document.getElementById('lp').value});
     if(r.error){login(/invalid/i.test(r.error.message)?'Correo o contraseña incorrectos.':r.error.message);return}iniciar()}}
 async function iniciar(){
-  const {data:{session}}=await db.auth.getSession();if(!session){login();return}
+  try{if(!EMB&&localStorage.getItem('pdContaTemporal')&&!sessionStorage.getItem('pdContaViva')){localStorage.removeItem('pdContaTemporal');await db.auth.signOut()}}catch(_){}
+  const {data:{session}}=await db.auth.getSession();if(!session){if(EMB){app.innerHTML='<div class="load">Tu sesión de admin se cerró. Vuelve a entrar al admin.</div>';return}login();return}
   const p=await db.from('perfiles').select('id,nombre_completo,rol,activo').eq('id',session.user.id).maybeSingle();
-  if(!p.data||!['contadora','administrador'].includes(p.data.rol)||p.data.activo===false){await db.auth.signOut();login('Esta cuenta no tiene acceso a Contabilidad.');return}
+  if(!p.data||!['contadora','administrador'].includes(p.data.rol)||p.data.activo===false){if(!EMB)await db.auth.signOut();login('Esta cuenta no tiene acceso a Contabilidad.');return}
   S.yo=session.user;S.perfil=p.data;pintar();
   try{await cargar()}catch(e){toast('No se pudieron cargar los datos: '+(e.message||e),1)}pintar()}
 async function recargar(){try{await cargar()}catch(e){toast('No se pudo actualizar: '+(e.message||e),1)}pintar()}
@@ -253,7 +313,7 @@ const num=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite
 /* ---------- acciones ---------- */
 async function accion(a){const [k,id]=a.split(/:(.*)/s),D=S.D,f=S.f;
   if(k==='tab'){S.tab=id;window.scrollTo(0,0);pintar();return}
-  if(k==='salir'){if(!confirm('¿Cerrar sesión?'))return;await db.auth.signOut();S.yo=null;S.D=null;login();return}
+  if(k==='salir'){if(EMB||!confirm('¿Cerrar sesión?'))return;await db.auth.signOut();S.yo=null;S.D=null;login();return}
   if(k==='recargar'){toast('Actualizando…');return recargar()}
   if(k==='boleta'){S.tab='boletas';f.bmot=id;window.scrollTo(0,0);pintar();return}
   if(k==='bsubir'){const fl=f.bfile;if(!f.bmot||!fl)return;
@@ -309,7 +369,7 @@ app.addEventListener('change',async e=>{const el=e.target;
   if(el.dataset.file){let fl=el.files&&el.files[0];el.value='';if(!fl)return;fl=normal(fl);if(!okArchivo(fl,el.dataset.file==='dfile'))return;S.f[el.dataset.file]=fl;pintar();return}
   if(el.dataset.up){let fl=el.files&&el.files[0];el.value='';if(!fl)return;fl=normal(fl);if(!okArchivo(fl))return;const [k,id]=el.dataset.up.split(':');ocupado=true;toast('Subiendo…');
     try{await subidaDirecta(k,id,fl)}catch(er){toast('No se pudo subir: '+(er&&er.message||er),1)}finally{ocupado=false}}});
-db.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.yo){S.yo=null;login()}});
+db.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.yo&&!EMB){S.yo=null;login()}});
 iniciar();
 })();
 </script>
