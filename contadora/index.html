@@ -67,7 +67,7 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 .lhelp{text-align:center;color:#8A7B70;font-size:13px;margin:0}
 .err{color:#B42318;background:#FDECEC;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;text-align:center}
 .cd{background:#fff;border:1px solid #F1E4DA;border-radius:20px;padding:16px;margin:0 0 14px;display:flex;flex-direction:column;gap:12px}
-.lbl{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6B5E55;margin:4px 4px 10px}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#C4410C;margin:6px 4px 10px}
 .cd .lbl{margin:0}
 .note{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:#4A3F38;margin:0 4px 14px}
 .note svg{flex:0 0 20px;margin-top:2px;color:#C4410C}
@@ -124,6 +124,12 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 .pdvg{width:40px;height:4px;border-radius:2px;background:#E8D9CE;margin:0 auto 6px}.pdvt{font-size:18px;font-weight:800}.pdvp{margin:0;color:#4A3F38;font-size:15px;line-height:1.45}
 .pdvi{width:100%;border:1.5px solid #F1E4DA;border-radius:14px;padding:12px;font-size:16px;outline:none;resize:vertical}.pdvb{display:flex;gap:10px;margin-top:6px}.pdvb .b{flex:1;height:50px}.pdvr{background:#B42318!important;border-color:#B42318!important}
 @keyframes pdvF{from{opacity:0}}@keyframes pdvU{from{transform:translateY(40px)}}
+.estado{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F1E4DA;border-radius:20px;padding:14px 16px;margin:0 0 12px}
+.estado .pt{flex:0 0 14px;height:14px;border-radius:50%;box-shadow:0 0 0 6px #E6F4EA;background:#15803D}.estado .pt.a{background:#D97706;box-shadow:0 0 0 6px #FEF3C7}.estado .pt.r{background:#C4410C;box-shadow:0 0 0 6px #FDEBDF}
+.estado .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.estado b{font-size:17px}.estado small{font-size:14px;color:#6B5E55}
+.tile.warn{background:#FFFBEA;border-color:#F5C451}.tile.warn i{background:#FEF3C7;color:#B45309}
+.kp small{font-size:14px!important;color:#6B5E55}.kp b{font-size:27px!important}
+.bdg{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C4410C;color:#fff;font:800 11.5px/20px PdInter,Inter,sans-serif;font-style:normal;text-align:center;border:2px solid #fff}
 </style>
 </head>
 <body>
@@ -199,18 +205,19 @@ const activos=()=>S.D.m.filter(x=>x.activo!==false);
 /* ---------- vistas ---------- */
 function vInicio(){const D=S.D,P=periodos()[0],con=new Set(D.b.filter(b=>b.periodo===P).map(b=>b.motorizado_id)),act=activos(),falt=act.filter(m=>!con.has(m.id));
   const pend=D.d.filter(x=>x.estado==='pendiente'&&!['empresa','pago_negocio'].includes(x.tipo)),tp=pend.reduce((a,x)=>a+Number(x.monto||0),0),hp=D.h.filter(x=>x.estado==='pendiente');
-  const pm=D.p.filter(x=>String(x.fecha).slice(0,7)===mesHoy());
-  let h=`<div class="kp">
-    <button data-a="tab:tributos"><small>Tributos y pagos pendientes</small><b>${pend.length}</b><span>${tp?sol(tp)+' por pagar':'Nada pendiente'}</span></button>
-    <button data-a="tab:boletas"><small>Boletas · ${E(perQ(P))}</small><b>${act.length-falt.length}/${act.length}</b><span>${falt.length?'Faltan '+falt.length:'Todas subidas'}</span></button>
-    <button data-a="tab:pagos"><small>Sueldos pagados en ${E(MES[Number(mesHoy().slice(5))-1])}</small><b>${sol(pm.reduce((a,x)=>a+Number(x.monto||0),0))}</b><span>${pm.length} pagos</span></button>
-    <button data-a="tab:honorarios"><small>Honorarios</small><b>${hp.length}</b><span>${hp.length?'Por pagar':'Al día'}</span></button>
-    <button data-a="tab:gastos"><small>Gastos por revisar</small><b>${D.g.filter(x=>x.estado==='por_revisar').length}</b><span>${sol(D.g.filter(x=>String(x.fecha).slice(0,7)===mesHoy()).reduce((a,x)=>a+Number(x.total||0),0))} gastados este mes</span></button>
-    <button data-a="tab:ingresos"><small>Ingresos del mes</small><b>Ver</b><span>Delivery cobrado en ${E(MES[Number(mesHoy().slice(5))-1])}</span></button></div>`;
-  if(!EMB&&!pushOk())h=`<div class="cd" style="flex-direction:row;align-items:center;gap:12px;background:#FFF4EC;border-color:#F6C9A9"><span style="flex:1;font-size:14.5px"><b style="display:block;font-size:16px">Activa los avisos</b>Te avisamos cuando algo vence, cuando Pidemás paga o registra un gasto.</span><button class="b o s" data-a="push">Activar</button></div>`+h;
-  const ven=pend.filter(x=>x.vence).sort((a,b)=>a.vence<b.vence?-1:1).slice(0,6);
-  h+=`<div class="lbl">Próximos vencimientos</div>`+(ven.length?`<div class="cd">${ven.map(filaDoc).join('')}</div>`:`<div class="vacio">No hay vencimientos pendientes.</div>`);
-  if(falt.length)h+=`<div class="lbl">Faltan boletas de la ${E(perQ(P))}</div><div class="cd">${falt.map(m=>`<div class="row"><div class="tx"><b>${E(m.nombre_completo)}</b><span>DNI ${E(m.documento||'—')}</span></div><div class="ac"><button class="b s o" data-a="boleta:${m.id}">Subir boleta</button></div></div>`).join('')}</div>`;
+  const pm=D.p.filter(x=>String(x.fecha).slice(0,7)===mesHoy()),gr=D.g.filter(x=>x.estado==='por_revisar');
+  const ven=pend.filter(x=>x.vence).sort((a,b)=>a.vence<b.vence?-1:1),prox=ven[0],dp=prox?dias(prox.vence):null;
+  const tile=(a,t,sub,d,warn)=>`<button class="tile${warn?' warn':''}" data-a="${a}"><i>${ico(d,22)}</i><span><b>${t}</b><small>${sub}</small></span>${ico('<path d="m9 6 6 6-6 6"/>',20)}</button>`;
+  let h=`<div class="estado"><span class="pt ${pend.length?(dp!=null&&dp<=3?'r':'a'):'v'}"></span><span class="tx"><b>${pend.length?pend.length+(pend.length===1?' pendiente':' pendientes'):'Todo al día'}</b><small>${pend.length?(prox?(dp<0?'Venció «'+E(prox.titulo)+'»':dp===0?'Vence hoy: '+E(prox.titulo):'Próximo: '+E(prox.titulo)+' · '+(dp===1?'mañana':'en '+dp+' días')):'Sin fecha de vencimiento'):'No hay tributos ni declaraciones por pagar'}</small></span>${pend.length?'<button class="b s" data-a="tab:tributos">Ver</button>':''}</div>`;
+  if(!EMB&&!pushOk())h+=tile('push','Activa los avisos','Te avisamos cuando algo vence, cuando Pidemás paga o registra un gasto.','<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',1);
+  h+=`<div class="kp">
+    <button data-a="tab:tributos"><small>Por pagar a SUNAT</small><b>${sol(tp)}</b><span>${pend.length} ${pend.length===1?'registro':'registros'}</span></button>
+    <button data-a="tab:pagos"><small>Sueldos de ${E(MES[Number(mesHoy().slice(5))-1])}</small><b>${sol(pm.reduce((a,x)=>a+Number(x.monto||0),0))}</b><span>${pm.length} pagos hechos</span></button></div>`;
+  h+=tile('tab:boletas','Boletas · '+E(perQ(P)),falt.length?'Faltan '+falt.length+' de '+act.length+' motorizados':'Todas subidas ✓','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/>',falt.length)
+    +tile('tab:gastos','Gastos y compras',gr.length?gr.length+' por revisar':'Todo revisado','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',gr.length)
+    +tile('tab:ingresos','Ingresos del mes','Delivery cobrado en '+E(MES[Number(mesHoy().slice(5))-1]),'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>')
+    +tile('tab:honorarios','Honorarios',hp.length?hp.length+' por pagar':'Al día','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>');
+  h+=`<div class="lbl">Próximos vencimientos</div>`+(ven.length?`<div class="cd">${ven.slice(0,5).map(filaDoc).join('')}</div>`:`<div class="vacio">No hay vencimientos pendientes.</div>`);
   return h}
 
 function vBoletas(){const D=S.D,P=periodos(),f=S.f;f.bper=f.bper||P[0];f.bmodo=f.bmodo||'generar';
@@ -471,6 +478,7 @@ function pintar(){
   const sub=t[3]==='mas'&&t[0]!=='mas';
   app.innerHTML=`<header class="hd"><div class="hr">${sub?`<button class="ib" data-a="tab:mas" aria-label="Volver">${ico('<path d="M15 18l-6-6 6-6"/>',22)}</button>`:`<span class="av">${E(ini)}</span>`}
       <div class="ht"><small>${S.tab==='inicio'?E(fh):'Contabilidad'}</small><b>${S.tab==='inicio'?'Hola, '+E(nom.split(' ')[0]||'contadora'):E(t[1])}</b></div>
+      <button class="ib" data-a="${EMB||pushOk()?'tab:tributos':'push'}" aria-label="Avisos" style="position:relative">${ico('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',22)}${nPend?`<em class="bdg">${nPend}</em>`:''}</button>
       <button class="ib" data-a="recargar" aria-label="Actualizar">${ico('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',22)}</button></div></header>
     <main>${D?t[2]():'<div class="load">Cargando…</div>'}</main>
     <nav class="bn">${NAV.map(([k,l])=>`<button class="${t[3]===k?'on':''}" data-a="tab:${k}"><i>${ico(NI[k],24)}${k==='tributos'&&nPend?`<em>${nPend}</em>`:''}</i><span>${l}</span></button>`).join('')}</nav>`;
