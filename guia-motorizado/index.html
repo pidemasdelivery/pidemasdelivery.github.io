@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía Pidemás para motorizados · Cómo repartir paso a paso</title>
+<meta name="description" content="Cómo aceptar pedidos, recoger con código, cobrar, entregar y llevar tu caja en la app del motorizado de Pidemás Delivery.">
+<meta name="theme-color" content="#FFFFFF"><link rel="icon" href="https://pidemas.pe/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:130px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF9F5;color:#1F1A17;font:400 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#C4410C}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,249,245,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;flex-direction:column;line-height:.95;text-decoration:none;color:#C4410C}.brand b{font-size:22px;font-weight:800;font-style:italic;letter-spacing:-.5px}.brand i{font-size:12px;font-weight:800;letter-spacing:.32em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:14px;border:0;background:#C4410C;color:#FFFFFF;font:800 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.light{background:#FFFFFF;color:#1F1A17;border:1px solid #F1E4DA}.btn.sm{height:44px;padding:0 16px;font-size:15px}.btn.wa{background:#F0FAF3;color:#15803D;border:1px solid #CDEBD6;height:44px;font-size:14.5px;font-weight:700;flex:0 1 auto;border-radius:999px}
+.nav{border-top:0}.nav .wrap{padding-top:0!important;padding-bottom:10px!important}.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;padding:5px 11px;border-radius:999px;background:#FFFFFF;border:1px solid #F1E4DA;color:#6B5E55;font-weight:600;font-size:12.5px;text-decoration:none;white-space:nowrap}.nav a.on{background:#FFF4EE;border-color:#F6C9AE;color:#9A330A;font-weight:700}.nav a:hover{border-color:#F6C9AE;color:#9A330A}
+.hero{padding:10px 0 16px}.hero .wrap{display:grid;gap:28px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1px solid #F1E4DA;font-size:14px;font-weight:700}.pill svg{width:16px;height:16px;color:#C4410C}
+.hero h1{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:800;margin:16px 0 14px}.hero h1 span{color:#C4410C}
+.hero p.lead{font-size:18px;color:#6B5E55;margin:0 0 18px;max-width:640px}
+.incl{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:10px}.incl li{display:flex;gap:10px;align-items:flex-start}
+.incl li i{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#E9F6EE;color:#15803D;display:flex;align-items:center;justify-content:center;margin-top:1px}.incl li i svg{width:15px;height:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}.ctas .btn{flex:1 1 220px}
+.heroCard{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:24px;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-self:center}
+.heroCard a{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:18px;background:#FFF9F5;text-decoration:none;color:#1F1A17}
+.heroCard a span{width:40px;height:40px;border-radius:12px;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center}.heroCard a span svg{width:22px;height:22px}
+.heroCard b{font-size:15px}.heroCard small{font-size:13px;color:#6B5E55;line-height:1.35}
+main{padding:8px 0 40px}
+.paso{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:24px;padding:28px;margin:18px 0}
+.ch{display:flex;gap:12px;align-items:center}.ch>span{width:48px;height:48px;border-radius:14px;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.ch>span svg{width:24px;height:24px}
+.ch small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B5E55}.ch h2{font-size:clamp(22px,4vw,28px);line-height:1.15;font-weight:800}
+.lead{margin:12px 0 10px;color:#6B5E55;font-size:16.5px}
+h3{margin:18px 0 4px;font-size:17px;font-weight:800}
+ol,ul{margin:8px 0;padding-left:22px}li{margin:7px 0}li::marker{color:#C4410C;font-weight:800}
+.tip{background:#FFF9F5;border:1px solid #F1E4DA;border-radius:14px;padding:12px 14px;margin:14px 0 0;font-size:15px}
+.tbl{border:1px solid #F1E4DA;border-radius:14px;overflow:hidden;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #F1E4DA;vertical-align:top}tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B5E55;background:#FFF9F5}td:first-child{font-weight:700;width:42%}
+.figs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:580px}
+figure.tel{margin:0;width:260px}figure.tel img{display:block;width:100%;height:auto;border-radius:30px;border:8px solid #1F1A17;box-shadow:0 18px 40px rgba(31,26,23,.16);background:#fff}
+figcaption{text-align:center;font-size:13px;font-weight:700;color:#6B5E55;margin-top:10px}
+.fin{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:24px;padding:28px;margin:18px 0;text-align:center}.fin h2{font-size:26px;font-weight:800}.fin p{color:#6B5E55;margin:8px 0 18px}.fin .ctas{justify-content:center;max-width:560px;margin:0 auto}
+footer{padding:28px 0 40px;color:#6B5E55;font-size:14px;text-align:center}
+@media (min-width:900px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+@media (max-width:820px){.paso{grid-template-columns:1fr;padding:22px 18px}.figs{max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}figure.tel{flex:0 0 auto;width:min(250px,70vw);scroll-snap-align:center}.figs:has(figure:only-child){justify-content:center}.top .btn.sm{padding:0 12px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="#inicio" aria-label="pidemas.pe"><img src="/logo-pidemas-pe.svg?v=420ba567e9" alt="pidemas.pe" width="106" height="25" style="display:block;height:28px;width:auto"></a><a class="btn sm" href="https://pidemas.pe/motorizado/">Abrir mi app</a></div>
+<nav class="nav" aria-label="Secciones de la guía"><div class="wrap"><a href="#s1">Empezar</a><a href="#s2">Inicio</a><a href="#s3">Recoger</a><a href="#s4">Llevar</a><a href="#s5">Cobrar</a><a href="#s6">Entregar</a><a href="#s7">Compras</a><a href="#s8">Caja</a></div></nav></header>
+<section class="hero" id="inicio"><div class="wrap"><div>
+<span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-7h4l2 7M12 10L10 6H7"/></svg>Guía para motorizados</span>
+<h1>Reparte con Pidemás <span>paso a paso.</span></h1>
+<p class="lead">Todo lo que necesitas para tu día: acepta el pedido, recoge con el código, cobra, entrega con el código del cliente y lleva tu caja al día.</p>
+<ul class="incl"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Te avisa con sonido</b> cuando te asignan un pedido</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Paso a paso:</b> deslizas para avanzar y no te saltas nada</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Cobra fácil</b> en efectivo o Yape, con el vuelto calculado</span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Tu caja y tu sueldo</b> siempre a la vista</span></li></ul>
+<div class="ctas"><a class="btn" href="#s1">Empezar la guía</a><a class="btn light" href="https://pidemas.pe/motorizado/">Abrir mi app</a></div></div>
+<div class="heroCard" aria-label="Lo que aprenderás">
+<a href="#s3"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5.5 13.5V20h13v-6.5"/></svg></span><b>Recoger</b><small>Con código de recojo</small></a>
+<a href="#s5"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>Cobrar</b><small>Efectivo o Yape</small></a>
+<a href="#s6"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></span><b>Entregar</b><small>Con el código del cliente</small></a>
+<a href="#s8"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1"/></svg></span><b>Tu caja</b><small>Ingresos, salidas y sueldo</small></a></div>
+</div></section>
+<main><div class="wrap"><section class="paso" id="s1"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><small>Paso 1</small><h2>Antes de empezar</h2></div></div><p class="lead">Deja esto listo una sola vez desde tu celular.</p>
+<ol>
+<li><b>Entra a tu app.</b> Abre <a href="https://pidemas.pe/motorizado/">pidemas.pe/motorizado</a> e ingresa con el correo y la contraseña que te dio Pidemás.</li>
+<li><b>Instala la app.</b> Cuando aparezca «Instalar», tócalo. En iPhone: Compartir › Agregar a inicio.</li>
+<li><b>Permite la ubicación.</b> La app usa tu GPS para que Pidemás te asigne el pedido más cercano. Si ves el aviso naranja arriba, toca <b>Activar</b>.</li>
+<li><b>Activa los avisos.</b> Así suena tu celular cuando te asignan un pedido nuevo.</li>
+<li><b>Revisa tus datos</b> en Perfil: nombre, teléfono, DNI, placa de la moto y tu foto.</li>
+<li><b>Pega el enlace del grupo de WhatsApp</b> en Perfil › Enlace del grupo de WhatsApp. Así lo abres con un toque desde el Inicio.</li>
+<li><b>Cambia tu contraseña</b> en Perfil › Contraseña.</li></ol>
+<p class="tip">Tu horario, tus días de trabajo y tu fecha de ingreso los configura Pidemás. Si algo no es correcto, avísale.</p></div><div class="figs"><figure class="tel"><img src="img/10_perfil.jpg?v=1" alt="Perfil" loading="lazy" width="270" height="585"><figcaption>Perfil</figcaption></figure></div></section><section class="paso" id="s2"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><div><small>Paso 2</small><h2>Tu Inicio</h2></div></div><p class="lead">Aquí ves si estás disponible, los pedidos que te asignan, tu sueldo y tu caja.</p>
+<ol>
+<li><b>Disponible o en descanso.</b> Mientras dice «Disponible para pedidos», Pidemás te puede asignar pedidos. Toca <b>Descanso</b> para pausar y <b>Volver</b> cuando sigas.</li>
+<li><b>Pedido nuevo.</b> Suena y aparece arriba con el negocio, la zona de entrega, el monto y la distancia. Toca <b>Aceptar</b> para empezar o <b>Rechazar</b> si no puedes.</li>
+<li><b>Sueldo acumulado</b> te lleva a tu billetera y <b>Saldo en caja</b> te muestra el efectivo que tienes por entregar a Pidemás.</li>
+<li>Más abajo: <b>Ruta del día</b>, <b>Mi rendimiento</b>, <b>Mis calificaciones</b> e <b>Historial</b>.</li></ol>
+<p class="tip">Cada pedido avanza en pasos. Para pasar al siguiente, <b>desliza el botón naranja hacia la derecha</b>. Arriba ves «Paso 1 de 5» y la barra de avance.</p></div><div class="figs"><figure class="tel"><img src="img/01_inicio_nuevo.jpg?v=1" alt="Pedido nuevo" loading="lazy" width="270" height="585"><figcaption>Pedido nuevo</figcaption></figure><figure class="tel"><img src="img/11_descanso.jpg?v=1" alt="En descanso" loading="lazy" width="270" height="585"><figcaption>En descanso</figcaption></figure></div></section><section class="paso" id="s3"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5.5 13.5V20h13v-6.5"/></svg></span><div><small>Paso 3</small><h2>Recoge en el local</h2></div></div><p class="lead">Ve al negocio y recoge con el código de recojo.</p>
+<ol>
+<li><b>Ve al local.</b> Toca <b>Ir</b> para abrir el mapa, o <b>Llamar</b> y <b>WhatsApp</b> para hablar con el negocio.</li>
+<li>Si el negocio aún prepara el pedido, verás la hora aproximada en que estará listo.</li>
+<li>Al llegar, desliza <b>Llegué al local</b>.</li>
+<li>Cuando el pedido esté listo, aparece el <b>código de recojo</b> (4 números grandes). Díselo al local: ellos comparan el código y te entregan el pedido.</li>
+<li>Revisa que esté completo y desliza <b>Ya recogí el pedido</b>.</li></ol>
+<p class="tip">Usa los <b>mensajes rápidos al cliente</b> («Voy al local por tu pedido», «El local aún lo prepara»): se envían por WhatsApp con un toque.</p></div><div class="figs"><figure class="tel"><img src="img/02_ir_local.jpg?v=1" alt="Ir al local" loading="lazy" width="270" height="585"><figcaption>Ir al local</figcaption></figure><figure class="tel"><img src="img/03_recoger.jpg?v=1" alt="Código de recojo" loading="lazy" width="270" height="585"><figcaption>Código de recojo</figcaption></figure></div></section><section class="paso" id="s4"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Paso 4</small><h2>Lleva el pedido al cliente</h2></div></div><p class="lead">Cuando recoges, ves el nombre, la dirección y la referencia del cliente.</p>
+<ol>
+<li>Toca <b>Ir</b> para abrir la ruta en el mapa.</li>
+<li>Avísale al cliente con los mensajes rápidos: «Ya recogí tu pedido, voy en camino», «Llego en unos 5 minutos», «Hay tráfico, me demoro un poco».</li>
+<li>Si no encuentras la casa, toca «No encuentro la dirección» o <b>Llamar</b>.</li>
+<li>Al llegar, desliza <b>Llegué donde el cliente</b>.</li></ol>
+<p class="tip"><b>¿Varios pedidos a la vez?</b> En Inicio › <b>Ruta del día</b> ves en qué orden te conviene ir: primero recoges y luego entregas, siempre yendo al punto más cercano.</p></div><div class="figs"><figure class="tel"><img src="img/04_llevar.jpg?v=1" alt="Llevar al cliente" loading="lazy" width="270" height="585"><figcaption>Llevar al cliente</figcaption></figure><figure class="tel"><img src="img/13_ruta.jpg?v=1" alt="Ruta del día" loading="lazy" width="270" height="585"><figcaption>Ruta del día</figcaption></figure></div></section><section class="paso" id="s5"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><small>Paso 5</small><h2>Cobra al cliente</h2></div></div><p class="lead">La app te dice cuánto cobrar y cómo paga el cliente.</p>
+<p><b>En efectivo:</b></p><ol>
+<li>Elige <b>Efectivo</b> y escribe <b>con cuánto paga</b> (o toca Exacto, S/ 40, S/ 50, S/ 100).</li>
+<li>La app te muestra el <b>vuelto</b>. Si el cliente avisó con qué billete paga, desde antes te dice cuánto sencillo llevar.</li>
+<li>Desliza <b>Ya cobré</b>. Ese efectivo entra a tu caja.</li></ol>
+<p><b>Con Yape:</b></p><ol>
+<li>Elige <b>Yape</b> y muéstrale al cliente el QR que sale en pantalla (toca para agrandarlo).</li>
+<li>Si es el <b>Yape de Pidemás</b>, confirma solo cuando veas la constancia del pago en el celular del cliente.</li>
+<li>Si es el <b>Yape del negocio</b>, espera: la app te avisa apenas el negocio confirme que le llegó.</li></ol>
+<p class="tip">Si el pedido ya está pagado, la app dice «No hay nada que cobrar» y pasas directo a entregar. Si el cliente cambia de idea (Yape o efectivo), elígelo en el momento.</p></div><div class="figs"><figure class="tel"><img src="img/05_cobrar.jpg?v=1" alt="Cobro en efectivo" loading="lazy" width="270" height="585"><figcaption>Cobro en efectivo</figcaption></figure><figure class="tel"><img src="img/06_yape.jpg?v=1" alt="Cobro con Yape" loading="lazy" width="270" height="585"><figcaption>Cobro con Yape</figcaption></figure></div></section><section class="paso" id="s6"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></span><div><small>Paso 6</small><h2>Entrega con código</h2></div></div><p class="lead">El cliente tiene un código de entrega de 4 números en su app.</p>
+<ol>
+<li>Entrega el pedido y pídele al cliente su <b>código de entrega</b>.</li>
+<li>Escríbelo en los 4 casilleros. Si es correcto, verás «Código verificado».</li>
+<li>Desliza <b>Finalizar entrega</b>. ¡Pedido entregado!</li></ol>
+<p class="tip"><b>¿El cliente no tiene el código?</b> Toca <b>Tomar foto de la entrega</b>: la foto queda como prueba y se finaliza igual.</p></div><div class="figs"><figure class="tel"><img src="img/07_entregar.jpg?v=1" alt="Confirmar entrega" loading="lazy" width="270" height="585"><figcaption>Confirmar entrega</figcaption></figure></div></section><section class="paso" id="s7"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><div><small>Paso 7</small><h2>Compras y encomiendas</h2></div></div><p class="lead">Además de pedidos de negocios, Pidemás hace compras, recojos y envíos a agencias.</p>
+<h3>Compras</h3><ol>
+<li>Toca <b>Ir al lugar de compra</b> y compra lo que dice «Qué comprar».</li>
+<li>Escribe <b>cuánto gastaste</b>, toma la <b>foto de la boleta</b> y desliza <b>Guardar compra</b>. Ese monto sale de tu caja.</li>
+<li>Si te equivocaste, toca «Me equivoqué · cambiar monto o boleta».</li>
+<li>Lleva la compra al cliente, cobra y entrega como en un pedido normal.</li></ol>
+<h3>Encomiendas</h3><ol>
+<li><b>Recoge los paquetes</b> donde quien envía. Si te toca, cóbrale antes de ir a la agencia.</li>
+<li>Ve a la agencia y desliza <b>Llegué a la agencia</b>. Si pagas el envío, escribe cuánto pagaste.</li>
+<li>Sube la <b>foto de la guía</b> y escribe la <b>clave</b> del paquete. Si la agencia no dio guía o clave, márcalo: Pidemás le avisa al cliente.</li>
+<li>Termina la encomienda.</li></ol>
+<p class="tip">¿Algo salió mal? En compras y encomiendas tienes el botón <b>Tengo un problema</b> para avisar a Pidemás.</p></div><div class="figs"><figure class="tel"><img src="img/14_compra.jpg?v=1" alt="Hacer la compra" loading="lazy" width="270" height="585"><figcaption>Hacer la compra</figcaption></figure><figure class="tel"><img src="img/15_encomienda.jpg?v=1" alt="Llevar a la agencia" loading="lazy" width="270" height="585"><figcaption>Llevar a la agencia</figcaption></figure></div></section><section class="paso" id="s8"><div class="tx"><div class="ch"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1"/></svg></span><div><small>Paso 8</small><h2>Tu caja y tu sueldo</h2></div></div><p class="lead">Lleva el control del efectivo y mira cuánto vas ganando en la quincena.</p>
+<h3>Caja</h3><ol>
+<li>En <b>Caja</b> ves tu <b>saldo en caja</b>: el efectivo que tienes por entregar a Pidemás, con lo que entró y salió hoy.</li>
+<li><b>Registrar ingreso:</b> cuando Pidemás te da efectivo para vueltos o gastos.</li>
+<li><b>Registrar salida:</b> cuando entregas efectivo al administrador, pagas gasolina, una encomienda o una compra.</li>
+<li><b>Enviar resumen</b> manda tu caja del día a Pidemás por WhatsApp. También puedes <b>Descargar Excel</b>.</li></ol>
+<h3>Billetera</h3><ol>
+<li>Ves tu <b>sueldo acumulado</b> de la quincena, tus días trabajados, descansos y los pagos o adelantos que recibiste.</li></ol>
+<h3>Pedidos</h3><ol>
+<li>En <b>Pedidos</b> ves los nuevos, los que están en curso y los entregados.</li></ol></div><div class="figs"><figure class="tel"><img src="img/08_caja.jpg?v=1" alt="Caja" loading="lazy" width="270" height="585"><figcaption>Caja</figcaption></figure><figure class="tel"><img src="img/09_billetera.jpg?v=1" alt="Billetera" loading="lazy" width="270" height="585"><figcaption>Billetera</figcaption></figure><figure class="tel"><img src="img/12_pedidos.jpg?v=1" alt="Pedidos" loading="lazy" width="270" height="585"><figcaption>Pedidos</figcaption></figure></div></section>
+<div class="fin"><h2>¿Listo para repartir?</h2><p>Abre tu app, ponte disponible y espera el sonido del primer pedido. Si tienes dudas, escríbenos.</p><div class="ctas"><a class="btn" href="https://pidemas.pe/motorizado/">Abrir mi app</a><a class="btn wa" href="https://wa.me/51986233533?text=Hola%20Pidem%C3%A1s%2C%20soy%20motorizado%20y%20tengo%20una%20duda%20con%20la%20app." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" style="flex:0 0 18px" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>Escribir por WhatsApp</a></div></div>
+</div></main>
+<footer style="max-width:720px;margin:24px auto 0;padding:14px 20px 28px;border-top:1px solid #F1E4DA;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.5;color:#8A7B70;background:none">
+<a href="/reclamaciones/" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #F1E4DA;border-radius:999px;background:#FFFFFF;color:#9A330A;text-decoration:none;font-weight:700;font-size:12.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Libro de Reclamaciones</a>
+<span><a href="/terminos/" style="color:#6B5E55;text-decoration:none;font-weight:600">Términos</a> · <a href="/devoluciones/" style="color:#6B5E55;text-decoration:none;font-weight:600">Devoluciones</a> · <a href="/privacidad/" style="color:#6B5E55;text-decoration:none;font-weight:600">Privacidad</a> · <a href="mailto:soporte@pidemas.pe" style="color:#6B5E55;text-decoration:none;font-weight:600">Soporte</a></span>
+<span>© 2026 GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</span><span style="font-size:11.5px">Las capturas usan datos de ejemplo.</span></footer>
+<script>(function(){var A=[].slice.call(document.querySelectorAll('.nav a[href^="#s"]'));if(!A.length||!window.IntersectionObserver)return;var on=function(id){A.forEach(function(a){var m=a.getAttribute('href')==='#'+id;a.classList.toggle('on',m);if(m&&a.scrollIntoView){var w=a.parentNode;w.scrollTo({left:a.offsetLeft-w.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})};var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id)})},{rootMargin:'-30% 0px -60% 0px'});A.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})})();</script>
+</body></html>
