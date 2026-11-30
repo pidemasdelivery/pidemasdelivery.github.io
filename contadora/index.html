@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFF9F5">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Contabilidad · Pidemás</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,12 +13,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Contabilidad">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" id="pd-instalar-css" href="/a/pd-instalar-css-2ea6473d63.css">
 <style>
+@font-face{font-family:"PdInter";font-style:normal;font-weight:100 549;font-display:swap;src:local("Inter Medium"),local("Inter-Medium"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"PdInter";font-style:normal;font-weight:550 749;font-display:swap;src:local("Inter Bold"),local("Inter-Bold"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"PdInter";font-style:normal;font-weight:750 1000;font-display:swap;src:local("Inter ExtraBold"),local("Inter-ExtraBold"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}
-html,body{margin:0;background:#FFF9F5;color:#1F1A17;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+html,body{margin:0;background:#FFF9F5;color:#1F1A17;font-family:PdInter,Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:#9A330A}
 
@@ -43,7 +47,7 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 .bn button{all:unset;cursor:pointer;flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6B5E55;font-size:12.5px;font-weight:700}
 .bn button i{position:relative;width:58px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 .bn button.on{color:#C4410C}.bn button.on i{background:#FDEBDF}
-.bn em{position:absolute;top:-2px;right:6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#C4410C;color:#fff;font:800 10.5px/17px Inter,sans-serif;font-style:normal;text-align:center}
+.bn em{position:absolute;top:-2px;right:6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#C4410C;color:#fff;font:800 10.5px/17px PdInter,Inter,sans-serif;font-style:normal;text-align:center}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #F1E4DA;border-radius:20px;padding:16px;margin:0 0 12px;color:#9A8578}
 .tile i{flex:0 0 46px;height:46px;border-radius:14px;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center}
 .tile span{flex:1;min-width:0}.tile b{display:block;font-size:17px;color:#1F1A17}.tile small{display:block;font-size:14px;color:#6B5E55;margin-top:2px}
@@ -114,11 +118,20 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 .load{color:#6B5E55;font-weight:600;text-align:center;padding:30px}
 .fin{font-size:12.5px;color:#8A7B70;text-align:center;margin-top:20px;line-height:1.5}
 @media(max-width:620px){.row{flex-wrap:wrap}.row .ac{max-width:none;width:100%;justify-content:flex-start;padding-left:0}}
+.pdv{position:fixed;inset:0;z-index:2147483600;background:rgba(31,26,23,.45);display:flex;align-items:flex-end;justify-content:center;animation:pdvF .15s ease-out}
+.pdvh{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;animation:pdvU .2s ease-out}
+@media(min-width:600px){.pdv{align-items:center}.pdvh{border-radius:22px}}
+.pdvg{width:40px;height:4px;border-radius:2px;background:#E8D9CE;margin:0 auto 6px}.pdvt{font-size:18px;font-weight:800}.pdvp{margin:0;color:#4A3F38;font-size:15px;line-height:1.45}
+.pdvi{width:100%;border:1.5px solid #F1E4DA;border-radius:14px;padding:12px;font-size:16px;outline:none;resize:vertical}.pdvb{display:flex;gap:10px;margin-top:6px}.pdvb .b{flex:1;height:50px}.pdvr{background:#B42318!important;border-color:#B42318!important}
+@keyframes pdvF{from{opacity:0}}@keyframes pdvU{from{transform:translateY(40px)}}
 </style>
 </head>
 <body>
 <div id="app"><div class="load">Cargando…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/a/pd-sin-copiar-d284ebbfa7.js"></script>
+<script src="/a/pd-sin-tirar-7c274dd83c.js"></script>
+<script id="pd-instalar-js" src="/a/pd-instalar-conta-2790ef5711.js"></script>
 <script src="/a/pd-docs-a97198b0a4.js"></script>
 <script>
 (function(){
@@ -144,6 +157,14 @@ const I={
 const TIPOS={declaracion:'Declaración mensual',tributo:'Tributo o deuda por pagar',planilla:'Planilla (PLAME)',libro:'Libro o registro contable',comprobante:'Comprobante (boleta / factura)',otro:'Otro documento',tregistro:'T-Registro (alta o baja)',empresa:'Documento de la empresa',pago_negocio:'Constancia de pago a negocio'};
 const TIPOS_NUEVO=['tributo','declaracion','planilla','libro','comprobante','otro'];
 const S={tab:'inicio',f:{},D:null,yo:null,perfil:null,cargando:false};
+
+const vent=(o)=>new Promise(res=>{const d=document.createElement('div');d.className='pdv';
+  d.innerHTML=`<div class="pdvh" role="dialog" aria-modal="true"><div class="pdvg"></div><b class="pdvt">${E(o.titulo||'')}</b>${o.texto?`<p class="pdvp">${E(o.texto).replace(/\n/g,'<br>')}</p>`:''}${o.input!=null?`<textarea class="pdvi" rows="3" placeholder="${E(o.ph||'')}">${E(o.input||'')}</textarea>`:''}
+  <div class="pdvb">${o.cancelar===false?'':`<button type="button" class="b" data-r="0">${E(o.cancelar||'Cancelar')}</button>`}<button type="button" class="b ${o.peligro?'o pdvr':'o'}" data-r="1">${E(o.ok||'Aceptar')}</button></div></div>`;
+  const fin=v=>{d.remove();res(v)};d.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){fin(b.dataset.r==='1'?(o.input!=null?d.querySelector('.pdvi').value:true):(o.input!=null?null:false));return}if(e.target===d)fin(o.input!=null?null:false)});
+  document.body.appendChild(d);const i=d.querySelector('.pdvi');if(i)setTimeout(()=>i.focus(),50)});
+const confirmar=(t,peligro)=>{const [a,...r]=String(t).split('\n');return vent({titulo:a,texto:r.join('\n').trim(),ok:peligro?'Sí, borrar':'Sí, continuar',peligro})};
+const pedir=(t,v)=>vent({titulo:t,input:v||'',ok:'Guardar'});
 let toastT;
 function toast(t,mal){let el=document.querySelector('.toast');if(el)el.remove();el=document.createElement('div');el.className='toast'+(mal?' mal':'');el.textContent=t;document.body.appendChild(el);clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),mal?6000:3500)}
 const note=t=>`<div class="note">${I.info}<span>${t}</span></div>`;
@@ -480,15 +501,15 @@ const num=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite
 /* ---------- acciones ---------- */
 async function accion(a){const [k,id]=a.split(/:(.*)/s),D=S.D,f=S.f;
   if(k==='tab'){S.tab=id;window.scrollTo(0,0);pintar();return}
-  if(k==='salir'){if(EMB||!confirm('¿Cerrar sesión?'))return;await db.auth.signOut();S.yo=null;S.D=null;login();return}
+  if(k==='salir'){if(EMB||!(await confirmar('¿Cerrar sesión?')))return;await db.auth.signOut();S.yo=null;S.D=null;login();return}
   if(k==='recargar'){toast('Actualizando…');return recargar()}
   if(k==='boleta'){S.tab='boletas';f.bmodo='generar';f.gbm=id;f.gb=null;window.scrollTo(0,0);pintar();return;f.bmot=id;window.scrollTo(0,0);pintar();return}
   if(k==='bsubir'){const fl=f.bfile;if(!f.bmot||!fl)return;
-    if(D.b.some(b=>b.motorizado_id===f.bmot&&b.periodo===f.bper)&&!confirm('Ya hay una boleta de ese periodo para '+nomM(f.bmot)+'. ¿Agregar otra?'))return;
+    if(D.b.some(b=>b.motorizado_id===f.bmot&&b.periodo===f.bper)&&!(await confirmar('Ya hay una boleta de ese periodo para '+nomM(f.bmot)+'. ¿Agregar otra?')))return;
     const path=await subirB(fl);const r=await db.from('boletas_motorizado').insert({motorizado_id:f.bmot,periodo:f.bper,archivo:path,tipo:fl.type});
     if(r.error){await db.storage.from('docs-motorizados').remove([path]);throw r.error}f.bfile=null;toast('Boleta subida. El motorizado ya la puede ver.');return recargar()}
   if(k==='bver'){const b=D.b.find(x=>x.id===id);if(b)await verArchivo('docs-motorizados',b.archivo,b.tipo,perQ(b.periodo));return}
-  if(k==='bdel'){const b=D.b.find(x=>x.id===id);if(!b||!confirm('¿Borrar la boleta de '+nomM(b.motorizado_id)+' ('+perQ(b.periodo)+')?'))return;
+  if(k==='bdel'){const b=D.b.find(x=>x.id===id);if(!b||!(await confirmar('¿Borrar la boleta de '+nomM(b.motorizado_id)+' ('+perQ(b.periodo)+')?',1)))return;
     const r=await db.from('boletas_motorizado').delete().eq('id',id);if(r.error)throw r.error;try{await db.storage.from('docs-motorizados').remove([b.archivo])}catch(_){}toast('Boleta borrada.');return recargar()}
   if(k==='pver'){const x=D.p.find(z=>z.id===id);if(x)await verArchivo('docs-motorizados',x.comprobante,x.comprobante_tipo,'Pago '+sol(x.monto));return}
   if(k==='pcsv'){const L=D.p.filter(x=>String(x.fecha).slice(0,7)===f.pmes&&(!f.pmot||x.motorizado_id===f.pmot));const m=id2=>D.m.find(z=>z.id===id2)||{};
@@ -504,8 +525,8 @@ async function accion(a){const [k,id]=a.split(/:(.*)/s),D=S.D,f=S.f;
   if(k==='gbprep'){toast('Calculando…');return prepBoleta()}
   if(k==='gbver'||k==='gbenviar'){const m=D.m.find(x=>x.id===f.gbm);if(!m||!f.gb)return;const html=htmlBoleta(m,f.gbp,f.gb);
     if(k==='gbver'){window.pdVerDoc({titulo:'Boleta · '+m.nombre_completo,archivo:'boleta-'+f.gbp,html});return}
-    if(D.b.some(b=>b.motorizado_id===m.id&&b.periodo===f.gbp)&&!confirm('Ya hay una boleta de '+perQ(f.gbp)+' para '+m.nombre_completo+'. ¿Enviar otra?'))return;
-    if(!confirm('¿Enviar la boleta de '+perQ(f.gbp)+' a '+m.nombre_completo+'?\nNeto: '+sol(calcBol(f.gb).neto)))return;
+    if(D.b.some(b=>b.motorizado_id===m.id&&b.periodo===f.gbp)&&!(await confirmar('Ya hay una boleta de '+perQ(f.gbp)+' para '+m.nombre_completo+'. ¿Enviar otra?')))return;
+    if(!(await confirmar('¿Enviar la boleta de '+perQ(f.gbp)+' a '+m.nombre_completo+'?\nNeto: '+sol(calcBol(f.gb).neto))))return;
     const blob=await window.pdPdf('Boleta de pago · '+m.nombre_completo,html);const fl=new File([blob],'boleta.pdf',{type:'application/pdf'});
     const path='boletas/'+m.id+'/'+f.gbp+'-auto-'+Date.now().toString(36)+'.pdf';const up=await db.storage.from('docs-motorizados').upload(path,fl,{contentType:'application/pdf',upsert:false});if(up.error)throw up.error;
     const r=await db.from('boletas_motorizado').insert({motorizado_id:m.id,periodo:f.gbp,archivo:path,tipo:'application/pdf'});if(r.error){await db.storage.from('docs-motorizados').remove([path]);throw r.error}
@@ -523,8 +544,8 @@ async function accion(a){const [k,id]=a.split(/:(.*)/s),D=S.D,f=S.f;
     if(r.error){if(path)await db.storage.from('conta').remove([path]);throw r.error}f.gnuevo=0;f.gfile=null;f.gmes=String(f.gfe||hoy()).slice(0,7);toast('Gasto guardado.');return recargar()}
   if(k==='gver'){const x=D.g.find(z=>z.id===id);if(x)await verArchivo('conta',x.archivo,x.archivo_tipo,x.proveedor||'Gasto');return}
   if(k==='gok'){const r=await db.from('conta_gastos').update({estado:'valido',observacion:null}).eq('id',id);if(r.error)throw r.error;toast('Marcado como válido.');return recargar()}
-  if(k==='gobs'){const o=prompt('¿Qué está mal en este gasto? (se le avisa a Pidemás)','');if(o==null)return;const r=await db.from('conta_gastos').update({estado:'observado',observacion:o.trim()||null}).eq('id',id);if(r.error)throw r.error;toast('Gasto observado.');return recargar()}
-  if(k==='gdel'){const x=D.g.find(z=>z.id===id);if(!x||!confirm('¿Borrar este gasto?'))return;const r=await db.from('conta_gastos').delete().eq('id',id);if(r.error)throw r.error;if(x.archivo)try{await db.storage.from('conta').remove([x.archivo])}catch(_){}toast('Borrado.');return recargar()}
+  if(k==='gobs'){const o=await pedir('¿Qué está mal en este gasto?\nSe le avisa a Pidemás.','');if(o==null)return;const r=await db.from('conta_gastos').update({estado:'observado',observacion:o.trim()||null}).eq('id',id);if(r.error)throw r.error;toast('Gasto observado.');return recargar()}
+  if(k==='gdel'){const x=D.g.find(z=>z.id===id);if(!x||!(await confirmar('¿Borrar este gasto?',1)))return;const r=await db.from('conta_gastos').delete().eq('id',id);if(r.error)throw r.error;if(x.archivo)try{await db.storage.from('conta').remove([x.archivo])}catch(_){}toast('Borrado.');return recargar()}
   if(k==='gcsv'){const M=D.g.filter(x=>String(x.fecha).slice(0,7)===f.gmes);csv('gastos-'+f.gmes,[['Fecha','Categoría','Comprobante','Serie-número','Proveedor','RUC','Total (S/)','IGV (S/)','Estado','Observación','Detalle'],...M.map(x=>[x.fecha,CATG[x.categoria]||x.categoria,TCOMP[x.comprobante_tipo]||'',x.serie_numero||'',x.proveedor||'',x.ruc||'',Number(x.total).toFixed(2),Number(x.igv).toFixed(2),{valido:'Válido',observado:'Observado',por_revisar:'Por revisar'}[x.estado],x.observacion||'',x.descripcion||''])]);return}
   if(k==='ncsv'){const P=CACHE['conta_pagos_negocios:'+f.nmes];if(!P||P.err)return;csv('pagos-negocios-'+f.nmes,[['Negocio','RUC','Pedidos','Monto pagado (S/)','Formas de pago','Último pago','Constancia'],...P.map(x=>[x.nombre,x.ruc||'',x.pedidos,Number(x.monto).toFixed(2),x.metodos,String(x.ultimo||'').slice(0,10),D.d.some(d=>d.auto_clave==='pn:'+x.negocio_id+':'+f.nmes&&d.archivo)?'Sí':'No'])]);return}
   if(k==='cpdfmes'){const C=datosCierre(f.cmes);if(!C)return;toast('Preparando PDF…');await window.pdDescargarPdf('Cierre de mes · '+mesL(f.cmes),htmlCierre(f.cmes,C),'cierre-'+f.cmes);return}
@@ -547,7 +568,7 @@ async function accion(a){const [k,id]=a.split(/:(.*)/s),D=S.D,f=S.f;
   if(k==='dver'){const x=D.d.find(z=>z.id===id);if(x)await verArchivo('conta',x.archivo,x.archivo_tipo,x.titulo);return}
   if(k==='dcap'){const x=D.d.find(z=>z.id===id);if(x)await verArchivo('conta',x.comprobante,x.comprobante_tipo,'Pago · '+x.titulo);return}
   if(k==='dpres'){const r=await db.from('conta_documentos').update({estado:'presentado',actualizado_en:new Date().toISOString()}).eq('id',id);if(r.error)throw r.error;toast('Marcado como presentado.');return recargar()}
-  if(k==='ddel'){const x=D.d.find(z=>z.id===id);if(!x||!confirm('¿Borrar «'+x.titulo+'»?'))return;const r=await db.from('conta_documentos').delete().eq('id',id);if(r.error)throw r.error;
+  if(k==='ddel'){const x=D.d.find(z=>z.id===id);if(!x||!(await confirmar('¿Borrar «'+x.titulo+'»?',1)))return;const r=await db.from('conta_documentos').delete().eq('id',id);if(r.error)throw r.error;
     try{await db.storage.from('conta').remove([x.archivo,x.comprobante].filter(Boolean))}catch(_){}toast('Borrado.');return recargar()}
   if(k==='hnuevo'){Object.assign(f,{hnuevo:1,hper:mesHoy(),hmon:'',hcon:'Servicios de contabilidad',hfile:null});pintar();return}
   if(k==='hcancel'){f.hnuevo=0;f.hfile=null;pintar();return}
@@ -557,7 +578,7 @@ async function accion(a){const [k,id]=a.split(/:(.*)/s),D=S.D,f=S.f;
     if(r.error){if(path)await db.storage.from('conta').remove([path]);throw r.error}f.hnuevo=0;f.hfile=null;toast('Recibo registrado.');return recargar()}
   if(k==='hrec'){const x=D.h.find(z=>z.id===id);if(x)await verArchivo('conta',x.recibo,x.recibo_tipo,'Recibo · '+mesL(x.periodo));return}
   if(k==='hcap'){const x=D.h.find(z=>z.id===id);if(x)await verArchivo('conta',x.captura,x.captura_tipo,'Pago · '+mesL(x.periodo));return}
-  if(k==='hdel'){const x=D.h.find(z=>z.id===id);if(!x||!confirm('¿Borrar el recibo de '+mesL(x.periodo)+'?'))return;const r=await db.from('conta_honorarios').delete().eq('id',id);if(r.error)throw r.error;try{await db.storage.from('conta').remove([x.recibo,x.captura].filter(Boolean))}catch(_){}toast('Borrado.');return recargar()}
+  if(k==='hdel'){const x=D.h.find(z=>z.id===id);if(!x||!(await confirmar('¿Borrar el recibo de '+mesL(x.periodo)+'?',1)))return;const r=await db.from('conta_honorarios').delete().eq('id',id);if(r.error)throw r.error;try{await db.storage.from('conta').remove([x.recibo,x.captura].filter(Boolean))}catch(_){}toast('Borrado.');return recargar()}
 }
 async function subirB(fl){const path='boletas/'+S.f.bmot+'/'+S.f.bper+'-'+Date.now().toString(36)+'.'+extDe(fl);const r=await db.storage.from('docs-motorizados').upload(path,fl,{contentType:fl.type,upsert:false});if(r.error)throw r.error;return path}
 async function subidaDirecta(k,id,fl){
