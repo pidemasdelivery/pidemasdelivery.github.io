@@ -18,6 +18,7 @@
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-700-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-800-normal.woff2" crossorigin>
 <link rel="stylesheet" id="pd-instalar-css" href="/a/pd-instalar-css-2ea6473d63.css">
+<link rel="stylesheet" id="pd-select-hoja-css" href="/a/pd-select-hoja-css-8791bac8b9.css">
 <style>
 @font-face{font-family:"PdInter";font-style:normal;font-weight:100 549;font-display:swap;src:local("Inter Medium"),local("Inter-Medium"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"PdInter";font-style:normal;font-weight:550 749;font-display:swap;src:local("Inter Bold"),local("Inter-Bold"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"PdInter";font-style:normal;font-weight:750 1000;font-display:swap;src:local("Inter ExtraBold"),local("Inter-ExtraBold"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}
@@ -103,9 +104,9 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 .kp b{font-size:23px;font-weight:800}
 .kp span{font-size:13px;color:#6B5E55}
 .vacio{text-align:center;color:#6B5E55;font-weight:600;padding:22px 12px;border:1px dashed #E3CFC2;border-radius:16px;background:#fff;margin-bottom:14px}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.seg button{border:1.5px solid #F1E4DA;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer}
-.seg button.on{background:#1F1A17;border-color:#1F1A17;color:#fff}
+.seg{display:flex;gap:4px;margin:0 0 12px;background:#F3ECE6;border-radius:16px;padding:4px;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:transparent;border-radius:12px;padding:11px 12px;font-weight:700;font-size:15px;color:#6B5E55;cursor:pointer;white-space:nowrap}
+.seg button.on{background:#fff;color:#1F1A17;font-weight:800;box-shadow:0 1px 3px rgba(31,26,23,.12)}
 .tot{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}
 
 
@@ -138,6 +139,7 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 <script src="/a/pd-sin-copiar-d284ebbfa7.js"></script>
 <script src="/a/pd-sin-tirar-7c274dd83c.js"></script>
 <script id="pd-instalar-js" src="/a/pd-instalar-conta-2790ef5711.js"></script>
+<script id="pd-select-hoja-js" src="/a/pd-select-hoja-js-547207ea21.js"></script>
 <script src="/a/pd-docs-a97198b0a4.js"></script>
 <script>
 (function(){
