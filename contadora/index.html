@@ -162,7 +162,7 @@ const I={
   info:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   up:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>'
 };
-const TIPOS={declaracion:'Declaración mensual',tributo:'Tributo o deuda por pagar',planilla:'Planilla (PLAME)',libro:'Libro o registro contable',comprobante:'Comprobante (boleta / factura)',otro:'Otro documento',tregistro:'T-Registro (alta o baja)',empresa:'Documento de la empresa',pago_negocio:'Constancia de pago a negocio'};
+const TIPOS={factura:'Factura subida por Pidemás',declaracion:'Declaración mensual',tributo:'Tributo o deuda por pagar',planilla:'Planilla (PLAME)',libro:'Libro o registro contable',comprobante:'Comprobante (boleta / factura)',otro:'Otro documento',tregistro:'T-Registro (alta o baja)',empresa:'Documento de la empresa',pago_negocio:'Constancia de pago a negocio'};
 const TIPOS_NUEVO=['tributo','declaracion','planilla','libro','comprobante','otro'];
 const S={tab:'inicio',f:{},D:null,yo:null,perfil:null,cargando:false};
 
@@ -206,7 +206,7 @@ const activos=()=>S.D.m.filter(x=>x.activo!==false);
 
 /* ---------- vistas ---------- */
 function vInicio(){const D=S.D,P=periodos()[0],con=new Set(D.b.filter(b=>b.periodo===P).map(b=>b.motorizado_id)),act=activos(),falt=act.filter(m=>!con.has(m.id));
-  const pend=D.d.filter(x=>x.estado==='pendiente'&&!['empresa','pago_negocio'].includes(x.tipo)),tp=pend.reduce((a,x)=>a+Number(x.monto||0),0),hp=D.h.filter(x=>x.estado==='pendiente');
+  const pend=D.d.filter(x=>x.estado==='pendiente'&&!['empresa','pago_negocio','factura'].includes(x.tipo)),tp=pend.reduce((a,x)=>a+Number(x.monto||0),0),hp=D.h.filter(x=>x.estado==='pendiente');
   const pm=D.p.filter(x=>mesP(x)===mesHoy()),gr=D.g.filter(x=>x.estado==='por_revisar');
   const ven=pend.filter(x=>x.vence).sort((a,b)=>a.vence<b.vence?-1:1),prox=ven[0],dp=prox?dias(prox.vence):null;
   const tile=(a,t,sub,d,warn)=>`<button class="tile${warn?' warn':''}" data-a="${a}"><i>${ico(d,22)}</i><span><b>${t}</b><small>${sub}</small></span>${ico('<path d="m9 6 6 6-6 6"/>',20)}</button>`;
@@ -268,7 +268,7 @@ function filaDoc(x){const dd=x.vence?dias(x.vence):null;
     ${x.estado==='pendiente'?`<button class="b s" data-a="dedit:${x.id}">Editar</button>`:''}
     <button class="b s r" data-a="ddel:${x.id}">Borrar</button></div></div>`}
 function vTributos(){const D=S.D,f=S.f;f.dfil=f.dfil||'pend';
-  const L=D.d.filter(x=>!['empresa','pago_negocio'].includes(x.tipo)).filter(x=>f.dfil==='todos'||x.estado==='pendiente').sort((a,b)=>f.dfil==='pend'?((a.vence||'9')<(b.vence||'9')?-1:1):0);
+  const L=D.d.filter(x=>!['empresa','pago_negocio','factura'].includes(x.tipo)).filter(x=>f.dfil==='todos'||x.estado==='pendiente').sort((a,b)=>f.dfil==='pend'?((a.vence||'9')<(b.vence||'9')?-1:1):0);
   let h=note('Declaraciones, tributos, deudas y documentos contables. Lo que está <b>pendiente</b> se marca como pagado cuando se sube la captura del pago.');
   if(f.dnuevo){h+=`<div class="cd"><div class="lbl">${f.dedit?'Editar registro':'Nuevo registro'}</div>
     <div class="g2"><div class="fld"><label>Tipo</label><select data-f="dtipo">${Object.entries(TIPOS).filter(([k])=>TIPOS_NUEVO.includes(k)||k===f.dtipo).map(([k,v])=>`<option value="${k}"${(f.dtipo||'tributo')===k?' selected':''}>${E(v)}</option>`).join('')}</select></div>
@@ -392,6 +392,19 @@ function htmlCierre(mes,C){const tr=(a,b)=>`<tr><td style="padding:4px 0;border-
   <h2>Tributos y declaraciones del mes</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${C.T.map(x=>tr(x.titulo,(x.monto?sol(x.monto)+' · ':'')+({pagado:'Pagado',presentado:'Presentado',pendiente:'Pendiente',informativo:'Informativo'}[x.estado]||x.estado))).join('')||tr('Sin registros','')}</table>
   <h2>Pendientes a la fecha</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${pend.map(x=>tr(x.titulo,(x.vence?'vence '+fCorta(x.vence):'')+(x.monto?' · '+sol(x.monto):''))).join('')||tr('Nada pendiente','')}</table>`}
 
+function vFacturas(){const D=S.D,f=S.f;const F=D.d.filter(x=>x.tipo==='factura');
+  const meses=[...new Set(F.map(x=>x.periodo).filter(Boolean))].sort().reverse();if(!meses.includes(mesHoy()))meses.unshift(mesHoy());f.fames=f.fames||meses[0];
+  const L=F.filter(x=>x.periodo===f.fames),C=L.filter(x=>/de compra/i.test(x.titulo)),V=L.filter(x=>/de venta/i.test(x.titulo)),tot=a=>a.reduce((s,x)=>s+Number(x.monto||0),0);
+  let h=note('Facturas de la empresa que sube Pidemás desde el admin (de compra y de venta), con su archivo en PDF, foto, XML o ZIP. Descárgalas para tus registros.');
+  h+=`<div class="cd"><div class="fld"><label>Mes</label><select data-f="fames">${meses.map(m=>`<option value="${m}"${f.fames===m?' selected':''}>${E(mesL(m))}</option>`).join('')}</select></div>
+    <div class="row"><div class="tx"><b>${L.length} ${L.length===1?'factura':'facturas'}</b><span>De compra: ${C.length} · ${sol(tot(C))}</span><span>De venta: ${V.length} · ${sol(tot(V))}</span></div></div>
+    ${L.length?`<button class="b o" data-a="fall">Descargar todas del mes</button><button class="b" data-a="fcsv">Lista del mes (CSV)</button>`:''}</div>`;
+  const fila=x=>`<div class="row"><div class="tx"><b>${E(x.titulo)}${x.monto!=null?' · '+sol(x.monto):''}</b><span>${E(x.archivo_nombre||'Archivo')} · subida el ${E(fHora(x.creado_en))}</span>${x.notas?`<span>${E(x.notas)}</span>`:''}</div><div class="ac">${/image|pdf/.test(x.archivo_tipo||'')?`<button class="b s" data-a="dver:${x.id}">Ver</button>`:''}<button class="b s o" data-a="fdesc:${x.id}">Descargar</button></div></div>`;
+  if(!L.length)return h+'<div class="vacio">No hay facturas subidas en este mes.</div>';
+  if(C.length)h+=`<div class="lbl" style="margin:6px 4px 0">De compra</div><div class="cd">${C.map(fila).join('')}</div>`;
+  if(V.length)h+=`<div class="lbl" style="margin:6px 4px 0">De venta</div><div class="cd">${V.map(fila).join('')}</div>`;
+  const O=L.filter(x=>!C.includes(x)&&!V.includes(x));if(O.length)h+=`<div class="cd">${O.map(fila).join('')}</div>`;
+  return h}
 function vArchivo(){const D=S.D,f=S.f;
   let h=note('Documentos de la empresa: ficha RUC, constancia REMYPE, vigencia de poder, licencia municipal, contratos de alquiler, etc. Si tienen fecha de vencimiento, te avisamos 30 y 7 días antes.');
   if(f.anuevo){h+=`<div class="cd"><div class="lbl">Nuevo documento</div>
@@ -466,7 +479,7 @@ function vMas(){const f=(a,t,sub,d)=>`<button class="tile" data-a="${a}"><i>${ic
   return f('tab:ingresos','Ingresos del mes','Delivery cobrado, por tipo y forma de pago','<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>')
     +f('tab:gastos','Gastos y compras','Facturas y boletas de compra para el IGV','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')
     +f('tab:cierre','Cierre de mes','Resumen del mes en PDF','<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9 15 2 2 4-4"/>')
-    +f('tab:negocios','Pagos a negocios','Lo pagado a cada negocio y sus constancias','<path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>')
+    +f('tab:facturas','Facturas',(()=>{const n=S.D?S.D.d.filter(x=>x.tipo==='factura'&&x.periodo===mesHoy()).length:0;return n?n+' este mes · para descargar':'Facturas que sube Pidemás, para descargar'})(),'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h4"/><path d="M12 15v-0"/>')
     +f('tab:personal','Personal y contratos','Datos de los motorizados y contratos en PDF','<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/>')
     +f('tab:honorarios','Honorarios',hp?hp+' por pagar':'Recibos y pagos de la contadora','<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>')
     +f('tab:archivo','Archivo de la empresa','Ficha RUC, REMYPE, licencias y más','<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')
@@ -474,7 +487,7 @@ function vMas(){const f=(a,t,sub,d)=>`<button class="tile" data-a="${a}"><i>${ic
     +(EMB||pushOk()?'':f('push','Activar avisos','Vencimientos, pagos y registros','<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>'))
     +(EMB?'':f('salir','Cerrar sesión','Salir de Contabilidad en este equipo','<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>'))
     +`<div class="fin">${E((S.perfil&&S.perfil.nombre_completo)||'')}<br>GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</div>`}
-const TABS=[['inicio','Inicio',vInicio,'inicio'],['boletas','Boletas',vBoletas,'boletas'],['pagos','Sueldos pagados',vPagos,'pagos'],['tributos','Tributos y deudas',vTributos,'tributos'],['mas','Más',vMas,'mas'],['personal','Personal y contratos',vPersonal,'mas'],['honorarios','Honorarios',vHonorarios,'mas'],['ingresos','Ingresos del mes',vIngresos,'mas'],['gastos','Gastos y compras',vGastos,'mas'],['cierre','Cierre de mes',vCierre,'mas'],['negocios','Pagos a negocios',vPagosNeg,'mas'],['archivo','Archivo de la empresa',vArchivo,'mas'],['calendario','Calendario SUNAT',vCalendario,'mas']];
+const TABS=[['inicio','Inicio',vInicio,'inicio'],['boletas','Boletas',vBoletas,'boletas'],['pagos','Sueldos pagados',vPagos,'pagos'],['tributos','Tributos y deudas',vTributos,'tributos'],['mas','Más',vMas,'mas'],['personal','Personal y contratos',vPersonal,'mas'],['honorarios','Honorarios',vHonorarios,'mas'],['ingresos','Ingresos del mes',vIngresos,'mas'],['gastos','Gastos y compras',vGastos,'mas'],['cierre','Cierre de mes',vCierre,'mas'],['facturas','Facturas',vFacturas,'mas'],['archivo','Archivo de la empresa',vArchivo,'mas'],['calendario','Calendario SUNAT',vCalendario,'mas']];
 const NAV=[['inicio','Inicio'],['boletas','Boletas'],['pagos','Sueldos'],['tributos','Tributos'],['mas','Más']];
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 function pintar(){
@@ -583,6 +596,9 @@ async function accion(a){const [k,id]=a.split(/:(.*)/s),D=S.D,f=S.f;
     let path=null,fl=f.dfile;if(fl)path=await subir('conta','docs',fl);
     const r=await db.from('conta_documentos').insert({tipo:f.dtipo||'otro',titulo:tit,periodo:f.dper||null,monto:mon,vence:f.dven||null,estado:f.dest||'pendiente',notas:String(f.dnot||'').trim()||null,archivo:path,archivo_tipo:fl?fl.type:null,archivo_nombre:fl?fl.name:null,autor_rol:S.perfil.rol,pagado_en:f.dest==='pagado'?new Date().toISOString():null});
     if(r.error){if(path)await db.storage.from('conta').remove([path]);throw r.error}f.dnuevo=0;f.dfile=null;toast('Guardado.');return recargar()}
+  if(k==='fdesc'){const x=D.d.find(z=>z.id===id);if(!x||!x.archivo)return;const r=await db.storage.from('conta').createSignedUrl(x.archivo,600,{download:x.archivo_nombre||true});const u=r.data&&r.data.signedUrl;if(!u){toast('No se pudo descargar');return}const a=document.createElement('a');a.href=u;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
+  if(k==='fall'){const L=D.d.filter(x=>x.tipo==='factura'&&x.periodo===f.fames&&x.archivo);toast('Descargando '+L.length+' archivos…');for(const x of L){await accion('fdesc:'+x.id);await new Promise(r=>setTimeout(r,900))}return}
+  if(k==='fcsv'){const L=D.d.filter(x=>x.tipo==='factura'&&x.periodo===f.fames);csv('facturas-'+f.fames,[['Tipo','Factura','Monto (S/)','Nota','Archivo','Subida'],...L.map(x=>[/de venta/i.test(x.titulo)?'Venta':'Compra',x.titulo,x.monto!=null?Number(x.monto).toFixed(2):'',x.notas||'',x.archivo_nombre||'',String(x.creado_en).slice(0,10)])]);return}
   if(k==='dver'){const x=D.d.find(z=>z.id===id);if(x)await verArchivo('conta',x.archivo,x.archivo_tipo,x.titulo);return}
   if(k==='dcap'){const x=D.d.find(z=>z.id===id);if(x)await verArchivo('conta',x.comprobante,x.comprobante_tipo,'Pago · '+x.titulo);return}
   if(k==='dpres'){const r=await db.from('conta_documentos').update({estado:'presentado',actualizado_en:new Date().toISOString()}).eq('id',id);if(r.error)throw r.error;toast('Marcado como presentado.');return recargar()}
