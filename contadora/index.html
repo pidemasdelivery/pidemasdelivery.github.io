@@ -140,7 +140,7 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 <script src="/a/pd-sin-tirar-7c274dd83c.js"></script>
 <script id="pd-instalar-js" src="/a/pd-instalar-conta-2790ef5711.js"></script>
 <script id="pd-select-hoja-js" src="/a/pd-select-hoja-js-547207ea21.js"></script>
-<script src="/a/pd-docs-faa596a43e.js"></script>
+<script src="/a/pd-docs-ccd7a88b41.js"></script>
 <script>
 (function(){
 const EMB=/[?&]desde=admin\b/.test(location.search);
@@ -193,7 +193,7 @@ async function cargar(){S.cargando=true;
   const q=await Promise.all([
     db.rpc('conta_motorizados'),
     db.from('boletas_motorizado').select('*').order('creado_en',{ascending:false}).limit(600),
-    db.from('control_sueldos').select('id,motorizado_id,fecha,monto,descripcion,periodo,comprobante,comprobante_tipo,tipo').eq('tipo','pago').order('fecha',{ascending:false}).limit(1500),
+    db.from('control_sueldos').select('id,motorizado_id,fecha,monto,descripcion,periodo,comprobante,comprobante_tipo,tipo,metodo,recibido_confirmado_en').eq('tipo','pago').order('fecha',{ascending:false}).limit(1500),
     db.from('contratos_motorizado').select('*').neq('estado','anulado').order('inicio',{ascending:false}),
     db.from('conta_documentos').select('*').order('creado_en',{ascending:false}).limit(600),
     db.from('conta_honorarios').select('*').order('periodo',{ascending:false}).order('creado_en',{ascending:false}),
@@ -240,12 +240,12 @@ function vBoletas(){const D=S.D,P=periodos(),f=S.f;f.bper=f.bper||P[0];f.bmodo=f
 const mesP=x=>{const m=String(x&&x.periodo||'').match(/^(\d{4}-\d{2})-\d{2}_/);return m?m[1]:String(x&&x.fecha||'').slice(0,7)};
 function vPagos(){const D=S.D,f=S.f;const meses=[...new Set(D.p.map(mesP))].sort().reverse();if(!meses.includes(mesHoy()))meses.unshift(mesHoy());f.pmes=f.pmes||meses[0];
   const L=D.p.filter(x=>mesP(x)===f.pmes&&(!f.pmot||x.motorizado_id===f.pmot));
-  let h=note('Pagos de sueldo hechos a los motorizados, con la captura de la transferencia o Yape. Los registra Pidemás. Cada pago se cuenta en el mes de su quincena, aunque se haya registrado después.');
+  let h=note('Pagos de sueldo hechos a los motorizados: si fue por Yape, con su captura; si fue en efectivo, con la confirmación del motorizado. Los registra Pidemás. Cada pago se cuenta en el mes de su quincena, aunque se haya registrado después.');
   h+=`<div class="cd"><div class="g2"><div class="fld"><label>Mes</label><select data-f="pmes">${meses.map(m=>`<option value="${m}"${f.pmes===m?' selected':''}>${E(mesL(m))}</option>`).join('')}</select></div>
     <div class="fld"><label>Motorizado</label><select data-f="pmot"><option value="">Todos</option>${D.m.map(m=>`<option value="${m.id}"${f.pmot===m.id?' selected':''}>${E(m.nombre_completo)}</option>`).join('')}</select></div></div>
     <div class="tot"><span>Total del mes</span><span>${sol(L.reduce((a,x)=>a+Number(x.monto||0),0))}</span></div>
     <button class="b" data-a="pcsv"${L.length?'':' disabled'}>Descargar Excel (CSV)</button></div>`;
-  h+=L.length?`<div class="cd">${L.map(x=>`<div class="row"><span class="ic" style="background:#E6F4EA;color:#15803D">S/</span><div class="tx"><b>${E(nomM(x.motorizado_id))} · ${sol(x.monto)}</b><span>${E(x.descripcion||'Pago de sueldo')} · ${E(perPago(x.periodo))}</span><span>Pagado el ${E(fCorta(x.fecha))}</span></div><div class="ac">${x.comprobante?`<button class="b s" data-a="pver:${x.id}">Ver captura</button>`:'<span class="ch c-g">Sin captura</span>'}</div></div>`).join('')}</div>`:`<div class="vacio">No hay pagos en este mes.</div>`;
+  h+=L.length?`<div class="cd">${L.map(x=>`<div class="row"><span class="ic" style="background:#E6F4EA;color:#15803D">S/</span><div class="tx"><b>${E(nomM(x.motorizado_id))} · ${sol(x.monto)}</b><span>${E(x.descripcion||'Pago de sueldo')} · ${E(perPago(x.periodo))}</span><span>Pagado el ${E(fCorta(x.fecha))}</span>${x.metodo==='efectivo'?(x.recibido_confirmado_en?'<span class="ch c-v">Efectivo · el motorizado confirmó</span>':'<span class="ch c-a">Efectivo · falta que el motorizado confirme</span>'):''}</div><div class="ac">${x.comprobante?`<button class="b s" data-a="pver:${x.id}">Ver captura</button>`:'<span class="ch c-g">Sin captura</span>'}</div></div>`).join('')}</div>`:`<div class="vacio">No hay pagos en este mes.</div>`;
   return h}
 
 function vPersonal(){const D=S.D,h0=hoy();
@@ -309,7 +309,7 @@ const CACHE={};
 function rpcMes(fn,mes){const key=fn+':'+mes;if(CACHE[key]!==undefined)return CACHE[key];CACHE[key]=null;
   db.rpc(fn,{p_mes:mes}).then(r=>{CACHE[key]=r.error?{err:r.error.message}:r.data;pintar()},e=>{CACHE[key]={err:String(e&&e.message||e)};pintar()});return null}
 const TSERV={recojo_entrega:'Recojo y entrega',compra:'Compra',encomienda:'Encomienda',negocio:'Pedidos de negocios',tienda:'Pedidos de negocios',otro:'Otros'};
-const MPAGO={efectivo:'Efectivo',yape:'Yape',plin:'Plin',tarjeta:'Tarjeta',transferencia:'Transferencia',culqi:'Culqi'};
+const MPAGO={efectivo:'Efectivo',yape:'Yape',plin:'Yape',tarjeta:'Yape en línea',transferencia:'Yape',culqi:'Yape en línea (Culqi)'};
 function ingresosDe(I){const res=(I&&I.resumen)||[],man=(I&&I.manuales)||[];
   const del=res.reduce((a,x)=>a+Number(x.delivery||0),0),dm=man.reduce((a,x)=>a+Number(x.delivery||0),0),n=res.reduce((a,x)=>a+Number(x.n||0),0);
   const porT={},porM={};res.forEach(x=>{const t=TSERV[x.tipo]||x.tipo;porT[t]=(porT[t]||0)+Number(x.delivery||0);const mm=MPAGO[String(x.metodo).toLowerCase()]||x.metodo;porM[mm]=(porM[mm]||0)+Number(x.delivery||0)});
@@ -322,7 +322,7 @@ function vIngresos(){const f=S.f;f.imes=f.imes||mesHoy();const I=rpcMes('conta_i
   if(!I)return h+'<div class="load">Calculando…</div>';if(I.err)return h+`<div class="vacio">No se pudo calcular: ${E(I.err)}</div>`;
   const R=ingresosDe(I);
   h+=`<div class="kp"><button data-a="icsv"><small>Ingresos por servicio</small><b>${sol(R.total)}</b><span>${R.n} pedidos entregados${R.nm?' + '+R.nm+' a mano':''}</span></button>
-    <button data-a="icsv"><small>Cobros con tarjeta (Culqi)</small><b>${sol(R.culqi.monto)}</b><span>Comisión: ${sol(R.culqi.comision)}</span></button></div>`;
+    <button data-a="icsv"><small>Yape en línea (Culqi)</small><b>${sol(R.culqi.monto)}</b><span>Comisión: ${sol(R.culqi.comision)}</span></button></div>`;
   h+=`<div class="cd"><div class="lbl">Por tipo de servicio</div>${filasKV(R.porT)||'<span>Sin movimientos.</span>'}</div>`;
   h+=`<div class="cd"><div class="lbl">Por forma de pago</div>${filasKV(R.porM)||'<span>Sin movimientos.</span>'}</div>`;
   h+=`<button class="b o" style="width:100%;margin-bottom:14px" data-a="icsv">Descargar detalle en Excel (CSV)</button>`;
@@ -386,7 +386,7 @@ function htmlCierre(mes,C){const tr=(a,b)=>`<tr><td style="padding:4px 0;border-
   <h2>Resumen</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${tr('Ingresos por servicio',sol(C.R.total))}${tr('Gastos y compras',sol(C.gas))}${tr('IGV de facturas válidas',sol(C.igv))}${tr('Sueldos pagados',sol(C.sue))}${tr('Tributos pagados',sol(C.tp))}${tr('Honorarios de la contadora',sol(C.hon))}${tr('Resultado de caja',sol(C.R.total-C.gas-C.sue-C.tp-C.hon))}</table>
   <h2>Ingresos por tipo de servicio</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${Object.entries(C.R.porT).map(([k,v])=>tr(k,sol(v))).join('')||tr('Sin movimientos','')}</table>
   <h2>Ingresos por forma de pago</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${Object.entries(C.R.porM).map(([k,v])=>tr(k,sol(v))).join('')||tr('Sin movimientos','')}</table>
-  <p>Pedidos entregados: ${C.R.n}. Cobros con tarjeta (Culqi): ${sol(C.R.culqi.monto)} (comisión ${sol(C.R.culqi.comision)}).</p>
+  <p>Pedidos entregados: ${C.R.n}. Yape en línea (Culqi): ${sol(C.R.culqi.monto)} (comisión ${sol(C.R.culqi.comision)}).</p>
   <h2>Gastos y compras (${C.G.length})</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${C.G.map(x=>tr(fCorta(x.fecha)+' · '+(x.proveedor||CATG[x.categoria]||'Gasto')+' · '+(TCOMP[x.comprobante_tipo]||'')+(x.serie_numero?' '+x.serie_numero:''),sol(x.total)+(x.estado==='valido'?' ✓':x.estado==='observado'?' (observado)':' (por revisar)'))).join('')||tr('Sin gastos','')}</table>
   <h2>Sueldos pagados (${C.S1.length})</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${C.S1.map(x=>tr(fCorta(x.fecha)+' · '+nomM(x.motorizado_id),sol(x.monto)+(x.comprobante?' ✓ captura':''))).join('')||tr('Sin pagos','')}</table>
   <h2>Tributos y declaraciones del mes</h2><table style="width:100%;border-collapse:collapse;margin:0 0 10px">${C.T.map(x=>tr(x.titulo,(x.monto?sol(x.monto)+' · ':'')+({pagado:'Pagado',presentado:'Presentado',pendiente:'Pendiente',informativo:'Informativo'}[x.estado]||x.estado))).join('')||tr('Sin registros','')}</table>
