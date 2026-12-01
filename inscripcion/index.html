@@ -457,7 +457,7 @@ footer{padding:20px 0 40px;color:var(--mu);font-size:13.5px;text-align:center}
       <div class="tl">
         <div class="tlS done"><span>1</span><div><b>Recibimos tu solicitud</b><small>Ya está en el panel de Pidemás.</small></div></div>
         <div class="tlS"><span>2</span><div><b>Te escribimos por WhatsApp</b><small>Revisamos tus datos y coordinamos contigo.</small></div></div>
-        <div class="tlS"><span>3</span><div><b>Armamos tu carta</b><small>Te damos acceso a tu panel para subir productos, precios y fotos.</small></div></div>
+        <div class="tlS"><span>3</span><div><b id="tl3">Armamos tu carta</b><small>Te damos acceso a tu panel para subir productos, precios y fotos.</small></div></div>
         <div class="tlS"><span>4</span><div><b>Empiezas a recibir pedidos</b><small>Compartes tu enlace y Pidemás entrega por ti.</small></div></div>
       </div>
       <div class="okBtns">
@@ -878,6 +878,7 @@ cierres();
 function aplicarRubro(){
   const c=$('categoria').value,g=grupoDe(c),serv=g==='servicios',com=g==='comida';
   $('s3T').textContent=serv?'¿Qué servicios ofreces?':com?'¿Qué hay en tu carta?':'¿Qué vendes?';
+  {const t3=$('tl3');if(t3)t3.textContent=serv?'Armamos tu lista de servicios':com||!g?'Armamos tu carta':'Armamos tu catálogo';}
   $('s3S').textContent='Sepáralos con comas y mira cómo aparecen en tu tienda.';
   $('prodL').textContent=serv?'¿Qué servicios ofreces?':com?'¿Qué platos o productos vendes?':'¿Qué productos vendes?';
   $('productos').placeholder='Ej.: '+(EJ[c]||'pollo a la brasa, parrillas, bebidas, postres');
