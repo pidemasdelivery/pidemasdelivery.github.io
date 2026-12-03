@@ -20,7 +20,20 @@
     fin()}).catch(fin);
 }catch(e){try{document.documentElement.classList.remove('pdPre')}catch(_){}}})();
 </script>
-<meta name="pd-version" content="202611281509"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><script>(function(){var h=document.documentElement;try{
+<script id="pd-url-limpia">
+/* Enlace corto de un negocio: pidemas.pe/norkys. La página 404 lo traduce a /?negocio=ID&_s=norkys;
+   aquí la dirección vuelve a verse como /norkys y el resto de la app sigue leyendo «negocio» como siempre. */
+(function(){try{
+  var q=new URLSearchParams(location.search),s=(q.get('_s')||'').toLowerCase(),id=(q.get('negocio')||'').trim();
+  if(!s||!id||!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)||s.length<3||s.length>30)return;
+  var O=window.URLSearchParams;
+  window.__pdBaseUrl='/';
+  function P(init){var p=new O(init);try{if(typeof init==='string'&&init===location.search&&!p.has('negocio'))p.set('negocio',id)}catch(e){}return p}
+  P.prototype=O.prototype;window.URLSearchParams=P;
+  history.replaceState(history.state,'','/'+s+location.hash);
+}catch(e){}})();
+</script>
+<meta name="pd-version" content="202612030730"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><script>(function(){var h=document.documentElement;try{
 var neg=(new URLSearchParams(location.search).get("negocio")||"").trim(),fin=false,t0=Date.now();
 h.classList.add("piCartaCarga");
 function salir(){if(fin)return;fin=true;h.classList.add("piCargaSale");setTimeout(function(){h.classList.remove("piCartaCarga","piCargaSale")},300)}
@@ -290,7 +303,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 <style id="pd-hojas-sin-brinco">@keyframes pdAppFade{from{opacity:1}to{opacity:1}}@keyframes pdSelFade{from{opacity:1}to{opacity:1}}@keyframes pcSube{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdAppSheetUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdFhUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdSelUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes ppUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}</style>
 <style id="pd-velo-recto">html body [data-pdm-velo][data-pdm-velo][data-pdm-velo],html body [data-pd-sin-velo][data-pd-sin-velo][data-pd-sin-velo]{border-radius:0!important;border:0!important;box-shadow:none!important;outline:0!important}</style>
 <script id="pd-guardado-auto" src="a/pd-guardado-auto-00f62a64a0.js"></script>
-<script id="pd-actualizar" src="a/pd-actualizar-298f6023dd.js"></script>
+<script id="pd-actualizar" src="a/pd-actualizar-656ce9eddf.js"></script>
 <link rel="stylesheet" id="pd-dialogos-css" href="a/pd-dialogos-css-1b271ab53d.css">
 <script id="pd-dialogos-js" src="a/pd-dialogos-js-ed8a62999c.js"></script>
 
