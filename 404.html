@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pidemás</title>
+<style>
+html,body{margin:0;height:100%;background:#FFF9F5;color:#1F1A17;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px;text-align:center}
+h1{font-size:22px;margin:0}p{margin:0;font-size:16px;line-height:1.45;color:#6B5E55;max-width:340px}
+a{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:14px;background:#C4410C;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.sp{width:34px;height:34px;border-radius:50%;border:4px solid #F1E4DA;border-top-color:#C4410C;animation:g .8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+</style></head><body>
+<main id="m"><div class="sp" aria-hidden="true"></div><p>Abriendo la carta…</p></main>
+<script>
+/* Enlace corto de un negocio: pidemas.pe/norkys → abre la carta de ese negocio.
+   GitHub Pages muestra esta página para cualquier dirección que no existe; aquí se busca el negocio por su enlace. */
+(function(){
+  var URL_SB='https://escxesvzndmyfuteawey.supabase.co',KEY='sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU';
+  var seg=decodeURIComponent((location.pathname||'/').replace(/^\/+|\/+$/g,'')).toLowerCase();
+  function noHay(){
+    document.getElementById('m').innerHTML='<h1>No encontramos este enlace</h1><p>Revisa que esté bien escrito o entra a Pidemás para ver todos los negocios.</p><a href="/">Ir a Pidemás</a>';
+  }
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(seg)||seg.length<3||seg.length>30){noHay();return}
+  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},12000);
+  fetch(URL_SB+'/rest/v1/negocios?select=id&slug=eq.'+encodeURIComponent(seg)+'&activo=eq.true&limit=1',
+    {headers:{apikey:KEY,Authorization:'Bearer '+KEY},signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.ok?r.json():[]})
+    .then(function(d){clearTimeout(t);
+      if(d&&d[0]&&d[0].id)location.replace('/?negocio='+encodeURIComponent(d[0].id));else noHay()})
+    .catch(function(){clearTimeout(t);
+      document.getElementById('m').innerHTML='<h1>No pudimos abrir la carta</h1><p>Revisa tu internet e intenta de nuevo.</p><a href="'+location.href+'">Reintentar</a>'});
+})();
+</script></body></html>
