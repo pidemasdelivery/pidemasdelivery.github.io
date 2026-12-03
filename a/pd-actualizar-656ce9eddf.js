@@ -8,7 +8,7 @@
   var mv=document.querySelector('meta[name="pd-version"]');if(!mv)return;var V=mv.content;
   var mi=document.querySelector('meta[name="pd-instalacion"]');var I=mi?mi.content:'1';
   var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-  var T0=Date.now(),url=location.pathname,ultimo=0,pendiente=false,toque=Date.now();
+  var T0=Date.now(),url=window.__pdBaseUrl||location.pathname,ultimo=0,pendiente=false,toque=Date.now();
   var instalada=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
   ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,function(){toque=Date.now()},{passive:true,capture:true})});
 
