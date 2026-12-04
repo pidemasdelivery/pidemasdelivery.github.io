@@ -183,7 +183,7 @@
 .cbar .t{flex:1 1 0%;text-align:left}
 .cbar.c{justify-content:center}
 .cbar:disabled{background:#D9CCC3;cursor:default}
-.foto{height:220px;border-radius:22px;background:#F6EFE9 center/cover no-repeat;border:1px solid #F1E4DA;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#C9B9AD}
+.foto{height:260px;border-radius:22px;background:#fff center/contain no-repeat;border:1px solid #F1E4DA;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#C9B9AD}
 .foto svg{width:44px;height:44px}
 .pt1{margin:0;font-size:26px;font-weight:800;line-height:1.15}
 .pt2{font-size:24px;font-weight:800;color:#C4410C}
