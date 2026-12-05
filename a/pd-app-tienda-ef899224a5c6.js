@@ -183,6 +183,7 @@
 .cbar .t{flex:1 1 0%;text-align:left}
 .cbar.c{justify-content:center}
 .cbar:disabled{background:#D9CCC3;cursor:default}
+.foto{position:relative}.pdSello{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;max-width:70%;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid #F1E4DA;font-size:13px;font-weight:800;color:#1F1A17;overflow:hidden;white-space:nowrap}.pdSl{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#000 center/cover no-repeat;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .foto{height:260px;border-radius:22px;background:#fff center/contain no-repeat;border:1px solid #F1E4DA;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#C9B9AD}
 .foto svg{width:44px;height:44px}
 .pt1{margin:0;font-size:26px;font-weight:800;line-height:1.15}
@@ -737,7 +738,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const c=C['carta:'+r.id],g=c&&c.data&&gruposCarta(c.data.cats,c.data.prods).find(x=>x.L.some(y=>String(y.id)===String(p.id)));
     const head=top(nomN(r)+(g?' · '+g.n:''),'Detalle',back('anegocio','Volver a la carta'));
     const ft=fotoP(p),d=descP(p),an=antesP(p),st=stockP(p),ab=abierto(r),q=Math.max(1,F.qty);
-    let h=`<div class="foto"${ft?` style="background-image:url('${E(ft)}')"`:''} role="img" aria-label="${E(p.nombre)}">${ft?'':ICFOTO}</div>`;
+    let h=`<div class="foto"${ft?` style="background-image:url('${E(ft)}')"`:''} role="img" aria-label="${E(p.nombre)}">${ft?'':ICFOTO}${r?`<span class="pdSello"><span class="pdSl"${logoN(r)?` style="background-image:url('${E(logoN(r))}')"`:''}>${logoN(r)?'':E(ini(nomN(r)))}</span>${E(nomN(r))}</span>`:''}</div>`;
     h+=`<div style="display:flex;flex-direction:column;gap:6px"><h1 class="pt1">${E(p.nombre||'Producto')}</h1><div class="pt2">${M(precioP(p))}${an?`<s>${M(an)}</s>`:''}</div>${d.description?`<div style="font-size:15px;color:#6B5E55;line-height:1.5;white-space:pre-line">${E(d.description)}</div>`:''}${st!==null&&st>0&&st<=10?`<div style="font-size:14px;color:#9A330A;font-weight:700">Quedan ${st}</div>`:''}</div>`;
     if(d.features&&d.features.length)h+=`<div class="cd"><div class="lbl">Características</div>${d.features.map(f=>`<div class="li"><span>${E(f.name)}</span><b>${E(f.value)}</b></div>`).join('')}</div>`;
     if(!ab){const s=estado(r);h+=`<div class="cd"><div class="lbl">${E(s.pill)}</div><div style="font-size:15px">${E(s.txt||'Este negocio no está recibiendo pedidos ahora.')}</div><button type="button" class="b" data-a="horario">Ver horario o reservar</button></div>`}
