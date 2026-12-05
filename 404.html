@@ -24,7 +24,7 @@ a{display:inline-flex;align-items:center;justify-content:center;height:52px;padd
   var junto=(seg.normalize?seg.normalize('NFD'):seg).replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');/* los enlaces van todo junto (lafogata); la-fogata, la.fogata o la_fogata también abren */
   if(junto.length<3||junto.length>30){noHay();return}
   var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},12000);
-  fetch(URL_SB+'/rest/v1/negocios?select=id&slug=in.('+encodeURIComponent(junto)+','+encodeURIComponent(seg)+')&activo=eq.true&limit=1',
+  fetch(URL_SB+'/rest/v1/negocios?select=id&slug=eq.'+encodeURIComponent(junto)+'&activo=eq.true&limit=1',
     {headers:{apikey:KEY,Authorization:'Bearer '+KEY},signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.ok?r.json():[]})
     .then(function(d){clearTimeout(t);
