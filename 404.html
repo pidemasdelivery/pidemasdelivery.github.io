@@ -21,9 +21,11 @@ a{display:inline-flex;align-items:center;justify-content:center;height:52px;padd
   function noHay(){
     document.getElementById('m').innerHTML='<h1>No encontramos este enlace</h1><p>Revisa que esté bien escrito o entra a Pidemás para ver todos los negocios.</p><a href="/">Ir a Pidemás</a>';
   }
-  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(seg)||seg.length<3||seg.length>30){noHay();return}
+  if(!/^[a-z0-9-]+$/.test(seg)){noHay();return}
+  var junto=seg.replace(/-/g,'');/* los enlaces van todo junto (lafogata); un enlace viejo con guiones (la-fogata) también abre */
+  if(junto.length<3||junto.length>30){noHay();return}
   var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},12000);
-  fetch(URL_SB+'/rest/v1/negocios?select=id&slug=eq.'+encodeURIComponent(seg)+'&activo=eq.true&limit=1',
+  fetch(URL_SB+'/rest/v1/negocios?select=id&slug=in.('+encodeURIComponent(junto)+','+encodeURIComponent(seg)+')&activo=eq.true&limit=1',
     {headers:{apikey:KEY,Authorization:'Bearer '+KEY},signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.ok?r.json():[]})
     .then(function(d){clearTimeout(t);
