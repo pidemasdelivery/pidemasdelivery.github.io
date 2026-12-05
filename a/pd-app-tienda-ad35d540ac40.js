@@ -183,7 +183,7 @@
 .cbar .t{flex:1 1 0%;text-align:left}
 .cbar.c{justify-content:center}
 .cbar:disabled{background:#D9CCC3;cursor:default}
-.foto{position:relative}.pdSello{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;max-width:70%;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid #F1E4DA;font-size:13px;font-weight:800;color:#1F1A17;overflow:hidden;white-space:nowrap}.pdSl{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#000 center/cover no-repeat;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.foto{position:relative}.pdSello{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;max-width:70%;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid #F1E4DA;font-size:13px;font-weight:800;color:#1F1A17;overflow:hidden;white-space:nowrap}.pdSl{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#000 center/cover no-repeat;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .foto{height:260px;border-radius:22px;background:#fff center/contain no-repeat;border:1px solid #F1E4DA;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#C9B9AD}
 .foto svg{width:44px;height:44px}
 .pt1{margin:0;font-size:26px;font-weight:800;line-height:1.15}
