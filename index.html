@@ -5,9 +5,9 @@
 <link rel="stylesheet" id="pd-ui-unico-css" href="a/pd-ui-unico-css-4973d39fdb.css">
 
 <meta name="pd-instalacion" content="1">
-<style id="pdPreS">html.pdPre::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#FFF8F3}html.pdPre::before{content:"";position:fixed;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;box-sizing:border-box;border-radius:50%;border:4px solid #F6D3C0;border-top-color:#C4410C;z-index:2147483647;animation:pdPreG .8s linear infinite}@keyframes pdPreG{to{transform:rotate(360deg)}}</style>
+<link rel="preload" as="image" href="/a/pd-splash-logo-264ee41649.svg"><style id="pdPreS">/* Pantalla de inicio: naranja Pidemás con el logo (antes: círculo de carga) */html.pdPre{background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat fixed!important}html.pdPre body{background:transparent!important}html.pdPre::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat}</style>
 <script id="pd-pre-version">
-/* Al entrar: primero revisa si hay versión nueva (con el círculo de carga). Si la hay, la carga antes de mostrar la tienda. */
+/* Al entrar: primero revisa si hay versión nueva (con la pantalla del logo). Si la hay, la carga antes de mostrar la tienda. */
 (function(){try{
   if(location.protocol==='file:')return;
   var d=document.documentElement,K='pd_pre_v',listo=false;
@@ -33,7 +33,7 @@
   history.replaceState(history.state,'','/'+s+location.hash);
 }catch(e){}})();
 </script>
-<meta name="pd-version" content="202612030730"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><script>(function(){var h=document.documentElement;try{
+<meta name="pd-version" content="202612061435"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
 var neg=(new URLSearchParams(location.search).get("negocio")||"").trim(),fin=false,t0=Date.now();
 h.classList.add("piCartaCarga");
 function salir(){if(fin)return;fin=true;h.classList.add("piCargaSale");setTimeout(function(){h.classList.remove("piCartaCarga","piCargaSale")},300)}
