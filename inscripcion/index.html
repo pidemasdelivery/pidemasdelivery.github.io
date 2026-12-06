@@ -92,12 +92,17 @@ body>.toast button{background:#FFF4EC!important;color:#C4410C!important;border:1
 </style>
 
 
+<link rel="preload" as="image" href="/a/pd-splash-logo-264ee41649.svg">
 <style id="pd-cargando">
 html.pdCarga,html.pdCarga body{background:#FFF9F5!important}
 html.pdCarga body>*{visibility:hidden!important}
 html.pdCarga body::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#FFF9F5;visibility:visible!important}
 html.pdCarga body::after{content:"";position:fixed;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;z-index:2147483647;border-radius:50%;border:4px solid rgba(0,0,0,.10);border-top-color:#C4410C;animation:pdCargaGira .8s linear infinite;visibility:visible!important;box-sizing:border-box}
 @keyframes pdCargaGira{to{transform:rotate(360deg)}}
+/* Pantalla de inicio con el logo de Pidemás, sin círculo */
+html.pdCarga{background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat fixed!important}html.pdCarga body{background:transparent!important}
+html.pdCarga body::before{background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat!important}
+html.pdCarga body::after{content:none!important;display:none!important}
 html.pdCarga.pdCargaSale body>*{visibility:visible!important}
 html.pdCarga.pdCargaSale body::before,html.pdCarga.pdCargaSale body::after{opacity:0;transition:opacity .28s ease}
 </style>

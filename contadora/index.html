@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="/a/pd-splash-logo-264ee41649.svg">
+<style id="pd-splash">/* Pantalla de inicio con el logo de Pidemás */
+html.pdSplash{background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat fixed!important}html.pdSplash body{background:transparent!important}
+html.pdSplash body>*{visibility:hidden!important}
+html.pdSplash body::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#C4410C url(/a/pd-splash-logo-264ee41649.svg) center/min(58vw,260px) auto no-repeat;visibility:visible!important}
+html.pdSplash.pdSplashSale body>*{visibility:visible!important}
+html.pdSplash.pdSplashSale body::before{opacity:0;transition:opacity .28s ease}
+</style>
+<script>(function(){var h=document.documentElement;try{h.classList.add("pdSplash");var fin=false,t0=Date.now();
+function salir(){if(fin)return;fin=true;h.classList.add("pdSplashSale");setTimeout(function(){h.classList.remove("pdSplash","pdSplashSale")},300)}
+(function s(){if(fin)return;var a=document.getElementById("app");if((document.readyState==="complete"&&a&&!a.querySelector(":scope>.load")&&Date.now()-t0>350)||Date.now()-t0>6000){salir();return}setTimeout(s,80)})();}catch(e){h.classList.remove("pdSplash")}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFF9F5">
