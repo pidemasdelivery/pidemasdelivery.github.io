@@ -28,7 +28,9 @@ a{display:inline-flex;align-items:center;justify-content:center;height:52px;padd
     {headers:{apikey:KEY,Authorization:'Bearer '+KEY},signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.ok?r.json():[]})
     .then(function(d){clearTimeout(t);
-      if(d&&d[0]&&d[0].id)location.replace('/?negocio='+encodeURIComponent(d[0].id)+'&_s='+encodeURIComponent(seg));else noHay()})
+      if(d&&d[0]&&d[0].id){/* Conserva lo que traiga la dirección: al volver de Google o Facebook la sesión llega después del # */
+        var x=new URLSearchParams(location.search);x.delete('negocio');x.delete('_s');x=x.toString();
+        location.replace('/?negocio='+encodeURIComponent(d[0].id)+'&_s='+encodeURIComponent(seg)+(x?'&'+x:'')+location.hash)}else noHay()})
     .catch(function(){clearTimeout(t);
       document.getElementById('m').innerHTML='<h1>No pudimos abrir la carta</h1><p>Revisa tu internet e intenta de nuevo.</p><a href="'+location.href+'">Reintentar</a>'});
 })();

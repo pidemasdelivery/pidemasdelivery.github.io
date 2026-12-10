@@ -30,10 +30,11 @@
   window.__pdBaseUrl='/';
   function P(init){var p=new O(init);try{if(typeof init==='string'&&init===location.search&&!p.has('negocio'))p.set('negocio',id)}catch(e){}return p}
   P.prototype=O.prototype;window.URLSearchParams=P;
-  history.replaceState(history.state,'','/'+s+location.hash);
+  var r=new O(location.search);r.delete('_s');r.delete('negocio');r=r.toString();
+  history.replaceState(history.state,'','/'+s+(r?'?'+r:'')+location.hash);
 }catch(e){}})();
 </script>
-<meta name="pd-version" content="202612062035"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pd-splash-logo-0e2c6e77b5.svg) center/min(58vw,260px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pd-splash-logo-0e2c6e77b5.svg) center/min(58vw,260px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
+<meta name="pd-version" content="202612092015"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pd-splash-logo-0e2c6e77b5.svg) center/min(58vw,260px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pd-splash-logo-0e2c6e77b5.svg) center/min(58vw,260px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
 var neg=(new URLSearchParams(location.search).get("negocio")||"").trim(),fin=false,t0=Date.now();
 h.classList.add("piCartaCarga");
 function salir(){if(fin)return;fin=true;h.classList.add("piCargaSale");setTimeout(function(){h.classList.remove("piCartaCarga","piCargaSale")},300)}
