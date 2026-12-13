@@ -152,7 +152,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 <script>
 window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU');
 </script>
-<script src="/a/pidemas-tarifa-motor-48610b6705.js"></script>
+<script src="/a/pidemas-tarifa-motor-7c6781de6a85.js"></script>
 <script>
 (function(){
   const $=id=>document.getElementById(id);
@@ -215,7 +215,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     try{
       await pdTarifa.cargar(true);
       const d=await pdTarifa.distanciaRuta(rec,ent);if(id!==calc)return;
-      const t=pdTarifa.calcular({km:d.km,destino:ent,aproximado:d.aproximado});
+      const t=pdTarifa.calcular({km:d.km,destino:ent,origen:rec,aproximado:d.aproximado});
       $('precio').textContent=M(t.total);
       $('kmTx').textContent=(t.zona?'Zona '+t.zona+' · ':'')+t.km.toFixed(1)+' km'+(d.aproximado?' aprox.':'')+' · '+Math.max(5,Math.round(t.km*3+4))+' min aprox.';
       $('det').innerHTML=t.detalle.map(x=>'<div class="li"><span>'+E(x.concepto)+'</span><b>'+M(x.monto)+'</b></div>').join('');
