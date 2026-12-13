@@ -90,6 +90,21 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
       <div class="lt" id="tMapa">O toca el mapa donde estás</div>
     </section>
 
+    <section id="pComp" class="hide" style="display:flex;flex-direction:column;gap:12px">
+      <div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Tu ubicación (recojo)</span><span class="v" id="vRec2">—</span></div><button type="button" class="lnk" id="cRec2">Cambiar</button></div>
+      <div class="card">
+        <div class="ct">Mándale el enlace a tu cliente</div>
+        <p class="tx" style="font-size:14px">Tu cliente abre el enlace, marca dónde está y le sale el costo del delivery desde tu ubicación.</p>
+        <div class="busca">
+          <input id="iNom" placeholder="Tu nombre o el de tu negocio (opcional)" maxlength="60" autocomplete="organization">
+          <input id="iWa" placeholder="Tu WhatsApp, para que te mande su ubicación (opcional)" inputmode="tel" maxlength="15" autocomplete="tel">
+        </div>
+        <a class="o" id="bCompWa" href="#" target="_blank" rel="noopener">Enviar enlace por WhatsApp</a>
+        <button type="button" class="b" id="bCopiar">Copiar enlace</button>
+      </div>
+      <button type="button" class="b" id="bYoEnt">Prefiero marcar yo la entrega</button>
+    </section>
+
     <div id="mapa" role="application" aria-label="Mapa para marcar la ubicación"></div>
 
     <section id="pRes" class="hide" style="display:flex;flex-direction:column;gap:12px">
@@ -158,14 +173,15 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   /* ---------- poner un punto ---------- */
   function poner(p,txt){
     err('');show('zBuscar',false);show('zPegar',false);
-    if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec');textos()}
+    if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';$('vRec2').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec').then(()=>{$('vRec2').textContent=$('vRec').textContent;compartir()});textos();
+      if(!neg&&!ent){show('pMarca',false);show('pComp',true);compartir();pintar();return}}
     else{ent={lat:p.lat,lng:p.lng,txt:txt||''};$('vEnt').textContent=txt||'Ubicación marcada';if(!txt)nombre(ent,'vEnt')}
     pintar();if(rec&&ent)calcular();
   }
   function textos(){
     const conNeg=!!neg;
     show('pRecojo',!conNeg&&paso==='rec');
-    if(paso==='rec'){$('titulo').textContent='¿Dónde recogemos?';$('sub').textContent='Marca el punto de recojo.';$('tMapa').textContent='O toca el mapa en el punto de recojo';$('bAqui').textContent='Usar mi ubicación actual'}
+    if(paso==='rec'){$('titulo').textContent='Marca tu ubicación';$('sub').textContent='Desde aquí sale el delivery. Luego le mandas un enlace a tu cliente para que marque la suya y vea la tarifa.';$('tMapa').textContent='O toca el mapa donde estás';$('bAqui').textContent='Usar mi ubicación actual'}
     else{$('titulo').textContent=conNeg?'¿A dónde te llevamos tu pedido?':'¿A dónde lo llevamos?';$('sub').textContent=conNeg?'Marca tu ubicación y te decimos cuánto cuesta el delivery.':'Marca el punto de entrega y te decimos cuánto cuesta.';$('tMapa').textContent=conNeg?'O toca el mapa donde estás':'O toca el mapa en el punto de entrega';$('bAqui').textContent=conNeg?'Usar mi ubicación actual':'Usar mi ubicación actual'}
     $('kEnt').textContent=conNeg?'Tu ubicación':'Entrega';
     show('pRecojo',false);
@@ -194,10 +210,11 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     const dest=tel&&tel.length>=11?tel:WA_PD;
     const gm=p=>'https://maps.google.com/?q='+p.lat.toFixed(6)+','+p.lng.toFixed(6);
     const lineas=neg
-      ?['Hola '+neg.nombre+', quiero hacer un pedido.','Mi ubicación: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)','Calculado en pidemas.pe/tarifario']
+      ?[neg.compartido?'Hola, esta es mi ubicación para el delivery.':'Hola '+neg.nombre+', quiero hacer un pedido.','Mi ubicación: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)','Calculado en pidemas.pe/tarifario']
       :['Hola Pidemás, quiero un delivery.','Recojo: '+gm(rec)+(rec.txt?' ('+rec.txt+')':''),'Entrega: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)','Calculado en pidemas.pe/tarifario'];
     $('bEnviar').href='https://wa.me/'+dest+'?text='+encodeURIComponent(lineas.join('\n'));
     $('bEnviar').textContent=neg?'Enviar mi ubicación al negocio':'Pedir este delivery por WhatsApp';
+    if(neg&&neg.compartido){$('bEnviar').textContent=dest===WA_PD?'Pedir este delivery por WhatsApp':'Enviar mi ubicación';$('enviaTx').textContent=dest===WA_PD?'Se abre WhatsApp de Pidemás con tu ubicación y la tarifa.':'Se abre WhatsApp de quien te envió el enlace con tu ubicación y la tarifa.';return}
     $('enviaTx').textContent=neg?(dest===WA_PD?'Se abre WhatsApp de Pidemás con tu ubicación y la tarifa.':'Se abre el WhatsApp de '+neg.nombre+' con tu ubicación y la tarifa.'):'Se abre WhatsApp de Pidemás con los dos puntos y la tarifa.';
   }
 
@@ -224,6 +241,17 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   $('cEnt').onclick=()=>{paso='ent';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
   $('cRec').onclick=()=>{paso='rec';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
 
+  /* ---------- compartir mi ubicación con un cliente ---------- */
+  function linkComp(){if(!rec)return '';const q=new URLSearchParams();q.set('r',rec.lat.toFixed(6)+','+rec.lng.toFixed(6));
+    const nm=$('iNom').value.trim();if(nm)q.set('nom',nm);let w=$('iWa').value.replace(/\D/g,'');if(w.length===9)w='51'+w;if(w.length>=11)q.set('w',w);
+    return 'https://pidemas.pe/tarifario/?'+q.toString()}
+  function compartir(){const u=linkComp();if(!u)return;const nm=$('iNom').value.trim();
+    $('bCompWa').href='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+': '+u)}
+  $('iNom').addEventListener('input',compartir);$('iWa').addEventListener('input',compartir);
+  $('bCopiar').onclick=async()=>{const b=$('bCopiar');try{await navigator.clipboard.writeText(linkComp());b.textContent='Enlace copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar enlace',1800)};
+  $('bYoEnt').onclick=()=>{show('pComp',false);show('pMarca',true);paso='ent';textos();window.scrollTo({top:0,behavior:'smooth'})};
+  $('cRec2').onclick=()=>{show('pComp',false);show('pMarca',true);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}textos();window.scrollTo({top:0,behavior:'smooth'})};
+
   /* ---------- inicio ---------- */
   async function inicio(){
     iniMapa();
@@ -238,6 +266,11 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
         }else err('No encontramos ese negocio. Igual puedes calcular tu delivery marcando los dos puntos.');
       }catch(e){err('No se pudo cargar el negocio. Revisa tu internet.')}
     }
+    const qs=new URLSearchParams(location.search),rq=pdTarifa.coords(qs.get('r')||'');
+    if(!neg&&rq){const nm=(qs.get('nom')||'').slice(0,60),w=(qs.get('w')||'').replace(/\D/g,'');
+      neg={nombre:nm||'quien te envió este enlace',telefono:w.length>=11?w:'',compartido:true};rec={lat:rq.lat,lng:rq.lng,txt:nm};
+      if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · Pidemás'}
+      $('vRec').textContent=nm||'Punto de recojo';}
     if(neg){paso='ent';show('cRec',false)}else{paso='rec';show('cRec',true)}
     textos();pintar();
     pdTarifa.cargar(true).catch(()=>{});
