@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarifario de delivery · Pidemás</title>
+<meta name="description" content="Marca tu ubicación y conoce al instante cuánto cuesta tu delivery con Pidemás en Piura.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#FDF8F4;color:#1F1A17;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:500}
+.logo{width:44px;height:44px;border-radius:12px;background:#FDEBDF;color:#9A330A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.top b{font-size:18px;display:block;line-height:1.2}
+.top span{font-size:13px;color:#6B5E55}
+.cu{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
+.tx{font-size:15px;color:#6B5E55;line-height:1.45;margin:0}
+.mini{font-size:13px;color:#6B5E55;text-align:center;line-height:1.4}
+.b{min-height:48px;border-radius:12px;border:1.5px solid #E7D9CE;background:#FFFFFF;font-weight:600;font-size:15px;padding:10px 12px;cursor:pointer;width:100%}
+.b:active{background:#FDF8F4}
+.o{min-height:54px;border-radius:16px;border:0;background:#C4410C;color:#FFFFFF;font-weight:800;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px}
+.o:disabled{opacity:.55}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card{background:#FFFFFF;border:1.5px solid #EBB896;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ct{font-size:15px;font-weight:800;color:#9A330A}
+.fila{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.pt{width:12px;height:12px;border-radius:50%;flex:none}
+.fila .k{font-size:12px;color:#6B5E55;font-weight:600;display:block}
+.fila .v{font-size:15px;font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk{font-size:14px;font-weight:700;color:#9A330A;background:none;border:0;cursor:pointer;padding:8px 4px;flex:none}
+#mapa{height:280px;border-radius:18px;border:1px solid #F1E4DA;overflow:hidden;background:#EEF1EA;z-index:1}
+.precio{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.1;text-align:center}
+.li{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#6B5E55}
+.li b{color:#1F1A17}
+.sep{border-top:1px solid #F1E4DA;margin:4px 0}
+.err{background:#FDECEC;color:#B42318;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.busca{display:flex;flex-direction:column;gap:8px}
+.busca input{min-height:48px;border-radius:12px;border:1.5px solid #E7D9CE;padding:0 14px;font-size:15px;width:100%;background:#FFFFFF}
+.res{display:flex;flex-direction:column;border:1px solid #F1E4DA;border-radius:14px;overflow:hidden;background:#FFFFFF}
+.res button{text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #F1E4DA;background:#FFFFFF;font-size:14px;cursor:pointer}
+.res button:last-child{border-bottom:0}
+.hide{display:none!important}
+.pie{padding:18px;text-align:center;font-size:13px;color:#A8988C}
+.pie a{color:#9A330A;font-weight:700;text-decoration:none}
+.lt{font-size:14px;font-weight:700;color:#6B5E55}
+.cargando{font-size:15px;color:#6B5E55;text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo">P</div>
+    <div style="min-width:0"><b id="neg">Pidemás</b><span>Delivery con Pidemás · Piura</span></div>
+  </header>
+  <main class="cu">
+    <div id="err" class="err hide"></div>
+
+    <!-- Paso: punto de recojo (solo si no viene de un negocio) -->
+    <section id="pRecojo" class="hide" style="display:flex;flex-direction:column;gap:12px">
+      <h1>¿Dónde recogemos?</h1>
+      <p class="tx">Primero marca el punto de recojo. Después marcas a dónde llevamos el pedido.</p>
+    </section>
+
+    <section id="pMarca" style="display:flex;flex-direction:column;gap:12px">
+      <h1 id="titulo">¿A dónde te llevamos tu pedido?</h1>
+      <p class="tx" id="sub">Marca tu ubicación y te decimos cuánto cuesta el delivery.</p>
+      <button type="button" class="o" id="bAqui">Usar mi ubicación actual</button>
+      <div class="g2">
+        <button type="button" class="b" id="bBuscar">Buscar dirección</button>
+        <button type="button" class="b" id="bPegar">Pegar link de Maps</button>
+      </div>
+      <div class="busca hide" id="zBuscar">
+        <input id="qBuscar" placeholder="Ej. Av. Sullana Norte 180" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="b" id="bBuscarIr">Buscar</button>
+        <div class="res hide" id="rBuscar"></div>
+      </div>
+      <div class="busca hide" id="zPegar">
+        <input id="qPegar" placeholder="Pega aquí el link de Google Maps" autocomplete="off">
+        <button type="button" class="b" id="bPegarIr">Usar este link</button>
+      </div>
+      <div class="lt" id="tMapa">O toca el mapa donde estás</div>
+    </section>
+
+    <div id="mapa" role="application" aria-label="Mapa para marcar la ubicación"></div>
+
+    <section id="pRes" class="hide" style="display:flex;flex-direction:column;gap:12px">
+      <div class="fila" id="fRec"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Recojo</span><span class="v" id="vRec">—</span></div><button type="button" class="lnk hide" id="cRec">Cambiar</button></div>
+      <div class="fila"><span class="pt" style="background:#1F1A17"></span><div style="flex:1;min-width:0"><span class="k" id="kEnt">Tu ubicación</span><span class="v" id="vEnt">—</span></div><button type="button" class="lnk" id="cEnt">Cambiar</button></div>
+      <div class="card" style="align-items:stretch">
+        <div class="ct" style="text-align:center">Costo del delivery</div>
+        <div class="precio" id="precio">S/ —</div>
+        <div class="mini" id="kmTx"></div>
+        <div class="sep"></div>
+        <div id="det" style="display:flex;flex-direction:column;gap:4px"></div>
+        <div class="mini" id="notaN" style="text-align:left"></div>
+      </div>
+      <a class="o" id="bEnviar" href="#" target="_blank" rel="noopener">Enviar mi ubicación al negocio</a>
+      <div class="mini" id="enviaTx">Se abre WhatsApp con tu ubicación y la tarifa.</div>
+    </section>
+    <div class="mini">Tu ubicación solo se usa para calcular el delivery.</div>
+  </main>
+  <div class="pie">Tarifas de <a href="/">Pidemás Delivery</a> · Piura, Perú</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU');
+</script>
+<script src="/a/pidemas-tarifa-motor-48610b6705.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const WA_PD='51986233533';
+  const PIURA={lat:-5.1945,lng:-80.6328};
+  const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const M=n=>'S/ '+(Number(n)||0).toFixed(2);
+  const err=t=>{const e=$('err');if(!t){e.classList.add('hide');return}e.textContent=t;e.classList.remove('hide')};
+  const show=(id,v)=>$(id).classList.toggle('hide',!v);
+
+  let neg=null;          // negocio que envió el enlace
+  let rec=null,ent=null; // {lat,lng,txt}
+  let paso='ent';        // 'rec' o 'ent': qué punto se está marcando
+  let mapa,mRec,mEnt,linea,calc=0;
+
+  /* ---------- mapa ---------- */
+  function pin(color){return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:'<span style="display:block;width:22px;height:22px;border-radius:50%;background:'+color+';border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)"></span>'})}
+  function iniMapa(){
+    mapa=L.map('mapa',{zoomControl:false,attributionControl:true}).setView([PIURA.lat,PIURA.lng],13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
+    mapa.on('click',e=>poner({lat:e.latlng.lat,lng:e.latlng.lng}));
+  }
+  function pintar(){
+    if(rec){if(!mRec){mRec=L.marker([rec.lat,rec.lng],{icon:pin('#C4410C'),draggable:!neg}).addTo(mapa);mRec.on('dragend',()=>{const p=mRec.getLatLng();rec={lat:p.lat,lng:p.lng};nombre(rec,'vRec');calcular()})}else mRec.setLatLng([rec.lat,rec.lng])}
+    if(ent){if(!mEnt){mEnt=L.marker([ent.lat,ent.lng],{icon:pin('#1F1A17'),draggable:true}).addTo(mapa);mEnt.on('dragend',()=>{const p=mEnt.getLatLng();ent={lat:p.lat,lng:p.lng};nombre(ent,'vEnt');calcular()})}else mEnt.setLatLng([ent.lat,ent.lng])}
+    if(linea){linea.remove();linea=null}
+    if(rec&&ent){linea=L.polyline([[rec.lat,rec.lng],[ent.lat,ent.lng]],{color:'#C4410C',weight:4,dashArray:'6 8'}).addTo(mapa);mapa.fitBounds(linea.getBounds(),{padding:[40,40],maxZoom:16})}
+    else if(rec&&paso==='ent')mapa.setView([rec.lat,rec.lng],14);
+  }
+
+  /* ---------- nombre de la calle (para mostrar) ---------- */
+  async function nombre(p,el){
+    $(el).textContent='Ubicación marcada';
+    try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
+      const t=[a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean);
+      const u=[...new Set(t)].join(', ');if(u){p.txt=u;$(el).textContent=u}}catch(e){}
+  }
+
+  /* ---------- poner un punto ---------- */
+  function poner(p,txt){
+    err('');show('zBuscar',false);show('zPegar',false);
+    if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec');textos()}
+    else{ent={lat:p.lat,lng:p.lng,txt:txt||''};$('vEnt').textContent=txt||'Ubicación marcada';if(!txt)nombre(ent,'vEnt')}
+    pintar();if(rec&&ent)calcular();
+  }
+  function textos(){
+    const conNeg=!!neg;
+    show('pRecojo',!conNeg&&paso==='rec');
+    if(paso==='rec'){$('titulo').textContent='¿Dónde recogemos?';$('sub').textContent='Marca el punto de recojo.';$('tMapa').textContent='O toca el mapa en el punto de recojo';$('bAqui').textContent='Usar mi ubicación actual'}
+    else{$('titulo').textContent=conNeg?'¿A dónde te llevamos tu pedido?':'¿A dónde lo llevamos?';$('sub').textContent=conNeg?'Marca tu ubicación y te decimos cuánto cuesta el delivery.':'Marca el punto de entrega y te decimos cuánto cuesta.';$('tMapa').textContent=conNeg?'O toca el mapa donde estás':'O toca el mapa en el punto de entrega';$('bAqui').textContent=conNeg?'Usar mi ubicación actual':'Usar mi ubicación actual'}
+    $('kEnt').textContent=conNeg?'Tu ubicación':'Entrega';
+    show('pRecojo',false);
+  }
+
+  /* ---------- tarifa (la misma de la tienda) ---------- */
+  async function calcular(){
+    const id=++calc;show('pRes',true);show('pMarca',false);
+    $('precio').textContent='S/ …';$('kmTx').textContent='Calculando la distancia…';$('det').innerHTML='';$('notaN').textContent='';
+    try{
+      await pdTarifa.cargar(true);
+      const d=await pdTarifa.distanciaRuta(rec,ent);if(id!==calc)return;
+      const t=pdTarifa.calcular({km:d.km,destino:ent,aproximado:d.aproximado});
+      $('precio').textContent=M(t.total);
+      $('kmTx').textContent=(t.zona?'Zona '+t.zona+' · ':'')+t.km.toFixed(1)+' km'+(d.aproximado?' aprox.':'')+' · '+Math.max(5,Math.round(t.km*3+4))+' min aprox.';
+      $('det').innerHTML=t.detalle.map(x=>'<div class="li"><span>'+E(x.concepto)+'</span><b>'+M(x.monto)+'</b></div>').join('');
+      const c=pdTarifa.config,R=c.recargos||{};
+      const notas=[];if(R.nocturno&&R.nocturno.activo&&!t.detalle.some(x=>/nocturno/i.test(x.concepto)))notas.push('De '+R.nocturno.desde+' a '+R.nocturno.hasta+' se suma '+M(R.nocturno.monto)+'.');
+      if(R.lluvia&&R.lluvia.activo)notas.push('Hoy hay recargo por lluvia.');
+      $('notaN').textContent=notas.join(' ');
+      enlaceWa(t,d);
+    }catch(e){if(id!==calc)return;$('precio').textContent='S/ —';$('kmTx').textContent='';err('No se pudo calcular la tarifa. Revisa tu internet e inténtalo otra vez.')}
+  }
+  function enlaceWa(t,d){
+    let tel=neg&&String(neg.telefono||'').replace(/\D/g,'');if(tel&&tel.length===9)tel='51'+tel;
+    const dest=tel&&tel.length>=11?tel:WA_PD;
+    const gm=p=>'https://maps.google.com/?q='+p.lat.toFixed(6)+','+p.lng.toFixed(6);
+    const lineas=neg
+      ?['Hola '+neg.nombre+', quiero hacer un pedido.','Mi ubicación: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)','Calculado en pidemas.pe/tarifario']
+      :['Hola Pidemás, quiero un delivery.','Recojo: '+gm(rec)+(rec.txt?' ('+rec.txt+')':''),'Entrega: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)','Calculado en pidemas.pe/tarifario'];
+    $('bEnviar').href='https://wa.me/'+dest+'?text='+encodeURIComponent(lineas.join('\n'));
+    $('bEnviar').textContent=neg?'Enviar mi ubicación al negocio':'Pedir este delivery por WhatsApp';
+    $('enviaTx').textContent=neg?(dest===WA_PD?'Se abre WhatsApp de Pidemás con tu ubicación y la tarifa.':'Se abre el WhatsApp de '+neg.nombre+' con tu ubicación y la tarifa.'):'Se abre WhatsApp de Pidemás con los dos puntos y la tarifa.';
+  }
+
+  /* ---------- botones ---------- */
+  $('bAqui').onclick=()=>{
+    if(!navigator.geolocation){err('Tu teléfono no permite leer la ubicación. Busca tu dirección o toca el mapa.');return}
+    const b=$('bAqui'),t0=b.textContent;b.disabled=true;b.textContent='Buscando tu ubicación…';
+    navigator.geolocation.getCurrentPosition(p=>{b.disabled=false;b.textContent=t0;poner({lat:p.coords.latitude,lng:p.coords.longitude})},
+      ()=>{b.disabled=false;b.textContent=t0;err('No se pudo leer tu ubicación. Activa la ubicación del teléfono o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  };
+  $('bBuscar').onclick=()=>{show('zPegar',false);show('zBuscar',$('zBuscar').classList.contains('hide'));setTimeout(()=>$('qBuscar').focus(),50)};
+  $('bPegar').onclick=()=>{show('zBuscar',false);show('zPegar',$('zPegar').classList.contains('hide'));setTimeout(()=>$('qPegar').focus(),50)};
+  async function buscar(){
+    const q=$('qBuscar').value.trim();if(q.length<3)return;const r0=$('rBuscar');r0.innerHTML='<div class="cargando">Buscando…</div>';show('rBuscar',true);
+    try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(q));const L2=await r.json();
+      if(!L2.length){r0.innerHTML='<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>';return}
+      r0.innerHTML='';L2.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.display_name.split(',').slice(0,3).join(',');b.onclick=()=>poner({lat:Number(x.lat),lng:Number(x.lon)},b.textContent);r0.appendChild(b)});
+    }catch(e){r0.innerHTML='<div class="cargando">No se pudo buscar. Revisa tu internet.</div>'}
+  }
+  $('bBuscarIr').onclick=buscar;$('qBuscar').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});
+  $('bPegarIr').onclick=()=>{const v=$('qPegar').value.trim();const c=pdTarifa.coords(v);
+    if(c){poner(c);return}
+    err(/goo\.gl|maps\.app/.test(v)?'Ese link corto no trae las coordenadas. Ábrelo en Google Maps, toca el punto y copia el link largo, o toca el mapa aquí.':'No encontramos la ubicación en ese link. Prueba buscando la dirección o toca el mapa.')};
+  $('cEnt').onclick=()=>{paso='ent';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
+  $('cRec').onclick=()=>{paso='rec';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
+
+  /* ---------- inicio ---------- */
+  async function inicio(){
+    iniMapa();
+    const n=new URLSearchParams(location.search).get('n');
+    if(n){
+      try{const {data}=await db.from('negocios').select('id,slug,nombre,logo_url,telefono,latitud,longitud,direccion,activo').eq('slug',n).maybeSingle();
+        if(data&&Number.isFinite(Number(data.latitud))&&Number.isFinite(Number(data.longitud))){neg=data;
+          rec={lat:Number(data.latitud),lng:Number(data.longitud),txt:data.nombre};
+          $('neg').textContent=data.nombre;document.title='Delivery de '+data.nombre+' · Pidemás';
+          if(data.logo_url)$('logo').innerHTML='<img alt="" src="'+E(data.logo_url)+'">';else $('logo').textContent=(data.nombre||'P').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'P';
+          $('vRec').textContent=data.nombre+(data.direccion?' · '+data.direccion:'');
+        }else err('No encontramos ese negocio. Igual puedes calcular tu delivery marcando los dos puntos.');
+      }catch(e){err('No se pudo cargar el negocio. Revisa tu internet.')}
+    }
+    if(neg){paso='ent';show('cRec',false)}else{paso='rec';show('cRec',true)}
+    textos();pintar();
+    pdTarifa.cargar(true).catch(()=>{});
+  }
+  inicio();
+})();
+</script>
+</body>
+</html>
