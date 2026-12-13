@@ -94,15 +94,31 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
       <div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Tu ubicación (recojo)</span><span class="v" id="vRec2">—</span></div><button type="button" class="lnk" id="cRec2">Cambiar</button></div>
       <div class="card">
         <div class="ct">Mándale el enlace a tu cliente</div>
-        <p class="tx" style="font-size:14px">Tu cliente abre el enlace, marca dónde está y le sale el costo del delivery desde tu ubicación.</p>
+        <p class="tx" style="font-size:14px">Tu cliente abre el enlace, marca dónde está, ve el costo del delivery y lo acepta o rechaza. Tú ves su respuesta aquí al instante.</p>
         <div class="busca">
           <input id="iNom" placeholder="Tu nombre o el de tu negocio (opcional)" maxlength="60" autocomplete="organization">
-          <input id="iWa" placeholder="Tu WhatsApp, para que te mande su ubicación (opcional)" inputmode="tel" maxlength="15" autocomplete="tel">
         </div>
-        <a class="o" id="bCompWa" href="#" target="_blank" rel="noopener">Enviar enlace por WhatsApp</a>
-        <button type="button" class="b" id="bCopiar">Copiar enlace</button>
+        <button type="button" class="o" id="bCrear">Crear enlace para mi cliente</button>
       </div>
       <button type="button" class="b" id="bYoEnt">Prefiero marcar yo la entrega</button>
+    </section>
+
+    <section id="pDueno" class="hide" style="display:flex;flex-direction:column;gap:12px">
+      <h1>Tu cotización</h1>
+      <div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Recojo · tu ubicación</span><span class="v" id="dRec">—</span></div></div>
+      <div class="fila"><span class="pt" style="background:#1F1A17"></span><div style="flex:1;min-width:0"><span class="k">Entrega · tu cliente</span><span class="v" id="dEnt">Todavía no marca su ubicación</span></div></div>
+      <div class="card" style="align-items:stretch">
+        <div class="ct" style="text-align:center" id="dEst">Esperando a tu cliente</div>
+        <div class="precio" id="dPrecio">S/ —</div>
+        <div class="mini" id="dKm">Cuando tu cliente marque su ubicación, aquí verás la tarifa y si la acepta.</div>
+      </div>
+      <div id="dComp" style="display:flex;flex-direction:column;gap:8px">
+        <a class="o" id="dWa" href="#" target="_blank" rel="noopener">Enviar el enlace por WhatsApp</a>
+        <button type="button" class="b" id="dCopiar">Copiar enlace para el cliente</button>
+      </div>
+      <a class="o hide" id="dPedir" href="#" target="_blank" rel="noopener">Solicitar el delivery a Pidemás</a>
+      <div class="mini hide" id="dPedirTx">Se abre WhatsApp de Pidemás con el punto de recojo, el de entrega y la tarifa.</div>
+      <button type="button" class="b" id="dNueva">Hacer otra cotización</button>
     </section>
 
     <div id="mapa" role="application" aria-label="Mapa para marcar la ubicación"></div>
@@ -118,6 +134,11 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
         <div id="det" style="display:flex;flex-direction:column;gap:4px"></div>
         <div class="mini" id="notaN" style="text-align:left"></div>
       </div>
+      <div id="zResp" class="hide" style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" class="o" id="bAcepto">Aceptar la tarifa</button>
+        <button type="button" class="b" id="bRechazo">Rechazar</button>
+      </div>
+      <div class="card hide" id="zHecho" style="text-align:center"><div class="ct" id="hT">Aceptaste la tarifa</div><p class="tx" id="hX" style="font-size:14px"></p></div>
       <a class="o" id="bEnviar" href="#" target="_blank" rel="noopener">Enviar mi ubicación al negocio</a>
       <div class="mini" id="enviaTx">Se abre WhatsApp con tu ubicación y la tarifa.</div>
     </section>
@@ -173,8 +194,8 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   /* ---------- poner un punto ---------- */
   function poner(p,txt){
     err('');show('zBuscar',false);show('zPegar',false);
-    if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';$('vRec2').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec').then(()=>{$('vRec2').textContent=$('vRec').textContent;compartir()});textos();
-      if(!neg&&!ent){show('pMarca',false);show('pComp',true);compartir();pintar();return}}
+    if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';$('vRec2').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec').then(()=>{$('vRec2').textContent=$('vRec').textContent});textos();
+      if(!neg&&!ent){show('pMarca',false);show('pComp',true);pintar();return}}
     else{ent={lat:p.lat,lng:p.lng,txt:txt||''};$('vEnt').textContent=txt||'Ubicación marcada';if(!txt)nombre(ent,'vEnt')}
     pintar();if(rec&&ent)calcular();
   }
@@ -202,7 +223,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       const notas=[];if(R.nocturno&&R.nocturno.activo&&!t.detalle.some(x=>/nocturno/i.test(x.concepto)))notas.push('De '+R.nocturno.desde+' a '+R.nocturno.hasta+' se suma '+M(R.nocturno.monto)+'.');
       if(R.lluvia&&R.lluvia.activo)notas.push('Hoy hay recargo por lluvia.');
       $('notaN').textContent=notas.join(' ');
-      enlaceWa(t,d);
+      ultima=t;
+      if(neg&&neg.cot){show('bEnviar',false);show('enviaTx',false);show('zHecho',false);show('zResp',true);responder('cotizada')}
+      else enlaceWa(t,d);
     }catch(e){if(id!==calc)return;$('precio').textContent='S/ —';$('kmTx').textContent='';err('No se pudo calcular la tarifa. Revisa tu internet e inténtalo otra vez.')}
   }
   function enlaceWa(t,d){
@@ -241,16 +264,53 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   $('cEnt').onclick=()=>{paso='ent';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
   $('cRec').onclick=()=>{paso='rec';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
 
-  /* ---------- compartir mi ubicación con un cliente ---------- */
-  function linkComp(){if(!rec)return '';const q=new URLSearchParams();q.set('r',rec.lat.toFixed(6)+','+rec.lng.toFixed(6));
-    const nm=$('iNom').value.trim();if(nm)q.set('nom',nm);let w=$('iWa').value.replace(/\D/g,'');if(w.length===9)w='51'+w;if(w.length>=11)q.set('w',w);
-    return 'https://pidemas.pe/tarifario/?'+q.toString()}
-  function compartir(){const u=linkComp();if(!u)return;const nm=$('iNom').value.trim();
-    $('bCompWa').href='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+': '+u)}
-  $('iNom').addEventListener('input',compartir);$('iWa').addEventListener('input',compartir);
-  $('bCopiar').onclick=async()=>{const b=$('bCopiar');try{await navigator.clipboard.writeText(linkComp());b.textContent='Enlace copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar enlace',1800)};
+  /* ---------- cotización compartida (tu ubicación → enlace → tu cliente acepta o rechaza) ---------- */
+  let cot=null,cotTok='',pollT=null,pollN=0;
+  const urlCli=id=>'https://pidemas.pe/tarifario/?c='+id;
+  const gm=p=>'https://maps.google.com/?q='+Number(p.lat).toFixed(6)+','+Number(p.lng).toFixed(6);
+  $('bCrear').onclick=async()=>{const b=$('bCrear');if(!rec)return;b.disabled=true;b.textContent='Creando enlace…';err('');
+    try{const {data,error}=await db.rpc('cot_crear',{p_lat:rec.lat,p_lng:rec.lng,p_txt:rec.txt||'',p_nombre:$('iNom').value.trim()});
+      if(error||!data)throw error||new Error('sin datos');
+      try{const L3=JSON.parse(localStorage.getItem('pd_cot_mias')||'{}');L3[data.id]=data.token;localStorage.setItem('pd_cot_mias',JSON.stringify(L3))}catch(_){}
+      history.replaceState(null,'','?c='+data.id+'&t='+data.token);cotTok=data.token;await verDueno(data.id)}
+    catch(e){err('No se pudo crear el enlace. Revisa tu internet e inténtalo otra vez.')}
+    b.disabled=false;b.textContent='Crear enlace para mi cliente'};
+  async function cargarCot(id){const {data,error}=await db.rpc('cot_ver',{p_id:id});if(error)throw error;return data}
+  function pintarDueno(c){
+    cot=c;const nm=c.nombre;$('dRec').textContent=c.recojo_txt||nm||'Tu ubicación';
+    $('dWa').href='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+' y acéptalo: '+urlCli(c.id));
+    rec={lat:c.recojo_lat,lng:c.recojo_lng};
+    if(c.entrega_lat!=null){ent={lat:c.entrega_lat,lng:c.entrega_lng};$('dEnt').textContent=c.entrega_txt||'Ubicación marcada';$('dPrecio').textContent=M(c.tarifa);$('dKm').textContent=Number(c.km||0).toFixed(1)+' km · es lo que ve tu cliente'}
+    const est={esperando:'Esperando a tu cliente',cotizada:'Tu cliente ya ve la tarifa · todavía no responde',aceptada:'Tu cliente aceptó la tarifa',rechazada:'Tu cliente rechazó la tarifa'}[c.estado]||'';
+    $('dEst').textContent=est;$('dEst').style.color=c.estado==='aceptada'?'#15803D':c.estado==='rechazada'?'#B42318':'#9A330A';
+    const ok=c.estado==='aceptada';show('dPedir',ok);show('dPedirTx',ok);show('dComp',c.estado==='esperando'||c.estado==='rechazada');
+    if(ok)$('dPedir').href='https://wa.me/'+WA_PD+'?text='+encodeURIComponent(['Hola Pidemás, quiero un delivery de recojo y entrega.','Recojo: '+gm(rec)+(c.recojo_txt?' ('+c.recojo_txt+')':'')+(nm?' · '+nm:''),'Entrega: '+gm(ent)+(c.entrega_txt?' ('+c.entrega_txt+')':''),'Tarifa aceptada por el cliente: '+M(c.tarifa)+' ('+Number(c.km||0).toFixed(1)+' km)','Cotización: '+urlCli(c.id)].join('\n'));
+    pintar();
+  }
+  async function verDueno(id){
+    ['pMarca','pComp','pRes'].forEach(x=>show(x,false));show('pDueno',true);
+    try{pintarDueno(await cargarCot(id))}catch(e){err('No se pudo cargar tu cotización.');return}
+    clearInterval(pollT);pollN=0;pollT=setInterval(async()=>{pollN++;if(pollN>450||document.hidden&&pollN%3)return;
+      try{const c=await cargarCot(id);if(c){pintarDueno(c);if(c.estado==='aceptada')clearInterval(pollT)}}catch(_){}},4000);
+  }
+  $('dCopiar').onclick=async()=>{const b=$('dCopiar');try{await navigator.clipboard.writeText(urlCli(cot.id));b.textContent='Enlace copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar enlace para el cliente',1800)};
+  $('dNueva').onclick=()=>{clearInterval(pollT);location.href='/tarifario/'};
   $('bYoEnt').onclick=()=>{show('pComp',false);show('pMarca',true);paso='ent';textos();window.scrollTo({top:0,behavior:'smooth'})};
   $('cRec2').onclick=()=>{show('pComp',false);show('pMarca',true);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}textos();window.scrollTo({top:0,behavior:'smooth'})};
+  /* cliente: responde la cotización */
+  let ultima=null;
+  async function responder(estado){
+    if(!cot||!ent||!ultima)return;
+    const {data,error}=await db.rpc('cot_responder',{p_id:cot.id,p_lat:ent.lat,p_lng:ent.lng,p_txt:ent.txt||'',p_km:ultima.km,p_tarifa:ultima.total,p_detalle:ultima.detalle,p_estado:estado});
+    if(error||data!=='ok'){if(data==='ya_aceptada'){hecho('aceptada');return}err('No se pudo enviar tu respuesta. Inténtalo otra vez.');return}
+    if(estado!=='cotizada')hecho(estado);
+  }
+  function hecho(estado){show('zResp',false);show('zHecho',true);show('cEnt',estado!=='aceptada');
+    const nm=cot&&cot.nombre?cot.nombre:'Quien te envió el enlace';
+    if(estado==='aceptada'){$('hT').textContent='Aceptaste la tarifa';$('hT').style.color='#15803D';$('hX').textContent=nm+' ya ve tu respuesta y pedirá el delivery a Pidemás.'}
+    else{$('hT').textContent='Rechazaste la tarifa';$('hT').style.color='#B42318';$('hX').textContent=nm+' ya ve tu respuesta. Si te equivocaste de ubicación, tócala en Cambiar.'}}
+  $('bAcepto').onclick=async()=>{const b=$('bAcepto');b.disabled=true;await responder('aceptada');b.disabled=false};
+  $('bRechazo').onclick=async()=>{const b=$('bRechazo');b.disabled=true;await responder('rechazada');b.disabled=false};
 
   /* ---------- inicio ---------- */
   async function inicio(){
@@ -267,6 +327,17 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       }catch(e){err('No se pudo cargar el negocio. Revisa tu internet.')}
     }
     const qs=new URLSearchParams(location.search),rq=pdTarifa.coords(qs.get('r')||'');
+    const cid=qs.get('c');
+    if(cid){let mias={};try{mias=JSON.parse(localStorage.getItem('pd_cot_mias')||'{}')}catch(_){}
+      if(qs.get('t')||mias[cid]){textos();await verDueno(cid);pdTarifa.cargar(true).catch(()=>{});return}
+      try{const c=await cargarCot(cid);
+        if(c){cot=c;const nm=c.nombre||'';neg={nombre:nm||'quien te envió este enlace',cot:true};rec={lat:c.recojo_lat,lng:c.recojo_lng,txt:c.recojo_txt||nm};
+          if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · Pidemás'}
+          $('vRec').textContent=nm||c.recojo_txt||'Punto de recojo';
+          if(c.estado==='aceptada'&&c.entrega_lat!=null){ent={lat:c.entrega_lat,lng:c.entrega_lng,txt:c.entrega_txt};$('vEnt').textContent=c.entrega_txt||'Ubicación marcada';
+            paso='ent';textos();pintar();show('pMarca',false);show('pRes',true);$('precio').textContent=M(c.tarifa);$('kmTx').textContent=Number(c.km||0).toFixed(1)+' km';show('bEnviar',false);show('enviaTx',false);hecho('aceptada');return}
+        }else err('Este enlace ya no está disponible. Pídele uno nuevo a quien te lo envió.');
+      }catch(e){err('No se pudo cargar la cotización. Revisa tu internet.')}}
     if(!neg&&rq){const nm=(qs.get('nom')||'').slice(0,60),w=(qs.get('w')||'').replace(/\D/g,'');
       neg={nombre:nm||'quien te envió este enlace',telefono:w.length>=11?w:'',compartido:true};rec={lat:rq.lat,lng:rq.lng,txt:nm};
       if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · Pidemás'}
