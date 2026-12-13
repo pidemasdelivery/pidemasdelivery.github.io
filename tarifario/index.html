@@ -98,7 +98,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
         <div class="busca">
           <input id="iNom" placeholder="Tu nombre o el de tu negocio (opcional)" maxlength="60" autocomplete="organization">
         </div>
-        <button type="button" class="o" id="bCrear">Crear enlace para mi cliente</button>
+        <button type="button" class="o" id="bCrear">Enviar enlace por WhatsApp</button>
       </div>
       <button type="button" class="b" id="bYoEnt">Prefiero marcar yo la entrega</button>
     </section>
@@ -113,7 +113,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
         <div class="mini" id="dKm">Cuando tu cliente marque su ubicación, aquí verás la tarifa y si la acepta.</div>
       </div>
       <div id="dComp" style="display:flex;flex-direction:column;gap:8px">
-        <a class="o" id="dWa" href="#" target="_blank" rel="noopener">Enviar el enlace por WhatsApp</a>
+        <a class="b" id="dWa" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1F1A17">Volver a enviar el enlace</a>
         <button type="button" class="b" id="dCopiar">Copiar enlace para el cliente</button>
       </div>
       <a class="o hide" id="dPedir" href="#" target="_blank" rel="noopener">Solicitar el delivery a Pidemás</a>
@@ -268,13 +268,17 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   let cot=null,cotTok='',pollT=null,pollN=0;
   const urlCli=id=>'https://pidemas.pe/tarifario/?c='+id;
   const gm=p=>'https://maps.google.com/?q='+Number(p.lat).toFixed(6)+','+Number(p.lng).toFixed(6);
-  $('bCrear').onclick=async()=>{const b=$('bCrear');if(!rec)return;b.disabled=true;b.textContent='Creando enlace…';err('');
-    try{const {data,error}=await db.rpc('cot_crear',{p_lat:rec.lat,p_lng:rec.lng,p_txt:rec.txt||'',p_nombre:$('iNom').value.trim()});
+  $('bCrear').onclick=async()=>{const b=$('bCrear');if(!rec)return;b.disabled=true;b.textContent='Preparando enlace…';err('');
+    let w=null;try{w=window.open('','_blank')}catch(_){}
+    try{const nm=$('iNom').value.trim();const {data,error}=await db.rpc('cot_crear',{p_lat:rec.lat,p_lng:rec.lng,p_txt:rec.txt||'',p_nombre:nm});
       if(error||!data)throw error||new Error('sin datos');
-      try{const L3=JSON.parse(localStorage.getItem('pd_cot_mias')||'{}');L3[data.id]=data.token;localStorage.setItem('pd_cot_mias',JSON.stringify(L3))}catch(_){}
-      history.replaceState(null,'','?c='+data.id+'&t='+data.token);try{localStorage.setItem('pd_cot_ultima',JSON.stringify({id:data.id,t:data.token,en:Date.now()}))}catch(_){}cotTok=data.token;await verDueno(data.id)}
-    catch(e){err('No se pudo crear el enlace. Revisa tu internet e inténtalo otra vez.')}
-    b.disabled=false;b.textContent='Crear enlace para mi cliente'};
+      try{localStorage.setItem('pd_cot_ultima',JSON.stringify({id:data.id,t:data.token,en:Date.now()}))}catch(_){}
+      history.replaceState(null,'','?c='+data.id+'&t='+data.token);cotTok=data.token;
+      const wa='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+' y acéptalo: '+urlCli(data.id));
+      await verDueno(data.id);
+      if(w&&!w.closed){w.location.href=wa}else{location.href=wa}}
+    catch(e){try{w&&w.close()}catch(_){}err('No se pudo preparar el enlace. Revisa tu internet e inténtalo otra vez.')}
+    b.disabled=false;b.textContent='Enviar enlace por WhatsApp'};
   async function cargarCot(id){const {data,error}=await db.rpc('cot_ver',{p_id:id});if(error)throw error;return data}
   function pintarDueno(c){
     cot=c;const nm=c.nombre;$('dRec').textContent=c.recojo_txt||nm||'Tu ubicación';
