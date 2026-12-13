@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tarifario de delivery · Pidemás</title>
-<meta name="description" content="Marca tu ubicación y conoce al instante cuánto cuesta tu delivery con Pidemás en Piura.">
+<title>Tarifario de delivery · pidemas.pe</title>
+<meta name="description" content="Marca tu ubicación y conoce al instante cuánto cuesta tu delivery con pidemas.pe.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -59,7 +59,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 <div class="wrap">
   <header class="top">
     <div class="logo" id="logo">P</div>
-    <div style="min-width:0"><b id="neg">Pidemás</b><span>Delivery con Pidemás · Piura</span></div>
+    <div style="min-width:0"><b id="neg">pidemas.pe</b><span>Delivery con pidemas.pe</span></div>
   </header>
   <main class="cu">
     <div id="err" class="err hide"></div>
@@ -144,7 +144,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
     </section>
     <div class="mini">Tu ubicación solo se usa para calcular el delivery.</div>
   </main>
-  <div class="pie">Tarifas de <a href="/">Pidemás Delivery</a> · Piura, Perú</div>
+  <div class="pie">Tarifas de <a href="/">pidemas.pe</a></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -324,7 +324,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       try{const {data}=await db.from('negocios').select('id,slug,nombre,logo_url,telefono,latitud,longitud,direccion,activo').eq('slug',n).maybeSingle();
         if(data&&Number.isFinite(Number(data.latitud))&&Number.isFinite(Number(data.longitud))){neg=data;
           rec={lat:Number(data.latitud),lng:Number(data.longitud),txt:data.nombre};
-          $('neg').textContent=data.nombre;document.title='Delivery de '+data.nombre+' · Pidemás';
+          $('neg').textContent=data.nombre;document.title='Delivery de '+data.nombre+' · pidemas.pe';
           if(data.logo_url)$('logo').innerHTML='<img alt="" src="'+E(data.logo_url)+'">';else $('logo').textContent=(data.nombre||'P').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'P';
           $('vRec').textContent=data.nombre+(data.direccion?' · '+data.direccion:'');
         }else err('No encontramos ese negocio. Igual puedes calcular tu delivery marcando los dos puntos.');
@@ -336,7 +336,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(qs.get('t')){textos();await verDueno(cid);pdTarifa.cargar(true).catch(()=>{});return}
       try{const c=await cargarCot(cid);
         if(c){cot=c;const nm=c.nombre||'';neg={nombre:nm||'quien te envió este enlace',cot:true};rec={lat:c.recojo_lat,lng:c.recojo_lng,txt:c.recojo_txt||nm};
-          if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · Pidemás'}
+          if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · pidemas.pe'}
           $('vRec').textContent=nm||c.recojo_txt||'Punto de recojo';
           if(c.estado==='aceptada'&&c.entrega_lat!=null){ent={lat:c.entrega_lat,lng:c.entrega_lng,txt:c.entrega_txt};$('vEnt').textContent=c.entrega_txt||'Ubicación marcada';
             paso='ent';textos();pintar();show('pMarca',false);show('pRes',true);$('precio').textContent=M(c.tarifa);$('kmTx').textContent=Number(c.km||0).toFixed(1)+' km';show('bEnviar',false);show('enviaTx',false);hecho('aceptada');return}
@@ -344,7 +344,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       }catch(e){err('No se pudo cargar la cotización. Revisa tu internet.')}}
     if(!neg&&rq){const nm=(qs.get('nom')||'').slice(0,60),w=(qs.get('w')||'').replace(/\D/g,'');
       neg={nombre:nm||'quien te envió este enlace',telefono:w.length>=11?w:'',compartido:true};rec={lat:rq.lat,lng:rq.lng,txt:nm};
-      if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · Pidemás'}
+      if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · pidemas.pe'}
       $('vRec').textContent=nm||'Punto de recojo';}
     if(!neg&&!cid){try{const u=JSON.parse(localStorage.getItem('pd_cot_ultima')||'null');if(u&&Date.now()-u.en<30*864e5){const a=document.createElement('a');a.className='b';a.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1F1A17';a.href='?c='+u.id+'&t='+u.t;a.textContent='Ver mi última cotización';$('pMarca').appendChild(a)}}catch(_){}}
     if(neg){paso='ent';show('cRec',false)}else{paso='rec';show('cRec',true)}
