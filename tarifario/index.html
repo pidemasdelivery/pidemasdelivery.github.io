@@ -347,7 +347,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(qs.get('t')){textos();await verDueno(cid);pdTarifa.cargar(true).catch(()=>{});return}
       try{const c=await cargarCot(cid);
         if(c){cot=c;const nm=c.nombre||'';neg={nombre:nm||'quien te envió este enlace',cot:true};rec={lat:c.recojo_lat,lng:c.recojo_lng,txt:c.recojo_txt||nm};
-          if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · pidemas.pe'}
+          if(nm){document.title='Delivery desde '+nm+' · pidemas.pe'}
           $('vRec').textContent=nm||c.recojo_txt||'Punto de recojo';
           if(c.estado==='aceptada'&&c.entrega_lat!=null){ent={lat:c.entrega_lat,lng:c.entrega_lng,txt:c.entrega_txt};$('vEnt').textContent=c.entrega_txt||'Ubicación marcada';
             paso='ent';textos();pintar();show('pMarca',false);show('pRes',true);$('precio').textContent=M(c.tarifa);$('kmTx').textContent=Number(c.km||0).toFixed(1)+' km';show('bEnviar',false);show('enviaTx',false);hecho('aceptada');return}
@@ -355,7 +355,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       }catch(e){err('No se pudo cargar la cotización. Revisa tu internet.')}}
     if(!neg&&rq){const nm=(qs.get('nom')||'').slice(0,60),w=(qs.get('w')||'').replace(/\D/g,'');
       neg={nombre:nm||'quien te envió este enlace',telefono:w.length>=11?w:'',compartido:true};rec={lat:rq.lat,lng:rq.lng,txt:nm};
-      if(nm){$('neg').textContent=nm;$('logo').textContent=(nm.trim()[0]||'P').toUpperCase();document.title='Delivery desde '+nm+' · pidemas.pe'}
+      if(nm){document.title='Delivery desde '+nm+' · pidemas.pe'}
       $('vRec').textContent=nm||'Punto de recojo';}
     if(!neg&&!cid){try{const u=JSON.parse(localStorage.getItem('pd_cot_ultima')||'null');if(u&&Date.now()-u.en<30*864e5){const a=document.createElement('a');a.className='b';a.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1F1A17';a.href='?c='+u.id+'&t='+u.t;a.textContent='Ver mi última cotización';$('pMarca').appendChild(a)}}catch(_){}}
     if(neg){paso='ent';show('cRec',false)}else{paso='rec';show('cRec',true)}
