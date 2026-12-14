@@ -161,6 +161,10 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
 (function(){
   const $=id=>document.getElementById(id);
   const WA_PD='51986233533';
+  const DISP=(()=>{try{let d=localStorage.getItem('pd_tar_disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('pd_tar_disp',d)}return d}catch(_){return null}})();
+  let ultConsulta=null;
+  function bloqueado(){document.querySelector('main.cu').innerHTML='<h1>Tarifario no disponible</h1><p class="tx">En este momento no puedes cotizar desde aquí. Para saber el costo de tu delivery, escríbenos por WhatsApp.</p><a class="o" href="https://wa.me/'+WA_PD+'?text='+encodeURIComponent('Hola Pidemás, quiero cotizar un delivery.')+'" target="_blank" rel="noopener">Escribir a Pidemás</a>'}
+  function pidio(id){if(!id)return;try{db.rpc('cot_pidio',{p_id:id}).then(()=>{},()=>{})}catch(_){}}
   const PIURA={lat:-5.1945,lng:-80.6328};
   const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const M=n=>'S/ '+(Number(n)||0).toFixed(2);
@@ -230,7 +234,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       ultima=t;
       if(neg&&neg.cot){show('bEnviar',false);show('enviaTx',false);show('zHecho',false);show('zResp',true);responder('cotizada')}
       else enlaceWa(t,d);
-      if(!(neg&&neg.cot)){try{db.rpc('cot_consulta',{p_rlat:rec.lat,p_rlng:rec.lng,p_rtxt:rec.txt||'',p_elat:ent.lat,p_elng:ent.lng,p_etxt:ent.txt||'',p_km:t.km,p_tarifa:t.total,p_origen:neg&&neg.slug?'negocio:'+neg.slug:(neg&&neg.compartido?'enlace':'tarifario')}).then(()=>{},()=>{})}catch(_){}}
+      if(!(neg&&neg.cot)){try{db.rpc('cot_consulta',{p_rlat:rec.lat,p_rlng:rec.lng,p_rtxt:rec.txt||'',p_elat:ent.lat,p_elng:ent.lng,p_etxt:ent.txt||'',p_km:t.km,p_tarifa:t.total,p_origen:neg&&neg.slug?'negocio:'+neg.slug:(neg&&neg.compartido?'enlace':'tarifario'),p_disp:DISP}).then(r=>{const v=r&&r.data;if(v==='bloqueado'){bloqueado();return}if(v&&v.length>30)ultConsulta=v},()=>{})}catch(_){}}
     }catch(e){if(id!==calc)return;$('precio').textContent='S/ —';$('kmTx').textContent='';err('No se pudo calcular la tarifa. Revisa tu internet e inténtalo otra vez.')}
   }
   function enlaceWa(t,d){
@@ -275,8 +279,8 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   const gm=p=>'https://maps.google.com/?q='+Number(p.lat).toFixed(6)+','+Number(p.lng).toFixed(6);
   $('bCrear').onclick=async()=>{const b=$('bCrear');if(!rec)return;b.disabled=true;b.textContent='Preparando enlace…';err('');
     let w=null;try{w=window.open('','_blank')}catch(_){}
-    try{const nm=$('iNom').value.trim();const {data,error}=await db.rpc('cot_crear',{p_lat:rec.lat,p_lng:rec.lng,p_txt:rec.txt||'',p_nombre:nm});
-      if(error||!data)throw error||new Error('sin datos');
+    try{const nm=$('iNom').value.trim();const {data,error}=await db.rpc('cot_crear',{p_lat:rec.lat,p_lng:rec.lng,p_txt:rec.txt||'',p_nombre:nm,p_disp:DISP});
+      if(error&&/bloqueado/.test(String(error.message||''))){try{w&&w.close()}catch(_){}bloqueado();return}if(error||!data)throw error||new Error('sin datos');
       try{localStorage.setItem('pd_cot_ultima',JSON.stringify({id:data.id,t:data.token,en:Date.now()}))}catch(_){}
       history.replaceState(null,'','?c='+data.id+'&t='+data.token);cotTok=data.token;
       const wa='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+' y acéptalo: '+urlCli(data.id));
@@ -318,11 +322,14 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     const nm=cot&&cot.nombre?cot.nombre:'Quien te envió el enlace';
     if(estado==='aceptada'){$('hT').textContent='Aceptaste la tarifa';$('hT').style.color='#15803D';$('hX').textContent=nm+' ya ve tu respuesta y pedirá el delivery a Pidemás.'}
     else{$('hT').textContent='Rechazaste la tarifa';$('hT').style.color='#B42318';$('hX').textContent=nm+' ya ve tu respuesta. Si te equivocaste de ubicación, tócala en Cambiar.'}}
+  $('bEnviar').addEventListener('click',()=>{if(/wa\.me\/51986233533/.test($('bEnviar').href))pidio(ultConsulta)});
+  $('dPedir').addEventListener('click',()=>{if(cot)pidio(cot.id)});
   $('bAcepto').onclick=async()=>{const b=$('bAcepto');b.disabled=true;await responder('aceptada');b.disabled=false};
   $('bRechazo').onclick=async()=>{const b=$('bRechazo');b.disabled=true;await responder('rechazada');b.disabled=false};
 
   /* ---------- inicio ---------- */
   async function inicio(){
+    try{const r=await db.rpc('cot_bloqueado',{p_disp:DISP});if(r&&r.data===true){bloqueado();return}}catch(_){}
     iniMapa();
     const n=new URLSearchParams(location.search).get('n');
     if(n){
