@@ -336,8 +336,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       try{const {data}=await db.from('negocios').select('id,slug,nombre,logo_url,telefono,latitud,longitud,direccion,activo').eq('slug',n).maybeSingle();
         if(data&&Number.isFinite(Number(data.latitud))&&Number.isFinite(Number(data.longitud))){neg=data;
           rec={lat:Number(data.latitud),lng:Number(data.longitud),txt:data.nombre};
-          $('neg').textContent=data.nombre;document.title='Delivery de '+data.nombre+' · pidemas.pe';
-          if(data.logo_url)$('logo').innerHTML='<img alt="" src="'+E(data.logo_url)+'">';else $('logo').textContent=(data.nombre||'P').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'P';
+          document.title='Delivery de '+data.nombre+' · pidemas.pe';
           $('vRec').textContent=data.nombre+(data.direccion?' · '+data.direccion:'');
         }else err('No encontramos ese negocio. Igual puedes calcular tu delivery marcando los dos puntos.');
       }catch(e){err('No se pudo cargar el negocio. Revisa tu internet.')}
