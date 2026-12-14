@@ -518,7 +518,7 @@ function pintar(){
     <main>${D?t[2]():'<div class="load">Cargando…</div>'}</main>
     <nav class="bn">${NAV.map(([k,l])=>`<button class="${t[3]===k?'on':''}" data-a="tab:${k}"><i>${ico(NI[k],24)}${k==='tributos'&&nPend?`<em>${nPend}</em>`:''}</i><span>${l}</span></button>`).join('')}</nav>`;
   window.scrollTo(0,y)}
-function login(msg){app.innerHTML=`<div class="login"><form id="fl" autocomplete="on"><img class="lgo" src="/logo-pidemas-pe.svg" alt="pidemas.pe"><p class="lsub">Ingresa al panel de contabilidad</p>
+function login(msg){app.innerHTML=`<div class="login"><form id="fl" autocomplete="on"><span class="pdMarca" style="display:inline-flex;align-items:center;gap:10px"><img src="/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;display:block;flex:none"><b style="font:800 22px Inter,system-ui,-apple-system,sans-serif;color:#1F1A17;letter-spacing:-.01em">pidemas.pe</b></span><p class="lsub">Ingresa al panel de contabilidad</p>
   ${msg?`<div class="err">${E(msg)}</div>`:''}
   <input class="li" id="le" type="email" inputmode="email" autocomplete="username" placeholder="Correo" required>
   <div class="lpw"><input id="lp" type="password" autocomplete="current-password" placeholder="Contraseña" required><button type="button" id="lver">Mostrar</button></div>
