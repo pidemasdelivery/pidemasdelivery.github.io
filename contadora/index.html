@@ -533,7 +533,7 @@ function login(msg){app.innerHTML=`<div class="login"><form id="fl" autocomplete
     if(r.error){login(/invalid/i.test(r.error.message)?'Correo o contraseña incorrectos.':r.error.message);return}iniciar()}}
 async function iniciar(){
   try{if(!EMB&&localStorage.getItem('pdContaTemporal')&&!sessionStorage.getItem('pdContaViva')){localStorage.removeItem('pdContaTemporal');await db.auth.signOut()}}catch(_){}
-  const {data:{session}}=await db.auth.getSession();if(!session){if(EMB){app.innerHTML='<div class="load">Tu sesión de admin se cerró. Vuelve a entrar al admin.</div>';return}login();return}
+  const {data:{session}}=await db.auth.getSession();if(!session){if(EMB){app.innerHTML='<div class="load">Tu sesión se cerró. Vuelve a entrar.</div>';return}login();return}
   const p=await db.from('perfiles').select('id,nombre_completo,rol,activo').eq('id',session.user.id).maybeSingle();
   if(!p.data||!['contadora','administrador'].includes(p.data.rol)||p.data.activo===false){if(!EMB)await db.auth.signOut();login('Esta cuenta no tiene acceso a Contabilidad.');return}
   S.yo=session.user;S.perfil=p.data;pintar();
