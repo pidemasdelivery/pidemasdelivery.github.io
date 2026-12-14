@@ -363,6 +363,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     pdTarifa.cargar(true).catch(()=>{});
   }
   inicio();
+  /* Mapa de visitas (solo lo ve Pidemás): al abrir, se pide permiso de ubicación; si acepta, se guarda el punto */
+  try{if(navigator.geolocation&&window.db){const qs=new URLSearchParams(location.search),org=qs.get('n')?'negocio:'+qs.get('n'):qs.get('c')?'enlace':'tarifario';
+    setTimeout(()=>navigator.geolocation.getCurrentPosition(p=>{try{window.db.rpc('tar_visita',{p_disp:DISP,p_lat:p.coords.latitude,p_lng:p.coords.longitude,p_prec:p.coords.accuracy||null,p_origen:org}).then(()=>{},()=>{})}catch(_){}},()=>{},{enableHighAccuracy:false,timeout:15000,maximumAge:600000}),1200)}}catch(_){}
 })();
 </script>
 </body>
