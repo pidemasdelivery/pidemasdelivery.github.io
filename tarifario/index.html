@@ -230,6 +230,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       ultima=t;
       if(neg&&neg.cot){show('bEnviar',false);show('enviaTx',false);show('zHecho',false);show('zResp',true);responder('cotizada')}
       else enlaceWa(t,d);
+      if(!(neg&&neg.cot)){try{db.rpc('cot_consulta',{p_rlat:rec.lat,p_rlng:rec.lng,p_rtxt:rec.txt||'',p_elat:ent.lat,p_elng:ent.lng,p_etxt:ent.txt||'',p_km:t.km,p_tarifa:t.total,p_origen:neg&&neg.slug?'negocio:'+neg.slug:(neg&&neg.compartido?'enlace':'tarifario')}).then(()=>{},()=>{})}catch(_){}}
     }catch(e){if(id!==calc)return;$('precio').textContent='S/ —';$('kmTx').textContent='';err('No se pudo calcular la tarifa. Revisa tu internet e inténtalo otra vez.')}
   }
   function enlaceWa(t,d){
