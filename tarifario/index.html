@@ -129,10 +129,9 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
       <div class="card" style="align-items:stretch">
         <div class="ct" style="text-align:center">Costo del delivery</div>
         <div class="precio" id="precio">S/ —</div>
-        <div class="mini" id="kmTx"></div>
-        <div class="sep"></div>
-        <div id="det" style="display:flex;flex-direction:column;gap:4px"></div>
-        <div class="mini" id="notaN" style="text-align:left"></div>
+        <div class="mini hide" id="kmTx"></div>
+        <div id="det" class="hide"></div>
+        <div class="mini hide" id="notaN"></div>
       </div>
       <div id="zResp" class="hide" style="display:flex;flex-direction:column;gap:8px">
         <button type="button" class="o" id="bAcepto">Aceptar la tarifa</button>
@@ -284,7 +283,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     cot=c;const nm=c.nombre;$('dRec').textContent=c.recojo_txt||nm||'Tu ubicación';
     $('dWa').href='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+' y acéptalo: '+urlCli(c.id));
     rec={lat:c.recojo_lat,lng:c.recojo_lng};
-    if(c.entrega_lat!=null){ent={lat:c.entrega_lat,lng:c.entrega_lng};$('dEnt').textContent=c.entrega_txt||'Ubicación marcada';$('dPrecio').textContent=M(c.tarifa);$('dKm').textContent=Number(c.km||0).toFixed(1)+' km · es lo que ve tu cliente'}
+    if(c.entrega_lat!=null){ent={lat:c.entrega_lat,lng:c.entrega_lng};$('dEnt').textContent=c.entrega_txt||'Ubicación marcada';$('dPrecio').textContent=M(c.tarifa);$('dKm').textContent='Es lo que ve tu cliente'}
     const est={esperando:'Esperando a tu cliente',cotizada:'Tu cliente ya ve la tarifa · todavía no responde',aceptada:'Tu cliente aceptó la tarifa',rechazada:'Tu cliente rechazó la tarifa'}[c.estado]||'';
     $('dEst').textContent=est;$('dEst').style.color=c.estado==='aceptada'?'#15803D':c.estado==='rechazada'?'#B42318':'#9A330A';
     const ok=c.estado==='aceptada';show('dPedir',ok);show('dPedirTx',ok);show('dComp',c.estado==='esperando'||c.estado==='rechazada');
