@@ -144,7 +144,7 @@ main{max-width:980px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-
 .bdg{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C4410C;color:#fff;font:800 11.5px/20px PdInter,Inter,sans-serif;font-style:normal;text-align:center;border:2px solid #fff}
 </style>
 </head>
-<body>
+<body><header class="pdTop" style="position:sticky;top:0;z-index:1000;background:#FFFFFF;border-bottom:1px solid #F1E4DA;margin:0"><div style="max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center"><a href="/" aria-label="pidemas.pe" style="display:flex;align-items:center;gap:12px;text-decoration:none;line-height:0"><img src="/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;display:block;flex:none"><img src="/pidemas-texto.png" alt="pidemas.pe" height="26" style="height:26px;width:auto;display:block"></a></div></header>
 <div id="app"><div class="load">Cargando…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/a/pd-sin-copiar-d284ebbfa7.js"></script>
@@ -518,7 +518,7 @@ function pintar(){
     <main>${D?t[2]():'<div class="load">Cargando…</div>'}</main>
     <nav class="bn">${NAV.map(([k,l])=>`<button class="${t[3]===k?'on':''}" data-a="tab:${k}"><i>${ico(NI[k],24)}${k==='tributos'&&nPend?`<em>${nPend}</em>`:''}</i><span>${l}</span></button>`).join('')}</nav>`;
   window.scrollTo(0,y)}
-function login(msg){app.innerHTML=`<div class="login"><form id="fl" autocomplete="on"><span class="pdMarca" style="display:inline-flex;align-items:center;gap:10px"><img src="/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;display:block;flex:none"><img src="/pidemas-texto.png" alt="pidemas.pe" height="24" style="height:24px;width:auto;display:block"></span><p class="lsub">Ingresa al panel de contabilidad</p>
+function login(msg){app.innerHTML=`<div class="login"><form id="fl" autocomplete="on"><p class="lsub">Ingresa al panel de contabilidad</p>
   ${msg?`<div class="err">${E(msg)}</div>`:''}
   <input class="li" id="le" type="email" inputmode="email" autocomplete="username" placeholder="Correo" required>
   <div class="lpw"><input id="lp" type="password" autocomplete="current-password" placeholder="Contraseña" required><button type="button" id="lver">Mostrar</button></div>
