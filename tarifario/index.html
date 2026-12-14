@@ -267,9 +267,14 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     }catch(e){r0.innerHTML='<div class="cargando">No se pudo buscar. Revisa tu internet.</div>'}
   }
   $('bBuscarIr').onclick=buscar;$('qBuscar').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});
-  $('bPegarIr').onclick=()=>{const v=$('qPegar').value.trim();const c=pdTarifa.coords(v);
+  $('bPegarIr').onclick=async()=>{const v=$('qPegar').value.trim();const c=pdTarifa.coords(v);
     if(c){poner(c);return}
-    err(/goo\.gl|maps\.app/.test(v)?'Ese link corto no trae las coordenadas. Ábrelo en Google Maps, toca el punto y copia el link largo, o toca el mapa aquí.':'No encontramos la ubicación en ese link. Prueba buscando la dirección o toca el mapa.')};
+    if(/https?:\/\/\S*(goo\.gl|g\.co|google\.)/i.test(v)){const bt=$('bPegarIr'),t0=bt.textContent;bt.disabled=true;bt.textContent='Leyendo el link…';err('');
+      /* enlaces cortos de Google Maps (maps.app.goo.gl): se leen en el servidor */
+      try{const r=await window.db.functions.invoke('mapa-enlace',{body:{url:v}});const d=r&&r.data;
+        if(d&&d.ok&&Number.isFinite(+d.lat)&&Number.isFinite(+d.lng)){bt.disabled=false;bt.textContent=t0;poner({lat:+d.lat,lng:+d.lng});return}}catch(_){}
+      bt.disabled=false;bt.textContent=t0}
+    err('No pudimos leer la ubicación de ese link. Prueba buscando la dirección o toca el mapa.')};
   $('cEnt').onclick=()=>{paso='ent';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
   $('cRec').onclick=()=>{paso='rec';show('pRes',false);show('pMarca',true);textos();err('');window.scrollTo({top:0,behavior:'smooth'})};
 
