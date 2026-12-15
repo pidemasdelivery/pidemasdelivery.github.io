@@ -389,13 +389,14 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     else if(a==='cuenta'){e.preventDefault();const t=$('tMenu');if(t)t.remove();abrirCuenta()}
     else if(a==='salir'){e.preventDefault();b.textContent='Cerrando sesión…';db.auth.signOut().finally(()=>location.href='/tarifario/')}
     else if(a==='nom'){e.preventDefault();guardarNombre(b)}
+    else if(a==='nomEd'){e.preventDefault();$('cNomF').innerHTML='<div style="padding:12px 0;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#6B5E55;font-weight:600">Nombre que ve tu cliente</span><input id="cNom" class="inp" maxlength="60" placeholder="Tu nombre o el de tu negocio" value="'+E(cta.nombre||'')+'"><div class="g2"><button type="button" class="b" data-c="nomNo">Cancelar</button><button type="button" class="o" style="min-height:48px;font-size:15px" data-c="nom">Guardar</button></div></div>';setTimeout(()=>{const x=$('cNom');x.focus();x.select()},30)}
+    else if(a==='nomNo'){e.preventDefault();abrirCuenta()}
     else if(a==='ver'){e.preventDefault();clearInterval(pollT);history.replaceState(null,'','?c='+b.dataset.id+'&t=1');textos();verDueno(b.dataset.id)}
     else if(a==='cot'){e.preventDefault();location.href='/tarifario/?cotizar=1'}
     else if(a==='mas'){e.preventDefault();cargarHist(200)}
   });
   async function guardarNombre(b){const v=($('cNom')||{}).value||'';b.disabled=true;b.textContent='Guardando…';
-    try{const {error}=await db.rpc('tar_cuenta_guardar',{p_nombre:v,p_lat:null,p_lng:null,p_txt:null});if(error)throw error;cta.nombre=v.trim()||null;b.textContent='Guardado'}catch(_){b.textContent='No se pudo guardar'}
-    setTimeout(()=>{b.disabled=false;b.textContent='Guardar'},1500)}
+    try{const {error}=await db.rpc('tar_cuenta_guardar',{p_nombre:v,p_lat:null,p_lng:null,p_txt:null});if(error)throw error;cta.nombre=v.trim()||null;abrirCuenta()}catch(_){b.disabled=false;b.textContent='No se pudo guardar'}}
   function marcarRec(){guardaRec=true;vista('marca');show('pMarca',true);show('zMiEnlace',false);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}
     $('titulo').textContent='Marca tu punto de recojo';$('sub').textContent='Desde aquí sale el delivery. Queda guardado en tu cuenta para tu enlace.';$('tMapa').textContent='O toca el mapa en tu punto de recojo';
     setTimeout(()=>{try{mapa.invalidateSize()}catch(_){}},50);window.scrollTo({top:0,behavior:'smooth'})}
@@ -418,15 +419,21 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     clearInterval(pollT);err('');vista('cuenta');history.replaceState(null,'','/tarifario/');
     const em=yo.email||yo.phone||'',nm=(yo.user_metadata&&(yo.user_metadata.full_name||yo.user_metadata.name))||'';
     const conRec=cta.recojo_lat!=null;
-    $('pCuenta').innerHTML='<h1>Mi cuenta</h1><p class="tx" style="margin-top:-6px">'+E(nm||em)+(nm&&em?' · '+E(em):'')+'</p>'+
+    const ini=(nm||cta.nombre||em||'?').trim().charAt(0).toUpperCase();
+    const fila=(k,v,btn)=>'<div style="display:flex;align-items:center;gap:10px;padding:12px 0"><div style="flex:1;min-width:0"><span class="k" style="font-size:12px;color:#6B5E55;font-weight:600;display:block">'+k+'</span><span style="font-size:15px;font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+v+'</span></div>'+btn+'</div>';
+    $('pCuenta').innerHTML=
+      '<div style="display:flex;align-items:center;gap:12px;padding:4px 2px"><div style="width:48px;height:48px;border-radius:50%;background:#FDEBDF;color:#9A330A;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none">'+E(ini)+'</div>'+
+        '<div style="min-width:0"><div style="font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+E(nm||cta.nombre||'Mi cuenta')+'</div><div style="font-size:13px;color:#6B5E55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+E(em)+'</div></div></div>'+
       '<div class="card"><div class="ct">Tu enlace para clientes</div>'+
-      (conRec?'<div class="url">pidemas.pe/tarifario/?u='+E(cta.codigo)+'</div><p class="tx" style="font-size:14px;margin:0">Siempre es el mismo. Mándalo a tus clientes o ponlo en tu perfil de WhatsApp o Instagram: marcan su ubicación, ven la tarifa y la aceptan.</p>'+
-        '<a class="o" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" class="b" data-c="copiar">Copiar enlace</button>'
-      :'<p class="tx" style="font-size:14px;margin:0">Primero guarda tu punto de recojo: desde ahí sale el delivery.</p><button type="button" class="o" data-c="rec">Guardar mi punto de recojo</button>')+'</div>'+
-      (conRec?'<div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Punto de recojo</span><span class="v">'+E(cta.recojo_txt||'Ubicación guardada')+'</span></div><button type="button" class="lnk" data-c="rec">Cambiar</button></div>':'')+
-      '<div class="fila" style="flex-wrap:wrap"><div style="flex:1;min-width:0"><span class="k">Nombre que ve tu cliente</span><input id="cNom" class="inp" style="margin-top:6px" maxlength="60" placeholder="Tu nombre o el de tu negocio" value="'+E(cta.nombre||'')+'"></div><button type="button" class="lnk" data-c="nom" style="align-self:flex-end">Guardar</button></div>'+
-      '<h2 style="margin:6px 0 0;font-size:17px;font-weight:800">Historial de cotizaciones</h2><div id="cHist" style="display:flex;flex-direction:column;gap:8px"><div class="mini">Cargando…</div></div>'+
-      '';
+      (conRec?'<div style="display:flex;align-items:center;gap:8px;background:#FDEBDF;border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#9A330A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">pidemas.pe/tarifario/?u='+E(cta.codigo)+'</span><button type="button" data-c="copiar" style="flex:none;height:36px;border-radius:10px;border:1px solid #EBB896;background:#FFFFFF;font-weight:700;font-size:13px;color:#9A330A;padding:0 12px;cursor:pointer">Copiar</button></div>'+
+        '<a class="o" style="min-height:50px;font-size:16px" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar por WhatsApp</a>'+
+        '<div class="mini" style="text-align:left">Tu cliente marca su ubicación, ve la tarifa y la acepta. Su respuesta llega a tu historial.</div>'
+      :'<p class="tx" style="font-size:14px">Marca tu punto de recojo y tendrás tu enlace fijo.</p><button type="button" class="o" data-c="rec">Marcar mi punto de recojo</button>')+'</div>'+
+      '<div style="background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:2px 14px">'+
+        '<div id="cNomF">'+fila('Nombre que ve tu cliente',E(cta.nombre||'Sin nombre'),'<button type="button" class="lnk" data-c="nomEd">Editar</button>')+'</div>'+
+        (conRec?'<div style="height:1px;background:#F1E4DA"></div>'+fila('Punto de recojo',E(cta.recojo_txt||'Ubicación guardada'),'<button type="button" class="lnk" data-c="rec">Cambiar</button>'):'')+
+      '</div>'+
+      '<div style="font-size:16px;font-weight:800;margin:8px 2px 0">Historial de cotizaciones</div><div id="cHist" style="display:flex;flex-direction:column;gap:8px"><div class="mini">Cargando…</div></div>';
     window.scrollTo({top:0});cargarHist(60);
   }
   async function cargarHist(n){
