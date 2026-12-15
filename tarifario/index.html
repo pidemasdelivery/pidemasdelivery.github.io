@@ -112,7 +112,8 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
     </section>
 
     <section id="pComp" class="hide" style="display:flex;flex-direction:column;gap:12px">
-      <div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Tu ubicación (recojo)</span><span class="v" id="vRec2">—</span></div><button type="button" class="lnk" id="cRec2">Cambiar</button></div>
+      <div id="hCot" class="hide" style="font-size:16px;font-weight:800;margin:8px 2px 0">Cotizar tú mismo</div>
+      <div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k" id="kRec2">Tu ubicación (recojo)</span><span class="v" id="vRec2">—</span></div><button type="button" class="lnk" id="cRec2">Cambiar</button></div>
       <div class="card" id="cEnlaceUno">
         <div class="ct">Mándale el enlace a tu cliente</div>
         <p class="tx" style="font-size:14px">Tu cliente abre el enlace, marca dónde está, ve el costo del delivery y lo acepta o rechaza. Tú ves su respuesta aquí al instante.</p>
@@ -361,8 +362,13 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     if(inicioLimpio){miEnlaceArriba();
       if(cta&&cta.recojo_lat!=null&&!rec){const t=cta.recojo_txt||cta.nombre||'Tu punto de recojo';
         rec={lat:cta.recojo_lat,lng:cta.recojo_lng,txt:cta.recojo_txt||''};paso='ent';
-        $('vRec').textContent=t;$('vRec2').textContent=t;textos();show('pMarca',false);show('pComp',true);show('cEnlaceUno',false);pintar()}}
+        $('vRec').textContent=t;$('vRec2').textContent=t;textos();show('pMarca',false);show('pComp',true);modoCuenta();pintar()}}
   }
+  function modoCuenta(){show('cEnlaceUno',false);$('kRec2').textContent='Sale desde tu punto de recojo';show('hCot',true);$('bYoEnt').textContent='Marcar la entrega y ver la tarifa';$('bYoEnt').className='o'}
+  function tarjetaEnlace(){return '<div class="card"><div class="ct">Tu enlace para clientes</div>'+
+    '<div style="display:flex;align-items:center;gap:8px;background:#FDEBDF;border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#9A330A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">pidemas.pe/tarifario/?u='+E(cta.codigo)+'</span><button type="button" data-c="copiar" style="flex:none;height:36px;border-radius:10px;border:1px solid #EBB896;background:#FFFFFF;font-weight:700;font-size:13px;color:#9A330A;padding:0 12px;cursor:pointer">Copiar</button></div>'+
+    '<a class="o" style="min-height:50px;font-size:16px" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar por WhatsApp</a>'+
+    '<div class="mini" style="text-align:left">Tu cliente marca su ubicación, ve la tarifa y la acepta. Su respuesta llega a tu historial.</div></div>'}
   /* menú del botón de arriba: todo se maneja desde ahí */
   function menu(){
     const v=$('tMenu');if(v){v.remove();return}
@@ -379,7 +385,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     const z=$('zMiEnlace');if(!cta){show('zMiEnlace',false);return}
     if(cta.recojo_lat==null){show('zMiEnlace',false);
       if(paso==='rec'&&!guardaRec)$('sub').textContent='Marca tu punto de recojo: queda guardado en tu cuenta y tendrás un enlace fijo para mandarle a tus clientes.';return}
-    z.innerHTML='<div class="card"><div class="ct">Tu enlace para clientes</div><p class="tx" style="font-size:14px;margin:0">Tu cliente marca su ubicación, ve la tarifa y la acepta. Lo ves en tu historial.</p><a class="o" data-c="wa" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar mi enlace por WhatsApp</a><div class="g2"><button type="button" class="b" data-c="copiar">Copiar enlace</button><button type="button" class="b" data-c="cuenta">Mi historial</button></div></div>';
+    z.innerHTML=tarjetaEnlace();
     show('zMiEnlace',true);
   }
   async function copiarFijo(b){const t0=b.textContent;try{await navigator.clipboard.writeText(urlFijo(cta.codigo));b.textContent='Enlace copiado'}catch(_){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent=t0,1800)}
@@ -404,7 +410,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   async function autoGuardaRec(){
     const r=rec;await new Promise(ok=>setTimeout(ok,1500));if(!r||rec!==r)return;
     try{const {error}=await db.rpc('tar_cuenta_guardar',{p_nombre:cta.nombre||'',p_lat:r.lat,p_lng:r.lng,p_txt:r.txt||''});if(error)throw error;
-      cta.recojo_lat=r.lat;cta.recojo_lng=r.lng;cta.recojo_txt=r.txt||'';miEnlaceArriba();show('cEnlaceUno',false)}catch(_){}
+      cta.recojo_lat=r.lat;cta.recojo_lng=r.lng;cta.recojo_txt=r.txt||'';miEnlaceArriba();modoCuenta()}catch(_){}
   }
   async function guardarRec(p,txt){
     const r={lat:p.lat,lng:p.lng,txt:txt||''};if(!txt){await nombre(r,'vRec');r.txt=r.txt||''}
@@ -425,9 +431,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       '<div style="display:flex;align-items:center;gap:12px;padding:4px 2px"><div style="width:48px;height:48px;border-radius:50%;background:#FDEBDF;color:#9A330A;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none">'+E(ini)+'</div>'+
         '<div style="min-width:0"><div style="font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+E(nm||cta.nombre||'Mi cuenta')+'</div><div style="font-size:13px;color:#6B5E55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+E(em)+'</div></div></div>'+
       '<div class="card"><div class="ct">Tu enlace para clientes</div>'+
-      (conRec?'<div style="display:flex;align-items:center;gap:8px;background:#FDEBDF;border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#9A330A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">pidemas.pe/tarifario/?u='+E(cta.codigo)+'</span><button type="button" data-c="copiar" style="flex:none;height:36px;border-radius:10px;border:1px solid #EBB896;background:#FFFFFF;font-weight:700;font-size:13px;color:#9A330A;padding:0 12px;cursor:pointer">Copiar</button></div>'+
-        '<a class="o" style="min-height:50px;font-size:16px" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar por WhatsApp</a>'+
-        '<div class="mini" style="text-align:left">Tu cliente marca su ubicación, ve la tarifa y la acepta. Su respuesta llega a tu historial.</div>'
+      (conRec?tarjetaEnlace().replace(/^<div class="card"><div class="ct">Tu enlace para clientes<\/div>/,'').replace(/<\/div>$/,'')
       :'<p class="tx" style="font-size:14px">Marca tu punto de recojo y tendrás tu enlace fijo.</p><button type="button" class="o" data-c="rec">Marcar mi punto de recojo</button>')+'</div>'+
       '<div style="background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:2px 14px">'+
         '<div id="cNomF">'+fila('Nombre que ve tu cliente',E(cta.nombre||'Sin nombre'),'<button type="button" class="lnk" data-c="nomEd">Editar</button>')+'</div>'+
@@ -488,7 +492,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   }
 
   $('bYoEnt').onclick=()=>{show('pComp',false);show('pMarca',true);paso='ent';textos();window.scrollTo({top:0,behavior:'smooth'})};
-  $('cRec2').onclick=()=>{show('cEnlaceUno',true);show('zMiEnlace',false);show('pComp',false);show('pMarca',true);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}textos();window.scrollTo({top:0,behavior:'smooth'})};
+  $('cRec2').onclick=()=>{show('cEnlaceUno',true);show('zMiEnlace',false);show('hCot',false);$('bYoEnt').textContent='Prefiero marcar yo la entrega';$('bYoEnt').className='b';show('pComp',false);show('pMarca',true);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}textos();window.scrollTo({top:0,behavior:'smooth'})};
   /* cliente: responde la cotización */
   let ultima=null;
   async function responder(estado){
