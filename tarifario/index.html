@@ -90,8 +90,8 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 
     <section id="pCuenta" class="hide" style="display:flex;flex-direction:column;gap:12px"></section>
 
+    <div id="zMiEnlace" class="hide"></div>
     <section id="pMarca" style="display:flex;flex-direction:column;gap:12px">
-      <div id="zMiEnlace" class="hide"></div>
       <h1 id="titulo">¿A dónde te llevamos tu pedido?</h1>
       <p class="tx" id="sub">Marca tu ubicación y te decimos cuánto cuesta el delivery.</p>
       <button type="button" class="o" id="bAqui">Usar mi ubicación actual</button>
@@ -113,7 +113,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 
     <section id="pComp" class="hide" style="display:flex;flex-direction:column;gap:12px">
       <div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Tu ubicación (recojo)</span><span class="v" id="vRec2">—</span></div><button type="button" class="lnk" id="cRec2">Cambiar</button></div>
-      <div class="card">
+      <div class="card" id="cEnlaceUno">
         <div class="ct">Mándale el enlace a tu cliente</div>
         <p class="tx" style="font-size:14px">Tu cliente abre el enlace, marca dónde está, ve el costo del delivery y lo acepta o rechaza. Tú ves su respuesta aquí al instante.</p>
         <div class="busca">
@@ -241,7 +241,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
 
   /* ---------- tarifa (la misma de la tienda) ---------- */
   async function calcular(){
-    const id=++calc;show('pRes',true);show('pMarca',false);
+    const id=++calc;show('pRes',true);show('pMarca',false);show('zMiEnlace',false);
     $('precio').textContent='S/ …';$('kmTx').textContent='Calculando la distancia…';$('det').innerHTML='';$('notaN').textContent='';
     try{
       await pdTarifa.cargar(true);
@@ -329,7 +329,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     pintar();
   }
   async function verDueno(id){
-    ['pMarca','pComp','pRes'].forEach(x=>show(x,false));show('pDueno',true);
+    ['pMarca','pComp','pRes','zMiEnlace'].forEach(x=>show(x,false));show('pDueno',true);
     try{pintarDueno(await cargarCot(id))}catch(e){err('No se pudo cargar tu cotización.');return}
     clearInterval(pollT);pollN=0;pollT=setInterval(async()=>{pollN++;if(pollN>450||document.hidden&&pollN%3)return;
       try{const c=await cargarCot(id);if(c){pintarDueno(c);if(c.estado==='aceptada')clearInterval(pollT)}}catch(_){}},4000);
@@ -344,7 +344,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   const FI='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
   const EST={esperando:['Esperando a tu cliente','#9A330A','#FDEBDF'],cotizada:['Ya vio la tarifa','#9A330A','#FDEBDF'],aceptada:['Aceptó','#15803D','#E9F6EE'],rechazada:['Rechazó','#B42318','#FEF3F2']};
   const fch=t=>{try{return new Date(t).toLocaleString('es-PE',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(_){return ''}};
-  function vista(v){['pMarca','pComp','pRes','pDueno','pCuenta','pRecojo'].forEach(x=>show(x,false));$('mapa').style.display=v==='cuenta'?'none':'';if(v==='cuenta')show('pCuenta',true)}
+  function vista(v){['pMarca','pComp','pRes','pDueno','pCuenta','pRecojo','zMiEnlace'].forEach(x=>show(x,false));$('mapa').style.display=v==='cuenta'?'none':'';if(v==='cuenta')show('pCuenta',true)}
   async function sesion(inicioLimpio){
     let u=null;try{const {data}=await db.auth.getSession();u=data&&data.session&&data.session.user}catch(_){}
     yo=u;const b=$('bCuenta');
@@ -355,11 +355,12 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     try{const {data,error}=await db.rpc('tar_cuenta');if(error)throw error;cta=data}catch(_){return}
     if(cta&&!$('iNom').value)$('iNom').value=cta.nombre||'';
     try{localStorage.removeItem('pd_tar_volver')}catch(_){}
-    if(qs.get('cuenta')){history.replaceState(null,'','/tarifario/');abrirCuenta();return}
-    /* con sesión, al abrir el tarifario entra directo a su cuenta (salvo que pida cotizar) */
-    if(inicioLimpio&&!qs.get('cotizar')){abrirCuenta();return}
-    if(qs.get('cotizar'))history.replaceState(null,'','/tarifario/');
-    if(inicioLimpio)miEnlaceArriba();
+    if(qs.get('cuenta')||qs.get('cotizar'))history.replaceState(null,'','/tarifario/');
+    /* con sesión entra directo a cotizar; si ya guardó su punto de recojo, sale desde ahí */
+    if(inicioLimpio){miEnlaceArriba();
+      if(cta&&cta.recojo_lat!=null&&!rec){const t=cta.recojo_txt||cta.nombre||'Tu punto de recojo';
+        rec={lat:cta.recojo_lat,lng:cta.recojo_lng,txt:cta.recojo_txt||''};paso='ent';
+        $('vRec').textContent=t;$('vRec2').textContent=t;textos();show('pMarca',false);show('pComp',true);show('cEnlaceUno',false);pintar()}}
   }
   /* menú del botón de arriba: todo se maneja desde ahí */
   function menu(){
@@ -472,7 +473,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   }
 
   $('bYoEnt').onclick=()=>{show('pComp',false);show('pMarca',true);paso='ent';textos();window.scrollTo({top:0,behavior:'smooth'})};
-  $('cRec2').onclick=()=>{show('pComp',false);show('pMarca',true);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}textos();window.scrollTo({top:0,behavior:'smooth'})};
+  $('cRec2').onclick=()=>{show('cEnlaceUno',true);show('zMiEnlace',false);show('pComp',false);show('pMarca',true);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}textos();window.scrollTo({top:0,behavior:'smooth'})};
   /* cliente: responde la cotización */
   let ultima=null;
   async function responder(estado){
