@@ -350,13 +350,25 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     yo=u;const b=$('bCuenta');
     /* El cliente que abre un enlace de otro no ve «Entrar»: solo quien cotiza */
     const qs=new URLSearchParams(location.search);const ajeno=qs.get('u')||(qs.get('c')&&!qs.get('t'))||qs.get('n')||qs.get('r');
-    if(!ajeno){show('bCuenta',true);b.textContent=yo?'Mi cuenta':'Entrar';b.classList.toggle('on',!!yo);b.onclick=()=>yo?abrirCuenta():login()}
+    if(!ajeno){show('bCuenta',true);b.textContent=yo?'Mi cuenta':'Ingresar';b.classList.toggle('on',!!yo);b.onclick=e=>{e.stopPropagation();yo?menu():login()}}
     if(!yo)return;
     try{const {data,error}=await db.rpc('tar_cuenta');if(error)throw error;cta=data}catch(_){return}
     if(cta&&!$('iNom').value)$('iNom').value=cta.nombre||'';
     try{localStorage.removeItem('pd_tar_volver')}catch(_){}
     if(qs.get('cuenta')){history.replaceState(null,'','/tarifario/');abrirCuenta();return}
     if(inicioLimpio)miEnlaceArriba();
+  }
+  /* menú del botón de arriba: todo se maneja desde ahí */
+  function menu(){
+    const v=$('tMenu');if(v){v.remove();return}
+    const enCuenta=!$('pCuenta').classList.contains('hide');
+    const m=document.createElement('div');m.id='tMenu';
+    const r=$('bCuenta').getBoundingClientRect();
+    m.style.cssText='position:fixed;z-index:2500;top:'+(r.bottom+8)+'px;right:'+Math.max(12,innerWidth-r.right)+'px;min-width:210px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;box-shadow:0 10px 30px rgba(31,26,23,.16);padding:6px;display:flex;flex-direction:column';
+    const it=(a,t,c)=>'<button type="button" data-c="'+a+'" style="text-align:left;background:none;border:0;border-radius:10px;padding:12px;font:600 15px inherit;font-family:inherit;color:'+(c||'#1F1A17')+';cursor:pointer">'+t+'</button>';
+    m.innerHTML=(enCuenta?it('cot','Hacer una cotización'):it('cuenta','Ver mi cuenta'))+'<div style="height:1px;background:#F1E4DA;margin:4px 6px"></div>'+it('salir','Cerrar sesión','#B42318');
+    document.body.appendChild(m);
+    setTimeout(()=>document.addEventListener('click',function f(e){if(!m.contains(e.target)){m.remove();document.removeEventListener('click',f)}}),0);
   }
   function miEnlaceArriba(){
     const z=$('zMiEnlace');if(!cta){show('zMiEnlace',false);return}
@@ -368,8 +380,8 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;
     if(a==='rec'){e.preventDefault();marcarRec()}
     else if(a==='copiar'){e.preventDefault();copiarFijo(b)}
-    else if(a==='cuenta'){e.preventDefault();abrirCuenta()}
-    else if(a==='salir'){e.preventDefault();db.auth.signOut().finally(()=>location.href='/tarifario/')}
+    else if(a==='cuenta'){e.preventDefault();const t=$('tMenu');if(t)t.remove();abrirCuenta()}
+    else if(a==='salir'){e.preventDefault();b.textContent='Cerrando sesión…';db.auth.signOut().finally(()=>location.href='/tarifario/')}
     else if(a==='nom'){e.preventDefault();guardarNombre(b)}
     else if(a==='ver'){e.preventDefault();clearInterval(pollT);history.replaceState(null,'','?c='+b.dataset.id+'&t=1');textos();verDueno(b.dataset.id)}
     else if(a==='cot'){e.preventDefault();location.href='/tarifario/'}
@@ -402,7 +414,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       (conRec?'<div class="fila"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Punto de recojo</span><span class="v">'+E(cta.recojo_txt||'Ubicación guardada')+'</span></div><button type="button" class="lnk" data-c="rec">Cambiar</button></div>':'')+
       '<div class="fila" style="flex-wrap:wrap"><div style="flex:1;min-width:0"><span class="k">Nombre que ve tu cliente</span><input id="cNom" class="inp" style="margin-top:6px" maxlength="60" placeholder="Tu nombre o el de tu negocio" value="'+E(cta.nombre||'')+'"></div><button type="button" class="lnk" data-c="nom" style="align-self:flex-end">Guardar</button></div>'+
       '<h2 style="margin:6px 0 0;font-size:17px;font-weight:800">Historial de cotizaciones</h2><div id="cHist" style="display:flex;flex-direction:column;gap:8px"><div class="mini">Cargando…</div></div>'+
-      '<button type="button" class="b" data-c="cot">Hacer una cotización</button><button type="button" class="b" data-c="salir" style="color:#6B5E55">Salir de mi cuenta</button>';
+      '';
     window.scrollTo({top:0});cargarHist(60);
   }
   async function cargarHist(n){
