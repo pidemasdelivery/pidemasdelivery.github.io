@@ -335,7 +335,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       try{const c=await cargarCot(id);if(c){pintarDueno(c);if(c.estado==='aceptada')clearInterval(pollT)}}catch(_){}},4000);
   }
   $('dCopiar').onclick=async()=>{const b=$('dCopiar');try{await navigator.clipboard.writeText(urlCli(cot.id));b.textContent='Enlace copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar enlace para el cliente',1800)};
-  $('dNueva').onclick=()=>{clearInterval(pollT);location.href='/tarifario/'};
+  $('dNueva').onclick=()=>{clearInterval(pollT);location.href='/tarifario/'+(yo?'?cotizar=1':'')};
 /* ---------- cuenta: entrar como en la tienda, enlace fijo e historial ---------- */
   let yo=null,cta=null,guardaRec=false,hist=null;
   const urlFijo=c=>'https://pidemas.pe/tarifario/?u='+c;
@@ -356,6 +356,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     if(cta&&!$('iNom').value)$('iNom').value=cta.nombre||'';
     try{localStorage.removeItem('pd_tar_volver')}catch(_){}
     if(qs.get('cuenta')){history.replaceState(null,'','/tarifario/');abrirCuenta();return}
+    /* con sesión, al abrir el tarifario entra directo a su cuenta (salvo que pida cotizar) */
+    if(inicioLimpio&&!qs.get('cotizar')){abrirCuenta();return}
+    if(qs.get('cotizar'))history.replaceState(null,'','/tarifario/');
     if(inicioLimpio)miEnlaceArriba();
   }
   /* menú del botón de arriba: todo se maneja desde ahí */
@@ -384,7 +387,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     else if(a==='salir'){e.preventDefault();b.textContent='Cerrando sesión…';db.auth.signOut().finally(()=>location.href='/tarifario/')}
     else if(a==='nom'){e.preventDefault();guardarNombre(b)}
     else if(a==='ver'){e.preventDefault();clearInterval(pollT);history.replaceState(null,'','?c='+b.dataset.id+'&t=1');textos();verDueno(b.dataset.id)}
-    else if(a==='cot'){e.preventDefault();location.href='/tarifario/'}
+    else if(a==='cot'){e.preventDefault();location.href='/tarifario/?cotizar=1'}
     else if(a==='mas'){e.preventDefault();cargarHist(200)}
   });
   async function guardarNombre(b){const v=($('cNom')||{}).value||'';b.disabled=true;b.textContent='Guardando…';
