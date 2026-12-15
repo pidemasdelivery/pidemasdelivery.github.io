@@ -6,6 +6,15 @@
 
 <meta name="pd-instalacion" content="1">
 <link rel="preload" as="image" href="/a/pidemas-logo-47ed7e1bf652.png"><style id="pdPreS">/* Pantalla de inicio: naranja Pidemás con el logo (antes: círculo de carga) */html.pdPre{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.pdPre body{background:transparent!important}html.pdPre::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat}</style>
+<script id="pd-tar-volver">
+/* Entró desde el tarifario con Google o Facebook y el ingreso volvió aquí: lo regresa al tarifario con la sesión */
+(function(){try{var t=+localStorage.getItem('pd_tar_volver')||0;if(!t)return;
+  if(Date.now()-t>15*60*1000){localStorage.removeItem('pd_tar_volver');return}
+  var q=location.search,h=location.hash;if(!/[?&]code=/.test(q)&&!/access_token=|error=/.test(h))return;
+  localStorage.removeItem('pd_tar_volver');var u=new URLSearchParams(q);u.set('cuenta','1');
+  location.replace('/tarifario/?'+u.toString()+h);
+}catch(e){}})();
+</script>
 <script id="pd-pre-version">
 /* Al entrar: primero revisa si hay versión nueva (con la pantalla del logo). Si la hay, la carga antes de mostrar la tienda. */
 (function(){try{
