@@ -226,6 +226,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     err('');show('zBuscar',false);show('zPegar',false);
     if(guardaRec&&paso==='rec'){guardarRec(p,txt);return}
     if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';$('vRec2').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec').then(()=>{$('vRec2').textContent=$('vRec').textContent});textos();
+      if(yo&&cta&&cta.recojo_lat==null&&!neg)autoGuardaRec();
       if(!neg&&!ent){show('pMarca',false);show('pComp',true);pintar();return}}
     else{ent={lat:p.lat,lng:p.lng,txt:txt||''};$('vEnt').textContent=txt||'Ubicación marcada';if(!txt)nombre(ent,'vEnt')}
     pintar();if(rec&&ent)calcular();
@@ -376,8 +377,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   }
   function miEnlaceArriba(){
     const z=$('zMiEnlace');if(!cta){show('zMiEnlace',false);return}
-    if(cta.recojo_lat==null){z.innerHTML='<div class="card"><div class="ct">Tu enlace para clientes</div><p class="tx" style="font-size:14px;margin:0">Guarda tu punto de recojo y tendrás un enlace fijo para mandarle a tus clientes.</p><button type="button" class="b" data-c="rec">Guardar mi punto de recojo</button></div>'}
-    else z.innerHTML='<div class="card"><div class="ct">Tu enlace para clientes</div><p class="tx" style="font-size:14px;margin:0">Tu cliente marca su ubicación, ve la tarifa y la acepta. Lo ves en tu historial.</p><a class="o" data-c="wa" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar mi enlace por WhatsApp</a><div class="g2"><button type="button" class="b" data-c="copiar">Copiar enlace</button><button type="button" class="b" data-c="cuenta">Mi historial</button></div></div>';
+    if(cta.recojo_lat==null){show('zMiEnlace',false);
+      if(paso==='rec'&&!guardaRec)$('sub').textContent='Marca tu punto de recojo: queda guardado en tu cuenta y tendrás un enlace fijo para mandarle a tus clientes.';return}
+    z.innerHTML='<div class="card"><div class="ct">Tu enlace para clientes</div><p class="tx" style="font-size:14px;margin:0">Tu cliente marca su ubicación, ve la tarifa y la acepta. Lo ves en tu historial.</p><a class="o" data-c="wa" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar mi enlace por WhatsApp</a><div class="g2"><button type="button" class="b" data-c="copiar">Copiar enlace</button><button type="button" class="b" data-c="cuenta">Mi historial</button></div></div>';
     show('zMiEnlace',true);
   }
   async function copiarFijo(b){const t0=b.textContent;try{await navigator.clipboard.writeText(urlFijo(cta.codigo));b.textContent='Enlace copiado'}catch(_){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent=t0,1800)}
@@ -397,6 +399,12 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   function marcarRec(){guardaRec=true;vista('marca');show('pMarca',true);show('zMiEnlace',false);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}
     $('titulo').textContent='Marca tu punto de recojo';$('sub').textContent='Desde aquí sale el delivery. Queda guardado en tu cuenta para tu enlace.';$('tMapa').textContent='O toca el mapa en tu punto de recojo';
     setTimeout(()=>{try{mapa.invalidateSize()}catch(_){}},50);window.scrollTo({top:0,behavior:'smooth'})}
+  /* primera vez: el punto que marca se guarda solo en su cuenta y aparece su enlace fijo */
+  async function autoGuardaRec(){
+    const r=rec;await new Promise(ok=>setTimeout(ok,1500));if(!r||rec!==r)return;
+    try{const {error}=await db.rpc('tar_cuenta_guardar',{p_nombre:cta.nombre||'',p_lat:r.lat,p_lng:r.lng,p_txt:r.txt||''});if(error)throw error;
+      cta.recojo_lat=r.lat;cta.recojo_lng=r.lng;cta.recojo_txt=r.txt||'';miEnlaceArriba();show('cEnlaceUno',false)}catch(_){}
+  }
   async function guardarRec(p,txt){
     const r={lat:p.lat,lng:p.lng,txt:txt||''};if(!txt){await nombre(r,'vRec');r.txt=r.txt||''}
     try{const {error}=await db.rpc('tar_cuenta_guardar',{p_nombre:cta&&cta.nombre||'',p_lat:r.lat,p_lng:r.lng,p_txt:r.txt});if(error)throw error;
