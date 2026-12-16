@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script src="/a/pd-boton-a-74064f6a5bde.js"></script>
 <link rel="stylesheet" id="pd-modal-unico-css" href="a/pd-modal-unico-css-694db9cea3.css">
 <link rel="stylesheet" id="pd-ui-unico-css" href="a/pd-ui-unico-css-4973d39fdb.css">
 
@@ -24,7 +25,7 @@
   function fin(){if(listo)return;listo=true;d.classList.remove('pdPre')}
   setTimeout(fin,2500);
   fetch(location.pathname+'?pdv='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-    if(listo)return;var mv=document.querySelector('meta[name="pd-version"]'),V=mv?mv.content:'';var m=V&&t&&t.match(/name="pd-version" content="202612152329"]+)"/);
+    if(listo)return;var mv=document.querySelector('meta[name="pd-version"]'),V=mv?mv.content:'';var m=V&&t&&t.match(/name="pd-version" content="202612152334"]+)"/);
     if(m&&m[1]!==V&&sessionStorage.getItem(K)!==m[1]){sessionStorage.setItem(K,m[1]);listo=true;var go=function(){location.reload()};fetch(location.href,{cache:'reload'}).then(go,go);setTimeout(go,2500);return}
     fin()}).catch(fin);
 }catch(e){try{document.documentElement.classList.remove('pdPre')}catch(_){}}})();
@@ -43,7 +44,7 @@
   history.replaceState(history.state,'','/'+s+(r?'?'+r:'')+location.hash);
 }catch(e){}})();
 </script>
-<meta name="pd-version" content="202612152329"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
+<meta name="pd-version" content="202612152334"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
 var neg=(new URLSearchParams(location.search).get("negocio")||"").trim(),fin=false,t0=Date.now();
 h.classList.add("piCartaCarga");
 function salir(){if(fin)return;fin=true;h.classList.add("piCargaSale");setTimeout(function(){h.classList.remove("piCartaCarga","piCargaSale")},300)}
@@ -325,6 +326,5 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 <script src="a/pd-sin-tirar-7c274dd83c.js"></script>
 <script id="pd-subir-foto" src="a/pd-subir-foto-4453644312.js"></script>
 <script id="pd-latido" src="a/pd-latido-75feb1863a.js" defer></script>
-<script src="/a/pd-boton-a-af81c96967ee.js" defer></script>
 </body>
 </html>

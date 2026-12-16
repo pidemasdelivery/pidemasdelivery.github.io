@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script src="/a/pd-boton-a-74064f6a5bde.js"></script>
 <meta name="pd-instalacion" content="1">
-<meta name="pd-version" content="202612152329">
+<meta name="pd-version" content="202612152334">
 <meta charset="utf-8">
 <style id="pd-modal-unico-css">
 /* ===== pd-modal-unico · todas las ventanas iguales en todas las apps de Pidemás =====
@@ -1529,7 +1530,7 @@ try{const orig=HTMLInputElement.prototype.showPicker;if(orig)HTMLInputElement.pr
   function chequear(){
     if(document.hidden||Date.now()-ultimo<60000)return;ultimo=Date.now();
     fetch(url+'?pdv='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-      var m=t&&t.match(/<meta name="pd-version" content="202612152329"]+)"/);if(m&&m[1]!==V){pendiente=true;intentar()}
+      var m=t&&t.match(/<meta name="pd-version" content="202612152334"]+)"/);if(m&&m[1]!==V){pendiente=true;intentar()}
     }).catch(function(){});
   }
   function ocupado(){
@@ -1565,6 +1566,5 @@ try{const orig=HTMLInputElement.prototype.showPicker;if(orig)HTMLInputElement.pr
   document.head.appendChild(st);
 })();
 </script>
-<script src="/a/pd-boton-a-af81c96967ee.js" defer></script>
 </body>
 </html>
