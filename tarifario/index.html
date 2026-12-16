@@ -449,7 +449,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(!hist.length){z.innerHTML='<div class="mini" style="text-align:left">Todavía no tienes cotizaciones. Cuando un cliente abra tu enlace, aparece aquí.</div>';return}
       z.innerHTML=hist.map(c=>{const e=EST[c.estado]||['',' #6B5E55','#F4EFEA'];
         return '<button type="button" class="hi" data-c="ver" data-id="'+E(c.id)+'"><div class="t"><b>'+E(c.entrega_txt||(c.estado==='esperando'?'Todavía no marca su ubicación':'Ubicación marcada'))+'</b><small>'+E(fch(c.creado_en))+(e[0]?'<span class="est" style="color:'+e[1]+';background:'+e[2]+'">'+e[0]+'</span>':'')+(c.pidio_en?'<span class="est" style="color:#1F1A17;background:#F4EFEA">Pedido a Pidemás</span>':'')+'</small></div><span class="m">'+(c.tarifa!=null?M(c.tarifa):'')+'</span></button>'}).join('')+
-        (hist.length>=n&&n<200?'<button type="button" class="vmas" data-c="mas">Ver más</button>':'');
+        (hist.length>=n&&n<200?'<button type="button" class="vmas" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;height:auto;margin:12px 0 2px;padding:0 16px;background:#fff;background-image:none;border:1px solid #E9DFD6;border-radius:14px;color:#1F1A17;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;box-shadow:none;cursor:pointer;-webkit-appearance:none;appearance:none" data-c="mas">Ver más</button>':'');
     }catch(_){z.innerHTML='<div class="mini">No se pudo cargar tu historial. Revisa tu internet.</div>'}
   }
   /* ingresar (igual que en la tienda: Google o Facebook) */
