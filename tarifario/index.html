@@ -53,8 +53,9 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 .pie{padding:18px;text-align:center;font-size:13px;color:#A8988C}
 .pie a{color:#9A330A;font-weight:700;text-decoration:none}
 .lt{font-size:14px;font-weight:700;color:#6B5E55}
-.sq{display:flex;align-items:center;gap:8px;height:52px;box-sizing:border-box;border:1.5px solid #E7D9CE;border-radius:14px;background:#FFFFFF;padding:0 6px 0 12px;color:#9C8F86}
+.sq{display:flex;align-items:center;gap:8px;height:52px;box-sizing:border-box;border:1.5px solid #E7D9CE;border-radius:14px;background:#FFFFFF;padding:0 14px 0 12px;color:#9C8F86}
 .sq:focus-within{border-color:#C4410C}
+.aquiB{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;box-sizing:border-box;border:1.5px solid #EBB896;border-radius:14px;background:#FDEBDF;color:#9A330A;font:700 16px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.aquiB:disabled{opacity:.6}
 .pegG{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;color:#1F1A17;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.pegG svg{color:#9A330A}.pegG:active{background:#FBF6F2}
 .sq input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:500 16px/1.2 Inter,system-ui,sans-serif;color:#1F1A17}
 .sq .g{flex:none;width:40px;height:40px;border:0;border-radius:11px;background:#FDEBDF;color:#9A330A;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
@@ -104,10 +105,10 @@ a.b{display:flex;align-items:center;justify-content:center;text-decoration:none;
     <section id="pMarca" style="display:flex;flex-direction:column;gap:12px">
       <h1 id="titulo">¿A dónde te llevamos tu pedido?</h1>
       <p class="tx" id="sub">Marca tu ubicación y te decimos cuánto cuesta el delivery.</p>
+      <button type="button" class="aquiB" id="bAqui"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Usar mi ubicación actual</span></button>
       <!-- ubicación, modelo Pidemás: un buscador (dirección o enlace) con «Estoy aquí»; o tocar el mapa -->
       <div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
-        <input id="qBuscar" placeholder="Buscar dirección o enlace" autocomplete="off" enterkeyhint="search">
-        <button type="button" class="g" id="bAqui" aria-label="Estoy aquí"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></button></div>
+        <input id="qBuscar" placeholder="Buscar dirección o enlace" autocomplete="off" enterkeyhint="search"></div>
       <div class="res hide" id="rBuscar"></div>
       <button type="button" class="pegG" id="bPegarG"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pegar enlace de Google Maps</button>
       <div class="lt hide" id="pegGTip" style="text-align:center;font-size:14px;color:#6B5E55">Mantén presionado el buscador y toca «Pegar».</div>
@@ -357,9 +358,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   }
   $('bAqui').onclick=()=>{
     if(!navigator.geolocation){err('Tu teléfono no permite leer la ubicación. Busca tu dirección o toca el mapa.');return}
-    const b=$('bAqui');b.disabled=true;err('');
-    navigator.geolocation.getCurrentPosition(p=>{b.disabled=false;poner({lat:p.coords.latitude,lng:p.coords.longitude})},
-      ()=>{b.disabled=false;err('No se pudo leer tu ubicación. Activa la ubicación del teléfono o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+    const b=$('bAqui'),bt=b.querySelector('span');b.disabled=true;err('');if(bt)bt.textContent='Buscando tu ubicación…';const listo=()=>{b.disabled=false;if(bt)bt.textContent='Usar mi ubicación actual'};
+    navigator.geolocation.getCurrentPosition(p=>{listo();poner({lat:p.coords.latitude,lng:p.coords.longitude})},
+      ()=>{listo();err('No se pudo leer tu ubicación. Activa la ubicación del teléfono o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
   };
   $('bBuscar').onclick=()=>{show('zPegar',false);show('zBuscar',$('zBuscar').classList.contains('hide'));setTimeout(()=>$('qBuscar').focus(),50)};
   $('bPegar').onclick=()=>{show('zBuscar',false);show('zPegar',$('zPegar').classList.contains('hide'));setTimeout(()=>$('qPegar').focus(),50)};
