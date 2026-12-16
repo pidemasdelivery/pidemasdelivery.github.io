@@ -56,6 +56,9 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 .sq{display:flex;align-items:center;gap:8px;height:52px;box-sizing:border-box;border:1.5px solid #E7D9CE;border-radius:14px;background:#FFFFFF;padding:0 14px 0 12px;color:#9C8F86}
 .sq:focus-within{border-color:#C4410C}
 .aquiB{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;box-sizing:border-box;border:1.5px solid #EBB896;border-radius:14px;background:#FDEBDF;color:#9A330A;font:700 16px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.aquiB:disabled{opacity:.6}
+.aquiB.late{animation:pdLate 1.4s ease-in-out infinite}
+@keyframes pdLate{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(196,65,12,.35)}50%{transform:scale(1.035);box-shadow:0 0 0 10px rgba(196,65,12,0)}}
+@media (prefers-reduced-motion:reduce){.aquiB.late{animation:none}}
 .pegG{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;color:#1F1A17;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.pegG svg{color:#9A330A}.pegG:active{background:#FBF6F2}
 .sq input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:500 16px/1.2 Inter,system-ui,sans-serif;color:#1F1A17}
 .sq .g{flex:none;width:40px;height:40px;border:0;border-radius:11px;background:#FDEBDF;color:#9A330A;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
@@ -112,7 +115,7 @@ a.b{display:flex;align-items:center;justify-content:center;text-decoration:none;
         <input id="qBuscar" placeholder="Buscar dirección o enlace" autocomplete="off" enterkeyhint="search"></div>
       <div class="res hide" id="rBuscar"></div>
       <button type="button" class="pegG" id="bPegarG"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pegar enlace de Google Maps</button>
-      <button type="button" class="aquiB" id="bAqui"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Usar mi ubicación actual</span></button>
+      <button type="button" class="aquiB late" id="bAqui"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Usar mi ubicación actual</span></button>
       <div class="lt hide" id="pegGTip" style="text-align:center;font-size:14px;color:#6B5E55">Mantén presionado el buscador y toca «Pegar».</div>
       <div class="lt" id="tMapa" style="text-align:center;color:#9A330A">o toca el mapa donde estás</div>
       <div class="hide" id="zBuscar"></div><div class="hide" id="zPegar"><input id="qPegar"><button type="button" id="bPegarIr">Usar</button></div><button type="button" class="hide" id="bBuscar"></button><button type="button" class="hide" id="bPegar"></button><button type="button" class="hide" id="bBuscarIr"></button>
@@ -241,7 +244,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
 
   /* ---------- poner un punto ---------- */
   function poner(p,txt){
-    err('');show('zBuscar',false);show('zPegar',false);show('pegGTip',false);
+    err('');show('zBuscar',false);show('zPegar',false);show('pegGTip',false);try{$('bAqui').classList.remove('late')}catch(_){}
     show('rBuscar',false);$('qBuscar').value='';
     if(guardaRec&&paso==='rec'){guardarRec(p,txt);return}
     if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';$('vRec2').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec').then(()=>{$('vRec2').textContent=$('vRec').textContent});textos();
@@ -250,11 +253,14 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     else{ent={lat:p.lat,lng:p.lng,txt:txt||''};$('vEnt').textContent=txt||'Ubicación marcada';if(!txt)nombre(ent,'vEnt')}
     pintar();if(rec&&ent)calcular();
   }
+  /* «Usar mi ubicación actual» late hasta que se marque el punto */
+  const latir=()=>{try{$('bAqui').classList.toggle('late',paso==='rec'?!rec:!ent)}catch(_){}};
   function textos(){
+    setTimeout(latir,0);
     const conNeg=!!neg;
     show('pRecojo',!conNeg&&paso==='rec');
     if(ADM){$('titulo').textContent=paso==='rec'?'Punto de recojo':'Punto de entrega';$('sub').textContent=paso==='rec'?'Dónde recoge el motorizado. Luego marcas la entrega y sale la tarifa.':'Dónde se entrega. La tarifa sale sola.';$('tMapa').textContent=paso==='rec'?'O toca el mapa en el punto de recojo':'O toca el mapa en el punto de entrega';$('kEnt').textContent='Entrega';show('pRecojo',false);return}
-    if(paso==='rec'){$('titulo').textContent='Marca tu ubicación';$('sub').textContent='Desde aquí sale el delivery. Luego le mandas un enlace a tu cliente para que marque la suya y vea la tarifa.';$('tMapa').textContent='O toca el mapa donde estás'}
+    if(paso==='rec'){$('titulo').textContent='Marca tu ubicación';$('sub').textContent='Desde aquí sale el delivery.';$('tMapa').textContent='O toca el mapa donde estás'}
     else{$('titulo').textContent=conNeg?'¿A dónde te llevamos tu pedido?':'¿A dónde lo llevamos?';$('sub').textContent=conNeg?'Marca tu ubicación y te decimos cuánto cuesta el delivery.':'Marca el punto de entrega y te decimos cuánto cuesta.';$('tMapa').textContent=conNeg?'O toca el mapa donde estás':'O toca el mapa en el punto de entrega'}
     $('kEnt').textContent=conNeg?'Tu ubicación':'Entrega';
     show('pRecojo',false);
@@ -362,6 +368,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   }
   $('bAqui').onclick=()=>{
     if(!navigator.geolocation){err('Tu teléfono no permite leer la ubicación. Busca tu dirección o toca el mapa.');return}
+    $('bAqui').classList.remove('late');
     const b=$('bAqui'),bt=b.querySelector('span');b.disabled=true;err('');if(bt)bt.textContent='Buscando tu ubicación…';const listo=()=>{b.disabled=false;if(bt)bt.textContent='Usar mi ubicación actual'};
     navigator.geolocation.getCurrentPosition(p=>{listo();poner({lat:p.coords.latitude,lng:p.coords.longitude})},
       ()=>{listo();err('No se pudo leer tu ubicación. Activa la ubicación del teléfono o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
