@@ -164,7 +164,8 @@ html.pdAdm main.cu>.mini:last-child{display:none!important}
       </div>
       <div class="card hide" id="zHecho" style="text-align:center"><div class="ct" id="hT">Aceptaste la tarifa</div><p class="tx" id="hX" style="font-size:14px"></p></div>
       <div id="zAdm" class="hide" style="display:flex;flex-direction:column;gap:8px">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="b" id="aCopiar">Copiar cotización</button><button type="button" class="b" id="aWa">Enviar por WhatsApp</button></div>
+        <button type="button" class="o" id="aImg">Enviar imagen al cliente</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="b" id="aCopiar">Copiar texto</button><button type="button" class="b" id="aWa">Enviar texto</button></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="b" id="aInv">Invertir puntos</button><button type="button" class="b" id="aNueva">Nueva cotización</button></div>
         <div class="mini hide" id="aOk" style="color:#0F5E2E;font-weight:700"></div>
       </div>
@@ -296,6 +297,56 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     const gmA=p=>'https://maps.google.com/?q='+p.lat.toFixed(6)+','+p.lng.toFixed(6);
     const txtA=()=>['Cotización de delivery · pidemas.pe','Recojo: '+(rec.txt||$('vRec').textContent||'ubicación marcada'),'Entrega: '+(ent.txt||$('vEnt').textContent||'ubicación marcada'),'Delivery: '+M(ultima.total)+' ('+ultima.km.toFixed(1)+' km)','Recojo en el mapa: '+gmA(rec),'Entrega en el mapa: '+gmA(ent)].join('\n');
     const okA=t=>{$('aOk').textContent=t;show('aOk',!!t)};
+
+    /* ---------- imagen de la cotización (mapa, puntos, precio) para mandarla por WhatsApp ---------- */
+    const carga=(src,cors)=>new Promise(r=>{const im=new Image();if(cors)im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;setTimeout(()=>r(null),8000)});
+    const rr=(x,c,y,w,h,r)=>{x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()};
+    const corta=(x,t,w)=>{t=String(t||'');if(x.measureText(t).width<=w)return t;while(t.length>3&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+    async function imagenCot(){
+      const W=1080,H=1500,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+      const F='Inter,"PdInter",system-ui,-apple-system,sans-serif';
+      x.fillStyle='#FFF9F5';x.fillRect(0,0,W,H);
+      /* encabezado con el logo */
+      x.fillStyle='#FFFFFF';x.fillRect(0,0,W,150);x.fillStyle='#F1E4DA';x.fillRect(0,150,W,2);
+      const [ic,tx]=await Promise.all([carga('/icon-192.png'),carga('/pidemas-texto.png')]);
+      if(ic){rr(x,60,33,84,84,22);x.save();x.clip();x.drawImage(ic,60,33,84,84);x.restore()}
+      if(tx){const h=56,w=tx.width*h/tx.height;x.drawImage(tx,164,47,w,h)}else{x.fillStyle='#C4410C';x.font='italic 800 52px '+F;x.fillText('pidemas.pe',164,95)}
+      x.fillStyle='#6B5E55';x.font='600 28px '+F;x.textAlign='right';x.fillText('Cotización de delivery',W-60,88);x.textAlign='left';
+      /* mapa con los dos puntos */
+      const MX=60,MY=190,MW=W-120,MH=620;x.save();rr(x,MX,MY,MW,MH,36);x.clip();x.fillStyle='#ECE7E1';x.fillRect(MX,MY,MW,MH);
+      const T=256,px=(lat,lng,z)=>{const n=T*Math.pow(2,z),s=Math.sin(lat*Math.PI/180);return {x:(lng+180)/360*n,y:(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n}};
+      let z=17;for(;z>10;z--){const a=px(rec.lat,rec.lng,z),b=px(ent.lat,ent.lng,z);if(Math.abs(a.x-b.x)<MW-220&&Math.abs(a.y-b.y)<MH-200)break}
+      const A=px(rec.lat,rec.lng,z),B=px(ent.lat,ent.lng,z),cx=(A.x+B.x)/2,cy=(A.y+B.y)/2,ox=cx-MW/2,oy=cy-MH/2;
+      const tiles=[];for(let tx2=Math.floor(ox/T);tx2<=Math.floor((ox+MW)/T);tx2++)for(let ty=Math.floor(oy/T);ty<=Math.floor((oy+MH)/T);ty++)tiles.push({tx:tx2,ty});
+      const ims=await Promise.all(tiles.map(t=>carga('https://tile.openstreetmap.org/'+z+'/'+t.tx+'/'+t.ty+'.png',true)));
+      tiles.forEach((t,i)=>{if(ims[i])x.drawImage(ims[i],MX+t.tx*T-ox,MY+t.ty*T-oy,T,T)});
+      const P=q=>({x:MX+q.x-ox,y:MY+q.y-oy}),a=P(A),b=P(B);
+      x.strokeStyle='#C4410C';x.lineWidth=9;x.setLineDash([18,16]);x.lineCap='round';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();x.setLineDash([]);
+      const pin=(p,c)=>{x.fillStyle='rgba(31,26,23,.25)';x.beginPath();x.arc(p.x,p.y+4,26,0,7);x.fill();x.fillStyle='#FFFFFF';x.beginPath();x.arc(p.x,p.y,26,0,7);x.fill();x.fillStyle=c;x.beginPath();x.arc(p.x,p.y,17,0,7);x.fill()};
+      pin(a,'#C4410C');pin(b,'#1F1A17');
+      x.fillStyle='rgba(255,255,255,.85)';x.fillRect(MX+MW-250,MY+MH-34,250,34);x.fillStyle='#6B5E55';x.font='500 20px '+F;x.textAlign='right';x.fillText('© OpenStreetMap',MX+MW-16,MY+MH-10);x.textAlign='left';
+      x.restore();x.strokeStyle='#F1E4DA';x.lineWidth=2;rr(x,MX,MY,MW,MH,36);x.stroke();
+      /* recojo y entrega */
+      const fila=(y,c,k,v)=>{x.fillStyle='#FFFFFF';rr(x,60,y,W-120,112,28);x.fill();x.strokeStyle='#F1E4DA';x.lineWidth=2;x.stroke();
+        x.fillStyle=c;x.beginPath();x.arc(108,y+56,15,0,7);x.fill();
+        x.fillStyle='#6B5E55';x.font='600 26px '+F;x.fillText(k,144,y+44);x.fillStyle='#1F1A17';x.font='700 34px '+F;x.fillText(corta(x,v,W-240),144,y+86)};
+      fila(846,'#C4410C','Recojo',$('vRec').textContent||'Punto de recojo');
+      fila(978,'#1F1A17','Entrega',$('vEnt').textContent||'Punto de entrega');
+      /* precio */
+      const py=1114;x.fillStyle='#FFFFFF';rr(x,60,py,W-120,270,36);x.fill();x.strokeStyle='#EBB896';x.lineWidth=3;x.stroke();
+      x.textAlign='center';x.fillStyle='#9A330A';x.font='700 34px '+F;x.fillText('Costo del delivery',W/2,py+64);
+      x.fillStyle='#1F1A17';x.font='800 120px '+F;x.fillText(M(ultima.total),W/2,py+186);
+      x.fillStyle='#6B5E55';x.font='500 32px '+F;x.fillText($('kmTx').textContent||'',W/2,py+238);
+      x.font='500 26px '+F;x.fillStyle='#8A7B70';x.fillText('Calculado en pidemas.pe · '+new Date().toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'}),W/2,H-48);x.textAlign='left';
+      return await new Promise((ok,no)=>{try{cv.toBlob(bl=>bl?ok(bl):no(new Error('sin imagen')),'image/png')}catch(e){no(e)}});
+    }
+    $('aImg').onclick=async()=>{if(!ultima||!rec||!ent)return;const b=$('aImg'),t0=b.textContent;b.disabled=true;b.textContent='Preparando la imagen…';okA('');
+      try{const bl=await imagenCot(),f=new File([bl],'cotizacion-pidemas.png',{type:'image/png'});
+        const txt='Cotización de delivery · pidemas.pe\nDelivery: '+M(ultima.total)+' ('+ultima.km.toFixed(1)+' km)';
+        if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt})}catch(e){if(e&&e.name!=='AbortError')throw e}}
+        else{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='cotizacion-pidemas.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);okA('Imagen descargada. Adjúntala en el chat del cliente.')}
+      }catch(e){okA('No se pudo preparar la imagen: '+(e&&e.message||e))}
+      b.disabled=false;b.textContent=t0};
     $('aCopiar').onclick=async()=>{if(!ultima)return;try{await navigator.clipboard.writeText(txtA());okA('Cotización copiada. Pégala en el chat del cliente.')}catch(_){okA('No se pudo copiar.')}};
     $('aWa').onclick=()=>{if(!ultima)return;const u='https://wa.me/?text='+encodeURIComponent(txtA());try{if(window.parent!==window&&typeof window.parent.pdOpenWhatsApp==='function'){window.parent.pdOpenWhatsApp(u);return}}catch(_){}window.open(u,'_blank')};
     $('aInv').onclick=()=>{if(!rec||!ent)return;const a=rec;rec=ent;ent=a;$('vRec').textContent=rec.txt||'Ubicación marcada';$('vEnt').textContent=ent.txt||'Ubicación marcada';okA('');pintar();calcular()};
