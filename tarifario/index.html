@@ -82,6 +82,7 @@ html.pdAdm header.top,html.pdAdm footer,html.pdAdm #bCuenta,html.pdAdm #zMiEnlac
 html.pdAdm main.cu>.mini:last-child{display:none!important}
 a.b{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1F1A17;box-sizing:border-box}
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;border:0;background:#15803D;color:#FFFFFF!important;font-weight:800;font-size:16px;text-decoration:none;padding:10px 14px;box-sizing:border-box;width:100%;cursor:pointer}
+#bCuenta{display:none!important}
 </style>
 </head>
 <body>
@@ -637,7 +638,8 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     if(neg){paso='ent';show('cRec',false)}else{paso='rec';show('cRec',true)}
     textos();pintar();
     pdTarifa.cargar(true).catch(()=>{});
-    if(!ADM)sesion(!neg&&!cid);
+    /* el tarifario ya no usa cuenta: sin «Ingresar» ni «Mi cuenta» */
+    show('bCuenta',false);
   }
   inicio();
   /* Mapa de visitas (solo lo ve Pidemás): al abrir, se pide permiso de ubicación; si acepta, se guarda el punto */
