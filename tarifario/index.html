@@ -79,7 +79,6 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 .est{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block;margin-left:4px}
 .inp{height:48px;border-radius:12px;border:1.5px solid #E7D9CE;background:#FFFFFF;padding:0 12px;font-size:15px;width:100%;box-sizing:border-box;font-family:inherit}
 html.pdAdm header.top,html.pdAdm footer,html.pdAdm #bCuenta,html.pdAdm #zMiEnlace{display:none!important}
-html.pdAdm main.cu>.mini:last-child{display:none!important}
 a.b{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1F1A17;box-sizing:border-box}
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;border:0;background:#15803D;color:#FFFFFF!important;font-weight:800;font-size:16px;text-decoration:none;padding:10px 14px;box-sizing:border-box;width:100%;cursor:pointer}
 #bCuenta{display:none!important}
@@ -177,7 +176,6 @@ a.b{display:flex;align-items:center;justify-content:center;text-decoration:none;
       <a class="wa" id="bEnviar" href="#" target="_blank" rel="noopener">Enviar mi ubicación al negocio</a>
       <div class="mini" id="enviaTx">Se abre WhatsApp con tu ubicación y la tarifa.</div>
     </section>
-    <div class="mini">Tu ubicación solo se usa para calcular el delivery.</div>
   </main>
   <footer style="margin:20px 18px 18px;padding-top:12px;border-top:1px solid #F1E4DA;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.5;color:#8A7B70">
     <a href="/reclamaciones/" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #F1E4DA;border-radius:999px;background:#FFFFFF;color:#9A330A;text-decoration:none;font-weight:700;font-size:12.5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Libro de Reclamaciones</a>
@@ -265,6 +263,8 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   async function calcular(){
     try{show('avisoNeg',false)}catch(_){}
     const id=++calc;show('pRes',true);show('pMarca',false);show('zMiEnlace',false);
+    /* con los dos puntos marcados, la página sube hasta el mapa para ver la tarifa */
+    setTimeout(()=>{try{const hd=document.querySelector('header.top'),hh=hd&&getComputedStyle(hd).display!=='none'?hd.offsetHeight:0;const y=$('mapa').getBoundingClientRect().top+window.scrollY-hh-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(_){}},60);
     $('precio').textContent='S/ …';$('kmTx').textContent='Calculando la distancia…';$('det').innerHTML='';$('notaN').textContent='';
     try{
       await pdTarifa.cargar(true);
