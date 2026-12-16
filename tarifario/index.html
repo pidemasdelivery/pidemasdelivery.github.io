@@ -562,10 +562,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   function login(){
     const v=$('tLogin');if(v)v.remove();
     const m=document.createElement('div');m.className='sh';m.id='tLogin';
-    m.innerHTML='<div class="in"><div style="display:flex;align-items:center;gap:10px"><h2>Entra a tu cuenta</h2><button type="button" class="x" data-l="x" aria-label="Cerrar">×</button></div>'+
-      '<ul class="bn"><li><i>1</i><span><b>Tu enlace listo</b><small>Un enlace fijo con tu punto de recojo para mandarle a tus clientes.</small></span></li>'+
-      '<li><i>2</i><span><b>Tu historial</b><small>Todas tus cotizaciones y si tu cliente aceptó o rechazó.</small></span></li>'+
-      '<li><i>3</i><span><b>La misma cuenta de la tienda</b><small>Si ya entraste en pidemas.pe, usa la misma.</small></span></li></ul>'+
+    m.innerHTML='<div class="in"><div style="display:flex;justify-content:flex-end"><button type="button" class="x" data-l="x" aria-label="Cerrar">×</button></div>'+
       '<button type="button" class="bs" data-l="g">'+GI+'Continuar con Google</button><button type="button" class="bs" data-l="f">'+FI+'Continuar con Facebook</button>'+
       '<div class="mini lm" style="display:none"></div></div>';
     document.body.appendChild(m);
