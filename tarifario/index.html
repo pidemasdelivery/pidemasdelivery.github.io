@@ -457,8 +457,8 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   }
   function modoCuenta(){show('cEnlaceUno',false);$('kRec2').textContent='Sale desde tu punto de recojo';show('hCot',true);$('bYoEnt').textContent='Marcar la entrega y ver la tarifa';$('bYoEnt').className='o'}
   function tarjetaEnlace(){return '<div class="card"><div class="ct">Tu enlace para clientes</div>'+
-    '<div style="display:flex;align-items:center;gap:8px;background:#FDEBDF;border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#9A330A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">pidemas.pe/tarifario/?u='+E(cta.codigo)+'</span><button type="button" data-c="copiar" style="flex:none;height:36px;border-radius:10px;border:1px solid #EBB896;background:#FFFFFF;font-weight:700;font-size:13px;color:#9A330A;padding:0 12px;cursor:pointer">Copiar</button></div>'+
-    '<a class="o" style="min-height:50px;font-size:16px" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">Enviar por WhatsApp</a>'+
+    '<div style="display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E9DFD6;border-radius:12px;padding:6px 6px 6px 12px"><span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#1F1A17;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">pidemas.pe/tarifario/?u='+E(cta.codigo)+'</span><button type="button" data-c="copiar" style="flex:none;height:36px;border-radius:10px;border:1px solid #E9DFD6;background:#FFFFFF;font-weight:700;font-size:13px;color:#1F1A17;padding:0 12px;cursor:pointer">Copiar</button></div>'+
+    '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(msgFijo())+'" target="_blank" rel="noopener">'+WAI+'<span>Enviar por WhatsApp</span></a>'+
     '<div class="mini" style="text-align:left">Tu cliente marca su ubicación, ve la tarifa y la acepta. Su respuesta llega a tu historial.</div></div>'}
   /* menú del botón de arriba: todo se maneja desde ahí */
   function menu(){
