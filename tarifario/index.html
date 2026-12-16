@@ -636,7 +636,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       neg={nombre:nm||'quien te envió este enlace',telefono:w.length>=11?w:'',compartido:true};rec={lat:rq.lat,lng:rq.lng,txt:nm};
       if(nm){document.title='Delivery desde '+nm+' · pidemas.pe'}
       $('vRec').textContent=nm||'Punto de recojo';}
-    if(!neg&&!cid&&!ADM){try{const u=JSON.parse(localStorage.getItem('pd_cot_ultima')||'null');if(u&&Date.now()-u.en<30*864e5){const a=document.createElement('a');a.className='b';a.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none;color:#1F1A17';a.href='?c='+u.id+'&t='+u.t;a.textContent='Ver mi última cotización';$('pMarca').appendChild(a)}}catch(_){}}
+    /* (se quitó el botón «Ver mi última cotización») */
     if(neg){paso='ent';show('cRec',false)}else{paso='rec';show('cRec',true)}
     textos();pintar();
     pdTarifa.cargar(true).catch(()=>{});
