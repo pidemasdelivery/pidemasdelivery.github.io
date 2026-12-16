@@ -55,6 +55,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 .lt{font-size:14px;font-weight:700;color:#6B5E55}
 .sq{display:flex;align-items:center;gap:8px;height:52px;box-sizing:border-box;border:1.5px solid #E7D9CE;border-radius:14px;background:#FFFFFF;padding:0 6px 0 12px;color:#9C8F86}
 .sq:focus-within{border-color:#C4410C}
+.pegG{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;box-sizing:border-box;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;color:#1F1A17;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.pegG svg{color:#9A330A}.pegG:active{background:#FBF6F2}
 .sq input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:500 16px/1.2 Inter,system-ui,sans-serif;color:#1F1A17}
 .sq .g{flex:none;width:40px;height:40px;border:0;border-radius:11px;background:#FDEBDF;color:#9A330A;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .sq .g:disabled{opacity:.55}
@@ -105,6 +106,8 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
         <input id="qBuscar" placeholder="Buscar dirección o enlace" autocomplete="off" enterkeyhint="search">
         <button type="button" class="g" id="bAqui" aria-label="Estoy aquí"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></button></div>
       <div class="res hide" id="rBuscar"></div>
+      <button type="button" class="pegG" id="bPegarG"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pegar enlace de Google Maps</button>
+      <div class="lt hide" id="pegGTip" style="text-align:center;font-size:14px;color:#6B5E55">Mantén presionado el buscador y toca «Pegar».</div>
       <div class="lt" id="tMapa" style="text-align:center;color:#9A330A">o toca el mapa donde estás</div>
       <div class="hide" id="zBuscar"></div><div class="hide" id="zPegar"><input id="qPegar"><button type="button" id="bPegarIr">Usar</button></div><button type="button" class="hide" id="bBuscar"></button><button type="button" class="hide" id="bPegar"></button><button type="button" class="hide" id="bBuscarIr"></button>
     </section>
@@ -222,7 +225,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
 
   /* ---------- poner un punto ---------- */
   function poner(p,txt){
-    err('');show('zBuscar',false);show('zPegar',false);
+    err('');show('zBuscar',false);show('zPegar',false);show('pegGTip',false);
     show('rBuscar',false);$('qBuscar').value='';
     if(guardaRec&&paso==='rec'){guardarRec(p,txt);return}
     if(paso==='rec'){rec={lat:p.lat,lng:p.lng,txt:txt||''};paso='ent';$('vRec').textContent=txt||'Ubicación marcada';$('vRec2').textContent=txt||'Ubicación marcada';if(!txt)nombre(rec,'vRec').then(()=>{$('vRec2').textContent=$('vRec').textContent});textos();
@@ -294,6 +297,11 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   let tQ=null;const qAuto=()=>{const v=$('qBuscar').value.trim();if(v.length<3){show('rBuscar',false);return}
     if(pdTarifa.coords(v)||/https?:\/\//i.test(v)){show('rBuscar',false);$('qPegar').value=v;if(!pdTarifa.coords(v)){$('rBuscar').innerHTML='<div class="cargando">Leyendo el enlace…</div>';show('rBuscar',true)}$('bPegarIr').click();return}buscar()};
   $('qBuscar').addEventListener('input',()=>{clearTimeout(tQ);const v=$('qBuscar').value;tQ=setTimeout(qAuto,/https?:\/\//i.test(v)?150:650)});
+  /* pegar el enlace copiado de Google Maps (o coordenadas) con un toque */
+  $('bPegarG').onclick=async()=>{show('pegGTip',false);let v='';try{v=(await navigator.clipboard.readText()||'').trim()}catch(_){}
+    if(v&&(pdTarifa.coords(v)||/https?:\/\//i.test(v))){$('qBuscar').value=v;clearTimeout(tQ);qAuto();return}
+    if(v){err('Lo que copiaste no es un enlace de Google Maps. En Google Maps toca «Compartir» › «Copiar enlace».');return}
+    show('pegGTip',true);$('qBuscar').focus()};
   $('qBuscar').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tQ);qAuto()}});
   $('bPegarIr').onclick=async()=>{const v=$('qPegar').value.trim();const c=pdTarifa.coords(v);
     if(c){poner(c);return}
