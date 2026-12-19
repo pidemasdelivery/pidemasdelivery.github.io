@@ -168,7 +168,10 @@ html.pdIni main.cu{visibility:hidden}
       <h1 id="titulo">¿A dónde te llevamos tu pedido?</h1>
       <p class="tx" id="sub">Marca tu ubicación y te decimos cuánto cuesta el delivery.</p>
       <!-- ubicación, modelo Pidemás: un buscador (dirección o enlace) con «Estoy aquí»; o tocar el mapa -->
-      <div class="ubiCard"><div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+      <div class="ubiCard"><div class="sq hide" id="zCli"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <input id="qCli" placeholder="Buscar cliente registrado" autocomplete="off" enterkeyhint="search"></div>
+      <div class="res hide" id="rCli"></div>
+      <div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
         <input id="qBuscar" placeholder="Buscar dirección o enlace" autocomplete="off" enterkeyhint="search"></div>
       <div class="res hide" id="rBuscar"></div>
       <button type="button" class="pegG" id="bPegarG"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pegar enlace de Google Maps</button>
@@ -452,6 +455,38 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(!L2.length){r0.innerHTML='<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>';return}
       r0.innerHTML='';L2.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.display_name.split(',').slice(0,3).join(',');b.onclick=()=>poner({lat:Number(x.lat),lng:Number(x.lon)},b.textContent);r0.appendChild(b)});
     }catch(e){r0.innerHTML='<div class="cargando">No se pudo buscar. Revisa tu internet.</div>'}
+  }
+  /* ---------- admin: elegir un cliente o negocio registrado y usar su ubicación guardada ---------- */
+  if(ADM){show('zCli',true);
+    let CLI=null,tC=null;
+    const admDb=()=>{try{return window.parent&&window.parent!==window&&window.parent.pdAdmDb&&window.parent.pdAdmDb()}catch(_){return null}};
+    const esc2=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    const dg=v=>String(v||'').replace(/\D/g,'');
+    async function cargaCli(){if(CLI)return CLI;const d=admDb();if(!d)return CLI=[];
+      try{const [a,b]=await Promise.all([
+          d.from('clientes').select('id,nombre_completo,telefono,direccion,latitud,longitud,referencia,direccion_recojo,ubicacion_recojo_url,activo'),
+          d.from('negocios').select('id,nombre,telefono,direccion,latitud,longitud')]);
+        CLI=((a.data||[]).filter(c=>c.activo!==false).map(c=>({n:String(c.nombre_completo||'').trim(),t:c.telefono,d:c.direccion,lat:c.latitud,lng:c.longitud,u:c.referencia,dr:c.direccion_recojo,ur:c.ubicacion_recojo_url})))
+          .concat((b.data||[]).map(n=>({n:String(n.nombre||'').trim(),t:n.telefono,d:n.direccion,lat:n.latitud,lng:n.longitud,neg:1})));
+      }catch(_){CLI=[]}return CLI}
+    const ptDe=(c,pa)=>{const ll=(c.lat!=null&&c.lng!=null&&isFinite(+c.lat)&&isFinite(+c.lng))?{lat:+c.lat,lng:+c.lng}:null;
+      const urR=c.ur&&(pdTarifa.coords(c.ur)||c.ur),urC=c.u&&/https?:\/\//i.test(c.u)?(pdTarifa.coords(c.u)||c.u):null;
+      const L2=pa==='rec'?[urR,ll,urC]:[ll,urC,urR];return L2.find(Boolean)||null};
+    const tieneUbi=c=>!!ptDe(c,paso);
+    async function buscaCli(){const q=$('qCli').value.trim().toLowerCase(),qd=dg(q);if(q.length<2){show('rCli',false);return}
+      const L=await cargaCli();if(!L.length){$('rCli').innerHTML='<div class="cargando">No se pudieron leer los clientes. Cierra y vuelve a abrir el cotizador.</div>';show('rCli',true);return}
+      const R=L.filter(c=>c.n.toLowerCase().includes(q)||(qd.length>=3&&dg(c.t).includes(qd))).sort((a,b)=>tieneUbi(b)-tieneUbi(a)).slice(0,8);
+      $('rCli').innerHTML=R.length?R.map(c=>`<button type="button" data-pd-no-a data-ci="${L.indexOf(c)}" style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px;color:#1F1A17">${esc2(c.n||'Cliente')}${c.neg?' <span style="font-size:11.5px;font-weight:800;color:#C4410C;background:#FFF4EC;border-radius:999px;padding:2px 7px;margin-left:4px">Negocio</span>':''}</b><span style="font-size:13px;color:#6B5E55">${esc2([dg(c.t).slice(-9),(paso==='rec'&&c.dr)||c.d].filter(Boolean).join(' · ')||'Sin datos')}${tieneUbi(c)?' · <b style="color:#15803D">ubicación guardada</b>':' · sin ubicación'}</span></button>`).join(''):'<div class="cargando">No hay clientes con ese nombre o número.</div>';
+      show('rCli',true)}
+    $('qCli').addEventListener('input',()=>{clearTimeout(tC);tC=setTimeout(buscaCli,200)});
+    $('qCli').addEventListener('focus',()=>{cargaCli()});
+    $('rCli').addEventListener('click',async e=>{const b=e.target.closest('[data-ci]');if(!b)return;const c=(await cargaCli())[+b.dataset.ci];if(!c)return;
+      show('rCli',false);$('qCli').value='';const txt=[c.n,(paso==='rec'&&c.dr)||c.d].filter(Boolean).join(' · ');const pt=ptDe(c,paso);
+      if(pt&&typeof pt==='object'){poner(pt,txt);return}
+      if(pt){$('qPegar').value=pt;await $('bPegarIr').onclick();return}
+      const dir=(paso==='rec'&&c.dr)||c.d;
+      err((c.n||'Este cliente')+' no tiene ubicación guardada.'+(dir?' Buscamos su dirección; elige la correcta o toca el mapa.':' Busca la dirección o toca el mapa.'));
+      if(dir){$('qBuscar').value=dir;buscar()}});
   }
   $('bBuscarIr').onclick=buscar;
   let tQ=null;const qAuto=()=>{const v=$('qBuscar').value.trim();if(v.length<3){show('rBuscar',false);return}
