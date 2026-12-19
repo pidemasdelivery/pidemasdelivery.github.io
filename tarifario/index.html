@@ -621,7 +621,37 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       '','*RECOJO · QUIEN ENVÍA*',lin('Nombre',c.env_nombre),lin('Celular',tel(c.env_telefono)),lin('Dirección',c.env_direccion||c.recojo_txt),'Ubicación: '+gm({lat:c.recojo_lat,lng:c.recojo_lng}),
       '','*ENTREGA · QUIEN RECIBE*',lin('Nombre',c.rec_nombre),lin('Celular',tel(c.rec_telefono)),lin('Dirección',c.rec_direccion||c.entrega_txt),'Ubicación: '+gm({lat:c.entrega_lat,lng:c.entrega_lng}),
       '','*TARIFA ACEPTADA:* '+M(c.tarifa)+(c.km?' ('+Number(c.km).toFixed(1)+' km)':''),
+      '',...(c.pago?['*PAGO*','Paga el servicio: *'+(c.pago.quien==='envia'?'quien envía, al recoger':'quien recibe, al entregar')+'* · '+(c.pago.metodo==='yape'?'Yape':'Efectivo'),
+        c.pago.cobra?'Cobrar producto al entregar: *'+M(c.pago.monto)+'*':'Sin producto que cobrar',
+        c.pago.pagacon>0?'El cliente paga con: *'+M(c.pago.pagacon)+'* · vuelto: *'+M(c.pago.pagacon-c.pago.total_cobrar)+'*':''].filter(Boolean):[]),
       '','Ya está registrado en la página; solo falta asignar motorizado.'].filter((x,i,a)=>x!==''||(a[i-1]!==''&&a[i-1]!==undefined)).join('\n')}
+  /* pago del servicio: quién paga, cómo, si se cobra un producto y con cuánto paga el cliente */
+  const TG='display:flex;gap:8px',BT=(g,v,t)=>'<button type="button" class="b" data-g="'+g+'" data-v="'+v+'" style="flex:1;min-height:46px;font-size:14px;line-height:1.2">'+t+'</button>';
+  const pagoHtml=()=>'<div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid #F1E4DA"><div class="ct" style="font-size:15px">Pago del servicio</div>'
+    +'<div class="tx" style="font-size:13px">¿Quién paga el servicio?</div><div style="'+TG+'">'+BT('quien','envia','Quien envía<br><small>al recoger</small>')+BT('quien','recibe','Quien recibe<br><small>al entregar</small>')+'</div>'
+    +'<div class="tx" style="font-size:13px">¿Cómo paga el servicio?</div><div style="'+TG+'">'+BT('metodo','efectivo','Efectivo')+BT('metodo','yape','Yape')+'</div>'
+    +'<div class="tx" style="font-size:13px">¿Hay que cobrar un producto al entregar?</div><div style="'+TG+'">'+BT('cobra','no','No')+BT('cobra','si','Sí')+'</div>'
+    +'<div class="busca hide" data-pm><input data-f="m" placeholder="¿Cuánto cuesta el producto? (S/)" inputmode="decimal" maxlength="8"></div>'
+    +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div class="ct" style="font-size:14px" data-tot></div><div class="busca"><input data-f="pc" placeholder="¿Con cuánto paga el cliente? (para el vuelto)" inputmode="decimal" maxlength="8"></div></div></div>';
+  const num=v=>{const x=Number(String(v||'').replace(',','.'));return Number.isFinite(x)&&x>0?Math.round(x*100)/100:0};
+  function pagoInit(ov,c){
+    const st={quien:null,metodo:null,cobra:'no'};
+    const pintar=()=>{
+      ov.querySelectorAll('[data-g]').forEach(b=>{const on=st[b.dataset.g]===b.dataset.v;b.style.background=on?'#FDEBDF':'';b.style.borderColor=on?'#C4410C':'';b.style.color=on?'#9A330A':'';b.style.fontWeight=on?'800':''});
+      ov.querySelector('[data-pm]').classList.toggle('hide',st.cobra!=='si');
+      const cob=st.cobra==='si'?num(ov.querySelector('[data-f="m"]').value):0,costo=Number(c.tarifa)||0;
+      const tot=cob>0?Math.round((cob+(st.metodo==='efectivo'&&st.quien==='recibe'?costo:0))*100)/100:costo;
+      const efec=st.metodo==='efectivo'||cob>0,box=ov.querySelector('[data-pc]');box.classList.toggle('hide',!efec);
+      ov.querySelector('[data-tot]').textContent='Total a cobrar en efectivo: '+M(tot);st.tot=tot;st.cob=cob;st.efec=efec};
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st[b.dataset.g]=b.dataset.v;pintar()});
+    ov.querySelector('[data-f="m"]').addEventListener('input',pintar);pintar();
+    return ()=>{
+      if(!st.quien)return {e:'Elige quién paga el servicio.'};
+      if(!st.metodo)return {e:'Elige cómo paga el servicio.'};
+      if(st.cobra==='si'&&!(st.cob>0))return {e:'Escribe cuánto cuesta el producto a cobrar.'};
+      const pc=num(ov.querySelector('[data-f="pc"]').value);
+      if(pc>0&&st.efec&&pc<st.tot)return {e:'Con cuánto paga el cliente debe ser al menos '+M(st.tot)+'.'};
+      return {p:{quien:st.quien,metodo:st.metodo,cobra:st.cobra==='si',monto:st.cob,pagacon:st.efec?pc:0}}}}
   const dEst={};
   function datosEstado(l,tipo){
     const d=DM[l],z=$(d.zid);if(!z||ADM)return;
@@ -638,10 +668,11 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       +'<div class="ct" style="text-align:center;font-size:18px">'+d.tit+'</div><p class="tx" style="font-size:14px;text-align:center">'+d.tx+'</p>'
       +'<div class="busca"><input data-f="n" placeholder="Nombre" maxlength="80" autocomplete="name" value="'+esc(c[d.k+'_nombre']||(l==='envia'?c.nombre:'')||'')+'">'
       +'<input data-f="t" placeholder="Número de celular" inputmode="tel" maxlength="16" autocomplete="tel" value="'+esc(c[d.k+'_telefono'])+'">'
-      +'<input data-f="d" placeholder="Dirección y referencia" maxlength="200" autocomplete="street-address" value="'+esc(c[d.k+'_direccion']||c[d.def]||'')+'"></div>'
+      +'<input data-f="d" placeholder="Dirección y referencia" maxlength="200" autocomplete="street-address" value="'+esc(c[d.k+'_direccion']||c[d.def]||'')+'"></div>'+(l==='envia'?pagoHtml():'')
       +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
       +'<button type="button" class="o" data-ok>'+d.btn+'</button><button type="button" class="b" data-no>Ahora no</button></div>';
     document.body.appendChild(ov);
+    const leerPago=l==='envia'?pagoInit(ov,c):null;
     const q=x=>ov.querySelector(x),cerrar=()=>{ov.remove();dEst[l].abierto=false};
     q('[data-no]').onclick=()=>{cerrar();if(!(dEst[l].enviado))datosEstado(l,'pend')};
     q('[data-ok]').onclick=async()=>{
@@ -650,10 +681,11 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(v.n.length<2){fallo('Escribe tu nombre.');return}
       if(!/^9\d{8}$/.test(v.t.replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''))){fallo('Tu número debe tener 9 dígitos y empezar con 9.');return}
       if(v.d.length<3){fallo('Escribe tu dirección.');return}
+      let pago=null;if(leerPago){const g=leerPago();if(g.e){fallo(g.e);return}pago=g.p}
       b.disabled=true;b.textContent='Enviando…';
       let w=null;if(l==='envia'){try{w=window.open('','_blank')}catch(_){}}
-      const MSG={telefono_invalido:'Revisa tu número de celular.',bloqueado:'No se pudo enviar. Escríbenos por WhatsApp.',demasiados:'Ya se enviaron varios pedidos seguidos. Escríbenos por WhatsApp.',no_aceptada:'Primero hay que aceptar la tarifa.',no_existe:'Esta cotización ya venció.'};
-      let r=null;try{const x=await db.rpc('cot_datos',{p_id:cot.id,p_lado:l,p_nombre:v.n,p_telefono:v.t,p_direccion:v.d,p_disp:DISP});r=x.error?'error':x.data}catch(_){r='error'}
+      const MSG={pago_requerido:'Completa los datos de pago.',monto_invalido:'Revisa el monto del producto.',pagacon_menor:'Con cuánto paga el cliente es menor al total a cobrar.',telefono_invalido:'Revisa tu número de celular.',bloqueado:'No se pudo enviar. Escríbenos por WhatsApp.',demasiados:'Ya se enviaron varios pedidos seguidos. Escríbenos por WhatsApp.',no_aceptada:'Primero hay que aceptar la tarifa.',no_existe:'Esta cotización ya venció.'};
+      let r=null;try{const x=await db.rpc('cot_datos',{p_id:cot.id,p_lado:l,p_nombre:v.n,p_telefono:v.t,p_direccion:v.d,p_disp:DISP,p_pago:pago});r=x.error?'error':x.data}catch(_){r='error'}
       b.disabled=false;b.textContent=d.btn;
       if(r!=='ok'&&r!=='enviado'){try{w&&w.close()}catch(_){}fallo(MSG[r]||'No se pudo enviar. Revisa tu internet e inténtalo otra vez.');return}
       dEst[l].enviado=true;cerrar();datosEstado(l,'ok');
