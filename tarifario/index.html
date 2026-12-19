@@ -135,6 +135,13 @@ html.pdIni main.cu{visibility:hidden}
 #pdDatosOv .dfOp.on{border:2px solid #C4410C;padding:5px 7px;background:#FFF9F5;font-weight:800}
 #pdDatosOv .dfOk{min-height:56px!important;border-radius:16px!important;font-size:17px!important}
 #pdDatosOv .dfNo{height:44px;border:0;background:transparent;color:#6B5E55;font:700 15px PdInter,Inter,system-ui,sans-serif;cursor:pointer}
+.stC{text-align:left;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.stH{display:flex;align-items:center;gap:10px}.stH b{font-size:16px;font-weight:800;color:#1F1A17}
+.stI{flex:none;width:32px;height:32px;border-radius:50%;background:#E8F5EC;color:#15803D;display:flex;align-items:center;justify-content:center}
+.stC.mal .stI{background:#FDECEC;color:#B42318}
+.stL{display:flex;flex-direction:column;gap:6px;padding-left:4px}
+.stP{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;color:#6B5E55}.stP.ok{color:#1F1A17;font-weight:600}
+.stP i{flex:none;width:24px;height:24px;margin-top:-1px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F6F1EC;color:#8A7B70;font-style:normal}.stP.ok i{background:#E8F5EC;color:#15803D}
 </style>
 </head>
 <body>
@@ -657,10 +664,18 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     if(error||data!=='ok'){if(data==='ya_aceptada'){hecho('aceptada');return}err('No se pudo enviar tu respuesta. Inténtalo otra vez.');return}
     if(estado!=='cotizada')hecho(estado);
   }
+  /* tarjeta de estado compacta: ícono + título + pasos (hecho / falta) */
+  const OKI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const RLJ='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>';
+  function estadoCard(tit,pasos,mal){
+    return '<div class="stC'+(mal?' mal':'')+'"><div class="stH"><span class="stI">'+(mal?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>':OKI.replace('16','18').replace('16','18'))+'</span><b>'+tit+'</b></div>'
+      +(pasos.length?'<div class="stL">'+pasos.map(x=>'<div class="stP'+(x[0]?' ok':'')+'"><i>'+(x[0]?OKI:RLJ)+'</i><span>'+x[1]+'</span></div>').join('')+'</div>':'')+'</div>'}
+  window.__pdHecho=e=>hecho(e);window.__pdDatosOk=l=>datosEstado(l,'ok');
   function hecho(estado){show('zResp',false);show('zHecho',true);show('cEnt',estado!=='aceptada');
     const nm=cot&&cot.nombre?cot.nombre:'Quien te envió el enlace';
-    if(estado==='aceptada'){datosMostrar('zDatosC','recibe');$('hT').textContent='Aceptaste la tarifa';$('hT').style.color='#15803D';$('hX').textContent=nm+' ya ve tu respuesta y pedirá el delivery a Pidemás.'}
-    else{$('hT').textContent='Rechazaste la tarifa';$('hT').style.color='#B42318';$('hX').textContent=nm+' ya ve tu respuesta. Si te equivocaste de ubicación, tócala en Cambiar.'}}
+    const z=$('zHecho');z.className='';
+    if(estado==='aceptada'){z.innerHTML=estadoCard('Aceptaste la tarifa',[[1,'Tarifa aceptada'],[0,'Completa tus datos para el pedido']]);datosMostrar('zDatosC','recibe')}
+    else z.innerHTML=estadoCard('Rechazaste la tarifa',[[1,esc(nm)+' ya ve tu respuesta.'],[0,'Si te equivocaste de ubicación, tócala en Cambiar.']],true)}
 
   /* ---------- datos del pedido: primero quien recibe, luego quien envió el enlace; recién ahí va a Pidemás ---------- */
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -710,7 +725,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   const dEst={};
   function datosEstado(l,tipo){
     const d=DM[l],z=$(d.zid);if(!z||ADM)return;
-    if(tipo==='ok'){z.innerHTML='<div class="card" style="align-items:stretch"><div class="ct" style="text-align:center;color:#15803D">'+(l==='envia'?'Pedido enviado':'Datos enviados')+'</div><p class="tx" style="font-size:14px;text-align:center">'+esc(d.hecho)+'</p></div>'}
+    if(tipo==='ok'){const nm=cot&&cot.nombre?esc(cot.nombre):'Quien te envió el enlace';
+      if(l==='recibe'){show('zHecho',false);z.innerHTML=estadoCard('¡Listo! Tu parte está completa',[[1,'Aceptaste la tarifa'],[1,'Enviaste tus datos'],[0,'Falta que '+nm+' complete los suyos. Luego Pidemás asigna el motorizado.']])}
+      else z.innerHTML=estadoCard('Pedido enviado a Pidemás',[[1,'Tu cliente aceptó la tarifa'],[1,'Datos completos'],[0,'Pidemás asignará un motorizado y se comunicará contigo.']])}
     else z.innerHTML='<button type="button" class="o" id="'+d.zid+'R">'+d.reab+'</button>';
     z.classList.remove('hide');z.style.display='block';const r=$(d.zid+'R');if(r)r.onclick=()=>datosAbrir(l,true)}
   window.__pdDatosAbrir=(l)=>datosAbrir(l,true);
