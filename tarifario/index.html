@@ -100,10 +100,12 @@ html.pdIni main.cu{visibility:hidden}
 .ubiCard .sq{border:1px solid #E9DFD6!important}
 .pegG,.aquiB{height:50px!important;border:1px solid #E9DFD6!important;border-radius:14px!important;background:#FFFFFF!important;color:#1F1A17!important;font:700 15px/1.2 PdInter,Inter,system-ui,sans-serif!important;box-shadow:none!important}
 .pegG svg,.aquiB svg{color:#C4410C!important}
-.aquiB.late{animation:pdLate2 1.4s ease-in-out infinite,pdVibra 2.2s ease-in-out infinite!important;border-color:#E9A27F!important}
-@keyframes pdLate2{50%{border-color:#C4410C}}
-@keyframes pdVibra{0%,58%,100%{transform:translateX(0) rotate(0)}62%{transform:translateX(-5px) rotate(-1.2deg)}66%{transform:translateX(5px) rotate(1.2deg)}70%{transform:translateX(-4px) rotate(-.8deg)}74%{transform:translateX(4px) rotate(.8deg)}78%{transform:translateX(-2px)}82%{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){.aquiB.late{animation:pdLate2 1.4s ease-in-out infinite!important}}
+/* «Usar mi ubicación actual»: mismo efecto que la tarjeta de pedido nuevo del admin (borde naranja y onda que sale) */
+.aquiB{position:relative!important;overflow:visible!important}
+.aquiB.late{border:2px solid #C4410C!important;animation:none!important}
+.aquiB.late::after{content:"";position:absolute;inset:-2px;border-radius:14px;pointer-events:none;animation:cLateU 1.6s ease-out infinite}
+@keyframes cLateU{0%{box-shadow:0 0 0 0 rgba(196,65,12,.45)}100%{box-shadow:0 0 0 12px rgba(196,65,12,0)}}
+@media (prefers-reduced-motion:reduce){.aquiB.late::after{animation:none;box-shadow:0 0 0 4px rgba(196,65,12,.25)}}
 #tMapa{display:flex;align-items:center;justify-content:center;gap:6px;color:#6B5E55!important;font-weight:600!important;font-size:14px!important;margin:-2px 0 2px}
 #tMapa::before{content:"";flex:none;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4410C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .ruta{position:relative;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:2px 14px}
