@@ -236,6 +236,7 @@ html.pdIni main.cu{visibility:hidden}
       <div class="hide" id="avisoNeg" style="padding:12px 14px;border-radius:14px;background:#E9F6EE;color:#0F5E2E;font-weight:700;font-size:15px;line-height:1.4;text-align:center"></div>
       <a class="wa" id="bEnviar" href="#" target="_blank" rel="noopener">Enviar mi ubicación al negocio</a>
       <div class="mini" id="enviaTx">Se abre WhatsApp con tu ubicación y la tarifa.</div>
+      <script>if(/[?&](n|c|u)=/.test(location.search)){document.getElementById('bEnviar').classList.add('hide');document.getElementById('enviaTx')&&document.getElementById('enviaTx').classList.add('hide')}</script>
     </section>
   </main>
   <footer style="margin:20px 18px 18px;padding-top:12px;border-top:1px solid #F1E4DA;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.5;color:#8A7B70">
@@ -332,7 +333,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   /* ---------- tarifa (la misma de la tienda) ---------- */
   async function calcular(){
     try{show('avisoNeg',false)}catch(_){}
-    const id=++calc;show('pRes',true);show('pMarca',false);show('zMiEnlace',false);
+    const id=++calc;if((neg&&neg.cot)||ADM||/[?&](n|c|u)=/.test(location.search)){show('bEnviar',false);show('enviaTx',false)}show('pRes',true);show('pMarca',false);show('zMiEnlace',false);
     /* con los dos puntos marcados, la página sube hasta el mapa para ver la tarifa */
     setTimeout(()=>{try{const hd=document.querySelector('header.top'),hh=hd&&getComputedStyle(hd).display!=='none'?hd.offsetHeight:0;const y=$('mapa').getBoundingClientRect().top+window.scrollY-hh-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(_){}},60);
     $('precio').textContent='S/ …';$('kmTx').textContent='Calculando la distancia…';$('det').innerHTML='';$('notaN').textContent='';
