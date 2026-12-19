@@ -359,11 +359,13 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     let tel=neg&&String(neg.telefono||'').replace(/\D/g,'');if(tel&&tel.length===9)tel='51'+tel;
     const dest=!YO&&tel&&tel.length>=11?tel:WA_PD;
     const gm=p=>'https://maps.google.com/?q='+p.lat.toFixed(6)+','+p.lng.toFixed(6);
+    const kmT=' · '+t.km.toFixed(1)+' km';
     const lineas=neg&&YO
-      ?['Hola Pidemás, soy '+neg.nombre+' y quiero un delivery.','Recojo: mi local'+(neg.direccion?' ('+neg.direccion+')':''),'Entrega: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)']
+      ?['Hola Pidemás 👋','Soy *'+neg.nombre+'* y quiero un delivery.','','*RECOJO · MI LOCAL*',neg.direccion||null,neg.latitud!=null?'Ubicación: '+gm({lat:Number(neg.latitud),lng:Number(neg.longitud)}):null,'','*ENTREGA · MI CLIENTE*',ent.txt||null,'Ubicación: '+gm(ent),'','*DELIVERY:* '+M(t.total)+kmT]
       :neg
-      ?[neg.compartido?'Hola, esta es mi ubicación para el delivery.':'Hola '+neg.nombre+', quiero hacer un pedido.','Mi ubicación: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)','Calculado en pidemas.pe/tarifario']
-      :['Hola Pidemás, quiero un delivery.','Recojo: '+gm(rec)+(rec.txt?' ('+rec.txt+')':''),'Entrega: '+gm(ent)+(ent.txt?' ('+ent.txt+')':''),'Delivery: '+M(t.total)+' ('+t.km.toFixed(1)+' km)','Calculado en pidemas.pe/tarifario'];
+      ?[neg.compartido?'Hola 👋':'Hola, *'+neg.nombre+'* 👋',neg.compartido?'Esta es mi ubicación para el delivery.':'Quiero hacer un pedido.','','*MI UBICACIÓN*',ent.txt||null,'Ubicación: '+gm(ent),'','*DELIVERY:* '+M(t.total)+kmT,'','_Calculado en pidemas.pe/tarifario_']
+      :['Hola Pidemás 👋','Quiero un delivery.','','*RECOJO*',rec.txt||null,'Ubicación: '+gm(rec),'','*ENTREGA*',ent.txt||null,'Ubicación: '+gm(ent),'','*DELIVERY:* '+M(t.total)+kmT,'','_Calculado en pidemas.pe/tarifario_'];
+    {const f=lineas.filter(x=>x!==null);lineas.length=0;f.forEach(x=>lineas.push(x))}
     $('bEnviar').href='https://wa.me/'+dest+'?text='+encodeURIComponent(lineas.join('\n'));
     $('bEnviar').innerHTML=WAI+'<span>'+(neg&&!YO?'Enviar mi ubicación al negocio':'Pedir este delivery por WhatsApp')+'</span>';
     if(neg&&neg.compartido){$('bEnviar').innerHTML=WAI+'<span>'+(dest===WA_PD?'Pedir este delivery por WhatsApp':'Enviar mi ubicación')+'</span>';$('enviaTx').textContent=dest===WA_PD?'Se abre WhatsApp de Pidemás con tu ubicación y la tarifa.':'Se abre WhatsApp de quien te envió el enlace con tu ubicación y la tarifa.';return}
@@ -375,7 +377,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   window.__tarSt=()=>({paso,rec:!!rec,ent:!!ent,neg:!!neg});
   if(ADM){
     const gmA=p=>'https://maps.google.com/?q='+p.lat.toFixed(6)+','+p.lng.toFixed(6);
-    const txtA=()=>['Cotización de delivery · pidemas.pe','Recojo: '+(rec.txt||$('vRec').textContent||'ubicación marcada'),'Entrega: '+(ent.txt||$('vEnt').textContent||'ubicación marcada'),'Delivery: '+M(ultima.total)+' ('+ultima.km.toFixed(1)+' km)','Recojo en el mapa: '+gmA(rec),'Entrega en el mapa: '+gmA(ent)].join('\n');
+    const txtA=()=>['*COTIZACIÓN DE DELIVERY · PIDEMAS.PE*','','*RECOJO*',(rec.txt||$('vRec').textContent||'Ubicación marcada'),'Ubicación: '+gmA(rec),'','*ENTREGA*',(ent.txt||$('vEnt').textContent||'Ubicación marcada'),'Ubicación: '+gmA(ent),'','*DELIVERY:* '+M(ultima.total)+' · '+ultima.km.toFixed(1)+' km'].join('\n');
     const okA=t=>{$('aOk').textContent=t;show('aOk',!!t)};
 
     /* ---------- imagen de la cotización (mapa, puntos, precio) para mandarla por WhatsApp ---------- */
@@ -479,7 +481,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(error&&/bloqueado/.test(String(error.message||''))){try{w&&w.close()}catch(_){}bloqueado();return}if(error||!data)throw error||new Error('sin datos');
       try{localStorage.setItem('pd_cot_ultima',JSON.stringify({id:data.id,t:data.token,en:Date.now()}))}catch(_){}
       history.replaceState(null,'','?c='+data.id+'&t='+data.token);cotTok=data.token;
-      const wa='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+' y acéptalo: '+urlCli(data.id));
+      const wa='https://wa.me/?text='+encodeURIComponent(['Hola 👋','*Calcula el costo de tu delivery*'+(nm?' desde *'+nm+'*':'')+'.','','Abre este enlace, marca tu ubicación y acepta la tarifa:',urlCli(data.id)].join('\n'));
       await verDueno(data.id);
       if(w&&!w.closed){w.location.href=wa}else{location.href=wa}}
     catch(e){try{w&&w.close()}catch(_){}err('No se pudo preparar el enlace. Revisa tu internet e inténtalo otra vez.')}
@@ -487,7 +489,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   async function cargarCot(id){const {data,error}=await db.rpc('cot_ver',{p_id:id});if(error)throw error;return data}
   function pintarDueno(c){
     cot=c;const nm=c.nombre;$('dRec').textContent=c.recojo_txt||nm||'Tu ubicación';
-    $('dWa').href='https://wa.me/?text='+encodeURIComponent('Calcula aquí el costo del delivery hasta tu ubicación'+(nm?' (sale desde '+nm+')':'')+' y acéptalo: '+urlCli(c.id));
+    $('dWa').href='https://wa.me/?text='+encodeURIComponent(['Hola 👋','*Calcula el costo de tu delivery*'+(nm?' desde *'+nm+'*':'')+'.','','Abre este enlace, marca tu ubicación y acepta la tarifa:',urlCli(c.id)].join('\n'));
     rec={lat:c.recojo_lat,lng:c.recojo_lng};
     if(c.entrega_lat!=null){ent={lat:c.entrega_lat,lng:c.entrega_lng};$('dEnt').textContent=c.entrega_txt||'Ubicación marcada';$('dPrecio').textContent=M(c.tarifa);$('dKm').textContent='Es lo que ve tu cliente'}
     const est={esperando:'Esperando a tu cliente',cotizada:'Tu cliente ya ve la tarifa · todavía no responde',aceptada:'Tu cliente aceptó la tarifa',rechazada:'Tu cliente rechazó la tarifa'}[c.estado]||'';
@@ -507,7 +509,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
 /* ---------- cuenta: entrar como en la tienda, enlace fijo e historial ---------- */
   let yo=null,cta=null,guardaRec=false,hist=null;
   const urlFijo=c=>'https://pidemas.pe/tarifario/?u='+c;
-  const msgFijo=()=>'Calcula aquí el costo del delivery hasta tu ubicación'+(cta&&cta.nombre?' (sale desde '+cta.nombre+')':'')+' y acéptalo: '+urlFijo(cta.codigo);
+  const msgFijo=()=>['Hola 👋','*Calcula el costo de tu delivery*'+(cta&&cta.nombre?' desde *'+cta.nombre+'*':'')+'.','','Abre este enlace, marca tu ubicación y acepta la tarifa:',urlFijo(cta.codigo)].join('\n');
   const GI='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   const FI='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
   const EST={esperando:['Esperando a tu cliente','#9A330A','#FDEBDF'],cotizada:['Ya vio la tarifa','#9A330A','#FDEBDF'],aceptada:['Aceptó','#15803D','#E9F6EE'],rechazada:['Rechazó','#B42318','#FEF3F2']};
