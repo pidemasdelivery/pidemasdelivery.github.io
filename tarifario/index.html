@@ -150,6 +150,7 @@ html.pdIni main.cu{visibility:hidden}
         <button type="button" class="b" id="dCopiar">Copiar enlace para el cliente</button>
       </div>
       <a class="wa hide" id="dPedir" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>Solicitar el delivery a Pidemás</span></a>
+      <div id="zDatosD" class="hide"></div>
       <div class="mini hide" id="dPedirTx">Se abre WhatsApp de Pidemás con el punto de recojo, el de entrega y la tarifa.</div>
       <button type="button" class="b" id="dNueva">Hacer otra cotización</button>
     </section>
@@ -433,13 +434,14 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     $('dEst').textContent=est;$('dEst').style.color=c.estado==='aceptada'?'#15803D':c.estado==='rechazada'?'#B42318':'#9A330A';
     const ok=c.estado==='aceptada';show('dPedir',ok);show('dPedirTx',ok);show('dComp',c.estado==='esperando'||c.estado==='rechazada');
     if(ok)$('dPedir').href='https://wa.me/'+WA_PD+'?text='+encodeURIComponent(['Hola Pidemás, quiero un delivery de recojo y entrega.','Recojo: '+gm(rec)+(c.recojo_txt?' ('+c.recojo_txt+')':'')+(nm?' · '+nm:''),'Entrega: '+gm(ent)+(c.entrega_txt?' ('+c.entrega_txt+')':''),'Tarifa aceptada por el cliente: '+M(c.tarifa)+' ('+Number(c.km||0).toFixed(1)+' km)','Cotización: '+urlCli(c.id)].join('\n'));
+    datosDueno(c);
     pintar();
   }
   async function verDueno(id){
     ['pMarca','pComp','pRes','zMiEnlace'].forEach(x=>show(x,false));show('pDueno',true);
     try{pintarDueno(await cargarCot(id))}catch(e){err('No se pudo cargar tu cotización.');return}
     clearInterval(pollT);pollN=0;pollT=setInterval(async()=>{pollN++;if(pollN>450||document.hidden&&pollN%3)return;
-      try{const c=await cargarCot(id);if(c){pintarDueno(c);if(c.estado==='aceptada')clearInterval(pollT)}}catch(_){}},4000);
+      try{const c=await cargarCot(id);if(c){pintarDueno(c);if(c.pedido)clearInterval(pollT)}}catch(_){}},4000);
   }
   $('dCopiar').onclick=async()=>{const b=$('dCopiar');try{await navigator.clipboard.writeText(urlCli(cot.id));b.textContent='Enlace copiado'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar enlace para el cliente',1800)};
   $('dNueva').onclick=()=>{clearInterval(pollT);location.href='/tarifario/'+(yo?'?cotizar=1':'')};
@@ -608,45 +610,57 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     if(estado==='aceptada'){datosMostrar('zDatosC','recibe');$('hT').textContent='Aceptaste la tarifa';$('hT').style.color='#15803D';$('hX').textContent=nm+' ya ve tu respuesta y pedirá el delivery a Pidemás.'}
     else{$('hT').textContent='Rechazaste la tarifa';$('hT').style.color='#B42318';$('hX').textContent=nm+' ya ve tu respuesta. Si te equivocaste de ubicación, tócala en Cambiar.'}}
 
-  /* ---------- datos de quien envía y de quien recibe: guardan el pedido solo ---------- */
+  /* ---------- datos del pedido: primero quien recibe, luego quien envió el enlace; recién ahí va a Pidemás ---------- */
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-  const DL={envia:{t:'Quien envía el pedido',k:'env',def:'recojo_txt'},recibe:{t:'Tus datos · quien recibe',k:'rec',def:'entrega_txt'}};
-  const dRend={};
-  async function datosMostrar(zid,mio){
-    if(ADM||!cot||dRend[zid])return;dRend[zid]=1;
+  const DM={
+    recibe:{k:'rec',def:'entrega_txt',zid:'zDatosC',tit:'Completa tus datos para el pedido',tx:'Escribe tu nombre, número y dirección. Quien te envió el enlace completará los suyos y el pedido se enviará a Pidemás.',btn:'Enviar',reab:'Completar mis datos',
+      hecho:'Tus datos ya se enviaron. Cuando quien te envió el enlace complete los suyos, el pedido se envía a Pidemás.'},
+    envia:{k:'env',def:'recojo_txt',zid:'zDatosD',tit:'Completa tus datos para el pedido',tx:'Tu cliente ya envió sus datos. Escribe tu nombre, número y dirección y envía el pedido a Pidemás.',btn:'Enviar a Pidemás',reab:'Completar mis datos y enviar a Pidemás',
+      hecho:'Pedido enviado a Pidemás. Pidemás asignará un motorizado y se comunicará contigo.'}};
+  const dEst={};
+  function datosEstado(l,tipo){
+    const d=DM[l],z=$(d.zid);if(!z||ADM)return;
+    if(tipo==='ok'){z.innerHTML='<div class="card" style="align-items:stretch"><div class="ct" style="text-align:center;color:#15803D">'+(l==='envia'?'Pedido enviado':'Datos enviados')+'</div><p class="tx" style="font-size:14px;text-align:center">'+esc(d.hecho)+'</p></div>'}
+    else z.innerHTML='<button type="button" class="o" id="'+d.zid+'R">'+d.reab+'</button>';
+    z.classList.remove('hide');z.style.display='block';const r=$(d.zid+'R');if(r)r.onclick=()=>datosAbrir(l,true)}
+  async function datosAbrir(l,manual){
+    if(ADM||!cot)return;const d=DM[l];if(dEst[l]&&dEst[l].abierto)return;dEst[l]=dEst[l]||{};dEst[l].abierto=true;
     let c=cot;try{const x=await cargarCot(cot.id);if(x)c=x}catch(_){}
-    const z=$(zid);if(!z)return;
-    const lado=l=>{const d=DL[l];return '<div style="display:flex;flex-direction:column;gap:8px;'+(l===mio?'':'padding-top:6px;border-top:1px solid #F1E4DA')+'"><div class="ct" style="font-size:15px">'+d.t+''+'</div>'
-      +'<div class="busca"><input data-dl="'+l+'" data-f="n" placeholder="Nombre" maxlength="80" autocomplete="name" value="'+esc(c[d.k+'_nombre']||(l==='envia'?c.nombre:'')||'')+'">'
-      +'<input data-dl="'+l+'" data-f="t" placeholder="Número de celular" inputmode="tel" maxlength="16" autocomplete="tel" value="'+esc(c[d.k+'_telefono'])+'">'
-      +'<input data-dl="'+l+'" data-f="d" placeholder="Dirección y referencia" maxlength="200" autocomplete="street-address" value="'+esc(c[d.k+'_direccion']||c[d.def]||'')+'"></div></div>'};
-    const orden=mio==='envia'?['envia','recibe']:['recibe','envia'];
-    z.innerHTML='<div class="card" style="align-items:stretch;gap:12px"><div class="ct" style="text-align:center">Datos para el delivery</div>'
-      +'<p class="tx" style="font-size:14px;text-align:center">Completa tus datos y los de quien envía el pedido. Al enviarlos, el pedido se guarda solo y Pidemás asigna el motorizado.</p>'
-      +orden.map(lado).join('')
-      +'<div class="mini hide" id="'+zid+'Ok" style="color:#0F5E2E;font-weight:700;text-align:center"></div><div class="mini hide" id="'+zid+'Er" style="color:#B42318;font-weight:700;text-align:center"></div>'
-      +'<button type="button" class="o" id="'+zid+'B">Enviar datos</button></div>';
-    z.classList.remove('hide');z.style.display='block';
-    $(zid+'B').onclick=()=>datosGuardar(zid,c.id);
+    if(c.pedido&&l==='envia'||l==='recibe'&&c.pedido){dEst[l].abierto=false;datosEstado(l,'ok');return}
+    const ov=document.createElement('div');ov.id='pdDatosOv';
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(31,26,23,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)';
+    ov.innerHTML='<div role="dialog" aria-modal="true" style="width:100%;max-width:400px;max-height:92vh;overflow:auto;background:#FFFFFF;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(31,26,23,.25)">'
+      +'<div class="ct" style="text-align:center;font-size:18px">'+d.tit+'</div><p class="tx" style="font-size:14px;text-align:center">'+d.tx+'</p>'
+      +'<div class="busca"><input data-f="n" placeholder="Nombre" maxlength="80" autocomplete="name" value="'+esc(c[d.k+'_nombre']||(l==='envia'?c.nombre:'')||'')+'">'
+      +'<input data-f="t" placeholder="Número de celular" inputmode="tel" maxlength="16" autocomplete="tel" value="'+esc(c[d.k+'_telefono'])+'">'
+      +'<input data-f="d" placeholder="Dirección y referencia" maxlength="200" autocomplete="street-address" value="'+esc(c[d.k+'_direccion']||c[d.def]||'')+'"></div>'
+      +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
+      +'<button type="button" class="o" data-ok>'+d.btn+'</button><button type="button" class="b" data-no>Ahora no</button></div>';
+    document.body.appendChild(ov);
+    const q=x=>ov.querySelector(x),cerrar=()=>{ov.remove();dEst[l].abierto=false};
+    q('[data-no]').onclick=()=>{cerrar();if(!(dEst[l].enviado))datosEstado(l,'pend')};
+    q('[data-ok]').onclick=async()=>{
+      const er=q('[data-er]'),b=q('[data-ok]'),v={n:q('[data-f="n"]').value.trim(),t:q('[data-f="t"]').value.trim(),d:q('[data-f="d"]').value.trim()};
+      const fallo=m=>{er.textContent=m;er.classList.remove('hide')};er.classList.add('hide');
+      if(v.n.length<2){fallo('Escribe tu nombre.');return}
+      if(!/^9\d{8}$/.test(v.t.replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''))){fallo('Tu número debe tener 9 dígitos y empezar con 9.');return}
+      if(v.d.length<3){fallo('Escribe tu dirección.');return}
+      b.disabled=true;b.textContent='Enviando…';
+      const MSG={telefono_invalido:'Revisa tu número de celular.',bloqueado:'No se pudo enviar. Escríbenos por WhatsApp.',demasiados:'Ya se enviaron varios pedidos seguidos. Escríbenos por WhatsApp.',no_aceptada:'Primero hay que aceptar la tarifa.',no_existe:'Esta cotización ya venció.'};
+      let r=null;try{const x=await db.rpc('cot_datos',{p_id:cot.id,p_lado:l,p_nombre:v.n,p_telefono:v.t,p_direccion:v.d,p_disp:DISP});r=x.error?'error':x.data}catch(_){r='error'}
+      b.disabled=false;b.textContent=d.btn;
+      if(r!=='ok'&&r!=='enviado'){fallo(MSG[r]||'No se pudo enviar. Revisa tu internet e inténtalo otra vez.');return}
+      dEst[l].enviado=true;cerrar();datosEstado(l,'ok');
+      try{window.pdExito&&window.pdExito(l==='envia'?'Pedido enviado a Pidemás':'Datos enviados')}catch(_){}};
+    setTimeout(()=>{try{q('[data-f="n"]').focus()}catch(_){}},150);
   }
-  async function datosGuardar(zid,id){
-    const z=$(zid),ok=$(zid+'Ok'),er=$(zid+'Er'),b=$(zid+'B');ok.classList.add('hide');er.classList.add('hide');
-    const val=l=>{const g=f=>z.querySelector('[data-dl="'+l+'"][data-f="'+f+'"]').value.trim();return {n:g('n'),t:g('t'),d:g('d')}};
-    const lados=['recibe','envia'].map(l=>[l,val(l)]);
-    const fallo=m=>{er.textContent=m;er.classList.remove('hide')};
-    for(const [l,v] of lados){const q=l==='envia'?'quien envía el pedido':'ti';
-      if(v.n.length<2){fallo('Escribe el nombre de '+q+'.');return}
-      if(!/^9\d{8}$/.test(v.t.replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''))){fallo('El número de '+q+' debe tener 9 dígitos y empezar con 9.');return}
-      if(v.d.length<3){fallo('Escribe la dirección de '+q+'.');return}}
-    b.disabled=true;b.textContent='Guardando…';
-    const MSG={telefono_invalido:'Revisa el número de celular.',nombre_requerido:'Falta un nombre.',direccion_requerida:'Falta una dirección.',bloqueado:'No se pudo guardar. Escríbenos por WhatsApp.',demasiados:'Ya enviaste varios pedidos seguidos. Escríbenos por WhatsApp.',no_aceptada:'Primero acepta la tarifa.',no_existe:'Esta cotización ya venció.'};
-    let mal=null;
-    for(const [l,v] of lados){try{const {data,error}=await db.rpc('cot_datos',{p_id:id,p_lado:l,p_nombre:v.n,p_telefono:v.t,p_direccion:v.d,p_disp:DISP});if(error||data!=='ok'){mal=MSG[data]||'No se pudo guardar. Inténtalo otra vez.';break}}catch(_){mal='No se pudo guardar. Revisa tu internet.';break}}
-    b.disabled=false;b.textContent='Enviar datos';
-    if(mal){fallo(mal);return}
-    ok.textContent='Listo: datos enviados y pedido guardado. Pidemás asignará un motorizado y se comunicará contigo.';ok.classList.remove('hide');
-    try{window.pdExito&&window.pdExito('Datos guardados')}catch(_){}
-  }
+  function datosMostrar(zid,mio){if(mio==='recibe'&&!dEst.recibe){dEst.recibe={};datosAbrir('recibe')}}
+  /* quien envió el enlace: cuando el cliente ya envió sus datos, se le abre la alerta */
+  function datosDueno(c){
+    if(ADM||c.estado!=='aceptada')return;
+    if(c.pedido||dEst.envia&&dEst.envia.enviado){datosEstado('envia','ok');return}
+    if(!c.rec_telefono){const z=$('zDatosD');if(z){z.innerHTML='<div class="mini" style="text-align:center">Tu cliente aceptó. Esperando que complete sus datos para que puedas enviar el pedido a Pidemás.</div>';z.classList.remove('hide');z.style.display='block'}return}
+    if(!dEst.envia){dEst.envia={};datosAbrir('envia')}else if(!dEst.envia.abierto)datosEstado('envia','pend')}
   $('bEnviar').addEventListener('click',()=>{if(/wa\.me\/51986233533/.test($('bEnviar').href))pidio(ultConsulta)});
   $('dPedir').addEventListener('click',()=>{if(cot)pidio(cot.id)});
   $('bAcepto').onclick=async()=>{const b=$('bAcepto');b.disabled=true;await responder('aceptada');b.disabled=false};
