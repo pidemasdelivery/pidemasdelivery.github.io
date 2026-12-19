@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="/a/pd-boton-a-538076ded11c.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Envía una encomienda · pidemas.pe</title>
+<meta name="description" content="Recogemos tu encomienda en Piura y la dejamos en la agencia que elijas: Shalom, Olva, Civa y más.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#FDF8F4;color:#1F1A17;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{box-shadow:none!important}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:500}
+.logo{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none}.logo img{width:100%;height:100%;object-fit:cover}
+.cu{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
+.tx{font-size:15px;color:#6B5E55;line-height:1.45;margin:0}
+.hide{display:none!important}
+.err{background:#FDECEC;color:#B42318;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.pasos{display:flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:14px;padding:10px 12px}
+.pasos .s{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#8A7B70;white-space:nowrap}
+.pasos .s i{width:24px;height:24px;border-radius:50%;border:1.5px solid #E9DFD6;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:#8A7B70;background:#FFFFFF}
+.pasos .s.on{color:#1F1A17}.pasos .s.on i{background:#C4410C;border-color:#C4410C;color:#FFFFFF}
+.pasos .s.ok{color:#1F1A17}.pasos .s.ok i{background:#FFF4EC;border-color:#FFF4EC;color:#C4410C}
+.pasos .ln{flex:1;min-width:8px;height:2px;border-radius:2px;background:#F1E4DA}.pasos .ln.ok{background:#C4410C}
+.cd{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.k{font-size:14px;font-weight:800;color:#1F1A17}
+.k small{font-weight:500;color:#8A7B70}
+.ay{font-size:13px;color:#6B5E55;line-height:1.4;margin-top:-6px}
+.fi{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}
+.fi:focus-within{border-color:#C4410C;background:#FFFFFF}
+.fi i{flex:none;color:#C4410C;font-style:normal;font-weight:800;font-size:15px;display:flex}
+.fi input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
+.fi input::placeholder,.ta::placeholder{color:#A8988C;font-weight:500}
+.ta{width:100%;min-height:96px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3;padding:12px 14px;font:500 16px/1.45 Inter,system-ui,sans-serif;color:#1F1A17;outline:none;resize:vertical}
+.ta:focus{border-color:#C4410C;background:#FFFFFF}
+.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.op button{min-height:54px;padding:8px 10px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font:700 15px/1.25 Inter,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.op button small{font-weight:600;font-size:13px;color:#6B5E55}
+.op button.on{border:2px solid #C4410C;padding:7px 9px;background:#FFF9F5;font-weight:800}
+.op button.on small{color:#C4410C}
+.op.uno{grid-template-columns:1fr}
+.nota{padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font-size:13.5px;line-height:1.45;color:#1F1A17}
+.sg{display:flex;flex-direction:column;border:1px solid #E9DFD6;border-radius:14px;overflow:hidden;background:#FFFFFF}
+.sg button{min-height:48px;padding:10px 14px;border:0;border-top:1px solid #F1E4DA;background:#FFFFFF;text-align:left;font:600 15px Inter,system-ui,sans-serif;color:#1F1A17;cursor:pointer}.sg button:first-child{border-top:0}
+/* ubicación (igual al tarifario) */
+.ubiCard{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sq{display:flex;align-items:center;gap:8px;height:52px;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;padding:0 14px 0 12px;color:#9C8F86}
+.sq:focus-within{border-color:#C4410C}
+.sq input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:500 16px/1.2 Inter,system-ui,sans-serif;color:#1F1A17}
+.res{display:flex;flex-direction:column;border:1px solid #F1E4DA;border-radius:14px;overflow:hidden;background:#FFFFFF}
+.res button{text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #F1E4DA;background:#FFFFFF;font-size:14px;cursor:pointer}.res button:last-child{border-bottom:0}
+.cargando{font-size:15px;color:#6B5E55;text-align:center;padding:10px}
+.bb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;color:#1F1A17;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;position:relative}
+.bb svg{color:#C4410C}.bb:disabled{opacity:.6}
+.bb.late{border-color:#C4410C}
+.bb.late::after{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;animation:cLateU 1.6s ease-out infinite}
+@keyframes cLateU{0%{box-shadow:0 0 0 0 rgba(196,65,12,.45)}100%{box-shadow:0 0 0 12px rgba(196,65,12,0)}}
+@media (prefers-reduced-motion:reduce){.bb.late::after{animation:none;box-shadow:0 0 0 4px rgba(196,65,12,.25)}}
+.tm{display:flex;align-items:center;justify-content:center;gap:6px;color:#6B5E55;font-weight:600;font-size:14px}
+#mapa{height:280px;border-radius:18px;border:1px solid #F1E4DA;overflow:hidden;background:#EEF1EA;z-index:1}
+.ubOk{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px 14px}
+.ubOk .pt{width:12px;height:12px;border-radius:50%;background:#C4410C;flex:none;box-shadow:0 0 0 3px #FFF4EC}
+.ubOk .v{flex:1;min-width:0}.ubOk .v small{display:block;font-size:12px;color:#6B5E55;font-weight:600}.ubOk .v b{display:block;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk{flex:none;height:36px;padding:0 12px;border:1px solid #E9DFD6;border-radius:10px;background:#FFFFFF;color:#1F1A17;font-size:13.5px;font-weight:700;cursor:pointer}
+/* precio y botones */
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;color:#6B5E55}
+.pr b{font-size:20px;font-weight:800;color:#1F1A17;white-space:nowrap;flex:none}.pr span{min-width:0}
+.o{min-height:56px;border-radius:16px;border:0;background:#C4410C;color:#FFFFFF;font-weight:800;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;padding:12px}
+.o:disabled{opacity:.55}
+.b2{min-height:50px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+.lk{border:0;background:none;color:#C4410C;text-decoration:underline;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;padding:8px;align-self:center}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:#15803D;color:#FFFFFF!important;font-weight:800;font-size:16px;text-decoration:none;padding:10px 14px}
+.listo{text-align:center;align-items:center}
+.listo .ic{width:56px;height:56px;border-radius:50%;background:#E8F5EC;color:#15803D;display:flex;align-items:center;justify-content:center}
+.listo b{font-size:20px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img alt="pidemas.pe" src="/icon-192.png"></a>
+    <div style="min-width:0"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div>
+  </header>
+  <main class="cu" id="main">
+    <div class="pasos" id="pasos" aria-label="Pasos"></div>
+    <div id="err" class="err hide"></div>
+    <div id="vista" style="display:flex;flex-direction:column;gap:12px"></div>
+    <!-- paso de ubicación -->
+    <section id="pUbi" class="hide" style="display:flex;flex-direction:column;gap:12px">
+      <h1 id="uT"></h1>
+      <p class="tx" id="uS"></p>
+      <div id="ubOk" class="ubOk hide"><span class="pt"></span><div class="v"><small id="ubK"></small><b id="ubV"></b></div><button type="button" class="lnk" id="ubCam">Cambiar</button></div>
+      <div class="ubiCard" id="ubiCard">
+        <div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+          <input id="qB" placeholder="Buscar dirección o enlace" autocomplete="off" enterkeyhint="search"></div>
+        <div class="res hide" id="rB"></div>
+        <button type="button" class="bb" id="bPeg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pegar enlace de Google Maps</button>
+        <button type="button" class="bb late" id="bAqui"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Usar mi ubicación actual</span></button>
+        <div class="tm" id="tM"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C4410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>O toca el mapa en el punto exacto</span></div>
+      </div>
+      <div id="mapa" role="application" aria-label="Mapa para marcar la ubicación"></div>
+      <div class="cd"><label class="k" for="iRef">Dirección y referencia <small>(opcional)</small></label>
+        <div class="fi"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i><input id="iRef" maxlength="200" placeholder="Ej. Mz B lote 5, puerta verde" autocomplete="off"></div></div>
+    </section>
+    <div id="pie" style="display:flex;flex-direction:column;gap:8px"></div>
+  </main>
+  <footer style="margin:20px 18px 18px;padding-top:12px;border-top:1px solid #F1E4DA;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.5;color:#8A7B70">
+    <div class="pdAyuda" style="align-self:stretch;width:100%;max-width:560px;margin:0 auto 10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;overflow:hidden;text-align:left"><div style="padding:14px 14px 6px"><b style="display:block;font-size:17px;font-weight:800;color:#1F1A17">¿Necesitas ayuda?</b><span style="display:block;font-size:13.5px;color:#6B5E55;margin-top:2px">Escríbenos con tu número de pedido.</span></div><a href="https://wa.me/51986233533" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;text-decoration:none;color:#1F1A17;text-align:left;"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#E8F5EC;color:#15803D;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px;font-weight:800;color:#1F1A17">WhatsApp</b><small style="display:block;font-size:13px;color:#6B5E55;font-weight:500">986 233 533</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#B4A79D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="mailto:soporte@pidemas.pe" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;text-decoration:none;color:#1F1A17;text-align:left;border-top:1px solid #F1E4DA;"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#FFF4EC;color:#C4410C;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px;font-weight:800;color:#1F1A17">Correo</b><small style="display:block;font-size:13px;color:#6B5E55;font-weight:500">soporte@pidemas.pe</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#B4A79D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="/reclamaciones/" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;text-decoration:none;color:#1F1A17;text-align:left;border-top:1px solid #F1E4DA;"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#FFF4EC;color:#C4410C;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px;font-weight:800;color:#1F1A17">Libro de Reclamaciones</b><small style="display:block;font-size:13px;color:#6B5E55;font-weight:500">Registra un reclamo o queja</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#B4A79D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <span><a href="/terminos/" style="color:#6B5E55;text-decoration:none;font-weight:600">Términos</a> · <a href="/devoluciones/" style="color:#6B5E55;text-decoration:none;font-weight:600">Devoluciones</a> · <a href="/privacidad/" style="color:#6B5E55;text-decoration:none;font-weight:600">Privacidad</a></span>
+    <span>© <span id="anio">2026</span> GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</span>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',{auth:{storageKey:'pidemas-tienda-cliente',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+</script>
+<script>
+(function(){
+const TIPO='encomienda';
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=n=>'S/ '+(Number(n)||0).toFixed(2);
+const dig=v=>String(v||'').replace(/\D/g,'');
+const show=(id,v)=>$(id).classList.toggle('hide',!v);
+const err=t=>{const e=$('err');if(!t){e.classList.add('hide');return}e.textContent=t;e.classList.remove('hide');try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}};
+const WA_PD='51986233533';
+const DISP=(()=>{try{let d=localStorage.getItem('pd_tar_disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('pd_tar_disp',d)}return d}catch(_){return null}})();
+const GUARDA='pd_web_'+TIPO;
+let CFG={tarifas:{},agencias:[]};
+const st=(()=>{try{const g=JSON.parse(localStorage.getItem(GUARDA)||'null');if(g&&g.v===1)return Object.assign(g.d,{paso:0,ok:null})}catch(_){}return null})()||{paso:0,ubi:null,ref:'',lugar:'',detalle:'',aprox:'',destino:'',agencia:'',tipo:'',contenido:'',rn:'',rdni:'',rtel:'',nom:'',tel:'',met:'',pc:'',pa:'',ok:null};
+const guarda=()=>{try{const d=Object.assign({},st);delete d.ok;localStorage.setItem(GUARDA,JSON.stringify({v:1,d}))}catch(_){}};
+const TIPOS=[['sobre','Sobre'],['paquete_pequeno','Paquete pequeño'],['paquete_mediano','Paquete mediano'],['paquete_grande','Paquete grande']];
+const PASOS=TIPO==='compra'?['Compra','Entrega','Tus datos']:['Envío','Recojo','Datos'];
+const UBI_PASO=1;
+const kmL=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const tarifa=()=>{const t=CFG.tarifas||{};if(TIPO==='compra'){const c=t.compra;if(!c||typeof c!=='object')return null;
+    if(!st.ubi)return Number(c.precio)||null;return (kmL(st.ubi,{lat:+c.lat,lng:+c.lng})<=(Number(c.radio_km)||3)?Number(c.precio):Number(c.fuera))||null}const v=st.tipo&&t.enc?t.enc[st.tipo]:null;return v==null||v===''?null:Number(v)};
+
+function pasos(){$('pasos').innerHTML=PASOS.map((t,i)=>(i?`<span class="ln${i<=st.paso?' ok':''}"></span>`:'')+`<span class="s${i===st.paso?' on':i<st.paso?' ok':''}"><i>${i<st.paso?'&#10003;':i+1}</i>${t}</span>`).join('');show('pasos',!st.ok)}
+/* ---------- vistas ---------- */
+function fld(id,ic,ph,val,extra){return `<div class="fi"><i>${ic}</i><input id="${id}" placeholder="${E(ph)}" value="${E(val)}" autocomplete="off" ${extra||''}></div>`}
+const IC={u:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',t:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',d:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg>',s:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',m:'<span>S/</span>',p:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
+function precioCard(){const t=tarifa();
+  if(TIPO==='compra')return `<div class="cd"><div class="pr"><span>Delivery</span><b>${t==null?'Te confirmamos':M(t)}</b></div><div class="pr"><span>Compra</span><b style="font-size:15px">Lo que cueste</b></div><div class="ay" style="margin-top:0">Pagas la compra y el delivery al recibir tu pedido.</div></div>`;
+  return `<div class="cd"><div class="pr"><span>Servicio Pidemás${st.tipo?' · '+E((TIPOS.find(x=>x[0]===st.tipo)||[])[1]||''):''}</span><b>${!st.tipo?'Elige el tipo':t==null?'Te confirmamos':M(t)}</b></div><div class="ay" style="margin-top:0">Recogemos tu encomienda y la dejamos en la agencia. El costo del envío de la agencia es aparte.</div></div>`}
+function vCompra0(){return `<h1>¿Qué compramos por ti?</h1><p class="tx">Dinos dónde comprar y qué necesitas. Un motorizado lo compra y te lo lleva.</p>
+  <div class="cd"><label class="k" for="iLug">¿Dónde compramos?</label>${fld('iLug',IC.s,'Ej. Metro de Grau, mercado, botica',st.lugar,'maxlength="150"')}
+  <label class="k" for="iDet">¿Qué compramos?</label><textarea class="ta" id="iDet" maxlength="800" placeholder="Una cosa por línea. Ej.&#10;1 kg de arroz&#10;2 leches Gloria">${E(st.detalle)}</textarea>
+  <label class="k" for="iApr">¿Cuánto costaría más o menos? <small>(opcional)</small></label>${fld('iApr',IC.m,'Ej. 40',st.aprox,'inputmode="decimal" maxlength="8"')}
+  <div class="ay">Nos ayuda a llevar suficiente dinero para comprar.</div></div>`}
+const norm=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function sugHtml(){const ds=[...new Set((CFG.agencias||[]).flatMap(a=>a.destinos||[]))].sort((a,b)=>a.localeCompare(b,'es'));const q=norm(st.destino);
+  const sug=q.length>=1?ds.filter(d=>norm(d).includes(q)&&norm(d)!==q).slice(0,6):[];
+  return sug.length?`<div class="sg">${sug.map(d=>`<button type="button" data-pd-no-a data-des="${E(d)}">${E(d)}</button>`).join('')}</div>`:''}
+function agsHtml(){const q=norm(st.destino);if(!q)return '<div class="ay" style="margin-top:0">Primero escribe la ciudad de destino.</div>';
+  const ags=(CFG.agencias||[]).filter(a=>(a.destinos||[]).some(d=>norm(d)===q));
+  if(!ags.length)return `<div class="nota">Elige una ciudad de la lista. Si «${E(st.destino)}» no aparece, escríbenos por WhatsApp y te ayudamos.</div>`;
+  return `<div class="op">${ags.map(a=>`<button type="button" data-pd-no-a data-ag="${E(a.id)}" class="${st.agencia===a.id?'on':''}">${E(a.nombre)}</button>`).join('')}</div>`}
+function vEnc0(){
+  return `<h1>Envía tu encomienda</h1><p class="tx">La recogemos donde estés y la dejamos en la agencia que elijas.</p>
+  <div class="cd"><label class="k" for="iDes">¿A qué ciudad va?</label>${fld('iDes',IC.p,'Ej. Lima, Sullana, Tumbes',st.destino,'maxlength="80"')}
+    <div id="dSug">${sugHtml()}</div></div>
+  <div class="cd"><div class="k">¿En qué agencia?</div><div id="dAgs">${agsHtml()}</div></div>
+  <div class="cd"><div class="k">¿Qué tamaño tiene?</div><div class="op">${TIPOS.map(([k,t])=>{const v=CFG.tarifas&&CFG.tarifas.enc?CFG.tarifas.enc[k]:null;return `<button type="button" data-pd-no-a data-tp="${k}" class="${st.tipo===k?'on':''}">${t}${v!=null&&v!==''?`<small>${M(v)}</small>`:''}</button>`}).join('')}</div>
+    <label class="k" for="iCon">¿Qué envías? <small>(opcional)</small></label>${fld('iCon',IC.s,'Ej. ropa, documentos, repuestos',st.contenido,'maxlength="300"')}</div>`}
+function vDatos(){
+  const pago=TIPO==='compra'
+    ?`<div class="cd"><div class="k">¿Cómo pagas?</div><div class="op"><button type="button" data-pd-no-a data-met="efectivo" class="${st.met==='efectivo'?'on':''}">Efectivo</button><button type="button" data-pd-no-a data-met="yape" class="${st.met==='yape'?'on':''}">Yape</button></div>
+      <div class="${st.met==='efectivo'?'':'hide'}" style="display:flex;flex-direction:column;gap:8px"><label class="k" for="iPc">¿Con cuánto vas a pagar? <small>(opcional)</small></label>${fld('iPc',IC.m,'Ej. 100',st.pc,'inputmode="decimal" maxlength="8"')}<div class="ay" style="margin-top:0">Para que el motorizado lleve tu vuelto.</div></div>
+      <div class="nota ${st.met==='yape'?'':'hide'}"><b>Pagas por Yape al recibir.</b> Te pasamos el monto exacto de la compra con su boleta.</div></div>`
+    :`<div class="cd"><div class="k">¿Quién recibe en ${E(st.destino||'destino')}?</div>
+      <label class="k" for="iRn" style="font-weight:700">Nombre completo</label>${fld('iRn',IC.u,'Como figura en su DNI',st.rn,'maxlength="80"')}
+      <label class="k" for="iRd" style="font-weight:700">DNI</label>${fld('iRd',IC.d,'8 dígitos',st.rdni,'inputmode="numeric" maxlength="8"')}
+      <label class="k" for="iRt" style="font-weight:700">Celular <small>(opcional)</small></label>${fld('iRt',IC.t,'9 dígitos',st.rtel,'inputmode="tel" maxlength="12"')}</div>
+     <div class="cd"><div class="k">¿Quién paga el envío de la agencia?</div><div class="op"><button type="button" data-pd-no-a data-pa="pago_en_agencia" class="${st.pa==='pago_en_agencia'?'on':''}">Yo, al dejarlo<small>Pago en agencia</small></button><button type="button" data-pd-no-a data-pa="pago_a_destino" class="${st.pa==='pago_a_destino'?'on':''}">Quien recibe<small>Pago a destino</small></button></div>
+       ${st.pa==='pago_en_agencia'?'<div class="nota">El motorizado paga el envío en la agencia y te lo cobramos junto con el servicio. Te enviamos la guía y la clave.</div>':''}</div>
+     <div class="cd"><div class="k">¿Cómo pagas el servicio?</div><div class="op"><button type="button" data-pd-no-a data-met="efectivo" class="${st.met==='efectivo'?'on':''}">Efectivo</button><button type="button" data-pd-no-a data-met="yape" class="${st.met==='yape'?'on':''}">Yape</button></div>
+       ${st.met==='efectivo'?'<div class="nota">Pagas en efectivo al motorizado cuando recoja tu encomienda.</div>':st.met==='yape'?'<div class="nota">Pagas por Yape cuando te enviemos la guía y la clave de tu encomienda.</div>':''}</div>`;
+  return `<h1>${TIPO==='compra'?'Tus datos':'Datos del envío'}</h1>
+  <div class="cd"><div class="k">${TIPO==='compra'?'¿A nombre de quién?':'Tus datos'}</div>
+    <label class="k" for="iNom" style="font-weight:700">Tu nombre</label>${fld('iNom',IC.u,'Nombre y apellido',st.nom,'maxlength="80" autocomplete="name"')}
+    <label class="k" for="iTel" style="font-weight:700">Tu celular</label>${fld('iTel',IC.t,'9 dígitos',st.tel,'inputmode="tel" maxlength="12" autocomplete="tel"')}
+    <div class="ay">Te escribimos por WhatsApp para confirmar tu pedido.</div></div>
+  ${pago}${precioCard()}`}
+function vListo(){const r=st.ok;return `<div class="cd listo"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <b>¡Listo! Tu ${TIPO==='compra'?'compra':'encomienda'} ya está en Pidemás</b><p class="tx">Pedido #${E(r.ref)}. Te escribiremos por WhatsApp al ${E(st.tel)} para confirmarlo${r.costo==null?' y decirte el precio':''}.</p></div>
+  <button type="button" class="b2" data-pd-no-a data-r="otro">Hacer otro pedido</button>`}
+function pintar(){pasos();
+  const esUbi=!st.ok&&st.paso===UBI_PASO;show('pUbi',esUbi);
+  if(esUbi){iniMapa();textosUbi();setTimeout(()=>{try{mapa.invalidateSize()}catch(_){}},60)}
+  $('vista').innerHTML=st.ok?vListo():esUbi?'':st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
+  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<2?'Siguiente':TIPO==='compra'?'Pedir mi compra':'Pedir recojo de encomienda'}</button>${st.paso>0?'<button type="button" class="lk" data-pd-no-a data-r="atras">Volver</button>':''}`;
+}
+/* ---------- validar y avanzar ---------- */
+function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
+  const map={iLug:'lugar',iDet:'detalle',iApr:'aprox',iDes:'destino',iCon:'contenido',iRn:'rn',iRd:'rdni',iRt:'rtel',iNom:'nom',iTel:'tel',iPc:'pc',iRef:'ref'};
+  for(const k in map){const x=v(k);if(x!==undefined)st[map[k]]=x}guarda()}
+function valida(){const t9=x=>/^9\d{8}$/.test(dig(x).replace(/^51(?=9\d{8}$)/,''));
+  if(st.paso===0){
+    if(TIPO==='compra'){if(String(st.lugar).trim().length<2)return 'Escribe dónde compramos.';if(String(st.detalle).trim().length<2)return 'Escribe qué compramos.'}
+    else{if(String(st.destino).trim().length<2)return 'Escribe a qué ciudad va tu encomienda.';if(!st.agencia)return 'Elige la agencia.';if(!st.tipo)return 'Elige el tamaño de tu encomienda.'}}
+  if(st.paso===1&&!st.ubi)return TIPO==='compra'?'Marca dónde te llevamos la compra.':'Marca dónde recogemos tu encomienda.';
+  if(st.paso===2){if(String(st.nom).trim().length<2)return 'Escribe tu nombre.';if(!t9(st.tel))return 'Escribe tu celular de 9 dígitos.';
+    if(TIPO==='encomienda'){if(String(st.rn).trim().length<2)return 'Escribe el nombre de quien recibe.';if(!/^\d{8}$/.test(dig(st.rdni)))return 'El DNI de quien recibe tiene 8 dígitos.';if(st.rtel&&!t9(st.rtel))return 'El celular de quien recibe tiene 9 dígitos.';if(!st.pa)return 'Elige quién paga el envío de la agencia.'}
+    if(!st.met)return 'Elige cómo pagas.';}
+  return ''}
+async function enviar(){const b=$('bSig');b.disabled=true;b.textContent='Enviando…';
+  const p={nombre:st.nom,telefono:st.tel,lat:st.ubi.lat,lng:st.ubi.lng,direccion:st.ubi.txt||'',referencia:st.ref||'',metodo:st.met};
+  if(TIPO==='compra')Object.assign(p,{lugar:st.lugar,detalle:st.detalle,monto_aprox:st.aprox,pagacon:st.met==='efectivo'?st.pc:''});
+  else Object.assign(p,{destino:st.destino,agencia_id:st.agencia,tipo:st.tipo,contenido:st.contenido,rec_nombre:st.rn,rec_dni:st.rdni,rec_telefono:st.rtel,pago_agencia:st.pa});
+  try{const {data,error}=await db.rpc('web_pedido_crear',{p_tipo:TIPO,p,p_disp:DISP});if(error)throw error;
+    st.ok=data;st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.ubi=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
+  catch(e){const m=String(e&&e.message||e);b.disabled=false;pintar();
+    err(/demasiados/.test(m)?'Ya hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.':/bloqueado/.test(m)?'En este momento no puedes pedir desde aquí. Escríbenos por WhatsApp.':/ubicacion/.test(m)?'Tu ubicación está fuera de nuestra zona. Escríbenos por WhatsApp.':/telefono/.test(m)?'Revisa tu celular: debe tener 9 dígitos.':/dni/.test(m)?'Revisa el DNI de quien recibe.':'No se pudo enviar tu pedido. Revisa tu internet e inténtalo otra vez.')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des]');if(!b)return;lee();
+  if(b.dataset.des){st.destino=b.dataset.des;st.agencia='';err('');pintar();return}
+  if(b.dataset.ag){st.agencia=b.dataset.ag;err('');pintar();return}
+  if(b.dataset.tp){st.tipo=b.dataset.tp;err('');pintar();return}
+  if(b.dataset.met){st.met=b.dataset.met;err('');pintar();return}
+  if(b.dataset.pa){st.pa=b.dataset.pa;err('');pintar();return}
+  const r=b.dataset.r;
+  if(r==='atras'){st.paso=Math.max(0,st.paso-1);err('');pintar();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(r==='otro'){st.ok=null;st.paso=0;pintar();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(r==='sig'){const m=valida();if(m){err(m);return}err('');if(st.paso<2){st.paso++;pintar();window.scrollTo({top:0,behavior:'smooth'});return}enviar()}});
+document.addEventListener('input',e=>{if(e.target.id==='iDes'){st.destino=e.target.value;const ok=(CFG.agencias||[]).some(a=>a.id===st.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(st.destino)));if(!ok)st.agencia='';guarda();$('dSug').innerHTML=sugHtml();$('dAgs').innerHTML=agsHtml();return}
+  if(e.target.id==='iRef'){st.ref=e.target.value;guarda()}});
+document.addEventListener('change',()=>lee());
+/* ---------- ubicación (como en el tarifario) ---------- */
+let mapa=null,mk=null;const PIURA={lat:-5.1945,lng:-80.6328};
+function pin(){return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:'<span style="display:block;width:22px;height:22px;border-radius:50%;background:#C4410C;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)"></span>'})}
+function iniMapa(){if(mapa)return;mapa=L.map('mapa',{zoomControl:false}).setView([PIURA.lat,PIURA.lng],13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
+  mapa.on('click',e=>poner({lat:e.latlng.lat,lng:e.latlng.lng}));if(st.ubi)poner(st.ubi,st.ubi.txt,true)}
+function textosUbi(){$('uT').textContent=TIPO==='compra'?'¿Dónde te llevamos la compra?':'¿Dónde recogemos tu encomienda?';
+  $('uS').textContent=TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
+  $('ubK').textContent=TIPO==='compra'?'Entrega':'Recojo';$('iRef').value=st.ref||'';
+  show('ubOk',!!st.ubi);show('ubiCard',!st.ubi);$('bAqui').classList.toggle('late',!st.ubi);if(st.ubi)$('ubV').textContent=st.ubi.txt||'Ubicación marcada'}
+async function nombre(){const p=st.ubi;if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
+  const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st.ubi===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
+function poner(p,txt,sinNombre){err('');st.ubi={lat:+p.lat,lng:+p.lng,txt:txt||''};show('rB',false);$('qB').value='';
+  if(mapa){if(!mk){mk=L.marker([p.lat,p.lng],{icon:pin(),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const q=mk.getLatLng();st.ubi={lat:q.lat,lng:q.lng,txt:''};textosUbi();nombre()})}else mk.setLatLng([p.lat,p.lng]);mapa.setView([p.lat,p.lng],16)}
+  textosUbi();guarda();if(!txt&&!sinNombre)nombre()}
+const coords=v=>{const m=/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/.exec(decodeURIComponent(String(v||'')))||/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/.exec(String(v||''));return m?{lat:+m[1],lng:+m[2]}:null};
+async function enlace(v){const c=coords(v);if(c){poner(c);return}
+  $('rB').innerHTML='<div class="cargando">Leyendo el enlace…</div>';show('rB',true);
+  try{const r=await db.functions.invoke('mapa-enlace',{body:{url:v}});const d=r&&r.data;if(d&&d.ok&&isFinite(+d.lat)&&isFinite(+d.lng)){poner({lat:+d.lat,lng:+d.lng});return}}catch(_){}
+  show('rB',false);err('No pudimos leer la ubicación de ese enlace. Busca la dirección o toca el mapa.')}
+async function buscar(){const q=$('qB').value.trim();if(q.length<3)return;if(coords(q)||/https?:\/\//i.test(q)){enlace(q);return}
+  const r0=$('rB');r0.innerHTML='<div class="cargando">Buscando…</div>';show('rB',true);
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(q));const L2=await r.json();
+    if(!L2.length){r0.innerHTML='<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>';return}
+    r0.innerHTML=L2.map((x,i)=>`<button type="button" data-pd-no-a data-i="${i}">${E(String(x.display_name||'').split(',').slice(0,3).join(','))}</button>`).join('');
+    r0.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=L2[+b.dataset.i];poner({lat:+x.lat,lng:+x.lon},String(x.display_name||'').split(',').slice(0,2).join(','))}}
+  catch(_){r0.innerHTML='<div class="cargando">No se pudo buscar. Revisa tu internet o toca el mapa.</div>'}}
+let tQ=null;$('qB').addEventListener('input',()=>{clearTimeout(tQ);const v=$('qB').value;tQ=setTimeout(buscar,/https?:\/\//i.test(v)?150:650)});
+$('qB').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tQ);buscar()}});
+$('bPeg').onclick=async()=>{let v='';try{v=(await navigator.clipboard.readText()||'').trim()}catch(_){}
+  if(v&&(coords(v)||/https?:\/\//i.test(v))){enlace(v);return}
+  err(v?'Lo que copiaste no es un enlace de Google Maps. En Google Maps toca «Compartir» › «Copiar enlace».':'Mantén presionado el buscador y toca «Pegar».')};
+$('bAqui').onclick=()=>{if(!navigator.geolocation){err('Tu teléfono no permite leer la ubicación. Busca tu dirección o toca el mapa.');return}
+  const b=$('bAqui'),s=b.querySelector('span');b.disabled=true;b.classList.remove('late');s.textContent='Buscando tu ubicación…';const listo=()=>{b.disabled=false;s.textContent='Usar mi ubicación actual'};
+  navigator.geolocation.getCurrentPosition(p=>{listo();poner({lat:p.coords.latitude,lng:p.coords.longitude})},()=>{listo();err('No se pudo leer tu ubicación. Activa la ubicación del teléfono o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+$('ubCam').onclick=()=>{st.ubi=null;try{if(mk){mk.remove();mk=null}}catch(_){}textosUbi();guarda()};
+/* ---------- arranque ---------- */
+window.__pdWeb={st,pintar,poner};
+pintar();
+db.rpc('web_config').then(({data})=>{if(data){CFG=data;if(!st.ok&&st.paso!==UBI_PASO){lee();pintar()}}},()=>{});
+})();
+</script>
+</body>
+</html>
