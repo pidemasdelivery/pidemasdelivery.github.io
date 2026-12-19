@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script src="/a/pd-boton-a-fa576a954e6c.js"></script>
+<script src="/a/pd-boton-a-7ff6ee9b32b0.js"></script>
 <meta name="pd-instalacion" content="1">
-<meta name="pd-version" content="202612190628">
+<meta name="pd-version" content="202612190632">
 <meta charset="utf-8">
 <style id="pd-modal-unico-css">
 /* ===== pd-modal-unico · todas las ventanas iguales en todas las apps de Pidemás =====
@@ -134,7 +134,7 @@ a{color:var(--o)}
 .btn:active{transform:scale(.97)}
 [hidden]{display:none!important}
 .btn:disabled{opacity:.6;cursor:default}
-.btn.light{background:#fff;color:var(--o);border:1.5px solid var(--o)}
+.btn.light{background:#FFFFFF;color:#1F1A17;border:1px solid #E9DFD6}
 .btn.wa{background:var(--wa)}
 .btn.sm{min-height:44px;padding:0 16px;font-size:14.5px;border-radius:14px}
 .btn svg{width:20px;height:20px}
@@ -1530,7 +1530,7 @@ try{const orig=HTMLInputElement.prototype.showPicker;if(orig)HTMLInputElement.pr
   function chequear(){
     if(document.hidden||Date.now()-ultimo<60000)return;ultimo=Date.now();
     fetch(url+'?pdv='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-      var m=t&&t.match(/<meta name="pd-version" content="202612190628"]+)"/);if(m&&m[1]!==V){pendiente=true;intentar()}
+      var m=t&&t.match(/<meta name="pd-version"\s+content="([^"]+)"/);if(m&&m[1]!==V){pendiente=true;intentar()}
     }).catch(function(){});
   }
   function ocupado(){
