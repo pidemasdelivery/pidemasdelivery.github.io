@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script src="/a/pd-boton-a-73bfa43eaa6b.js"></script>
+<script src="/a/pd-boton-a-538076ded11c.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tarifario de delivery · pidemas.pe</title>
@@ -119,6 +119,22 @@ html.pdIni main.cu{visibility:hidden}
 #pRes .card .ct,#pDueno .card .ct{color:#6B5E55!important;font-size:14px!important;font-weight:700!important}
 #kmTx:not(.hide){display:inline-block!important;align-self:center;background:#F6F1EC;border-radius:999px;padding:5px 12px;color:#1F1A17!important;font-weight:600}
 #mapa{border:1px solid #F1E4DA!important}
+#pdDatosOv .dfH{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#FFF9F5;border-radius:24px 24px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;gap:12px}
+#pdDatosOv .dfG{width:42px;height:5px;border-radius:9px;background:#E9DCD2;margin:4px auto 2px}
+#pdDatosOv .dfT{font-size:20px;font-weight:800;color:#1F1A17;line-height:1.25}
+#pdDatosOv .dfX{margin:-6px 0 0;font-size:14px;color:#6B5E55;line-height:1.45}
+#pdDatosOv .dfC{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+#pdDatosOv .dfL{display:flex;flex-direction:column;gap:6px}#pdDatosOv .dfL>span:first-child{font-size:14px;font-weight:800;color:#1F1A17}
+#pdDatosOv .dfI{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}
+#pdDatosOv .dfI:focus-within{border-color:#C4410C;background:#FFFFFF}
+#pdDatosOv .dfI i{flex:none;color:#C4410C;font-style:normal;font-weight:800;font-size:15px;display:flex}
+#pdDatosOv .dfI input{flex:1;min-width:0;height:48px;border:0!important;outline:0;background:transparent!important;padding:0!important;font:600 16px PdInter,Inter,system-ui,sans-serif;color:#1F1A17;box-shadow:none!important}
+#pdDatosOv .dfI input::placeholder{color:#A8988C;font-weight:500}
+#pdDatosOv .dfOp{flex:1;min-height:50px;padding:6px 8px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font:700 14px/1.25 PdInter,Inter,system-ui,sans-serif;cursor:pointer}
+#pdDatosOv .dfOp small{font-weight:500;color:#6B5E55}
+#pdDatosOv .dfOp.on{border:2px solid #C4410C;padding:5px 7px;background:#FFF9F5;font-weight:800}
+#pdDatosOv .dfOk{min-height:56px!important;border-radius:16px!important;font-size:17px!important}
+#pdDatosOv .dfNo{height:44px;border:0;background:transparent;color:#6B5E55;font:700 15px PdInter,Inter,system-ui,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -660,18 +676,18 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
         c.pago.pagacon>0?'El cliente paga con: *'+M(c.pago.pagacon)+'* · vuelto: *'+M(c.pago.pagacon-c.pago.total_cobrar)+'*':''].filter(Boolean):[]),
       '','Ya está registrado en la página; solo falta asignar motorizado.'].filter((x,i,a)=>x!==''||(a[i-1]!==''&&a[i-1]!==undefined)).join('\n')}
   /* pago del servicio: quién paga, cómo, si se cobra un producto y con cuánto paga el cliente */
-  const TG='display:flex;gap:8px',BT=(g,v,t)=>'<button type="button" class="b" data-g="'+g+'" data-v="'+v+'" style="flex:1;min-height:46px;font-size:14px;line-height:1.2">'+t+'</button>';
-  const pagoHtml=()=>'<div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid #F1E4DA"><div class="ct" style="font-size:15px">Pago del servicio</div>'
+  const TG='display:flex;gap:8px',BT=(g,v,t)=>'<button type="button" class="dfOp" data-pd-no-a data-g="'+g+'" data-v="'+v+'">'+t+'</button>';
+  const pagoHtml=()=>'<div class="dfC" style="gap:8px"><div class="ct" style="font-size:15px">Pago del servicio</div>'
     +'<div class="tx" style="font-size:13px">¿Quién paga el servicio?</div><div style="'+TG+'">'+BT('quien','envia','Quien envía<br><small>al recoger</small>')+BT('quien','recibe','Quien recibe<br><small>al entregar</small>')+'</div>'
     +'<div class="tx" style="font-size:13px">¿Cómo paga el servicio?</div><div style="'+TG+'">'+BT('metodo','efectivo','Efectivo')+BT('metodo','yape','Yape')+'</div>'
     +'<div class="tx" style="font-size:13px">¿Hay que cobrar un producto al entregar?</div><div style="'+TG+'">'+BT('cobra','no','No')+BT('cobra','si','Sí')+'</div>'
-    +'<div class="busca hide" data-pm><input data-f="m" placeholder="¿Cuánto cuesta el producto? (S/)" inputmode="decimal" maxlength="8"></div>'
-    +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div class="ct" style="font-size:14px" data-tot></div><div class="busca"><input data-f="pc" placeholder="¿Con cuánto paga el cliente? (para el vuelto)" inputmode="decimal" maxlength="8"></div></div></div>';
+    +'<div class="hide" data-pm><span class="dfI"><i>S/</i><input data-f="m" placeholder="¿Cuánto cuesta el producto?" inputmode="decimal" maxlength="8"></span></div>'
+    +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div class="ct" style="font-size:14px" data-tot></div><span class="dfI"><i>S/</i><input data-f="pc" placeholder="¿Con cuánto paga? (para el vuelto)" inputmode="decimal" maxlength="8"></span></div></div>';
   const num=v=>{const x=Number(String(v||'').replace(',','.'));return Number.isFinite(x)&&x>0?Math.round(x*100)/100:0};
   function pagoInit(ov,c){
     const st={quien:null,metodo:null,cobra:'no'};
     const pintar=()=>{
-      ov.querySelectorAll('[data-g]').forEach(b=>{const on=st[b.dataset.g]===b.dataset.v;b.style.background=on?'#FDEBDF':'';b.style.borderColor=on?'#C4410C':'';b.style.color=on?'#9A330A':'';b.style.fontWeight=on?'800':''});
+      ov.querySelectorAll('[data-g]').forEach(b=>{const on=st[b.dataset.g]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
       ov.querySelector('[data-pm]').classList.toggle('hide',st.cobra!=='si');
       const cob=st.cobra==='si'?num(ov.querySelector('[data-f="m"]').value):0,costo=Number(c.tarifa)||0;
       const tot=cob>0?Math.round((cob+(st.metodo==='efectivo'&&st.quien==='recibe'?costo:0))*100)/100:costo;
@@ -692,19 +708,20 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     if(tipo==='ok'){z.innerHTML='<div class="card" style="align-items:stretch"><div class="ct" style="text-align:center;color:#15803D">'+(l==='envia'?'Pedido enviado':'Datos enviados')+'</div><p class="tx" style="font-size:14px;text-align:center">'+esc(d.hecho)+'</p></div>'}
     else z.innerHTML='<button type="button" class="o" id="'+d.zid+'R">'+d.reab+'</button>';
     z.classList.remove('hide');z.style.display='block';const r=$(d.zid+'R');if(r)r.onclick=()=>datosAbrir(l,true)}
+  window.__pdDatosAbrir=(l)=>datosAbrir(l,true);
   async function datosAbrir(l,manual){
     if(ADM||!cot)return;const d=DM[l];if(dEst[l]&&dEst[l].abierto)return;dEst[l]=dEst[l]||{};dEst[l].abierto=true;
     let c=cot;try{const x=await cargarCot(cot.id);if(x)c=x}catch(_){}
     if(c.pedido&&l==='envia'||l==='recibe'&&c.pedido){dEst[l].abierto=false;datosEstado(l,'ok');return}
     const ov=document.createElement('div');ov.id='pdDatosOv';
-    ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(31,26,23,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)';
-    ov.innerHTML='<div role="dialog" aria-modal="true" style="width:100%;max-width:400px;max-height:92vh;overflow:auto;background:#FFFFFF;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(31,26,23,.25)">'
-      +'<div class="ct" style="text-align:center;font-size:18px">'+d.tit+'</div><p class="tx" style="font-size:14px;text-align:center">'+d.tx+'</p>'
-      +'<div class="busca"><input data-f="n" placeholder="Nombre" maxlength="80" autocomplete="name" value="'+esc(c[d.k+'_nombre']||(l==='envia'?c.nombre:'')||'')+'">'
-      +'<input data-f="t" placeholder="Número de celular" inputmode="tel" maxlength="16" autocomplete="tel" value="'+esc(c[d.k+'_telefono'])+'">'
-      +'<input data-f="d" placeholder="Dirección y referencia" maxlength="200" autocomplete="street-address" value="'+esc(c[d.k+'_direccion']||c[d.def]||'')+'"></div>'+(l==='envia'?pagoHtml():'')
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(31,26,23,.45)';
+    ov.innerHTML='<div role="dialog" aria-modal="true" class="dfH"><div class="dfG"></div>'
+      +'<div class="dfT">'+d.tit+'</div><p class="dfX">'+d.tx+'</p>'
+      +'<div class="dfC"><label class="dfL"><span>'+(l==='envia'?'Tu nombre o el de tu negocio':'Tu nombre')+'</span><span class="dfI"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><input data-f="n" placeholder="Ej. Ana Torres" maxlength="80" autocomplete="name" value="'+esc(c[d.k+'_nombre']||(l==='envia'?c.nombre:'')||'')+'"></span></label>'
+      +'<label class="dfL"><span>Tu celular</span><span class="dfI"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></i><input data-f="t" placeholder="9 dígitos" inputmode="tel" maxlength="16" autocomplete="tel" value="'+esc(c[d.k+'_telefono'])+'"></span></label>'
+      +'<label class="dfL"><span>Dirección y referencia</span><span class="dfI"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><input data-f="d" placeholder="Ej. Av. Grau 450, puerta verde" maxlength="200" autocomplete="street-address" value="'+esc(c[d.k+'_direccion']||c[d.def]||'')+'"></span></label></div>'+(l==='envia'?pagoHtml():'')
       +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
-      +'<button type="button" class="o" data-ok>'+d.btn+'</button><button type="button" class="b" data-no>Ahora no</button></div>';
+      +'<button type="button" class="o dfOk" data-ok>'+d.btn+'</button><button type="button" class="dfNo" data-pd-no-a data-no>Ahora no</button></div>';
     document.body.appendChild(ov);
     const leerPago=l==='envia'?pagoInit(ov,c):null;
     const q=x=>ov.querySelector(x),cerrar=()=>{ov.remove();dEst[l].abierto=false};
