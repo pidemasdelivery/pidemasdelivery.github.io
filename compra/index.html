@@ -49,6 +49,8 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 .op button.on small{color:#C4410C}
 .op.uno{grid-template-columns:1fr}
 .op.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hg{display:flex;flex-direction:column;gap:6px}.hg small{font-size:13px;font-weight:700;color:#8A7B70}
+.op.hh button{min-height:46px;font-size:15px}
 .hor{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35;color:#6B5E55}.hor b{color:#1F1A17}.hor i{flex:none;width:10px;height:10px;border-radius:50%;background:#15803D}.hor.c i{background:#B42318}
 select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3;padding:0 12px;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
 .nota{padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font-size:13.5px;line-height:1.45;color:#1F1A17}
@@ -288,10 +290,11 @@ function horas(f){const hoy=f===lima().f,n=lima().min,L=[];for(let m=HOR.abre;m<
 const vHm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function fechaTxt(f,ph){const d=dias().find(x=>x.f===f);const [h,mi]=String(ph||'').split(':').map(Number);return (d?d.t.toLowerCase():f)+' a las '+hTxt(h*60+mi)}
 function cuandoCard(){const ce=!abierto()&&!ADM;if(ce)st.cuando='prog';const q=st.cuando||'ya';
-  let h=`<div class="cd"><span class="k">¿Para cuándo?</span><div class="op"><button type="button" data-pd-no-a data-cu="ya" class="${q==='ya'?'on':''}"${ce?' disabled style="opacity:.45"':''}>Lo antes posible${ce?'<small>Ahora cerrado</small>':''}</button><button type="button" data-pd-no-a data-cu="prog" class="${q==='prog'?'on':''}">Programar<small>Elige día y hora</small></button></div>`;
+  let h=`<div class="cd"><span class="k">¿Para cuándo?</span><div class="op"><button type="button" data-pd-no-a data-cu="ya" class="${q==='ya'?'on':''}"${ce?' disabled style="opacity:.45"':''}>Lo antes posible<small>${ce?'Ahora cerrado':'De 30 a 120 min'}</small></button><button type="button" data-pd-no-a data-cu="prog" class="${q==='prog'?'on':''}">Programar<small>Elige día y hora</small></button></div>`;
+  if(q==='ya')h+=`<div class="ay" style="margin-top:0">El tiempo de espera es de 30 a 120 minutos, según la distancia y los pedidos del momento.</div>`;
   if(q==='prog'){const D=dias();if(!D.some(x=>x.f===st.pd))st.pd=D[0]&&D[0].f;const H=horas(st.pd);if(!H.some(m=>vHm(m)===st.ph))st.ph='';
     h+=`<div class="op tres">${D.map(x=>`<button type="button" data-pd-no-a data-pdia="${x.f}" class="${st.pd===x.f?'on':''}">${E(x.t)}</button>`).join('')}</div>
-    <label class="k" for="iPh">Hora</label><select id="iPh" class="sel"><option value="">Elige la hora</option>${H.map(m=>`<option value="${vHm(m)}"${st.ph===vHm(m)?' selected':''}>${hTxt(m)}</option>`).join('')}</select><div class="ay">Atendemos de lunes a sábado, de ${hTxt(HOR.abre)} a ${hTxt(HOR.ult)}.</div>`}
+    <span class="k">Hora</span>${[['Mañana',0,720],['Tarde',720,1080],['Noche',1080,1440]].map(([t,a,b])=>{const L=H.filter(m=>m>=a&&m<b);return L.length?`<div class="hg"><small>${t}</small><div class="op tres hh">${L.map(m=>`<button type="button" data-pd-no-a data-ph="${vHm(m)}" class="${st.ph===vHm(m)?'on':''}">${hTxt(m)}</button>`).join('')}</div></div>`:''}).join('')||'<div class="ay" style="margin-top:0">No quedan horas para este día. Elige otro día.</div>'}<div class="ay">Atendemos de lunes a sábado, de ${hTxt(HOR.abre)} a ${hTxt(HOR.ult)}.</div>`}
   return h+'</div>'}
 function guardaMio(r){if(ADM)return;try{const L=JSON.parse(localStorage.getItem('pd_web_mios')||'[]').filter(x=>x.id!==r.id);L.unshift({id:r.id,ref:r.ref,tipo:TIPO,tel:st.tel,t:Date.now()});localStorage.setItem('pd_web_mios',JSON.stringify(L.slice(0,10)))}catch(_){}}
 function guardaUlt(){if(ADM)return;try{const d=Object.assign({},st);delete d.ok;d.cuando='ya';d.pd='';d.ph='';localStorage.setItem('pd_web_ult_'+TIPO,JSON.stringify(d));localStorage.setItem('pd_web_ult',JSON.stringify({tipo:TIPO,t:Date.now()}))}catch(_){}}
@@ -310,7 +313,7 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
 }
 /* ---------- validar y avanzar ---------- */
 function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
-  const map={iLug:'lugar',iDet:'detalle',iApr:'aprox',iEd:'edni',iCd:'cdoc',iCn:'cnom',iCf:'cdir',iCa:'cadm',iRt:'rtel',iNom:'nom',iTel:'tel',iPc:'pc',iQue:'que',iCob:'cob',iPh:'ph'};
+  const map={iLug:'lugar',iDet:'detalle',iApr:'aprox',iEd:'edni',iCd:'cdoc',iCn:'cnom',iCf:'cdir',iCa:'cadm',iRt:'rtel',iNom:'nom',iTel:'tel',iPc:'pc',iQue:'que',iCob:'cob'};
   for(const k in map){const x=v(k);if(x!==undefined)st[map[k]]=x}
   document.querySelectorAll('[data-pk]').forEach(el=>{const [k,f]=el.dataset.pk.split('|');const o=P(+k);if(o)o[f]=el.value});guarda()}
 function valida(){const t9=x=>/^9\d{8}$/.test(dig(x).replace(/^51(?=9\d{8}$)/,''));
@@ -340,8 +343,9 @@ async function enviar(){const b=$('bSig');b.disabled=true;b.textContent='Enviand
     st.ok=data;st.cuando='ya';st.pd='';st.ph='';st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.paqs=[];st.rec=null;st.refRec='';st.que='';st.qp='';st.cob='';st.cobOn=false;st.cadm='';st.moto='';st.cliN='';st.cliD='';st.cliQ='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
   catch(e){const m=String(e&&e.message||e);b.disabled=false;pintar();
     err(/fuera_de_horario/.test(m)?'Ahora estamos cerrados. Programa tu pedido para cuando abramos.':/programar/.test(m)?'Elige otra hora: atendemos de lunes a sábado, de 9 am a 9:30 pm.':/demasiados/.test(m)?'Ya hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.':/bloqueado/.test(m)?'En este momento no puedes pedir desde aquí. Escríbenos por WhatsApp.':/ubicacion/.test(m)?'Tu ubicación está fuera de nuestra zona. Escríbenos por WhatsApp.':/telefono/.test(m)?'Revisa tu celular: debe tener 9 dígitos.':/comp_ruc/.test(m)?'Revisa el RUC y la razón social de la factura.':/comp_dni/.test(m)?'Revisa el DNI de la boleta.':/dni_envia/.test(m)?'Revisa tu DNI: 8 dígitos, o RUC de 11.':/dni/.test(m)?'Revisa el DNI de quien recibe.':'No se pudo enviar tu pedido. Revisa tu internet e inténtalo otra vez.')}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des],[data-lug],[data-comp],[data-igual],[data-rmpaq],[data-cli],[data-moto],[data-qp],[data-cu],[data-pdia]');if(!b)return;lee();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des],[data-lug],[data-comp],[data-igual],[data-rmpaq],[data-cli],[data-moto],[data-qp],[data-cu],[data-pdia],[data-ph]');if(!b)return;lee();
   if(b.dataset.cu){if(b.disabled)return;st.cuando=b.dataset.cu;err('');guarda();pintar();return}
+  if(b.dataset.ph){st.ph=b.dataset.ph;err('');guarda();pintar();return}
   if(b.dataset.pdia){st.pd=b.dataset.pdia;st.ph='';guarda();pintar();return}
   if(b.dataset.qp){st.qp=b.dataset.qp;err('');guarda();pintar();return}
   if(b.dataset.moto){st.moto=st.moto===b.dataset.moto?'':b.dataset.moto;guarda();pintar();return}
