@@ -214,7 +214,12 @@ function vDatos(){
     ${TIPO==='encomienda'?`<label class="k" for="iEd" style="font-weight:700">DNI</label>${fld('iEd',IC.d,'8 dígitos (o RUC de 11)',st.edni,'inputmode="numeric" maxlength="11"')}`:''}
     <label class="k" for="iTel" style="font-weight:700">${TIPO==='encomienda'?'Celular':'Tu celular'}</label>${fld('iTel',IC.t,'9 dígitos',st.tel,'inputmode="tel" maxlength="12" autocomplete="tel"')}
     <div class="ay">Te escribimos por WhatsApp para confirmar tu pedido.</div></div>
-  ${pago}${precioCard()}`}
+  ${pago}${compCard()}${precioCard()}`}
+function compCard(){const t=st.comp||'';
+  let h=`<div class="cd"><div class="k">Comprobante <small>(opcional)</small></div><div class="op"><button type="button" data-pd-no-a data-comp="boleta" class="${t==='boleta'?'on':''}">Boleta</button><button type="button" data-pd-no-a data-comp="factura" class="${t==='factura'?'on':''}">Factura</button></div>`;
+  if(t==='boleta')h+=`<label class="k" for="iCd" style="font-weight:700">DNI</label>${fld('iCd',IC.d,'8 dígitos',st.cdoc,'inputmode="numeric" maxlength="8"')}<label class="k" for="iCn" style="font-weight:700">Nombre</label>${fld('iCn',IC.u,'A nombre de quién',st.cnom,'maxlength="120"')}`;
+  if(t==='factura')h+=`<label class="k" for="iCd" style="font-weight:700">RUC</label>${fld('iCd',IC.d,'11 dígitos',st.cdoc,'inputmode="numeric" maxlength="11"')}<label class="k" for="iCn" style="font-weight:700">Razón social</label>${fld('iCn',IC.u,'Nombre de la empresa',st.cnom,'maxlength="120"')}<label class="k" for="iCf" style="font-weight:700">Dirección fiscal</label>${fld('iCf',IC.p,'Como figura en SUNAT',st.cdir,'maxlength="200"')}`;
+  return h+`</div>`}
 function vListo(){const r=st.ok;return `<div class="cd listo"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <b>¡Listo! Tu ${TIPO==='compra'?'compra':'encomienda'} ya está en Pidemás</b><p class="tx">Pedido #${E(r.ref)}. Te escribiremos por WhatsApp al ${E(st.tel)} para confirmarlo${r.costo==null?' y decirte el precio':''}.</p></div>
   <button type="button" class="b2" data-pd-no-a data-r="otro">Hacer otro pedido</button>`}
@@ -227,7 +232,7 @@ function pintar(){pasos();
 }
 /* ---------- validar y avanzar ---------- */
 function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
-  const map={iLug:'lugar',iDet:'detalle',iApr:'aprox',iDes:'destino',iCon:'contenido',iRn:'rn',iRd:'rdni',iEd:'edni',iRt:'rtel',iNom:'nom',iTel:'tel',iPc:'pc',iRef:'ref'};
+  const map={iLug:'lugar',iDet:'detalle',iApr:'aprox',iDes:'destino',iCon:'contenido',iRn:'rn',iRd:'rdni',iEd:'edni',iCd:'cdoc',iCn:'cnom',iCf:'cdir',iRt:'rtel',iNom:'nom',iTel:'tel',iPc:'pc',iRef:'ref'};
   for(const k in map){const x=v(k);if(x!==undefined)st[map[k]]=x}guarda()}
 function valida(){const t9=x=>/^9\d{8}$/.test(dig(x).replace(/^51(?=9\d{8}$)/,''));
   if(st.paso===0){
@@ -237,19 +242,22 @@ function valida(){const t9=x=>/^9\d{8}$/.test(dig(x).replace(/^51(?=9\d{8}$)/,''
   if(MAPAS[st.paso]==='lug'&&!st.lug&&!st.lugSkip)return 'Marca en el mapa dónde compramos, o toca «No sé dónde».';
   if(st.paso===ULT){if(String(st.nom).trim().length<2)return 'Escribe tu nombre.';if(!t9(st.tel))return 'Escribe tu celular de 9 dígitos.';
     if(TIPO==='encomienda'){if(!/^(\d{8}|\d{11})$/.test(dig(st.edni)))return 'Escribe tu DNI (8 dígitos) o RUC (11).';if(String(st.rn).trim().length<2)return 'Escribe el nombre de quien recibe.';if(!/^\d{8}$/.test(dig(st.rdni)))return 'El DNI de quien recibe tiene 8 dígitos.';if(st.rtel&&!t9(st.rtel))return 'El celular de quien recibe tiene 9 dígitos.';if(!st.pa)return 'Elige quién paga el envío de la agencia.'}
-    if(!st.met)return 'Elige cómo pagas.';}
+    if(!st.met)return 'Elige cómo pagas.';
+    if(st.comp==='boleta'&&st.cdoc&&!/^\d{8}$/.test(dig(st.cdoc)))return 'El DNI de la boleta tiene 8 dígitos.';
+    if(st.comp==='factura'){if(!/^(10|15|17|20)\d{9}$/.test(dig(st.cdoc)))return 'Escribe un RUC válido de 11 dígitos.';if(String(st.cnom||'').trim().length<2)return 'Escribe la razón social.'}}
   return ''}
 async function enviar(){const b=$('bSig');b.disabled=true;b.textContent='Enviando…';
   if(st.cCalc){b.disabled=false;b.textContent='Pedir';err('Espera un segundo, estamos calculando el precio.');return}
-  const p={nombre:st.nom,telefono:st.tel,lat:st.ubi.lat,lng:st.ubi.lng,direccion:st.ubi.txt||'',referencia:st.ref||'',metodo:st.met,costo:st.costo,km:st.km};
+  const p={comp:st.comp||'',comp_doc:st.comp?st.cdoc:'',comp_nombre:st.comp?st.cnom:'',comp_dir:st.comp==='factura'?st.cdir:'',nombre:st.nom,telefono:st.tel,lat:st.ubi.lat,lng:st.ubi.lng,direccion:st.ubi.txt||'',referencia:st.ref||'',metodo:st.met,costo:st.costo,km:st.km};
   if(TIPO==='compra'&&st.lug){p.lugar_lat=st.lug.lat;p.lugar_lng=st.lug.lng}
   if(TIPO==='compra')Object.assign(p,{lugar:st.lugar,detalle:st.detalle,monto_aprox:st.aprox,pagacon:st.met==='efectivo'?st.pc:''});
   else Object.assign(p,{destino:st.destino,agencia_id:st.agencia,tipo:st.tipo,contenido:st.contenido,rec_nombre:st.rn,rec_dni:st.rdni,env_dni:st.edni,rec_telefono:st.rtel,pago_agencia:st.pa});
   try{const {data,error}=await db.rpc('web_pedido_crear',{p_tipo:TIPO,p,p_disp:DISP});if(error)throw error;
     st.ok=data;st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
   catch(e){const m=String(e&&e.message||e);b.disabled=false;pintar();
-    err(/demasiados/.test(m)?'Ya hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.':/bloqueado/.test(m)?'En este momento no puedes pedir desde aquí. Escríbenos por WhatsApp.':/ubicacion/.test(m)?'Tu ubicación está fuera de nuestra zona. Escríbenos por WhatsApp.':/telefono/.test(m)?'Revisa tu celular: debe tener 9 dígitos.':/dni_envia/.test(m)?'Revisa tu DNI: 8 dígitos, o RUC de 11.':/dni/.test(m)?'Revisa el DNI de quien recibe.':'No se pudo enviar tu pedido. Revisa tu internet e inténtalo otra vez.')}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des],[data-lug]');if(!b)return;lee();
+    err(/demasiados/.test(m)?'Ya hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.':/bloqueado/.test(m)?'En este momento no puedes pedir desde aquí. Escríbenos por WhatsApp.':/ubicacion/.test(m)?'Tu ubicación está fuera de nuestra zona. Escríbenos por WhatsApp.':/telefono/.test(m)?'Revisa tu celular: debe tener 9 dígitos.':/comp_ruc/.test(m)?'Revisa el RUC y la razón social de la factura.':/comp_dni/.test(m)?'Revisa el DNI de la boleta.':/dni_envia/.test(m)?'Revisa tu DNI: 8 dígitos, o RUC de 11.':/dni/.test(m)?'Revisa el DNI de quien recibe.':'No se pudo enviar tu pedido. Revisa tu internet e inténtalo otra vez.')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des],[data-lug],[data-comp]');if(!b)return;lee();
+  if(b.dataset.comp){st.comp=st.comp===b.dataset.comp?'':b.dataset.comp;err('');guarda();pintar();return}
   if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false}st.costo=null;guarda();pintar();return}
   if(b.dataset.des){st.destino=b.dataset.des;st.agencia='';err('');pintar();return}
   if(b.dataset.ag){st.agencia=b.dataset.ag;st.costo=null;err('');pintar();return}
