@@ -121,6 +121,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/a/pidemas-tarifa-motor-bca3b92294de.js"></script>
 <script>
 window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',{auth:{storageKey:'pidemas-tienda-cliente',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 </script>
@@ -136,12 +137,30 @@ const err=t=>{const e=$('err');if(!t){e.classList.add('hide');return}e.textConte
 const WA_PD='51986233533';
 const DISP=(()=>{try{let d=localStorage.getItem('pd_tar_disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('pd_tar_disp',d)}return d}catch(_){return null}})();
 const GUARDA='pd_web_'+TIPO;
+const norm=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let CFG={tarifas:{},agencias:[]};
-const st=(()=>{try{const g=JSON.parse(localStorage.getItem(GUARDA)||'null');if(g&&g.v===1)return Object.assign(g.d,{paso:0,ok:null})}catch(_){}return null})()||{paso:0,ubi:null,ref:'',lugar:'',detalle:'',aprox:'',destino:'',agencia:'',tipo:'',contenido:'',rn:'',rdni:'',rtel:'',nom:'',tel:'',met:'',pc:'',pa:'',ok:null};
+const st=(()=>{try{const g=JSON.parse(localStorage.getItem(GUARDA)||'null');if(g&&g.v===1)return Object.assign(g.d,{paso:0,ok:null,costo:null,cCalc:false})}catch(_){}return null})()||{paso:0,ubi:null,lug:null,lugSkip:false,costo:null,km:null,cCalc:false,ref:'',lugar:'',detalle:'',aprox:'',destino:'',agencia:'',tipo:'',contenido:'',rn:'',rdni:'',rtel:'',nom:'',tel:'',met:'',pc:'',pa:'',ok:null};
 const guarda=()=>{try{const d=Object.assign({},st);delete d.ok;localStorage.setItem(GUARDA,JSON.stringify({v:1,d}))}catch(_){}};
 const TIPOS=[['sobre','Sobre'],['paquete_pequeno','Paquete pequeño'],['paquete_mediano','Paquete mediano'],['paquete_grande','Paquete grande']];
-const PASOS=TIPO==='compra'?['Compra','Entrega','Tus datos']:['Envío','Recojo','Datos'];
-const UBI_PASO=1;
+const PASOS=TIPO==='compra'?['Compra','Lugar','Entrega','Datos']:['Envío','Recojo','Datos'];
+const MAPAS=TIPO==='compra'?{1:'lug',2:'ubi'}:{1:'ubi'};const ULT=PASOS.length-1;
+const UBI_PASO=-1;let PK='ubi';const esMapa=()=>!st.ok&&!!MAPAS[st.paso];
+const CENTRO={lat:-5.19449,lng:-80.63282};
+const minimo=()=>{const t=CFG.tarifas||{};return Number(TIPO==='compra'?t.min_compra:t.min_enc)||(TIPO==='compra'?10:6)};
+/* precio por distancia (misma tarifa del tarifario), nunca menos del mínimo */
+let calcId=0;
+function destinoEnc(){const a=(CFG.agencias||[]).find(x=>x.id===st.agencia);const S=(a&&a.sedes||[]).filter(x=>isFinite(+x.lat)&&isFinite(+x.lng));
+  if(!S.length||!st.ubi)return {p:CENTRO,aprox:true};let b=S[0],bd=1e9;S.forEach(x=>{const d=kmL(st.ubi,{lat:+x.lat,lng:+x.lng});if(d<bd){bd=d;b=x}});return {p:{lat:+b.lat,lng:+b.lng},aprox:false}}
+async function calcPrecio(){const id=++calcId;const mn=minimo();
+  let a,b;if(TIPO==='compra'){a=st.lug;b=st.ubi}else{a=st.ubi;b=destinoEnc().p}
+  if(!a||!b){st.costo=mn;st.km=null;st.cCalc=false;if(st.paso===ULT)pintarPrecio();return}
+  st.cCalc=true;pintarPrecio();
+  try{if(window.pdTarifa){try{await pdTarifa.cargar()}catch(_){}const d=await pdTarifa.distanciaRuta(a,b);const t=pdTarifa.calcular({km:d.km,destino:b,origen:a,aproximado:d.aproximado});if(id!==calcId)return;
+      st.km=Math.round(d.km*10)/10;st.costo=Math.max(mn,Math.round((Number(t.total)||0)*100)/100)}
+    else{st.km=Math.round(kmL(a,b)*1.3*10)/10;st.costo=mn}}
+  catch(_){if(id!==calcId)return;st.km=null;st.costo=mn}
+  st.cCalc=false;guarda();pintarPrecio()}
+function pintarPrecio(){const e=$('pCard');if(e)e.outerHTML=precioCard()}
 const kmL=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const tarifa=()=>{const t=CFG.tarifas||{};if(TIPO==='compra'){const c=t.compra;if(!c||typeof c!=='object')return null;
     if(!st.ubi)return Number(c.precio)||null;return (kmL(st.ubi,{lat:+c.lat,lng:+c.lng})<=(Number(c.radio_km)||3)?Number(c.precio):Number(c.fuera))||null}const v=st.tipo&&t.enc?t.enc[st.tipo]:null;return v==null||v===''?null:Number(v)};
@@ -150,15 +169,18 @@ function pasos(){$('pasos').innerHTML=PASOS.map((t,i)=>(i?`<span class="ln${i<=s
 /* ---------- vistas ---------- */
 function fld(id,ic,ph,val,extra){return `<div class="fi"><i>${ic}</i><input id="${id}" placeholder="${E(ph)}" value="${E(val)}" autocomplete="off" ${extra||''}></div>`}
 const IC={u:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',t:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',d:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg>',s:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',m:'<span>S/</span>',p:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
-function precioCard(){const t=tarifa();
-  if(TIPO==='compra')return `<div class="cd"><div class="pr"><span>Delivery</span><b>${t==null?'Te confirmamos':M(t)}</b></div><div class="pr"><span>Compra</span><b style="font-size:15px">Lo que cueste</b></div><div class="ay" style="margin-top:0">Pagas la compra y el delivery al recibir tu pedido.</div></div>`;
-  return `<div class="cd"><div class="pr"><span>Servicio Pidemás${st.tipo?' · '+E((TIPOS.find(x=>x[0]===st.tipo)||[])[1]||''):''}</span><b>${!st.tipo?'Elige el tipo':t==null?'Te confirmamos':M(t)}</b></div><div class="ay" style="margin-top:0">Recogemos tu encomienda y la dejamos en la agencia. El costo del envío de la agencia es aparte.</div></div>`}
+function precioCard(){const mn=minimo(),c=st.costo,km=st.km;
+  const val=st.cCalc?'Calculando…':M(c||mn);
+  const sub=st.cCalc?'':km?`${String(km).replace('.',',')} km${TIPO==='encomienda'&&destinoEnc().aprox?' hasta la zona de agencias':''}`:(TIPO==='compra'&&!st.lug?'Precio mínimo; si el lugar queda lejos te avisamos':'');
+  if(TIPO==='compra')return `<div class="cd" id="pCard"><div class="pr"><span>Delivery${sub?`<br><small style="font-size:12.5px">${sub}</small>`:''}</span><b>${val}</b></div><div class="pr"><span>Compra</span><b style="font-size:15px">Lo que cueste</b></div><div class="ay" style="margin-top:0">Pagas la compra y el delivery al recibir tu pedido. El delivery mínimo es ${M(mn)}.</div></div>`;
+  return `<div class="cd" id="pCard"><div class="pr"><span>Servicio Pidemás${sub?`<br><small style="font-size:12.5px">${sub}</small>`:''}</span><b>${val}</b></div><div class="ay" style="margin-top:0">Recogemos tu encomienda y la dejamos en la agencia. El costo del envío de la agencia es aparte. El servicio mínimo es ${M(mn)}.</div></div>`}
+function lugSug(){const q=norm(st.lugar);if(q.length<2)return '';const L=(CFG.lugares||[]).filter(x=>norm(x.nombre).includes(q)&&norm(x.nombre)!==q).slice(0,6);
+  return L.length?`<div class="sg">${L.map(x=>`<button type="button" data-pd-no-a data-lug="${E(x.nombre)}">${E(x.nombre)}${x.direccion?`<small style="display:block;font-size:12.5px;color:#6B5E55;font-weight:500">${E(x.direccion)}</small>`:''}</button>`).join('')}</div>`:''}
 function vCompra0(){return `<h1>¿Qué compramos por ti?</h1><p class="tx">Dinos dónde comprar y qué necesitas. Un motorizado lo compra y te lo lleva.</p>
-  <div class="cd"><label class="k" for="iLug">¿Dónde compramos?</label>${fld('iLug',IC.s,'Ej. Metro de Grau, mercado, botica',st.lugar,'maxlength="150"')}
+  <div class="cd"><label class="k" for="iLug">¿Dónde compramos?</label>${fld('iLug',IC.s,'Ej. Metro de Grau, mercado, botica',st.lugar,'maxlength="150"')}<div id="lSug">${lugSug()}</div>
   <label class="k" for="iDet">¿Qué compramos?</label><textarea class="ta" id="iDet" maxlength="800" placeholder="Una cosa por línea. Ej.&#10;1 kg de arroz&#10;2 leches Gloria">${E(st.detalle)}</textarea>
   <label class="k" for="iApr">¿Cuánto costaría más o menos? <small>(opcional)</small></label>${fld('iApr',IC.m,'Ej. 40',st.aprox,'inputmode="decimal" maxlength="8"')}
   <div class="ay">Nos ayuda a llevar suficiente dinero para comprar.</div></div>`}
-const norm=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function sugHtml(){const ds=[...new Set((CFG.agencias||[]).flatMap(a=>a.destinos||[]))].sort((a,b)=>a.localeCompare(b,'es'));const q=norm(st.destino);
   const sug=q.length>=1?ds.filter(d=>norm(d).includes(q)&&norm(d)!==q).slice(0,6):[];
   return sug.length?`<div class="sg">${sug.map(d=>`<button type="button" data-pd-no-a data-des="${E(d)}">${E(d)}</button>`).join('')}</div>`:''}
@@ -171,7 +193,7 @@ function vEnc0(){
   <div class="cd"><label class="k" for="iDes">¿A qué ciudad va?</label>${fld('iDes',IC.p,'Ej. Lima, Sullana, Tumbes',st.destino,'maxlength="80"')}
     <div id="dSug">${sugHtml()}</div></div>
   <div class="cd"><div class="k">¿En qué agencia?</div><div id="dAgs">${agsHtml()}</div></div>
-  <div class="cd"><div class="k">¿Qué tamaño tiene?</div><div class="op">${TIPOS.map(([k,t])=>{const v=CFG.tarifas&&CFG.tarifas.enc?CFG.tarifas.enc[k]:null;return `<button type="button" data-pd-no-a data-tp="${k}" class="${st.tipo===k?'on':''}">${t}${v!=null&&v!==''?`<small>${M(v)}</small>`:''}</button>`}).join('')}</div>
+  <div class="cd"><div class="k">¿Qué tamaño tiene?</div><div class="op">${TIPOS.map(([k,t])=>{const v=CFG.tarifas&&CFG.tarifas.enc?CFG.tarifas.enc[k]:null;return `<button type="button" data-pd-no-a data-tp="${k}" class="${st.tipo===k?'on':''}">${t}</button>`}).join('')}</div>
     <label class="k" for="iCon">¿Qué envías? <small>(opcional)</small></label>${fld('iCon',IC.s,'Ej. ropa, documentos, repuestos',st.contenido,'maxlength="300"')}</div>`}
 function vDatos(){
   const pago=TIPO==='compra'
@@ -196,10 +218,11 @@ function vListo(){const r=st.ok;return `<div class="cd listo"><div class="ic"><s
   <b>¡Listo! Tu ${TIPO==='compra'?'compra':'encomienda'} ya está en Pidemás</b><p class="tx">Pedido #${E(r.ref)}. Te escribiremos por WhatsApp al ${E(st.tel)} para confirmarlo${r.costo==null?' y decirte el precio':''}.</p></div>
   <button type="button" class="b2" data-pd-no-a data-r="otro">Hacer otro pedido</button>`}
 function pintar(){pasos();
-  const esUbi=!st.ok&&st.paso===UBI_PASO;show('pUbi',esUbi);
-  if(esUbi){iniMapa();textosUbi();setTimeout(()=>{try{mapa.invalidateSize()}catch(_){}},60)}
+  const esUbi=esMapa();show('pUbi',esUbi);
+  if(esUbi){PK=MAPAS[st.paso];iniMapa();sincMk();textosUbi();setTimeout(()=>{try{mapa.invalidateSize();const q=st[PK];if(q)mapa.setView([q.lat,q.lng],16)}catch(_){}},60)}
+  if(!st.ok&&st.paso===ULT&&!st.cCalc&&st.costo==null)calcPrecio();
   $('vista').innerHTML=st.ok?vListo():esUbi?'':st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
-  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<2?'Siguiente':TIPO==='compra'?'Pedir mi compra':'Pedir recojo de encomienda'}</button>${st.paso>0?'<button type="button" class="lk" data-pd-no-a data-r="atras">Volver</button>':''}`;
+  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':TIPO==='compra'?'Pedir mi compra':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="lk" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="lk" data-pd-no-a data-r="atras">Volver</button>':''}`;
 }
 /* ---------- validar y avanzar ---------- */
 function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
@@ -209,30 +232,36 @@ function valida(){const t9=x=>/^9\d{8}$/.test(dig(x).replace(/^51(?=9\d{8}$)/,''
   if(st.paso===0){
     if(TIPO==='compra'){if(String(st.lugar).trim().length<2)return 'Escribe dónde compramos.';if(String(st.detalle).trim().length<2)return 'Escribe qué compramos.'}
     else{if(String(st.destino).trim().length<2)return 'Escribe a qué ciudad va tu encomienda.';if(!st.agencia)return 'Elige la agencia.';if(!st.tipo)return 'Elige el tamaño de tu encomienda.'}}
-  if(st.paso===1&&!st.ubi)return TIPO==='compra'?'Marca dónde te llevamos la compra.':'Marca dónde recogemos tu encomienda.';
-  if(st.paso===2){if(String(st.nom).trim().length<2)return 'Escribe tu nombre.';if(!t9(st.tel))return 'Escribe tu celular de 9 dígitos.';
+  if(MAPAS[st.paso]==='ubi'&&!st.ubi)return TIPO==='compra'?'Marca dónde te llevamos la compra.':'Marca dónde recogemos tu encomienda.';
+  if(MAPAS[st.paso]==='lug'&&!st.lug&&!st.lugSkip)return 'Marca en el mapa dónde compramos, o toca «No sé dónde».';
+  if(st.paso===ULT){if(String(st.nom).trim().length<2)return 'Escribe tu nombre.';if(!t9(st.tel))return 'Escribe tu celular de 9 dígitos.';
     if(TIPO==='encomienda'){if(String(st.rn).trim().length<2)return 'Escribe el nombre de quien recibe.';if(!/^\d{8}$/.test(dig(st.rdni)))return 'El DNI de quien recibe tiene 8 dígitos.';if(st.rtel&&!t9(st.rtel))return 'El celular de quien recibe tiene 9 dígitos.';if(!st.pa)return 'Elige quién paga el envío de la agencia.'}
     if(!st.met)return 'Elige cómo pagas.';}
   return ''}
 async function enviar(){const b=$('bSig');b.disabled=true;b.textContent='Enviando…';
-  const p={nombre:st.nom,telefono:st.tel,lat:st.ubi.lat,lng:st.ubi.lng,direccion:st.ubi.txt||'',referencia:st.ref||'',metodo:st.met};
+  if(st.cCalc){b.disabled=false;b.textContent='Pedir';err('Espera un segundo, estamos calculando el precio.');return}
+  const p={nombre:st.nom,telefono:st.tel,lat:st.ubi.lat,lng:st.ubi.lng,direccion:st.ubi.txt||'',referencia:st.ref||'',metodo:st.met,costo:st.costo,km:st.km};
+  if(TIPO==='compra'&&st.lug){p.lugar_lat=st.lug.lat;p.lugar_lng=st.lug.lng}
   if(TIPO==='compra')Object.assign(p,{lugar:st.lugar,detalle:st.detalle,monto_aprox:st.aprox,pagacon:st.met==='efectivo'?st.pc:''});
   else Object.assign(p,{destino:st.destino,agencia_id:st.agencia,tipo:st.tipo,contenido:st.contenido,rec_nombre:st.rn,rec_dni:st.rdni,rec_telefono:st.rtel,pago_agencia:st.pa});
   try{const {data,error}=await db.rpc('web_pedido_crear',{p_tipo:TIPO,p,p_disp:DISP});if(error)throw error;
-    st.ok=data;st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.ubi=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
+    st.ok=data;st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
   catch(e){const m=String(e&&e.message||e);b.disabled=false;pintar();
     err(/demasiados/.test(m)?'Ya hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.':/bloqueado/.test(m)?'En este momento no puedes pedir desde aquí. Escríbenos por WhatsApp.':/ubicacion/.test(m)?'Tu ubicación está fuera de nuestra zona. Escríbenos por WhatsApp.':/telefono/.test(m)?'Revisa tu celular: debe tener 9 dígitos.':/dni/.test(m)?'Revisa el DNI de quien recibe.':'No se pudo enviar tu pedido. Revisa tu internet e inténtalo otra vez.')}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des]');if(!b)return;lee();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des],[data-lug]');if(!b)return;lee();
+  if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false}st.costo=null;guarda();pintar();return}
   if(b.dataset.des){st.destino=b.dataset.des;st.agencia='';err('');pintar();return}
-  if(b.dataset.ag){st.agencia=b.dataset.ag;err('');pintar();return}
+  if(b.dataset.ag){st.agencia=b.dataset.ag;st.costo=null;err('');pintar();return}
   if(b.dataset.tp){st.tipo=b.dataset.tp;err('');pintar();return}
   if(b.dataset.met){st.met=b.dataset.met;err('');pintar();return}
   if(b.dataset.pa){st.pa=b.dataset.pa;err('');pintar();return}
   const r=b.dataset.r;
   if(r==='atras'){st.paso=Math.max(0,st.paso-1);err('');pintar();window.scrollTo({top:0,behavior:'smooth'});return}
   if(r==='otro'){st.ok=null;st.paso=0;pintar();window.scrollTo({top:0,behavior:'smooth'});return}
-  if(r==='sig'){const m=valida();if(m){err(m);return}err('');if(st.paso<2){st.paso++;pintar();window.scrollTo({top:0,behavior:'smooth'});return}enviar()}});
-document.addEventListener('input',e=>{if(e.target.id==='iDes'){st.destino=e.target.value;const ok=(CFG.agencias||[]).some(a=>a.id===st.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(st.destino)));if(!ok)st.agencia='';guarda();$('dSug').innerHTML=sugHtml();$('dAgs').innerHTML=agsHtml();return}
+  if(r==='sinlug'){st.lugSkip=true;st.lug=null;st.costo=null;st.paso++;err('');pintar();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(r==='sig'){const m=valida();if(m){err(m);return}err('');if(st.paso<ULT){st.paso++;if(st.paso===ULT)st.costo=null;pintar();window.scrollTo({top:0,behavior:'smooth'});return}enviar()}});
+document.addEventListener('input',e=>{if(e.target.id==='iLug'){st.lugar=e.target.value;guarda();$('lSug').innerHTML=lugSug();return}
+  if(e.target.id==='iDes'){st.destino=e.target.value;const ok=(CFG.agencias||[]).some(a=>a.id===st.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(st.destino)));if(!ok)st.agencia='';guarda();$('dSug').innerHTML=sugHtml();$('dAgs').innerHTML=agsHtml();return}
   if(e.target.id==='iRef'){st.ref=e.target.value;guarda()}});
 document.addEventListener('change',()=>lee());
 /* ---------- ubicación (como en el tarifario) ---------- */
@@ -240,15 +269,17 @@ let mapa=null,mk=null;const PIURA={lat:-5.1945,lng:-80.6328};
 function pin(){return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:'<span style="display:block;width:22px;height:22px;border-radius:50%;background:#C4410C;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)"></span>'})}
 function iniMapa(){if(mapa)return;mapa=L.map('mapa',{zoomControl:false}).setView([PIURA.lat,PIURA.lng],13);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
-  mapa.on('click',e=>poner({lat:e.latlng.lat,lng:e.latlng.lng}));if(st.ubi)poner(st.ubi,st.ubi.txt,true)}
-function textosUbi(){$('uT').textContent=TIPO==='compra'?'¿Dónde te llevamos la compra?':'¿Dónde recogemos tu encomienda?';
-  $('uS').textContent=TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
-  $('ubK').textContent=TIPO==='compra'?'Entrega':'Recojo';$('iRef').value=st.ref||'';
-  show('ubOk',!!st.ubi);show('ubiCard',!st.ubi);$('bAqui').classList.toggle('late',!st.ubi);if(st.ubi)$('ubV').textContent=st.ubi.txt||'Ubicación marcada'}
-async function nombre(){const p=st.ubi;if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
-  const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st.ubi===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
-function poner(p,txt,sinNombre){err('');st.ubi={lat:+p.lat,lng:+p.lng,txt:txt||''};show('rB',false);$('qB').value='';
-  if(mapa){if(!mk){mk=L.marker([p.lat,p.lng],{icon:pin(),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const q=mk.getLatLng();st.ubi={lat:q.lat,lng:q.lng,txt:''};textosUbi();nombre()})}else mk.setLatLng([p.lat,p.lng]);mapa.setView([p.lat,p.lng],16)}
+  mapa.on('click',e=>poner({lat:e.latlng.lat,lng:e.latlng.lng}))}
+function sincMk(){const q=st[PK];try{if(!q){if(mk){mk.remove();mk=null}return}if(!mk){mk=L.marker([q.lat,q.lng],{icon:pin(),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const z=mk.getLatLng();st[PK]={lat:z.lat,lng:z.lng,txt:''};st.costo=null;textosUbi();nombre()})}else mk.setLatLng([q.lat,q.lng])}catch(_){}}
+function textosUbi(){const L0=PK==='lug';
+  $('uT').textContent=L0?'¿Dónde compramos?':TIPO==='compra'?'¿Dónde te llevamos la compra?':'¿Dónde recogemos tu encomienda?';
+  $('uS').textContent=L0?'Marca la tienda o el mercado para calcular el delivery.':TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
+  $('ubK').textContent=L0?'Lugar de compra':TIPO==='compra'?'Entrega':'Recojo';$('iRef').value=st.ref||'';$('iRef').closest('.cd').classList.toggle('hide',L0);
+  const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
+async function nombre(){const p=st[PK];if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
+  const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st[PK]===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
+function poner(p,txt,sinNombre){err('');st[PK]={lat:+p.lat,lng:+p.lng,txt:txt||''};if(PK==='lug')st.lugSkip=false;st.costo=null;show('rB',false);$('qB').value='';
+  if(mapa){sincMk();mapa.setView([p.lat,p.lng],16)}
   textosUbi();guarda();if(!txt&&!sinNombre)nombre()}
 const coords=v=>{const m=/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/.exec(decodeURIComponent(String(v||'')))||/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/.exec(String(v||''));return m?{lat:+m[1],lng:+m[2]}:null};
 async function enlace(v){const c=coords(v);if(c){poner(c);return}
@@ -270,11 +301,11 @@ $('bPeg').onclick=async()=>{let v='';try{v=(await navigator.clipboard.readText()
 $('bAqui').onclick=()=>{if(!navigator.geolocation){err('Tu teléfono no permite leer la ubicación. Busca tu dirección o toca el mapa.');return}
   const b=$('bAqui'),s=b.querySelector('span');b.disabled=true;b.classList.remove('late');s.textContent='Buscando tu ubicación…';const listo=()=>{b.disabled=false;s.textContent='Usar mi ubicación actual'};
   navigator.geolocation.getCurrentPosition(p=>{listo();poner({lat:p.coords.latitude,lng:p.coords.longitude})},()=>{listo();err('No se pudo leer tu ubicación. Activa la ubicación del teléfono o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
-$('ubCam').onclick=()=>{st.ubi=null;try{if(mk){mk.remove();mk=null}}catch(_){}textosUbi();guarda()};
+$('ubCam').onclick=()=>{st[PK]=null;st.costo=null;sincMk();textosUbi();guarda()};
 /* ---------- arranque ---------- */
 window.__pdWeb={st,pintar,poner};
 pintar();
-db.rpc('web_config').then(({data})=>{if(data){CFG=data;if(!st.ok&&st.paso!==UBI_PASO){lee();pintar()}}},()=>{});
+db.rpc('web_config').then(({data})=>{if(data){CFG=data;if(!st.ok&&!esMapa()){lee();pintar()}}},()=>{});
 })();
 </script>
 </body>
