@@ -338,13 +338,18 @@ async function enlace(v){const c=coords(v);if(c){poner(c);return}
   $('rB').innerHTML='<div class="cargando">Leyendo el enlace…</div>';show('rB',true);
   try{const r=await db.functions.invoke('mapa-enlace',{body:{url:v}});const d=r&&r.data;if(d&&d.ok&&isFinite(+d.lat)&&isFinite(+d.lng)){poner({lat:+d.lat,lng:+d.lng});return}}catch(_){}
   show('rB',false);err('No pudimos leer la ubicación de ese enlace. Busca la dirección o toca el mapa.')}
-async function buscar(){const q=$('qB').value.trim();if(q.length<3)return;if(coords(q)||/https?:\/\//i.test(q)){enlace(q);return}
-  const r0=$('rB');r0.innerHTML='<div class="cargando">Buscando…</div>';show('rB',true);
-  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(q));const L2=await r.json();
-    if(!L2.length){r0.innerHTML='<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>';return}
-    r0.innerHTML=L2.map((x,i)=>`<button type="button" data-pd-no-a data-i="${i}">${E(String(x.display_name||'').split(',').slice(0,3).join(','))}</button>`).join('');
-    r0.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=L2[+b.dataset.i];poner({lat:+x.lat,lng:+x.lon},String(x.display_name||'').split(',').slice(0,2).join(','))}}
-  catch(_){r0.innerHTML='<div class="cargando">No se pudo buscar. Revisa tu internet o toca el mapa.</div>'}}
+async function buscar(){const q=$('qB').value.trim();if(q.length<2)return;if(coords(q)||/https?:\/\//i.test(q)){enlace(q);return}
+  const r0=$('rB');const nq=norm(q);
+  const loc=(CFG.sitios||[]).filter(x=>norm(x.n).includes(nq)||(nq.length>=4&&norm(x.d).includes(nq))).slice(0,5);
+  const locH=loc.map((x,i)=>`<button type="button" data-pd-no-a data-s="${i}"><b>${E(x.n)}</b> <small style="font-size:11.5px;font-weight:800;color:#C4410C;background:#FFF4EC;border-radius:999px;padding:2px 7px">${E(x.t||'Registrado')}</small>${x.d?`<small style="display:block;font-size:12.5px;color:#6B5E55">${E(x.d)}</small>`:''}</button>`).join('');
+  r0.innerHTML=locH+(q.length>=3?'<div class="cargando">Buscando…</div>':'');show('rB',!!(locH||q.length>=3));
+  let L2=[];
+  if(q.length>=3){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(q));L2=await r.json()}catch(_){L2=null}}
+  if($('qB').value.trim()!==q)return;
+  const osmH=(L2||[]).map((x,i)=>`<button type="button" data-pd-no-a data-i="${i}">${E(String(x.display_name||'').split(',').slice(0,3).join(','))}</button>`).join('');
+  r0.innerHTML=locH+osmH||(L2===null?'<div class="cargando">No se pudo buscar. Revisa tu internet o toca el mapa.</div>':'<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>');show('rB',true);
+  r0.onclick=e=>{const a=e.target.closest('[data-s]');if(a){const x=loc[+a.dataset.s];poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));return}
+    const b=e.target.closest('[data-i]');if(!b)return;const x=L2[+b.dataset.i];poner({lat:+x.lat,lng:+x.lon},String(x.display_name||'').split(',').slice(0,2).join(','))}}
 let tQ=null;$('qB').addEventListener('input',()=>{clearTimeout(tQ);const v=$('qB').value;tQ=setTimeout(buscar,/https?:\/\//i.test(v)?150:650)});
 $('qB').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tQ);buscar()}});
 $('bPeg').onclick=async()=>{let v='';try{v=(await navigator.clipboard.readText()||'').trim()}catch(_){}
