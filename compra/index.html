@@ -209,10 +209,10 @@ function vDatos(){
      <div class="cd"><div class="k">¿Cómo pagas el servicio?</div><div class="op"><button type="button" data-pd-no-a data-met="efectivo" class="${st.met==='efectivo'?'on':''}">Efectivo</button><button type="button" data-pd-no-a data-met="yape" class="${st.met==='yape'?'on':''}">Yape</button></div>
        ${st.met==='efectivo'?'<div class="nota">Pagas en efectivo al motorizado cuando recoja tu encomienda.</div>':st.met==='yape'?'<div class="nota">Pagas por Yape cuando te enviemos la guía y la clave de tu encomienda.</div>':''}</div>`;
   return `<h1>${TIPO==='compra'?'Tus datos':'Datos del envío'}</h1>
-  <div class="cd"><div class="k">${TIPO==='compra'?'¿A nombre de quién?':'Tus datos'}</div>
-    <label class="k" for="iNom" style="font-weight:700">Tu nombre</label>${fld('iNom',IC.u,'Nombre y apellido',st.nom,'maxlength="80" autocomplete="name"')}
-    <label class="k" for="iTel" style="font-weight:700">Tu celular</label>${fld('iTel',IC.t,'9 dígitos',st.tel,'inputmode="tel" maxlength="12" autocomplete="tel"')}
-    ${TIPO==='encomienda'?`<label class="k" for="iEd" style="font-weight:700">Tu DNI</label>${fld('iEd',IC.d,'8 dígitos (o RUC de 11)',st.edni,'inputmode="numeric" maxlength="11"')}`:''}
+  <div class="cd"><div class="k">${TIPO==='compra'?'¿A nombre de quién?':'¿Quién envía?'}</div>
+    <label class="k" for="iNom" style="font-weight:700">${TIPO==='encomienda'?'Nombre completo':'Tu nombre'}</label>${fld('iNom',IC.u,TIPO==='encomienda'?'Como figura en tu DNI':'Nombre y apellido',st.nom,'maxlength="80" autocomplete="name"')}
+    ${TIPO==='encomienda'?`<label class="k" for="iEd" style="font-weight:700">DNI</label>${fld('iEd',IC.d,'8 dígitos (o RUC de 11)',st.edni,'inputmode="numeric" maxlength="11"')}`:''}
+    <label class="k" for="iTel" style="font-weight:700">${TIPO==='encomienda'?'Celular':'Tu celular'}</label>${fld('iTel',IC.t,'9 dígitos',st.tel,'inputmode="tel" maxlength="12" autocomplete="tel"')}
     <div class="ay">Te escribimos por WhatsApp para confirmar tu pedido.</div></div>
   ${pago}${precioCard()}`}
 function vListo(){const r=st.ok;return `<div class="cd listo"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
