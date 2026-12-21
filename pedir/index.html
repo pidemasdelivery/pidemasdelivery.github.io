@@ -71,6 +71,31 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .sF input{flex:1;min-width:0;border:0;background:none;outline:0;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
 .sG{min-height:52px;border:0;border-radius:14px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
 .sOk{font-size:13.5px;color:#15803D;font-weight:600;margin-top:-4px}.sOk:empty{display:none}
+.mdv,.mdm{position:fixed;inset:0;z-index:60;background:#FDF8F4;display:none;flex-direction:column}.mdv.on,.mdm.on{display:flex}.mdm{z-index:70}
+.mdT{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #F1E4DA;flex:none}
+.mdT small{display:block;font-size:12.5px;font-weight:700;color:#6B5E55}.mdT b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.mdX{width:46px;height:46px;border-radius:14px;border:1px solid #E9DFD6;background:#fff;color:#1F1A17;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.mdB{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.mdF{flex:none;background:#fff;border-top:1px solid #F1E4DA;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.mdF>*{max-width:520px;width:100%;margin:0 auto}
+.cdh{padding:14px;border-radius:18px;border:1px solid #F1E4DA;background:#FFFFFF;display:flex;flex-direction:column;gap:10px}
+.lbh{font-size:14px;font-weight:800;color:#1F1A17}
+.nt{font-size:13px;color:#6B5E55;margin-top:-6px}
+.fh{display:flex;flex-direction:column;gap:6px}.fh label{font-size:14px;font-weight:700}
+.fh input{height:52px;border-radius:14px;border:1.5px solid #F1E4DA;background:#FFFFFF;padding:0 14px;font:500 16px Inter,system-ui,sans-serif;color:#1F1A17;outline:none;box-sizing:border-box;width:100%}.fh input:focus{border-color:#C4410C}
+.lc{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#FFF4EC}.lc.on{background:#E9F6EE}
+.lc .i{width:40px;height:40px;border-radius:12px;background:#FFFFFF;color:#C4410C;display:flex;align-items:center;justify-content:center;flex:none}.lc.on .i{color:#15803D}
+.lc .tx{display:flex;flex-direction:column;flex:1;min-width:0;font-size:13px;color:#6B5E55;line-height:1.35}.lc .tx b{font-size:15px;color:#1F1A17}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bs{min-height:48px;border-radius:14px;border:1px solid #E9DFD6;background:#fff;color:#1F1A17;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.bs svg{color:#C4410C}
+.bp{min-height:54px;border:0;border-radius:14px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.bo{min-height:54px;border-radius:14px;border:1px solid #F4C7C3;background:#fff;color:#B42318;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.ava2{width:52px;height:52px;border-radius:50%;background:#FDEBDF center/cover no-repeat;color:#C4410C;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex:none}
+.ms{font-size:14px;font-weight:700;color:#B42318}.ms.ok{color:#15803D}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #F1E4DA;border-top-color:#C4410C;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.mmW{flex:1;position:relative}#mmMap{position:absolute;inset:0}
+.mmPin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);color:#C4410C;z-index:500;pointer-events:none}.mmPin svg{width:42px!important;height:42px!important;fill:#fff}
+.mmTip{position:absolute;left:12px;right:12px;top:12px;z-index:500;background:#fff;border:1px solid #F1E4DA;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;text-align:center}
 </style>
 </head>
 <body>
@@ -145,7 +170,56 @@ function ubi(b){const o=document.getElementById('sUb');if(!navigator.geolocation
   navigator.geolocation.getCurrentPosition(async p=>{const lat=+p.coords.latitude.toFixed(6),lng=+p.coords.longitude.toFixed(6);LS.set({lat,lng});
     try{const {data:r,error}=await sb.auth.updateUser({data:{delivery_lat:lat,delivery_lng:lng}});if(error)throw error;if(r&&r.user)U=r.user;o.textContent='Ubicación guardada.'}catch(_){o.textContent='Se guardó en este teléfono.'}b.disabled=false},
     ()=>{b.disabled=false;o.textContent='No se pudo obtener tu ubicación. Activa el GPS y dale permiso.'},{enableHighAccuracy:true,timeout:15000})}
+
+const S=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block!important">'+d+'</svg>';
+const IC={back:S('<path d="m15 6-6 6 6 6"/>'),pin:S('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),check:S('<path d="m5 12 5 5 9-10"/>'),gps:S('<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/>'),map:S('<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>'),out:S('<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>')};
+const V={f:null,lat:null,lng:null,msg:'',ok:0,loc:'',busc:false,busy:false};
+function vista(){const d=datos();V.f={nombre:d.nombre,telefono:d.telefono,direccion:d.direccion,referencia:d.referencia};V.lat=d.lat;V.lng=d.lng;V.msg='';V.loc='';V.busc=false;V.busy=false;
+  let el=document.getElementById('mdv');if(!el){el=document.createElement('div');el.id='mdv';el.className='mdv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+  el.classList.add('on');document.body.style.overflow='hidden';pv();el.querySelector('.mdB').scrollTop=0}
+function leeV(){const el=document.getElementById('mdv');if(!el)return;el.querySelectorAll('[data-hin]').forEach(i=>{V.f[i.dataset.hin]=i.value})}
+function pv(){const el=document.getElementById('mdv');if(!el)return;const m=(U&&U.user_metadata)||{},f=V.f,on=V.lat!=null&&V.lng!=null,av=m.avatar_url||m.picture||'';
+  const pvd=String((U&&U.app_metadata&&U.app_metadata.provider)||'').toLowerCase(),nm=pvd==='google'?'Google':pvd==='facebook'?'Facebook':'';
+  const ini=String(f.nombre||m.full_name||'C').trim().charAt(0).toUpperCase();
+  const sc=el.querySelector('.mdB')?el.querySelector('.mdB').scrollTop:0;
+  el.innerHTML='<div class="mdT"><button type="button" data-pd-no-a class="mdX" data-c="vcerrar" aria-label="Volver">'+IC.back+'</button><div><small>Mi cuenta</small><b>Mis datos</b></div></div>'+
+  '<div class="mdB">'+
+   '<div class="cdh" style="flex-direction:row;align-items:center;gap:12px"><span class="ava2"'+(av?' style="background-image:url(\''+E(av)+'\')"':'')+'>'+(av?'':E(ini))+'</span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:16px">'+E(m.full_name||m.name||f.nombre||'Cliente')+'</b><span style="font-size:14px;color:#6B5E55;overflow:hidden;text-overflow:ellipsis">'+E(U.email||'')+'</span>'+(nm?'<span style="font-size:12.5px;font-weight:600;color:#6B5E55">Entraste con '+nm+'</span>':'')+'</span></div>'+
+   '<div class="cdh"><div class="lbh">Datos para tus pedidos</div><div class="nt">Así te contactarán el negocio y el motorizado.</div><div class="fh"><label for="hNo">Nombre</label><input id="hNo" value="'+E(f.nombre)+'" data-hin="nombre" autocomplete="name" maxlength="80"></div><div class="fh"><label for="hTe">Celular</label><input id="hTe" inputmode="tel" value="'+E(f.telefono)+'" data-hin="telefono" autocomplete="tel" placeholder="9 dígitos" maxlength="12"></div></div>'+
+   '<div class="cdh"><div class="lbh">Dirección de entrega</div><div class="fh"><label for="hDi">Dirección</label><input id="hDi" value="'+E(f.direccion)+'" data-hin="direccion" placeholder="Ej. Av. Grau 1234, Piura" autocomplete="street-address" maxlength="200"></div><div class="fh"><label for="hRe">Referencia</label><input id="hRe" value="'+E(f.referencia)+'" data-hin="referencia" placeholder="Ej. Frente al parque, portón negro" maxlength="200"></div>'+
+   '<div class="lc'+(on?' on':'')+'"><span class="i">'+(V.busc?'<span class="spin"></span>':on?IC.check:IC.pin)+'</span><span class="tx"><b>'+(V.busc?'Buscando tu ubicación…':on?'Ubicación guardada':'Sin ubicación guardada')+'</b><span>'+E(V.busc?'Acepta el permiso de ubicación si tu celular lo pide.':(V.loc||(on?'El delivery se calcula con este punto.':'Márcala para que el delivery se calcule solo.')))+'</span></span></div>'+
+   '<div class="two2"><button type="button" data-pd-no-a class="bs" data-c="vgps"'+(V.busc?' disabled':'')+'>'+IC.gps+'Mi ubicación</button><button type="button" data-pd-no-a class="bs" data-c="vmapa">'+IC.map+(on?'Cambiar':'Marcar')+' en mapa</button></div></div>'+
+   (V.msg?'<div class="ms'+(V.ok?' ok':'')+'">'+E(V.msg)+'</div>':'')+
+  '</div><div class="mdF"><button type="button" data-pd-no-a class="bp" data-c="vguardar"'+(V.busy?' disabled':'')+'>'+(V.busy?'Guardando…':'Guardar mis datos')+'</button><button type="button" data-pd-no-a class="bo" data-c="salir">'+IC.out+'Cerrar sesión</button></div>';
+  el.querySelector('.mdB').scrollTop=sc}
+async function guardaUb(lat,lng){V.lat=lat;V.lng=lng;LS.set({lat,lng});const {data:r,error}=await sb.auth.updateUser({data:{delivery_lat:lat,delivery_lng:lng}});if(error)throw error;if(r&&r.user)U=r.user}
+async function vGuardar(){leeV();const f=V.f;const tel=String(f.telefono||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');
+  if(String(f.nombre||'').trim().length<2){V.msg='Escribe tu nombre completo.';V.ok=0;return pv()}
+  if(tel&&!/^9\d{8}$/.test(tel)){V.msg='Revisa tu número de celular: 9 dígitos y empieza con 9.';V.ok=0;return pv()}
+  const data={full_name:String(f.nombre).trim(),phone:tel,address:String(f.direccion||'').trim(),address_reference:String(f.referencia||'').trim()};
+  LS.set({nombre_cliente:data.full_name,telefono_cliente:tel,direccion:data.address,referencia:data.address_reference});
+  V.busy=true;V.msg='';pv();
+  try{const {data:r,error}=await sb.auth.updateUser({data});if(error)throw error;if(r&&r.user)U=r.user;V.msg='Listo, tus datos quedaron guardados.';V.ok=1;pintar()}
+  catch(e){V.msg='No se pudo guardar. Revisa tu internet e inténtalo otra vez.';V.ok=0}
+  V.busy=false;pv()}
+function vGps(){leeV();if(!navigator.geolocation){V.loc='Este teléfono no permite obtener la ubicación.';return pv()}V.busc=true;pv();
+  navigator.geolocation.getCurrentPosition(async p=>{try{await guardaUb(+p.coords.latitude.toFixed(7),+p.coords.longitude.toFixed(7));V.loc='Listo, tomamos tu ubicación y quedó guardada.'}catch(e){V.loc='No se pudo guardar. Inténtalo otra vez.'}V.busc=false;pv()},
+    e=>{V.loc=e&&e.code===1?'El navegador bloqueó tu ubicación. Permítela en los ajustes del sitio y vuelve a intentarlo.':'No se pudo obtener tu ubicación. Activa el GPS del teléfono.';V.busc=false;pv()},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
+function cargaL(){return new Promise((ok,no)=>{if(window.L)return ok();const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const j=document.createElement('script');j.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';j.onload=()=>ok();j.onerror=no;document.head.appendChild(j)})}
+async function vMapa(){leeV();let mp=document.getElementById('mdm');if(!mp){mp=document.createElement('div');mp.id='mdm';mp.className='mdm';document.body.appendChild(mp)}
+  mp.innerHTML='<div class="mdT"><button type="button" data-pd-no-a class="mdX" data-c="mcerrar" aria-label="Volver">'+IC.back+'</button><div><small>Mis datos</small><b>Tu ubicación de entrega</b></div></div><div class="mmW"><div id="mmMap"></div><span class="mmPin">'+IC.pin+'</span><div class="mmTip">Mueve el mapa hasta tu casa u oficina</div></div><div class="mdF"><button type="button" data-pd-no-a class="bp" data-c="musar">Usar este punto</button></div>';
+  mp.classList.add('on');
+  try{await cargaL()}catch(_){mp.querySelector('.mmTip').textContent='No se pudo cargar el mapa. Revisa tu internet.';return}
+  const c=V.lat!=null?[V.lat,V.lng]:[-5.19449,-80.63282];
+  if(window.__mm){try{window.__mm.remove()}catch(_){}}
+  const m=L.map('mmMap',{zoomControl:false,attributionControl:true}).setView(c,V.lat!=null?17:14);window.__mm=m;
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);setTimeout(()=>m.invalidateSize(),60)}
+async function mUsar(b){const m=window.__mm;if(!m)return;const c=m.getCenter();b.disabled=true;b.textContent='Guardando…';
+  try{await guardaUb(+c.lat.toFixed(7),+c.lng.toFixed(7));V.loc='Ubicación guardada en tu cuenta.'}catch(_){V.loc='No se pudo guardar. Inténtalo otra vez.'}
+  document.getElementById('mdm').classList.remove('on');pv()}
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('#mdv [data-hin]');if(i&&V.f)V.f[i.dataset.hin]=i.value});
 function hoja(){
+  if(U)return vista();
   let h;const d=datos();
   if(!U)h='<b class="sT">Inicia sesión</b><p class="sP">Tus datos se llenan solos en cada pedido y sigues tus pedidos desde cualquier teléfono.</p>'+
     '<button type="button" data-pd-no-a class="sB" data-c="google">'+GOO+'Continuar con Google</button>'+
@@ -174,7 +248,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]')
   if(c==='abrir')return hoja();if(c==='cerrar')return cerrar();
   if(c==='google'||c==='facebook'){b.disabled=true;return oauth(c)}
   if(c==='guardar')return guardar(b);if(c==='ubi')return ubi(b);
-  if(c==='salir'){try{await sb.auth.signOut()}catch(_){}U=null;cerrar();const h=document.getElementById('hola');if(h)h.textContent='Hola, ¿en qué te ayudamos?';pintar()}});
+  if(c==='vcerrar'){document.getElementById('mdv').classList.remove('on');document.body.style.overflow='';return}
+  if(c==='vguardar')return vGuardar();if(c==='vgps')return vGps();if(c==='vmapa')return vMapa();
+  if(c==='mcerrar'){document.getElementById('mdm').classList.remove('on');return}if(c==='musar')return mUsar(b);
+  if(c==='salir'){try{await sb.auth.signOut()}catch(_){}U=null;cerrar();{const v=document.getElementById('mdv');if(v)v.classList.remove('on')}document.body.style.overflow='';const h=document.getElementById('hola');if(h)h.textContent='Hola, ¿en qué te ayudamos?';pintar()}});
 pintar();
 if(sb){sb.auth.getSession().then(r=>{U=r&&r.data&&r.data.session?r.data.session.user:null;pintar();
   if(/[?&]v=\d/.test(location.search))history.replaceState(null,'',location.pathname)}).catch(()=>{});
