@@ -182,7 +182,7 @@ async function calcPrecio(){const id=++calcId;const mn=minimo();
   catch(_){if(id!==calcId)return;st.km=null;st.costo=mn+(TIPO==='encomienda'?adicional()*((st.paqs||[]).length):0)}
   st.cCalc=false;guarda();pintarPrecio()}
 const adicional=()=>{try{const c=window.pdTarifa&&pdTarifa.config;const v=Number(c&&c.adicional_monto);return Number.isFinite(v)&&v>=0?v:2}catch(_){return 2}};
-function pintarPrecio(){const e=$('pCard');if(e){const v=$('iCa')&&$('iCa').value;e.outerHTML=precioCard();if(v!=null&&$('iCa'))$('iCa').value=v}}
+function pintarPrecio(){const e=$('pCard');if(e){{const q=$('tQc');if(q)q.remove()}const v=$('iCa')&&$('iCa').value;e.outerHTML=precioCard();if(v!=null&&$('iCa'))$('iCa').value=v}}
 const kmL=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const tarifa=()=>{const t=CFG.tarifas||{};if(TIPO==='compra'){const c=t.compra;if(!c||typeof c!=='object')return null;
     if(!st.ubi)return Number(c.precio)||null;return (kmL(st.ubi,{lat:+c.lat,lng:+c.lng})<=(Number(c.radio_km)||3)?Number(c.precio):Number(c.fuera))||null}const v=st.tipo&&t.enc?t.enc[st.tipo]:null;return v==null||v===''?null:Number(v)};
@@ -192,10 +192,25 @@ function pasos(){$('pasos').innerHTML=PASOS.map((t,i)=>(i?`<span class="ln${i<=s
 function fld(id,ic,ph,val,extra){return `<div class="fi"><i>${ic}</i><input id="${id}" placeholder="${E(ph)}" value="${E(val)}" autocomplete="off" ${extra||''}></div>`}
 const IC={u:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',t:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',d:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg>',s:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',m:'<span>S/</span>',p:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
 function totCob(){if(TIPO!=='recojo'||!st.cobOn)return '';const pr=Number(String(st.cob||'').replace(',','.'));if(!(pr>0))return '';
-  const ca=ADM&&String(st.cadm||'').trim()?Number(String(st.cadm).replace(',','.')):st.costo;const rec=st.qp==='recibe'&&st.met!=='al_final';const dl=rec&&ca>0?ca:0;
-  const det=rec?(ca>0?`Producto ${M(pr)} + delivery ${M(ca)}`:'Producto + delivery (el delivery te lo confirmamos)'):'Solo el producto. El delivery lo paga quien envía.';
+  const ca=ADM&&String(st.cadm||'').trim()?Number(String(st.cadm).replace(',','.')):st.costo;const rec=st.qp==='recibe'&&st.met==='efectivo';const dl=rec&&ca>0?ca:0;
+  const det=rec?(ca>0?`Producto ${M(pr)} + delivery ${M(ca)}`:'Producto + delivery (el delivery te lo confirmamos)'):(st.qp==='recibe'&&st.met==='yape'?'Solo el producto. El delivery se paga por Yape a Pidemás.':st.met==='al_final'?'Solo el producto. El delivery se paga al final a Pidemás.':'Solo el producto. El delivery lo paga quien envía.');
   return `<div style="border-top:1px solid #F1E4DA;margin-top:14px;padding-top:14px"><div class="pr" style="margin-bottom:4px"><span style="color:#1F1A17;font-weight:700">Total a cobrar a quien recibe</span><b style="color:#C4410C">${M(pr+dl)}</b></div><div class="ay" style="margin-top:0">${det}</div></div>`}
-function precioCard(){const mn=minimo(),c=st.costo,km=st.km;
+function quienCobra(){if(!ADM)return '';const n=x=>Number(String(x||'').replace(',','.'))||0;
+  const ca=String(st.cadm||'').trim()?n(st.cadm):(Number(st.costo)||0),cob=TIPO==='recojo'&&st.cobOn?n(st.cob):0,pc=st.met==='efectivo'?n(st.pc):0,m=st.met;
+  if(!m)return '';const box=(t,txt,ok)=>`<div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:${ok?'#E9F6EE':'#FFF4EC'};border:1px solid ${ok?'#CFEBDA':'#F5C9A8'};font-size:14.5px;line-height:1.45;color:${ok?'#0F5E2E':'#9A3412'}"><b style="display:block;font-size:15px;margin-bottom:2px">${t}</b>${txt}</div>`;
+  const prod=cob>0?` Sí cobra el producto contra entrega: <b>${M(cob)}</b> a quien recibe.`:'';
+  if(m==='al_final')return box('Cobra Pidemás · al final','El motorizado no cobra el servicio. Queda en «Por cobrar» hasta que el cliente te pague.'+prod,true);
+  if(m==='yape')return box('Cobra Pidemás · Yape','El cliente te yapea a ti. El motorizado no cobra el servicio. Queda en «Por cobrar» hasta que confirmes el Yape.'+prod,true);
+  const dl=ca>0?M(ca):'el delivery';let t,txt;
+  if(TIPO==='recojo'){if(st.qp==='recibe'){const tot=ca+cob;t='Cobra el motorizado · '+(ca>0?M(tot):'')+' en efectivo';txt='Al entregar, a quien recibe'+(cob>0?` (producto ${M(cob)} + delivery ${dl})`:'')+'.';}
+    else{t='Cobra el motorizado · '+(ca>0?M(ca):'')+' en efectivo';txt='Al recoger, a quien envía'+(cob>0?`. Al entregar cobra además el producto: ${M(cob)} a quien recibe`:'')+'.'}}
+  else if(TIPO==='compra'){t='Cobra el motorizado · compra + '+dl+' en efectivo';txt='Al entregar, al cliente. La compra la paga con su caja y se la cobra.'}
+  else{t='Cobra el motorizado · '+(ca>0?M(ca):'')+' en efectivo';txt='Al recoger la encomienda, a quien envía.'}
+  const base=TIPO==='recojo'?(st.qp==='recibe'?ca+cob:ca):TIPO==='compra'?0:ca;
+  if(pc>0)txt+=base>0?(pc>base+0.004?` Paga con ${M(pc)}: lleva <b>${M(pc-base)}</b> de vuelto.`:` Paga con ${M(pc)}: exacto.`):` Paga con ${M(pc)}.`;
+  return box(t.replace(/ · +en/,' · en'),txt,false)}
+function precioCard(){return precioCard0()+(ADM?`<div id="tQc">${quienCobra()}</div>`:'')}
+function precioCard0(){const mn=minimo(),c=st.costo,km=st.km;
   const val=st.cCalc?'Calculando…':M(c||mn);
   const ex=TIPO==='encomienda'?(st.paqs||[]).length:0;const sub=st.cCalc?'':km?`${String(km).replace('.',',')} km${TIPO==='encomienda'&&destinoEnc().aprox?' hasta la zona de agencias':''}${ex?` · incluye ${ex} paquete${ex>1?'s':''} adicional${ex>1?'es':''} (${M(adicional())} c/u)`:''}`:(TIPO==='compra'&&!st.lug?'Precio mínimo; si el lugar queda lejos te avisamos':'');
   const ed=ADM?`<label class="k" for="iCa" style="margin-top:4px">Precio que cobras (S/)</label>${fld('iCa',IC.m,st.cCalc?'Calculando…':String(c||mn),st.cadm||'','inputmode="decimal" maxlength="7"')}<div class="ay">Déjalo vacío para usar el calculado.</div>`:'';
@@ -389,7 +404,8 @@ document.addEventListener('input',e=>{if(e.target.id==='iCli'){st.cliQ=e.target.
   if(e.target.id==='iLug'){st.lugar=e.target.value;guarda();$('lSug').innerHTML=lugSug();return}
   if(e.target.dataset&&e.target.dataset.pk){const [k,f]=e.target.dataset.pk.split('|');const o=P(+k);if(!o)return;o[f]=e.target.value;
     if(f==='destino'){const ok=o.agencia==='otra'||(CFG.agencias||[]).some(a=>a.id===o.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(o.destino)));if(!ok){o.agencia='';st.costo=null}$('dSug'+k).innerHTML=sugHtml(+k);$('dAgs'+k).innerHTML=agsHtml(+k)}guarda();return}
-  if(e.target.id==='iCob'||e.target.id==='iCa'){if(e.target.id==='iCob')st.cob=e.target.value;else st.cadm=e.target.value;const t=$('tCob');if(t)t.innerHTML=totCob();return}
+  if(ADM&&e.target.id==='iPc'){st.pc=e.target.value;const q=$('tQc');if(q)q.innerHTML=quienCobra()}
+  if(e.target.id==='iCob'||e.target.id==='iCa'){if(e.target.id==='iCob')st.cob=e.target.value;else st.cadm=e.target.value;const t=$('tCob');if(t)t.innerHTML=totCob();const q=$('tQc');if(q)q.innerHTML=quienCobra();return}
   if(e.target.id==='iRef'){if(PK==='rec')st.refRec=e.target.value;else st.ref=e.target.value;guarda()}});
 document.addEventListener('change',()=>lee());
 /* ---------- ubicación (como en el tarifario) ---------- */
