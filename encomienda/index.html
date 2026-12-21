@@ -227,10 +227,17 @@ function usarCli(c){if(!c)return;st.cliN=c.n;st.cliD=c.d||'';st.nom=c.n;st.tel=d
 async function cargaCli(){if(CLI)return CLI;const d=admDb();if(!d)return CLI=[];try{const [a,b]=await Promise.all([d.from('clientes').select('id,nombre_completo,telefono,documento,direccion,latitud,longitud,referencia,direccion_recojo,ubicacion_recojo_url,activo'),d.from('negocios').select('id,nombre,telefono,direccion,latitud,longitud')]);
   CLI=((a.data||[]).filter(c=>c.activo!==false).map(c=>({n:String(c.nombre_completo||'').trim(),t:c.telefono,doc:c.documento,d:c.direccion,lat:c.latitud,lng:c.longitud,ur:c.ubicacion_recojo_url,dr:c.direccion_recojo}))).concat((b.data||[]).map(x=>({n:String(x.nombre||'').trim(),t:x.telefono,d:x.direccion,lat:x.latitud,lng:x.longitud,neg:1})))}catch(_){CLI=[]}return CLI}
 async function cargaMotos(){if(MOTOS)return MOTOS;const d=admDb();if(!d)return MOTOS=[];try{const r=await d.from('motorizados').select('id,nombre_completo,activo').order('nombre_completo');MOTOS=(r.data||[]).filter(x=>x.activo!==false)}catch(_){MOTOS=[]}return MOTOS}
+const entCli=()=>TIPO==='recojo'&&MAPAS[st.paso]==='ubi';
+function usarCliEnt(c){if(!c)return;st.cliEN=c.n;st.cliED=c.d||'';st.rn=c.n;st.rtel=dig(c.t).replace(/^51(?=9\d{8}$)/,'');
+  const ll=(c.lat!=null&&c.lng!=null&&isFinite(+c.lat))?{lat:+c.lat,lng:+c.lng}:null;const ur=c.ur&&coords(c.ur);const pt=ll||ur;
+  if(pt){st.ubi={lat:pt.lat,lng:pt.lng,txt:c.d||c.n};if(esMapa()&&PK==='ubi'){sincMk();try{mapa.setView([pt.lat,pt.lng],16)}catch(_){}}st.costo=null}
+  if(c.ref)st.ref=c.ref}
 function cliCard(){if(!ADM)return '';
+  if(entCli()){if(st.cliEN)return `<div class="cd"><div class="k">Cliente que recibe</div><div class="ubOk" style="border:0;padding:0"><span class="pt"></span><div class="v"><b>${E(st.cliEN)}</b><small style="font-weight:500">${E([st.rtel,st.cliED].filter(Boolean).join(' · ')||'Cliente registrado')}</small></div><button type="button" class="lnk" data-pd-no-a data-r="clixE">Cambiar</button></div></div>`;
+    return `<div class="cd"><label class="k" for="iCli">Buscar cliente que recibe <small>(opcional)</small></label>${fld('iCli',IC.u,'Nombre o celular',st.cliEQ||'','autocomplete="off"')}<div id="cliR"></div><div class="ay">Al elegirlo se llenan el nombre y celular de quien recibe y su ubicación guardada.</div></div>`}
   if(st.cliN)return `<div class="cd"><div class="k">Cliente</div><div class="ubOk" style="border:0;padding:0"><span class="pt"></span><div class="v"><b>${E(st.cliN)}</b><small style="font-weight:500">${E([st.tel,st.cliD].filter(Boolean).join(' · ')||'Cliente registrado')}</small></div><button type="button" class="lnk" data-pd-no-a data-r="clix">Cambiar</button></div></div>`;
   return `<div class="cd"><label class="k" for="iCli">Buscar cliente registrado <small>(opcional)</small></label>${fld('iCli',IC.u,'Nombre o celular',st.cliQ||'','autocomplete="off"')}<div id="cliR"></div><div class="ay">Al elegirlo se llenan su nombre, celular, DNI y su ubicación guardada.</div></div>`}
-async function buscaCli(){const q=norm(st.cliQ),qd=dig(st.cliQ);const r=$('cliR');if(!r)return;if(q.length<2){r.innerHTML='';return}
+async function buscaCli(){const cq=entCli()?st.cliEQ:st.cliQ,q=norm(cq),qd=dig(cq);const r=$('cliR');if(!r)return;if(q.length<2){r.innerHTML='';return}
   const L=await cargaCli();const R2=L.map((c,i)=>[c,i]).filter(([c])=>norm(c.n).includes(q)||(qd.length>=3&&dig(c.t).includes(qd))).slice(0,8);
   r.innerHTML=R2.length?`<div class="sg">${R2.map(([c,i])=>`<button type="button" data-pd-no-a data-cli="${i}"><b>${E(c.n||'Cliente')}</b>${c.neg?' <small style="color:#C4410C;font-weight:800">Negocio</small>':''}<small style="display:block;font-size:12.5px;color:#6B5E55;font-weight:500">${E([dig(c.t).slice(-9),c.d].filter(Boolean).join(' · ')||'Sin datos')}${(c.lat!=null&&c.lng!=null)||c.ur?' · <b style="color:#15803D">ubicación guardada</b>':''}</small></button>`).join('')}</div>`:'<div class="ay" style="margin-top:0">No hay clientes con ese nombre o número.</div>'}
 function motoCard(){if(!ADM)return '';const L=MOTOS;
@@ -337,7 +344,7 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   if(esUbi){PK=MAPAS[st.paso];iniMapa();sincMk();textosUbi();setTimeout(()=>{try{mapa.invalidateSize();const q=st[PK];if(q)mapa.setView([q.lat,q.lng],16)}catch(_){}},60)}
   if(!st.ok&&st.paso===ULT&&!st.cCalc&&st.costo==null)calcPrecio();
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
-  $('vista').innerHTML=st.ok?vListo():esUbi?(TIPO==='recojo'&&st.paso===0&&ADM?cliCard():''):st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
+  $('vista').innerHTML=st.ok?vListo():esUbi?(TIPO==='recojo'&&(st.paso===0||entCli())&&ADM?cliCard():''):st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
   $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="lk" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="lk" data-pd-no-a data-r="atras">Volver</button>':''}${ADM&&st.paso===0?'<button type="button" class="lk" data-pd-no-a data-r="completo" style="color:#6B5E55;font-weight:600">Usar el formulario completo</button>':''}`;
 }
 /* ---------- validar y avanzar ---------- */
@@ -369,7 +376,7 @@ async function enviar(){const b=$('bSig');b.disabled=true;b.textContent='Enviand
   else if(TIPO==='encomienda')Object.assign(p,{destino:st.destino,agencia_id:st.agencia==='otra'?'':st.agencia,agencia_otra:st.agencia==='otra'?String(st.ago||'').trim():'',tipo:st.tipo,contenido:st.contenido,rec_nombre:st.rn,rec_dni:st.rdni,env_dni:st.edni,adicional:adicional(),paquetes:(st.paqs||[]).map(q=>({agencia_id:q.agencia==='otra'?'':q.agencia,agencia_otra:q.agencia==='otra'?String(q.ago||'').trim():'',destino:q.destino,tipo:q.tipo,contenido:q.contenido,rec_nombre:q.igual?st.rn:q.rn,rec_dni:q.igual?st.rdni:q.rdni,rec_telefono:q.igual?st.rtel:q.rtel,pago_agencia:q.pa})),rec_telefono:st.rtel,pago_agencia:st.pa});
   try{const {data,error}=await ((ADM&&admDb())||db).rpc(EDIT?'web_pedido_editar':'web_pedido_crear',EDIT?{p_id:EDIT,p_tipo:TIPO,p,p_disp:DISP}:{p_tipo:TIPO,p,p_disp:DISP});if(error)throw error;
     if(p.programar)data.prog=fechaTxt(st.pd,st.ph);guardaMio(data);guardaUlt();
-    st.ok=data;st.cuando='ya';st.pd='';st.ph='';st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.paqs=[];st.rec=null;st.refRec='';st.que='';st.qp='';st.cob='';st.cobOn=false;st.cadm='';st.moto='';st.cliN='';st.cliD='';st.cliQ='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
+    st.ok=data;st.cuando='ya';st.pd='';st.ph='';st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.paqs=[];st.rec=null;st.refRec='';st.que='';st.qp='';st.cob='';st.cobOn=false;st.cadm='';st.moto='';st.cliN='';st.cliD='';st.cliQ='';st.cliEN='';st.cliED='';st.cliEQ='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
   catch(e){const m=String(e&&e.message||e);b.disabled=false;pintar();
     err(/fuera_de_horario/.test(m)?'Ahora estamos cerrados. Programa tu pedido para cuando abramos.':/programar/.test(m)?'Elige otra hora: atendemos de lunes a sábado, de 9 am a 9:30 pm.':/demasiados/.test(m)?'Ya hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.':/bloqueado/.test(m)?'En este momento no puedes pedir desde aquí. Escríbenos por WhatsApp.':/ubicacion/.test(m)?'Tu ubicación está fuera de nuestra zona. Escríbenos por WhatsApp.':/telefono/.test(m)?'Revisa tu celular: debe tener 9 dígitos.':/comp_ruc/.test(m)?'Revisa el RUC y la razón social de la factura.':/comp_dni/.test(m)?'Revisa el DNI de la boleta.':/dni_envia/.test(m)?'Revisa tu DNI: 8 dígitos, o RUC de 11.':/dni/.test(m)?'Revisa el DNI de quien recibe.':'No se pudo enviar tu pedido. Revisa tu internet e inténtalo otra vez.')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des],[data-lug],[data-comp],[data-igual],[data-rmpaq],[data-cli],[data-moto],[data-qp],[data-cu],[data-pdia],[data-ph],[data-per]');if(!b)return;lee();
@@ -379,7 +386,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
   if(b.dataset.pdia){st.pd=b.dataset.pdia;st.ph='';st.per='';guarda();pintar();return}
   if(b.dataset.qp){st.qp=b.dataset.qp;err('');guarda();pintar();return}
   if(b.dataset.moto){st.moto=st.moto===b.dataset.moto?'':b.dataset.moto;guarda();pintar();return}
-  if(b.dataset.cli){const c=(CLI||[])[+b.dataset.cli];usarCli(c);guarda();pintar();return}
+  if(b.dataset.cli){const c=(CLI||[])[+b.dataset.cli];if(entCli())usarCliEnt(c);else usarCli(c);guarda();pintar();return}
   if(b.dataset.comp){st.comp=st.comp===b.dataset.comp?'':b.dataset.comp;err('');guarda();pintar();return}
   if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false}st.costo=null;guarda();pintar();return}
   const kv=v=>{const i=v.indexOf('|');return [P(+v.slice(0,i)),v.slice(i+1)]};
@@ -394,13 +401,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
   if(r==='addpaq'){st.paqs=st.paqs||[];st.paqs.push({destino:'',agencia:'',tipo:'',contenido:'',rn:'',rdni:'',rtel:'',pa:'',igual:true});st.costo=null;guarda();pintar();setTimeout(()=>{const c=document.querySelectorAll('#vista .cd');const l=c[c.length-1];if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
   if(r==='cobro'){st.cobOn=!st.cobOn;guarda();pintar();return}
   if(r==='clix'){st.cliN='';st.cliD='';st.cliQ='';guarda();pintar();return}
+  if(r==='clixE'){st.cliEN='';st.cliED='';st.cliEQ='';guarda();pintar();return}
   if(r==='completo'){try{EDIT?window.parent.pdEditarCompleto(EDIT):window.parent.pdSvcCompleto(TIPO)}catch(_){}return}
   if(r==='listoEd'){try{window.parent.pdWebSvcCerrar()}catch(_){}return}
   if(r==='atras'){st.paso=Math.max(0,st.paso-1);err('');pintar();window.scrollTo({top:0,behavior:'smooth'});return}
   if(r==='otro'){st.ok=null;st.paso=0;pintar();window.scrollTo({top:0,behavior:'smooth'});return}
   if(r==='sinlug'){st.lugSkip=true;st.lug=null;st.costo=null;st.paso++;err('');pintar();window.scrollTo({top:0,behavior:'smooth'});return}
   if(r==='sig'){const m=valida();if(m){err(m);return}err('');if(st.paso<ULT){st.paso++;if(st.paso===ULT)st.costo=null;pintar();window.scrollTo({top:0,behavior:'smooth'});return}enviar()}});
-document.addEventListener('input',e=>{if(e.target.id==='iCli'){st.cliQ=e.target.value;clearTimeout(window.__tC);window.__tC=setTimeout(buscaCli,200);return}
+document.addEventListener('input',e=>{if(e.target.id==='iCli'){if(entCli())st.cliEQ=e.target.value;else st.cliQ=e.target.value;clearTimeout(window.__tC);window.__tC=setTimeout(buscaCli,200);return}
   if(e.target.id==='iLug'){st.lugar=e.target.value;guarda();$('lSug').innerHTML=lugSug();return}
   if(e.target.dataset&&e.target.dataset.pk){const [k,f]=e.target.dataset.pk.split('|');const o=P(+k);if(!o)return;o[f]=e.target.value;
     if(f==='destino'){const ok=o.agencia==='otra'||(CFG.agencias||[]).some(a=>a.id===o.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(o.destino)));if(!ok){o.agencia='';st.costo=null}$('dSug'+k).innerHTML=sugHtml(+k);$('dAgs'+k).innerHTML=agsHtml(+k)}guarda();return}
