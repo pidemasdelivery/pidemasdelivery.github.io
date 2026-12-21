@@ -57,7 +57,11 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .sM{font-size:14px;color:#B42318;text-align:center}.sM:empty{display:none}
 .sL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}.sL a{color:#C4410C;text-decoration:underline}
 .sU{display:flex;align-items:center;gap:12px}
-.csh .sC{max-height:92vh;overflow:auto}
+.csh .sC{max-height:92vh;overflow:auto;padding-top:0;gap:0}
+.sIn{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.sTop{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px;border-bottom:1px solid #F1E4DA;margin-bottom:8px}
+.sTop b{font-size:19px;font-weight:800}
+.sCl{width:42px;height:42px;border-radius:12px;border:1px solid #E9DFD6;background:#fff;color:#1F1A17;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sK{font-size:14px;font-weight:800;margin-top:4px}.sF{display:flex;align-items:center;min-height:50px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}.sF:focus-within{border-color:#C4410C;background:#fff}
 .sF input{flex:1;min-width:0;border:0;background:none;outline:0;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
 .sG{min-height:52px;border:0;border-radius:14px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
@@ -150,7 +154,8 @@ function hoja(){
       '<button type="button" data-pd-no-a class="sB" data-c="ubi" style="min-height:46px;font-size:15px">'+(d.lat!=null?'Actualizar mi ubicación (GPS)':'Guardar mi ubicación (GPS)')+'</button><div class="sOk" id="sUb">'+(d.lat!=null?'Ubicación guardada.':'')+'</div>'+
       '<div class="sM" id="sMsg"></div><button type="button" data-pd-no-a class="sG" data-c="guardar">Guardar mis datos</button>'+
       '<button type="button" data-pd-no-a class="sX" data-c="salir">Cerrar sesión</button>'}
-  sh.querySelector('.sC').innerHTML=h+'<button type="button" data-pd-no-a class="sX" data-c="cerrar" style="color:#6B5E55">Cerrar</button>';
+  sh.querySelector('.sC').innerHTML='<div class="sTop"><b>'+(U?'Mi perfil':'Mi cuenta')+'</b><button type="button" data-pd-no-a class="sCl" data-c="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display:block!important"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sIn">'+h+'</div>';
+  sh.querySelector('.sC').scrollTop=0;
   sh.classList.add('on');document.body.style.overflow='hidden';
 }
 function cerrar(){sh.classList.remove('on');document.body.style.overflow=''}
