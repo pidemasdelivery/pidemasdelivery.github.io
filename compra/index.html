@@ -224,8 +224,9 @@ function sugHtml(k){const ds=[...new Set((CFG.agencias||[]).flatMap(a=>a.destino
   return sug.length?`<div class="sg">${sug.map(d=>`<button type="button" data-pd-no-a data-des="${k}|${E(d)}">${E(d)}</button>`).join('')}</div>`:''}
 function agsHtml(k){const o=P(k),q=norm(o.destino);if(!q)return '<div class="ay" style="margin-top:0">Primero escribe la ciudad de destino.</div>';
   const ags=(CFG.agencias||[]).filter(a=>(a.destinos||[]).some(d=>norm(d)===q));
-  if(!ags.length)return `<div class="nota">Elige una ciudad de la lista. Si «${E(o.destino)}» no aparece, escríbenos por WhatsApp y te ayudamos.</div>`;
-  return `<div class="op">${ags.map(a=>`<button type="button" data-pd-no-a data-ag="${k}|${E(a.id)}" class="${o.agencia===a.id?'on':''}">${E(a.nombre)}</button>`).join('')}</div>`}
+  const otra=`<button type="button" data-pd-no-a data-ag="${k}|otra" class="${o.agencia==='otra'?'on':''}">Otra agencia</button>`;
+  const inp=o.agencia==='otra'?`<label class="k" for="iAgo${k}" style="display:block;margin-top:10px">¿Qué agencia?</label>${fld('iAgo'+k,IC.s,'Ej. Marvisur, Emtrafesa',o.ago,`maxlength="60" data-pk="${k}|ago"`)}`:'';
+  return (ags.length?'':`<div class="ay" style="margin-top:0">No tenemos agencias registradas para «${E(o.destino)}». Elige «Otra agencia» y escribe cuál.</div>`)+`<div class="op">${ags.map(a=>`<button type="button" data-pd-no-a data-ag="${k}|${E(a.id)}" class="${o.agencia===a.id?'on':''}">${E(a.nombre)}</button>`).join('')}${otra}</div>${inp}`}
 function paqCard(k){const o=P(k),varios=nPaq()>1;
   return `<div class="cd">${varios?`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b style="font-size:16px">Paquete ${k+1}</b>${k?`<button type="button" class="lnk" data-pd-no-a data-rmpaq="${k}">Quitar</button>`:''}</div>`:''}
     <label class="k" for="iDes${k}">¿A qué ciudad va?</label>${fld('iDes'+k,IC.p,'Ej. Lima, Sullana, Tumbes',o.destino,`maxlength="80" data-pk="${k}|destino"`)}
@@ -325,7 +326,7 @@ function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
 function valida(){const t9=x=>/^9\d{8}$/.test(dig(x).replace(/^51(?=9\d{8}$)/,''));
   if(st.paso===0){
     if(TIPO==='compra'){if(String(st.lugar).trim().length<2)return 'Escribe dónde compramos.';if(String(st.detalle).trim().length<2)return 'Escribe qué compramos.'}
-    else if(TIPO==='encomienda'){for(let k=0;k<nPaq();k++){const o=P(k),pq=nPaq()>1?' del paquete '+(k+1):'';if(String(o.destino||'').trim().length<2)return 'Escribe a qué ciudad va'+(pq||' tu encomienda')+'.';if(!o.agencia)return 'Elige la agencia'+pq+'.';if(!o.tipo)return 'Elige el tamaño'+(pq||' de tu encomienda')+'.'}}}
+    else if(TIPO==='encomienda'){for(let k=0;k<nPaq();k++){const o=P(k),pq=nPaq()>1?' del paquete '+(k+1):'';if(String(o.destino||'').trim().length<2)return 'Escribe a qué ciudad va'+(pq||' tu encomienda')+'.';if(!o.agencia)return 'Elige la agencia'+pq+'.';if(o.agencia==='otra'&&String(o.ago||'').trim().length<2)return 'Escribe el nombre de la agencia'+pq+'.';if(!o.tipo)return 'Elige el tamaño'+(pq||' de tu encomienda')+'.'}}}
   if(MAPAS[st.paso]==='rec'&&!st.rec)return 'Marca dónde recogemos.';
   if(MAPAS[st.paso]==='ubi'&&!st.ubi)return TIPO==='compra'?'Marca dónde te llevamos la compra.':TIPO==='recojo'?'Marca dónde entregamos.':'Marca dónde recogemos tu encomienda.';
   if(MAPAS[st.paso]==='lug'&&!st.lug&&!st.lugSkip)return 'Marca en el mapa dónde compramos, o toca «No sé dónde».';
@@ -343,7 +344,7 @@ async function enviar(){const b=$('bSig');b.disabled=true;b.textContent='Enviand
   if(TIPO==='compra'&&st.lug){p.lugar_lat=st.lug.lat;p.lugar_lng=st.lug.lng}
   if(TIPO==='recojo')Object.assign(p,{rec_lat:st.rec.lat,rec_lng:st.rec.lng,rec_dir:st.rec.txt||'',rec_ref:st.refRec||'',rec_nombre:st.rn,rec_telefono:st.rtel,que:st.que||'',quien_paga:st.qp,cobro:st.cobOn?String(st.cob).replace(',','.'):'',pagacon:st.met==='efectivo'?st.pc:''});
   if(TIPO==='compra')Object.assign(p,{lugar:st.lugar,detalle:st.detalle,monto_aprox:st.aprox,pagacon:st.met==='efectivo'?st.pc:''});
-  else if(TIPO==='encomienda')Object.assign(p,{destino:st.destino,agencia_id:st.agencia,tipo:st.tipo,contenido:st.contenido,rec_nombre:st.rn,rec_dni:st.rdni,env_dni:st.edni,adicional:adicional(),paquetes:(st.paqs||[]).map(q=>({agencia_id:q.agencia,destino:q.destino,tipo:q.tipo,contenido:q.contenido,rec_nombre:q.igual?st.rn:q.rn,rec_dni:q.igual?st.rdni:q.rdni,rec_telefono:q.igual?st.rtel:q.rtel,pago_agencia:q.pa})),rec_telefono:st.rtel,pago_agencia:st.pa});
+  else if(TIPO==='encomienda')Object.assign(p,{destino:st.destino,agencia_id:st.agencia==='otra'?'':st.agencia,agencia_otra:st.agencia==='otra'?String(st.ago||'').trim():'',tipo:st.tipo,contenido:st.contenido,rec_nombre:st.rn,rec_dni:st.rdni,env_dni:st.edni,adicional:adicional(),paquetes:(st.paqs||[]).map(q=>({agencia_id:q.agencia==='otra'?'':q.agencia,agencia_otra:q.agencia==='otra'?String(q.ago||'').trim():'',destino:q.destino,tipo:q.tipo,contenido:q.contenido,rec_nombre:q.igual?st.rn:q.rn,rec_dni:q.igual?st.rdni:q.rdni,rec_telefono:q.igual?st.rtel:q.rtel,pago_agencia:q.pa})),rec_telefono:st.rtel,pago_agencia:st.pa});
   try{const {data,error}=await db.rpc('web_pedido_crear',{p_tipo:TIPO,p,p_disp:DISP});if(error)throw error;
     if(p.programar)data.prog=fechaTxt(st.pd,st.ph);guardaMio(data);guardaUlt();
     st.ok=data;st.cuando='ya';st.pd='';st.ph='';st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.paqs=[];st.rec=null;st.refRec='';st.que='';st.qp='';st.cob='';st.cobOn=false;st.cadm='';st.moto='';st.cliN='';st.cliD='';st.cliQ='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
@@ -379,7 +380,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
 document.addEventListener('input',e=>{if(e.target.id==='iCli'){st.cliQ=e.target.value;clearTimeout(window.__tC);window.__tC=setTimeout(buscaCli,200);return}
   if(e.target.id==='iLug'){st.lugar=e.target.value;guarda();$('lSug').innerHTML=lugSug();return}
   if(e.target.dataset&&e.target.dataset.pk){const [k,f]=e.target.dataset.pk.split('|');const o=P(+k);if(!o)return;o[f]=e.target.value;
-    if(f==='destino'){const ok=(CFG.agencias||[]).some(a=>a.id===o.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(o.destino)));if(!ok){o.agencia='';st.costo=null}$('dSug'+k).innerHTML=sugHtml(+k);$('dAgs'+k).innerHTML=agsHtml(+k)}guarda();return}
+    if(f==='destino'){const ok=o.agencia==='otra'||(CFG.agencias||[]).some(a=>a.id===o.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(o.destino)));if(!ok){o.agencia='';st.costo=null}$('dSug'+k).innerHTML=sugHtml(+k);$('dAgs'+k).innerHTML=agsHtml(+k)}guarda();return}
   if(e.target.id==='iCob'||e.target.id==='iCa'){if(e.target.id==='iCob')st.cob=e.target.value;else st.cadm=e.target.value;const t=$('tCob');if(t)t.innerHTML=totCob();return}
   if(e.target.id==='iRef'){if(PK==='rec')st.refRec=e.target.value;else st.ref=e.target.value;guarda()}});
 document.addEventListener('change',()=>lee());
