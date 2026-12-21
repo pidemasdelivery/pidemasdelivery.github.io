@@ -78,7 +78,8 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .mdB{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
 .mdF{flex:none;background:#fff;border-top:1px solid #F1E4DA;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .mdF>*{max-width:520px;width:100%;margin:0 auto}
-.mdE{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.mdE{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.mdIn{display:flex;flex-direction:column;gap:12px;padding-top:6px}
 .cdh{padding:14px;border-radius:18px;border:1px solid #F1E4DA;background:#FFFFFF;display:flex;flex-direction:column;gap:10px}
 .lbh{font-size:14px;font-weight:800;color:#1F1A17}
 .nt{font-size:13px;color:#6B5E55;margin-top:-6px}
@@ -172,23 +173,23 @@ const S=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="
 const IC={back:S('<path d="m15 6-6 6 6 6"/>'),pin:S('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),check:S('<path d="m5 12 5 5 9-10"/>'),gps:S('<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/>'),map:S('<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>'),out:S('<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>')};
 const V={f:null,lat:null,lng:null,msg:'',ok:0,loc:'',busc:false,busy:false};
 function vista(){const d=datos();V.f={nombre:d.nombre,telefono:d.telefono,direccion:d.direccion,referencia:d.referencia};V.lat=d.lat;V.lng=d.lng;V.msg='';V.loc='';V.busc=false;V.busy=false;
-  let el=document.getElementById('mdv');if(!el){el=document.createElement('div');el.id='mdv';el.className='mdv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
-  if(!el.classList.contains('on'))history.pushState({pd:'md'},'');el.classList.add('on');document.body.style.overflow='hidden';pv();el.querySelector('.mdB').scrollTop=0}
+  const XB='<button type="button" data-pd-no-a class="sCl" data-c="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display:block!important"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  sh.querySelector('.sC').innerHTML='<div class="sTop"><b>Mi perfil</b>'+XB+'</div><div class="mdIn" id="mdv"></div>';
+  if(!sh.classList.contains('on'))history.pushState({pd:'sh'},'');sh.classList.add('on');document.body.style.overflow='hidden';pv();sh.querySelector('.sC').scrollTop=0}
 function leeV(){const el=document.getElementById('mdv');if(!el)return;el.querySelectorAll('[data-hin]').forEach(i=>{V.f[i.dataset.hin]=i.value})}
 function pv(){const el=document.getElementById('mdv');if(!el)return;const m=(U&&U.user_metadata)||{},f=V.f,on=V.lat!=null&&V.lng!=null,av=m.avatar_url||m.picture||'';
   const pvd=String((U&&U.app_metadata&&U.app_metadata.provider)||'').toLowerCase(),nm=pvd==='google'?'Google':pvd==='facebook'?'Facebook':'';
   const ini=String(f.nombre||m.full_name||'C').trim().charAt(0).toUpperCase();
-  const sc=el.querySelector('.mdB')?el.querySelector('.mdB').scrollTop:0;
+  const sc=sh.querySelector('.sC').scrollTop;
   el.innerHTML=
-  '<div class="mdB">'+
    '<div class="cdh" style="flex-direction:row;align-items:center;gap:12px"><span class="ava2"'+(av?' style="background-image:url(\''+E(av)+'\')"':'')+'>'+(av?'':E(ini))+'</span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:16px">'+E(m.full_name||m.name||f.nombre||'Cliente')+'</b><span style="font-size:14px;color:#6B5E55;overflow:hidden;text-overflow:ellipsis">'+E(U.email||'')+'</span>'+(nm?'<span style="font-size:12.5px;font-weight:600;color:#6B5E55">Entraste con '+nm+'</span>':'')+'</span></div>'+
    '<div class="cdh"><div class="lbh">Datos para tus pedidos</div><div class="nt">Así te contactarán el negocio y el motorizado.</div><div class="fh"><label for="hNo">Nombre</label><input id="hNo" value="'+E(f.nombre)+'" data-hin="nombre" autocomplete="name" maxlength="80"></div><div class="fh"><label for="hTe">Celular</label><input id="hTe" inputmode="tel" value="'+E(f.telefono)+'" data-hin="telefono" autocomplete="tel" placeholder="9 dígitos" maxlength="12"></div></div>'+
    '<div class="cdh"><div class="lbh">Dirección de entrega</div><div class="fh"><label for="hDi">Dirección</label><input id="hDi" value="'+E(f.direccion)+'" data-hin="direccion" placeholder="Ej. Av. Grau 1234, Piura" autocomplete="street-address" maxlength="200"></div><div class="fh"><label for="hRe">Referencia</label><input id="hRe" value="'+E(f.referencia)+'" data-hin="referencia" placeholder="Ej. Frente al parque, portón negro" maxlength="200"></div>'+
    '<div class="lc'+(on?' on':'')+'"><span class="i">'+(V.busc?'<span class="spin"></span>':on?IC.check:IC.pin)+'</span><span class="tx"><b>'+(V.busc?'Buscando tu ubicación…':on?'Ubicación guardada':'Sin ubicación guardada')+'</b><span>'+E(V.busc?'Acepta el permiso de ubicación si tu celular lo pide.':(V.loc||(on?'El delivery se calcula con este punto.':'Márcala para que el delivery se calcule solo.')))+'</span></span></div>'+
    '<div class="two2"><button type="button" data-pd-no-a class="bs" data-c="vgps"'+(V.busc?' disabled':'')+'>'+IC.gps+'Mi ubicación</button><button type="button" data-pd-no-a class="bs" data-c="vmapa">'+IC.map+(on?'Cambiar':'Marcar')+' en mapa</button></div></div>'+
    (V.msg?'<div class="ms'+(V.ok?' ok':'')+'">'+E(V.msg)+'</div>':'')+
-  '<div class="mdE"><button type="button" data-pd-no-a class="bp" data-c="vguardar"'+(V.busy?' disabled':'')+'>'+(V.busy?'Guardando…':'Guardar mis datos')+'</button><button type="button" data-pd-no-a class="bo" data-c="salir">'+IC.out+'Cerrar sesión</button></div></div>';
-  el.querySelector('.mdB').scrollTop=sc}
+  '<div class="mdE"><button type="button" data-pd-no-a class="bp" data-c="vguardar"'+(V.busy?' disabled':'')+'>'+(V.busy?'Guardando…':'Guardar mis datos')+'</button><button type="button" data-pd-no-a class="bo" data-c="salir">'+IC.out+'Cerrar sesión</button></div>';
+  sh.querySelector('.sC').scrollTop=sc}
 async function guardaUb(lat,lng){V.lat=lat;V.lng=lng;LS.set({lat,lng});const {data:r,error}=await sb.auth.updateUser({data:{delivery_lat:lat,delivery_lng:lng}});if(error)throw error;if(r&&r.user)U=r.user}
 async function vGuardar(){leeV();const f=V.f;const tel=String(f.telefono||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');
   if(String(f.nombre||'').trim().length<2){V.msg='Escribe tu nombre completo.';V.ok=0;return pv()}
