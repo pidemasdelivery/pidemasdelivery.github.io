@@ -57,6 +57,11 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .sM{font-size:14px;color:#B42318;text-align:center}.sM:empty{display:none}
 .sL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}.sL a{color:#C4410C;text-decoration:underline}
 .sU{display:flex;align-items:center;gap:12px}
+.csh .sC{max-height:92vh;overflow:auto}
+.sK{font-size:14px;font-weight:800;margin-top:4px}.sF{display:flex;align-items:center;min-height:50px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}.sF:focus-within{border-color:#C4410C;background:#fff}
+.sF input{flex:1;min-width:0;border:0;background:none;outline:0;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
+.sG{min-height:52px;border:0;border-radius:14px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.sOk{font-size:13.5px;color:#15803D;font-weight:600;margin-top:-4px}.sOk:empty{display:none}
 </style>
 </head>
 <body>
@@ -115,16 +120,35 @@ function pintar(){
   box.innerHTML='<button type="button" data-pd-no-a class="cAv" data-c="abrir" aria-label="Mi cuenta">'+E(ini)+'</button>';
   const h=document.getElementById('hola');if(h&&n)h.textContent='Hola, '+n.split(/\s+/)[0]+', ¿en qué te ayudamos?';
 }
+const LS={get(){try{return JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){return {}}},set(o){try{localStorage.setItem('pidemas_customer_info',JSON.stringify(Object.assign(LS.get(),o)))}catch(_){}}};
+function datos(){const m=(U&&U.user_metadata)||{},l=LS.get();const n=v=>{const x=Number(v);return v!==''&&v!=null&&isFinite(x)?x:null};
+  return {nombre:m.full_name||m.name||l.nombre_cliente||'',telefono:String(m.phone||l.telefono_cliente||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''),direccion:m.address||l.direccion||'',referencia:m.address_reference||l.referencia||'',lat:n(m.delivery_lat??l.lat),lng:n(m.delivery_lng??l.lng)}}
+const fl=(id,lab,v,ex)=>'<label class="sK" for="'+id+'">'+lab+'</label><div class="sF"><input id="'+id+'" value="'+E(v||'')+'" '+(ex||'')+'></div>';
+async function guardar(b){const m=document.getElementById('sMsg');const v=id=>document.getElementById(id).value.trim();
+  const nom=v('pNom'),tel=v('pTel').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');
+  if(nom.length<2){m.textContent='Escribe tu nombre.';return}if(tel&&!/^9\d{8}$/.test(tel)){m.textContent='El celular tiene 9 dígitos y empieza con 9.';return}
+  const data={full_name:nom,phone:tel,address:v('pDir'),address_reference:v('pRef')};b.disabled=true;b.textContent='Guardando…';m.textContent='';
+  LS.set({nombre_cliente:nom,telefono_cliente:tel,direccion:data.address,referencia:data.address_reference});
+  try{const {data:r,error}=await sb.auth.updateUser({data});if(error)throw error;if(r&&r.user)U=r.user;pintar();b.textContent='Datos guardados';setTimeout(()=>{b.disabled=false;b.textContent='Guardar mis datos'},1600)}
+  catch(e){b.disabled=false;b.textContent='Guardar mis datos';m.textContent='No se pudo guardar. Revisa tu internet e inténtalo otra vez.'}}
+function ubi(b){const o=document.getElementById('sUb');if(!navigator.geolocation){o.textContent='Este teléfono no permite obtener la ubicación.';return}
+  b.disabled=true;o.textContent='Buscando tu ubicación…';
+  navigator.geolocation.getCurrentPosition(async p=>{const lat=+p.coords.latitude.toFixed(6),lng=+p.coords.longitude.toFixed(6);LS.set({lat,lng});
+    try{const {data:r,error}=await sb.auth.updateUser({data:{delivery_lat:lat,delivery_lng:lng}});if(error)throw error;if(r&&r.user)U=r.user;o.textContent='Ubicación guardada.'}catch(_){o.textContent='Se guardó en este teléfono.'}b.disabled=false},
+    ()=>{b.disabled=false;o.textContent='No se pudo obtener tu ubicación. Activa el GPS y dale permiso.'},{enableHighAccuracy:true,timeout:15000})}
 function hoja(){
-  let h;
+  let h;const d=datos();
   if(!U)h='<b class="sT">Inicia sesión</b><p class="sP">Tus datos se llenan solos en cada pedido y sigues tus pedidos desde cualquier teléfono.</p>'+
     '<button type="button" data-pd-no-a class="sB" data-c="google">'+GOO+'Continuar con Google</button>'+
     '<button type="button" data-pd-no-a class="sB" data-c="facebook">'+FBI+'Continuar con Facebook</button>'+
     '<div class="sM" id="sMsg"></div><p class="sL">Solo usamos tus datos para tus pedidos. <a href="/privacidad/">Privacidad</a></p>';
   else{const n=nombre(),ini=(n||U.email||'C').trim().charAt(0).toUpperCase();
     h='<div class="sU"><span class="cAv" style="width:48px;height:48px;font-size:19px">'+E(ini)+'</span><div style="min-width:0"><b style="display:block;font-size:17px">'+E(n||'Cliente Pidemás')+'</b><small style="color:#6B5E55;font-size:13.5px">'+E(U.email||'')+'</small></div></div>'+
-      '<p class="sP">Tus datos se llenan solos en Compra, Recojo y entrega y Encomienda.</p>'+
-      '<a class="sB" href="/" style="text-decoration:none">Ver mi perfil en la tienda</a>'+
+      '<p class="sP" style="text-align:left;margin:4px 0 0">Datos para tus pedidos. Se llenan solos en Compra, Recojo y entrega y Encomienda.</p>'+
+      fl('pNom','Nombre completo',d.nombre,'autocomplete="name" maxlength="80"')+fl('pTel','Celular',d.telefono,'type="tel" inputmode="numeric" maxlength="12" autocomplete="tel"')+
+      fl('pDir','Dirección',d.direccion,'maxlength="200" autocomplete="street-address"')+fl('pRef','Referencia',d.referencia,'maxlength="200" placeholder="Ej. portón negro, frente al parque"')+
+      '<button type="button" data-pd-no-a class="sB" data-c="ubi" style="min-height:46px;font-size:15px">'+(d.lat!=null?'Actualizar mi ubicación (GPS)':'Guardar mi ubicación (GPS)')+'</button><div class="sOk" id="sUb">'+(d.lat!=null?'Ubicación guardada.':'')+'</div>'+
+      '<div class="sM" id="sMsg"></div><button type="button" data-pd-no-a class="sG" data-c="guardar">Guardar mis datos</button>'+
       '<button type="button" data-pd-no-a class="sX" data-c="salir">Cerrar sesión</button>'}
   sh.querySelector('.sC').innerHTML=h+'<button type="button" data-pd-no-a class="sX" data-c="cerrar" style="color:#6B5E55">Cerrar</button>';
   sh.classList.add('on');document.body.style.overflow='hidden';
@@ -139,6 +163,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]')
   const c=b.dataset.c;
   if(c==='abrir')return hoja();if(c==='cerrar')return cerrar();
   if(c==='google'||c==='facebook'){b.disabled=true;return oauth(c)}
+  if(c==='guardar')return guardar(b);if(c==='ubi')return ubi(b);
   if(c==='salir'){try{await sb.auth.signOut()}catch(_){}U=null;cerrar();const h=document.getElementById('hola');if(h)h.textContent='Hola, ¿en qué te ayudamos?';pintar()}});
 pintar();
 if(sb){sb.auth.getSession().then(r=>{U=r&&r.data&&r.data.session?r.data.session.user:null;pintar();
