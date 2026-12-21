@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="/a/pd-boton-a-538076ded11c.js"></script>
+<link rel="stylesheet" id="pd-modal-unico-css" href="/a/pd-modal-unico-css-694db9cea3.css">
+<link rel="stylesheet" id="pd-ui-unico-css" href="/a/pd-ui-unico-css-4973d39fdb.css">
+
+<meta name="pd-instalacion" content="1">
+<link rel="preload" as="image" href="/a/pidemas-logo-47ed7e1bf652.png"><style id="pdPreS">/* Pantalla de inicio: naranja Pidemás con el logo (antes: círculo de carga) */html.pdPre{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.pdPre body{background:transparent!important}html.pdPre::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat}</style>
+<script id="pd-tar-volver">
+/* Entró desde el tarifario con Google o Facebook y el ingreso volvió aquí: lo regresa al tarifario con la sesión */
+(function(){try{var t=+localStorage.getItem('pd_tar_volver')||0;if(!t)return;
+  if(Date.now()-t>15*60*1000){localStorage.removeItem('pd_tar_volver');return}
+  var q=location.search,h=location.hash;if(!/[?&]code=/.test(q)&&!/access_token=|error=/.test(h))return;
+  localStorage.removeItem('pd_tar_volver');var u=new URLSearchParams(q);u.set('cuenta','1');
+  location.replace('/tarifario/?'+u.toString()+h);
+}catch(e){}})();
+</script>
+<script id="pd-pre-version">
+/* Al entrar: primero revisa si hay versión nueva (con la pantalla del logo). Si la hay, la carga antes de mostrar la tienda. */
+(function(){try{
+  if(location.protocol==='file:')return;
+  var d=document.documentElement,K='pd_pre_v',listo=false;
+  d.classList.add('pdPre');
+  function fin(){if(listo)return;listo=true;d.classList.remove('pdPre')}
+  setTimeout(fin,2500);
+  fetch(location.pathname+'?pdv='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    if(listo)return;var mv=document.querySelector('meta[name="pd-version"]'),V=mv?mv.content:'';var m=V&&t&&t.match(/name="pd-version"\s+content="([^"]+)"/);
+    if(m&&m[1]!==V&&sessionStorage.getItem(K)!==m[1]){sessionStorage.setItem(K,m[1]);listo=true;var go=function(){location.reload()};fetch(location.href,{cache:'reload'}).then(go,go);setTimeout(go,2500);return}
+    fin()}).catch(fin);
+}catch(e){try{document.documentElement.classList.remove('pdPre')}catch(_){}}})();
+</script>
+<script id="pd-url-limpia">
+/* Enlace corto de un negocio: pidemas.pe/norkys. La página 404 lo traduce a /?negocio=ID&_s=norkys;
+   aquí la dirección vuelve a verse como /norkys y el resto de la app sigue leyendo «negocio» como siempre. */
+(function(){try{
+  var q=new URLSearchParams(location.search),s=(q.get('_s')||'').toLowerCase(),id=(q.get('negocio')||'').trim();
+  if(!s||!id||!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)||s.length<3||s.length>30)return;
+  var O=window.URLSearchParams;
+  window.__pdBaseUrl='/';
+  function P(init){var p=new O(init);try{if(typeof init==='string'&&init===location.search&&!p.has('negocio'))p.set('negocio',id)}catch(e){}return p}
+  P.prototype=O.prototype;window.URLSearchParams=P;
+  var r=new O(location.search);r.delete('_s');r.delete('negocio');r=r.toString();
+  history.replaceState(history.state,'','/'+s+(r?'?'+r:'')+location.hash);
+}catch(e){}})();
+</script>
+<meta name="pd-version" content="202612210945"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="/a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
+var neg=(new URLSearchParams(location.search).get("negocio")||"").trim(),fin=false,t0=Date.now();
+h.classList.add("piCartaCarga");
+function salir(){if(fin)return;fin=true;h.classList.add("piCargaSale");setTimeout(function(){h.classList.remove("piCartaCarga","piCargaSale")},300)}
+if(neg){window.piQuitarCarga=salir;setTimeout(salir,30000)}
+else{
+  window.piQuitarCarga=function(){};
+  var fuentes=false;try{document.fonts.ready.then(function(){fuentes=true})}catch(e){fuentes=true}
+  var q=0;
+  (function sondeo(){
+    if(fin)return;
+    var listo=document.readyState==="complete"&&fuentes&&!h.classList.contains("piHomePre")&&!!document.querySelector("#restaurants .restaurant");
+    if(listo&&!q)q=Date.now();
+    if((q&&Date.now()-q>800)||Date.now()-t0>9000){salir();return}
+    setTimeout(sondeo,100)
+  })();
+}
+}catch(e){h.classList.remove("piCartaCarga")}})();</script><script>(function(){try{if(!new URLSearchParams(location.search).get("negocio"))document.documentElement.classList.add("piHomePre")}catch(e){}})();</script>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}</style>
+<script>/* Si Chrome abre la página en «Sitio de escritorio» en un celular, la ajusta al ancho del teléfono */
+(function(){function f(){try{var d=document.documentElement,sw=Math.min(screen.width,screen.height)>0?screen.width:0,w=window.innerWidth;
+var tactil=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
+if(tactil&&sw&&sw<=600&&w>sw*1.3){d.style.zoom=String(w/sw)}else if(d.style.zoom){d.style.zoom=''}}catch(_){}}
+f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)})})();</script>
+<script id="pd-proteger" src="/a/pd-proteger-3c2aff6aad.js"></script>
+<meta name="theme-color" content="#FFFFFF"><script id="pd-splash-barra">/* Barra de estado: naranja mientras se ve el logo; al irse vuelve al color de la app (una sola vez, sin parpadeo) */(function(){try{var h=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),N="#FFFFFF";function activo(){return h.classList.contains("pdPre")||h.classList.contains("piCartaCarga")}var mm=new MutationObserver(function(){if(activo()&&m.content.toUpperCase()!==N)m.content=N});mm.observe(m,{attributes:true,attributeFilter:["content"]});var o=new MutationObserver(function(){if(activo())return;o.disconnect();mm.disconnect();if(document.body)document.body.classList.add("pdSplashFin")});o.observe(h,{attributes:true,attributeFilter:["class"]})}catch(e){}})();</script>
+<meta name="apple-mobile-web-app-title" content="Pidemás">
+<meta name="application-name" content="Pidemás">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* Detecta teléfonos táctiles incluso cuando Chrome solicita la versión de escritorio. */
+(function(){
+  try{
+    var touchDevice = ('ontouchstart' in window) ||
+      (navigator.maxTouchPoints > 0) ||
+      (navigator.msMaxTouchPoints > 0);
+    document.documentElement.classList.add('pd-mobile-device');if(touchDevice) document.documentElement.classList.add('pd-touch');
+    var viewport=document.querySelector('meta[name="viewport"]');
+    /* minimum-scale=1: si algo se sale de ancho por un momento (p. ej. al volver de iniciar sesión con Google),
+       Chrome no aleja la página y no se ve chiquita. El cliente igual puede acercar con los dedos. */
+    if(viewport) viewport.setAttribute('content','width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover');
+    document.documentElement.style.overflowX='clip';
+    /* Si Chrome abre la tienda en «versión para ordenador» en un celular (pasa a veces al volver de iniciar sesión),
+       la página se dibuja a ~980 px y se ve chiquita. Se agranda todo para que vuelva a verse como en el celular. */
+    var ajustarEscritorio=function(){try{
+      var H=document.documentElement,sw=Math.min(screen.width,screen.height)||0,w=window.innerWidth||0;
+      var tactil=(navigator.maxTouchPoints||0)>0||('ontouchstart' in window);
+      var z=(tactil&&sw>0&&sw<=600&&w>sw*1.3)?w/sw:1;
+      if(z>1){H.style.zoom=String(z);H.classList.add('pd-escritorio')}else if(H.classList.contains('pd-escritorio')){H.style.zoom='';H.classList.remove('pd-escritorio')}
+    }catch(_){}};
+    ajustarEscritorio();window.addEventListener('resize',ajustarEscritorio);window.addEventListener('pageshow',ajustarEscritorio);
+  }catch(e){}
+})();
+</script>
+<title>pidemas.pe — Tienda</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pidemás">
+<meta name="application-name" content="Pidemás">
+<meta name="description" content="Pide comida, compras, recojos y encomiendas en Piura con pidemas.pe.">
+
+<script src="/a/pd-sin-copiar-d284ebbfa7.js"></script><style id="pd-sin-barras">/* listas que se deslizan de lado: sin barra de desplazamiento visible */html body .pcaChips,html body .pvSheet .pvPhotos{scrollbar-width:none!important}html body .pcaChips::-webkit-scrollbar,html body .pvSheet .pvPhotos::-webkit-scrollbar{display:none!important}</style></head>
+<body>
+
+<div id="horarioAlert" class="horarioAlert" role="status" aria-live="polite">
+  <div class="alertText" id="horarioAlertText"></div>
+  <button type="button" class="alertClose" id="horarioAlertClose" aria-label="Cerrar aviso" onclick="cerrarAvisoHorario(event)">×</button>
+</div>
+
+<div class="app">
+<header>
+  <img class="pidemas-header-logo" src="/a/pidemas-logo-47ed7e1bf652.png" alt="pidemas.pe" style="display:block;width:104px;height:46px;object-fit:contain;flex:0 0 auto;">
+  <div class="search"><span>⌕</span><input id="search" placeholder="Buscar negocios y productos..."></div>
+  <button class="cartBtn" onclick="openCart()">🛒<span id="cartCount" class="badge">0</span></button>
+  <button type="button" id="pdCustomerAccountBtn" class="pdCustomerAccountBtn" onclick="pdAbrirCuentaCliente()" aria-label="Mi cuenta" title="Mi cuenta">♙</button>
+</header>
+
+<section class="hero pdHero" aria-label="Bienvenido a Pidemás">
+  <span class="pdHeroKicker">Tu ciudad, todo más cerca</span>
+  <h1 class="pdHeroTitle">Pide de los negocios de Piura y recíbelo en tu puerta</h1>
+  <div class="pdHeroActions">
+    <button type="button" class="pdHeroPrimary" onclick="enableNearbyBusinesses()">Buscar cerca de mí</button>
+    <button type="button" class="pdHeroSecondary" onclick="document.getElementById('businessCategoriesSection')?.scrollIntoView({behavior:'smooth',block:'start'})">Ver categorías</button>
+  </div>
+</section>
+
+<button type="button" id="pdActiveOrder" class="pdActiveOrder" hidden onclick="openOrderTracking()"></button>
+
+<section class="section" id="restaurantsSection">
+  <div class="sectionHead" id="nearbySectionHead" style="display:none"><h2 id="businessesHeading">Negocios cerca de ti</h2><span class="count" id="restaurantCount">Cargando...</span></div>
+  <div class="nearbyTools"><span class="locationStatus" id="nearbyStatus" aria-live="polite"></span></div>
+  <div id="restaurants" class="grid" style="display:none"></div>
+</section>
+<section class="section" id="businessCategoriesSection">
+  <div class="sectionHead"><div><div class="sectionKicker">DESCUBRE PIDEMÁS</div><h2>¿Qué quieres pedir hoy?</h2></div><button type="button" class="seeAllCategories" onclick="document.getElementById('businessCategories')?.scrollBy({left:320,behavior:'smooth'})">Ver todas <span>→</span></button></div>
+  <div id="businessCategories" class="businessCategories"></div>
+</section>
+
+<section class="section">
+  <div class="sectionHead" id="productsSectionHead"><h2 id="productsTitle">Productos</h2><span class="count" id="productCount">Cargando...</span></div>
+  <div id="products" class="grid"></div>
+</section>
+
+</div>
+
+<div class="bottom"><nav>
+  <button class="navbtn active" onclick="scrollToTop()"><svg class="pdNavIco" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Inicio</span></button>
+  <button class="navbtn" onclick="openOrderHistory()"><svg class="pdNavIco" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2-3 2"></path><path d="M9 8h6"></path><path d="M9 12h6"></path><path d="M9 16h3"></path></svg><span>Pedidos</span></button>
+  <button class="navbtn" onclick="openOrderTracking()"><svg class="pdNavIco" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"></path></svg><span>Seguimiento</span></button>
+</nav></div>
+
+<div id="modal" class="hidden"></div>
+<div id="pdGoogleAuthOverlay" class="pdGoogleAuthOverlay" hidden></div>
+<div id="toast" class="toast"></div>
+
+<script src="/a/pd-avisos-cliente-1256bf2076.js"></script>
+<script src="/a/pd-tienda-js-275f4e243bb2.js"></script>
+
+<script id="pidemas-tienda-pedido-en-curso" src="/a/pidemas-tienda-pedido-en-curso-8ec8e16bb7.js"></script>
+
+<script id="pidemas-checkout-app" src="/a/pidemas-checkout-app-63e42fbca8.js"></script>
+
+<script id="pidemas-extras-tienda" src="/a/pidemas-extras-tienda-9c5b30cab3.js"></script>
+
+<script id="pd-horario-global-js" src="/a/pd-horario-global-js-5b38f05397.js"></script>
+
+<script id="pdflow-tienda-js">
+/* Etapa 2 · El cliente ve la preparación del negocio y la llegada del motorizado al local. */
+(function(){
+  if(window.__pdFlowTienda||typeof window.renderTracking!=='function')return; window.__pdFlowTienda=true;
+  const orig=window.renderTracking;
+  const hhmm=d=>d.toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'America/Lima'});
+  function nota(o){
+    const s=String(o?.estado||'').toLowerCase();
+    if(['en_camino','en_entrega','camino_entrega','entregado','cancelado'].includes(s))return '';
+    if(s==='pendiente'&&o.negocio_id)return '<b>Esperando que el negocio confirme tu pedido.</b> Te escribirá por WhatsApp para coordinar el pago.';
+    if(o.en_local_en&&['asignado','aceptado','pedido_aceptado','camino_recojo'].includes(s))return '<b>Tu motorizado está en el local</b> recogiendo tu pedido.';
+    if(o.listo_para_recojo===true)return '<b>Tu pedido está listo.</b> El motorizado pasará a recogerlo.';
+    if(o.negocio_aceptado_en&&Number(o.tiempo_preparacion_min)>0){const t=new Date(new Date(o.negocio_aceptado_en).getTime()+Number(o.tiempo_preparacion_min)*60000);return '<b>Preparando tu pedido</b> · listo aprox. a las '+hhmm(t);}
+    return '';
+  }
+  window.renderTracking=function(o){
+    const html=orig.apply(this,arguments);const n=o?nota(o):'';
+    if(!n)return html;
+    return html.replace(/(<div class="pdTrkHead">[\s\S]*?<\/div>)/,'$1<div class="pdTrkNote"><i></i><span>'+n+'</span></div>');
+  };
+})();
+</script>
+
+<script id="pdtipo-tienda-js" src="/a/pdtipo-tienda-js-93d090ab25.js"></script>
+
+<script id="pd-yape-modo-js">
+/* Yape: coordinar con el negocio por WhatsApp o pagar al motorizado con QR. Sin negocio, solo al motorizado. */
+(function(){
+  if(typeof window.openCheckout!=='function')return;
+  const oc=window.openCheckout;
+  window.openCheckout=function(){
+    const out=oc.apply(this,arguments);
+    try{
+      const hayNegocio=(typeof cart!=='undefined'?cart:[]).some(x=>x.origen==='negocio');
+      const op=document.getElementById('pdYapeOpNegocio');
+      if(op){op.classList.toggle('pdOff',!hayNegocio);if(!hayNegocio){const m=document.querySelector('input[name="pdYapeModo"][value="motorizado"]');if(m)m.checked=true}}
+    }catch(e){}
+    return out;
+  };
+})();
+</script>
+
+<!-- ===== Pidemás · Motor de tarifas de delivery (mismo cálculo en Tienda, Admin, Negocio y Motorizado) ===== -->
+<script id="pidemas-tarifa-motor" src="/a/pidemas-tarifa-motor-bca3b92294de.js"></script>
+<!-- ===== Fin motor de tarifas ===== -->
+
+<!-- ===== Pidemás · Horario de atención de Pidemás (lo edita el Admin; lo usa la Tienda) ===== -->
+<script id="pidemas-horario-motor" src="/a/pidemas-horario-motor-98289a63898b.js"></script>
+
+<!-- ===== Pidemás · Admin: elegir ubicación en el mapa (recojo, entrega, encomienda, compra) ===== -->
+
+<script id="pidemas-mapa-admin-js" src="/a/pidemas-mapa-admin-js-15ba07c458d2.js"></script>
+
+<!-- ===== Pidemás · Tienda: cuenta con Google estilo app + datos y ubicación para los pedidos ===== -->
+
+<script id="pidemas-tienda-cuenta-js" src="/a/pidemas-tienda-cuenta-js-65c633a949bb.js"></script>
+<!-- ===== Fin cuenta Tienda ===== -->
+
+<!-- ===== Pidemás · Tienda: «Tu pedido» con aspecto de app (tarjetas) ===== -->
+
+<link rel="stylesheet" id="pidemas-estilos-body" href="/a/pidemas-estilos-body-css-be1fc5939c.css">
+<script id="pidemas-checkout-v2-js" src="/a/pidemas-checkout-v2-js-c13bfc1bef.js"></script>
+<!-- ===== Fin «Tu pedido» ===== -->
+
+<!-- ===== Pidemás · Tienda: carta y carrito con aspecto de app ===== -->
+
+<script id="pidemas-carta-app-js" src="/a/pidemas-carta-app-js-29bf6e2ea3.js"></script>
+<!-- ===== Fin carta y carrito ===== -->
+
+<!-- ===== Pidemás · Tienda: Mis pedidos y Seguimiento con aspecto de app ===== -->
+
+<script id="pidemas-pedidos-app-js" src="/a/pidemas-pedidos-app-js-5f61e6cfd5.js"></script>
+<!-- ===== Fin Mis pedidos y Seguimiento ===== -->
+
+<!-- ===== Pidemás · Tienda: inicio con aspecto de app ===== -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+
+<script id="pidemas-inicio-app-js" src="/a/pidemas-inicio-app-js-14228be75f.js"></script>
+<!-- ===== Fin inicio ===== -->
+
+<!-- ===== Pidemás · Tienda: sugerencias de negocios mientras se escribe ===== -->
+
+<!-- ===== Fin buscador ===== -->
+
+<!-- ===== Pidemás · Tienda: horario y avisos de apertura/cierre (app) ===== -->
+
+<script id="pidemas-tienda-horario-js" src="/a/pidemas-tienda-horario-js-65cb5f691f.js"></script>
+
+<!-- ===== Pidemás · Tienda: pantalla «Estamos cerrados» y pedidos programados ===== -->
+
+<script id="pidemas-programar-js" src="/a/pidemas-programar-js-d59392d3b8a3.js"></script>
+
+<!-- ===== Pidemás · Tienda: reservar solo dentro del horario de atención de cada negocio ===== -->
+
+<script id="pidemas-reserva-horario-js" src="/a/pidemas-reserva-horario-js-ec94650268.js"></script>
+
+<script id="pidemas-carta-igual-horario-js" src="/a/pidemas-carta-igual-horario-js-18198e81e8.js"></script>
+<script id="pidemas-app-total-js" src="/a/pidemas-app-total-js-ab5a11d9b5.js"></script>
+<!-- ===== Pidemás · Botón «atrás» del celular: cierra la ventana abierta o vuelve a la pantalla principal ===== -->
+<script id="pidemas-boton-atras" src="/a/pidemas-boton-atras-33e438ba28.js"></script>
+
+
+<script id="pd-solo-x" src="/a/pd-solo-x-874f4444c1.js"></script>
+
+<script id="pd-ver-mapa" src="/a/pd-ver-mapa-b070ce71cc.js"></script>
+
+<script id="pidemas-comprobante" src="/a/pidemas-comprobante-68e00ee570.js"></script>
+
+<script id="pidemas-app-sw">
+/* App instalable: registra el service worker (funciona en GitHub Pages y en cualquier hosting con https) */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(e){console.warn('SW:',e)})});
+}
+</script>
+<script id="pd-efectos-js" src="/a/pd-efectos-js-40b5975695.js"></script>
+<script id="pd-pulido-js" src="/a/pd-pulido-js-6e6efe618b.js"></script>
+
+<script id="pidemas-descartables-js" src="/a/pidemas-descartables-js-e3342f0ab2.js"></script>
+
+<link rel="stylesheet" id="pd-nativo-css" href="/a/pd-nativo-css-06570eed07.css">
+<script id="pd-nativo-js" src="/a/pd-nativo-js-4eae40c38b.js"></script>
+
+<link rel="stylesheet" id="pd-select-hoja-css" href="/a/pd-select-hoja-css-8791bac8b9.css">
+<script id="pd-select-hoja-js" src="/a/pd-select-hoja-js-fad82af566.js"></script>
+<link rel="stylesheet" id="pd-fecha-hoja-css" href="/a/pd-fecha-hoja-css-1ffe82788b.css">
+<script id="pd-fecha-hoja-js" src="/a/pd-fecha-hoja-js-98cfc062c0.js"></script>
+<script id="pd-modal-unico-js" src="/a/pd-modal-unico-js-387fce1e3a.js"></script>
+<script id="pd-ui-unico-js" src="/a/pd-ui-unico-js-fb099c078f.js"></script>
+<script id="pd-pedidos-control-tienda" src="/a/pd-pedidos-control-tienda-13c756e1e2.js"></script>
+<style id="pd-pedidos-control-tienda-css">html body #modal .pdpBody .pdpCard.pdCodEnt{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:#FFF9F5!important;border:1px solid #F1C9B6!important}html body #modal .pdpBody .pdCodEnt b{display:block;font:800 15px var(--font,Inter,sans-serif);color:#1F1A17}html body #modal .pdpBody .pdCodEnt small{display:block;margin-top:2px;font:500 12.5px/1.35 var(--font,Inter,sans-serif);color:#6E625A}html body #modal .pdpBody .pdCodEnt strong{font:900 30px var(--font,Inter,sans-serif);letter-spacing:6px;color:#C4410C;white-space:nowrap}</style>
+<style id="pd-tienda-titulo-unico">html:root body #pdGoogleAuthOverlay#pdGoogleAuthOverlay#pdGoogleAuthOverlay .pcSheet .pcTop strong::before{content:none!important;display:none!important}</style>
+<style id="pd-sin-velo-tienda">html:root body:not(#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt) #cartaModalNegocio#cartaModalNegocio.carta-modal-overlay{background:rgba(31,26,23,.22)!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}html:root body:not(#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt) #cartaModalNegocio .carta-modal-sheet{box-shadow:none!important;border:1px solid #EFE3DA!important;border-bottom:0!important}</style>
+<script id="pd-sin-velo" src="/a/pd-sin-velo-427dbff21e.js"></script>
+<script id="pd-hoja-suave" src="/a/pd-hoja-suave-2dd7e0d841.js"></script>
+<style id="pd-hojas-sin-brinco">@keyframes pdAppFade{from{opacity:1}to{opacity:1}}@keyframes pdSelFade{from{opacity:1}to{opacity:1}}@keyframes pcSube{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdAppSheetUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdFhUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdSelUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes ppUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}</style>
+<style id="pd-velo-recto">html body [data-pdm-velo][data-pdm-velo][data-pdm-velo],html body [data-pd-sin-velo][data-pd-sin-velo][data-pd-sin-velo]{border-radius:0!important;border:0!important;box-shadow:none!important;outline:0!important}</style>
+<script id="pd-guardado-auto" src="/a/pd-guardado-auto-00f62a64a0.js"></script>
+<script id="pd-actualizar" src="/a/pd-actualizar-656ce9eddf.js"></script>
+<link rel="stylesheet" id="pd-dialogos-css" href="/a/pd-dialogos-css-1b271ab53d.css">
+<script id="pd-dialogos-js" src="/a/pd-dialogos-js-ed8a62999c.js"></script>
+
+<style id="pd-ck-fix-css">html.pdTeclado body:not(#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK) #modal .pdCkSubmit{display:none!important}html:root body .pdDescRow{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important}html:root body .pdDescRow .pdDescN{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}html:root body .pdDescRow .pdDescN small{font:500 13px/1.35 Inter,system-ui,sans-serif;color:var(--fr-muted,#6F625A)}html:root body .pdDescRow>em{flex:0 0 auto!important;text-align:right!important;white-space:nowrap!important;font-style:normal!important;font-weight:700!important;color:var(--fr-ink,#1F1A17)!important}html:root body #cCompBox .compOpts{grid-template-columns:1fr 1fr!important}</style>
+<script id="pd-minusculas" src="/a/pd-minusculas-bb210e9f8a.js"></script>
+<script id="pd-pasos-motor" src="/a/pd-pasos-motor-ddde9e00e5a1.js"></script>
+<script id="pd-app-tienda" src="/a/pd-app-tienda-669971bb8107.js"></script>
+<script src="/a/pd-turnos-613b0b89c6.js"></script>
+<script src="/a/pd-sin-tirar-7c274dd83c.js"></script>
+<script id="pd-subir-foto" src="/a/pd-subir-foto-c3da21145d.js"></script>
+<script id="pd-latido" src="/a/pd-latido-75feb1863a.js" defer></script>
+</body>
+</html>

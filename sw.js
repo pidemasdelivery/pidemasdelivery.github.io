@@ -38,7 +38,7 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = new URL('./?ver=pedidos', self.registration.scope).href;
+  const url = new URL('/tienda/?ver=pedidos', self.location.origin).href;
   e.waitUntil((async () => {
     const list = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(c => String(c.url || '').startsWith(self.registration.scope) && !/\/(admin|motorizado|negocio)\//.test(c.url));
     for (const c of list) { if ('focus' in c) { await c.focus(); c.postMessage({ type: 'pd-abrir-pedidos' }); return; } }

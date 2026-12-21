@@ -1,69 +1,10 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>/* enlaces antiguos de la tienda (pidemas.pe/?negocio=…) y la app instalada siguen abriendo la tienda */
+(function(){try{var q=new URLSearchParams(location.search),K=['negocio','ver','pedido','calificar','pdfb','fb','wa','culqi','_s'],st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(st||K.some(function(k){return q.has(k)}))location.replace('/tienda/'+location.search+location.hash)}catch(e){}})();</script>
 <script src="/a/pd-boton-a-538076ded11c.js"></script>
-<link rel="stylesheet" id="pd-modal-unico-css" href="a/pd-modal-unico-css-694db9cea3.css">
-<link rel="stylesheet" id="pd-ui-unico-css" href="a/pd-ui-unico-css-4973d39fdb.css">
-
-<meta name="pd-instalacion" content="1">
-<link rel="preload" as="image" href="/a/pidemas-logo-47ed7e1bf652.png"><style id="pdPreS">/* Pantalla de inicio: naranja Pidemás con el logo (antes: círculo de carga) */html.pdPre{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.pdPre body{background:transparent!important}html.pdPre::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat}</style>
-<script id="pd-tar-volver">
-/* Entró desde el tarifario con Google o Facebook y el ingreso volvió aquí: lo regresa al tarifario con la sesión */
-(function(){try{var t=+localStorage.getItem('pd_tar_volver')||0;if(!t)return;
-  if(Date.now()-t>15*60*1000){localStorage.removeItem('pd_tar_volver');return}
-  var q=location.search,h=location.hash;if(!/[?&]code=/.test(q)&&!/access_token=|error=/.test(h))return;
-  localStorage.removeItem('pd_tar_volver');var u=new URLSearchParams(q);u.set('cuenta','1');
-  location.replace('/tarifario/?'+u.toString()+h);
-}catch(e){}})();
-</script>
-<script id="pd-pre-version">
-/* Al entrar: primero revisa si hay versión nueva (con la pantalla del logo). Si la hay, la carga antes de mostrar la tienda. */
-(function(){try{
-  if(location.protocol==='file:')return;
-  var d=document.documentElement,K='pd_pre_v',listo=false;
-  d.classList.add('pdPre');
-  function fin(){if(listo)return;listo=true;d.classList.remove('pdPre')}
-  setTimeout(fin,2500);
-  fetch(location.pathname+'?pdv='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-    if(listo)return;var mv=document.querySelector('meta[name="pd-version"]'),V=mv?mv.content:'';var m=V&&t&&t.match(/name="pd-version"\s+content="([^"]+)"/);
-    if(m&&m[1]!==V&&sessionStorage.getItem(K)!==m[1]){sessionStorage.setItem(K,m[1]);listo=true;var go=function(){location.reload()};fetch(location.href,{cache:'reload'}).then(go,go);setTimeout(go,2500);return}
-    fin()}).catch(fin);
-}catch(e){try{document.documentElement.classList.remove('pdPre')}catch(_){}}})();
-</script>
-<script id="pd-url-limpia">
-/* Enlace corto de un negocio: pidemas.pe/norkys. La página 404 lo traduce a /?negocio=ID&_s=norkys;
-   aquí la dirección vuelve a verse como /norkys y el resto de la app sigue leyendo «negocio» como siempre. */
-(function(){try{
-  var q=new URLSearchParams(location.search),s=(q.get('_s')||'').toLowerCase(),id=(q.get('negocio')||'').trim();
-  if(!s||!id||!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)||s.length<3||s.length>30)return;
-  var O=window.URLSearchParams;
-  window.__pdBaseUrl='/';
-  function P(init){var p=new O(init);try{if(typeof init==='string'&&init===location.search&&!p.has('negocio'))p.set('negocio',id)}catch(e){}return p}
-  P.prototype=O.prototype;window.URLSearchParams=P;
-  var r=new O(location.search);r.delete('_s');r.delete('negocio');r=r.toString();
-  history.replaceState(history.state,'','/'+s+(r?'?'+r:'')+location.hash);
-}catch(e){}})();
-</script>
-<meta name="pd-version" content="202612210940"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
-var neg=(new URLSearchParams(location.search).get("negocio")||"").trim(),fin=false,t0=Date.now();
-h.classList.add("piCartaCarga");
-function salir(){if(fin)return;fin=true;h.classList.add("piCargaSale");setTimeout(function(){h.classList.remove("piCartaCarga","piCargaSale")},300)}
-if(neg){window.piQuitarCarga=salir;setTimeout(salir,30000)}
-else{
-  window.piQuitarCarga=function(){};
-  var fuentes=false;try{document.fonts.ready.then(function(){fuentes=true})}catch(e){fuentes=true}
-  var q=0;
-  (function sondeo(){
-    if(fin)return;
-    var listo=document.readyState==="complete"&&fuentes&&!h.classList.contains("piHomePre")&&!!document.querySelector("#restaurants .restaurant");
-    if(listo&&!q)q=Date.now();
-    if((q&&Date.now()-q>800)||Date.now()-t0>9000){salir();return}
-    setTimeout(sondeo,100)
-  })();
-}
-}catch(e){h.classList.remove("piCartaCarga")}})();</script><script>(function(){try{if(!new URLSearchParams(location.search).get("negocio"))document.documentElement.classList.add("piHomePre")}catch(e){}})();</script>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}</style>
 <script>/* Si Chrome abre la página en «Sitio de escritorio» en un celular, la ajusta al ancho del teléfono */
@@ -71,266 +12,259 @@ else{
 var tactil=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
 if(tactil&&sw&&sw<=600&&w>sw*1.3){d.style.zoom=String(w/sw)}else if(d.style.zoom){d.style.zoom=''}}catch(_){}}
 f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)})})();</script>
-<script id="pd-proteger" src="a/pd-proteger-3c2aff6aad.js"></script>
-<meta name="theme-color" content="#FFFFFF"><script id="pd-splash-barra">/* Barra de estado: naranja mientras se ve el logo; al irse vuelve al color de la app (una sola vez, sin parpadeo) */(function(){try{var h=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),N="#FFFFFF";function activo(){return h.classList.contains("pdPre")||h.classList.contains("piCartaCarga")}var mm=new MutationObserver(function(){if(activo()&&m.content.toUpperCase()!==N)m.content=N});mm.observe(m,{attributes:true,attributeFilter:["content"]});var o=new MutationObserver(function(){if(activo())return;o.disconnect();mm.disconnect();if(document.body)document.body.classList.add("pdSplashFin")});o.observe(h,{attributes:true,attributeFilter:["class"]})}catch(e){}})();</script>
-<meta name="apple-mobile-web-app-title" content="Pidemás">
-<meta name="application-name" content="Pidemás">
-<meta name="format-detection" content="telephone=no">
-<meta name="color-scheme" content="light">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>
-/* Detecta teléfonos táctiles incluso cuando Chrome solicita la versión de escritorio. */
-(function(){
-  try{
-    var touchDevice = ('ontouchstart' in window) ||
-      (navigator.maxTouchPoints > 0) ||
-      (navigator.msMaxTouchPoints > 0);
-    document.documentElement.classList.add('pd-mobile-device');if(touchDevice) document.documentElement.classList.add('pd-touch');
-    var viewport=document.querySelector('meta[name="viewport"]');
-    /* minimum-scale=1: si algo se sale de ancho por un momento (p. ej. al volver de iniciar sesión con Google),
-       Chrome no aleja la página y no se ve chiquita. El cliente igual puede acercar con los dedos. */
-    if(viewport) viewport.setAttribute('content','width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover');
-    document.documentElement.style.overflowX='clip';
-    /* Si Chrome abre la tienda en «versión para ordenador» en un celular (pasa a veces al volver de iniciar sesión),
-       la página se dibuja a ~980 px y se ve chiquita. Se agranda todo para que vuelva a verse como en el celular. */
-    var ajustarEscritorio=function(){try{
-      var H=document.documentElement,sw=Math.min(screen.width,screen.height)||0,w=window.innerWidth||0;
-      var tactil=(navigator.maxTouchPoints||0)>0||('ontouchstart' in window);
-      var z=(tactil&&sw>0&&sw<=600&&w>sw*1.3)?w/sw:1;
-      if(z>1){H.style.zoom=String(z);H.classList.add('pd-escritorio')}else if(H.classList.contains('pd-escritorio')){H.style.zoom='';H.classList.remove('pd-escritorio')}
-    }catch(_){}};
-    ajustarEscritorio();window.addEventListener('resize',ajustarEscritorio);window.addEventListener('pageshow',ajustarEscritorio);
-  }catch(e){}
-})();
-</script>
-<title>pidemas.pe — Tienda</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Pidemás">
-<meta name="application-name" content="Pidemás">
-<meta name="description" content="Pide comida, compras, recojos y encomiendas en Piura con pidemas.pe.">
-
-<script src="a/pd-sin-copiar-d284ebbfa7.js"></script><style id="pd-sin-barras">/* listas que se deslizan de lado: sin barra de desplazamiento visible */html body .pcaChips,html body .pvSheet .pvPhotos{scrollbar-width:none!important}html body .pcaChips::-webkit-scrollbar,html body .pvSheet .pvPhotos::-webkit-scrollbar{display:none!important}</style></head>
+<title>Pide tu delivery · pidemas.pe</title>
+<meta name="description" content="Elige tu servicio de delivery en Piura: compra, recojo y entrega, encomienda o tienda con pidemas.pe.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#FDF8F4;color:#1F1A17;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{box-shadow:none!important}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none}.logo img{width:100%;height:100%;object-fit:cover}
+.cu{padding:22px 16px 8px;display:flex;flex-direction:column;gap:10px;flex:1}
+h1{font-size:26px;font-weight:800;line-height:1.2;margin:0}
+h2{font-size:17px;font-weight:800;margin:14px 2px 0}
+.tx{font-size:15px;color:#6B5E55;line-height:1.45;margin:0 0 4px}
+.op{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:18px;background:#FFFFFF;border:1px solid #E9DFD6;color:#1F1A17;text-decoration:none}
+.op .ic{width:48px;height:48px;border-radius:14px;background:#FFF4EC;color:#C4410C;display:flex;align-items:center;justify-content:center;flex:none}
+.op .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.op b{font-size:17px;font-weight:800;line-height:1.25}
+.op small{font-size:13.5px;color:#6B5E55;font-weight:500}
+.op .ch{color:#C4410C;display:flex;flex:none}
+.op.pr{background:#C4410C;border-color:#C4410C;color:#FFFFFF}.op.pr .ic{background:rgba(255,255,255,.16);color:#FFFFFF}.op.pr small,.op.pr .ch{color:#FFE8DA}
+.op.ch2{min-height:72px;padding:12px 16px}.op.ch2 b{font-size:15.5px}
+.op:active{transform:scale(.985)}
+.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor i{flex:none;width:9px;height:9px;border-radius:50%;background:#15803D}.hor.c b{color:#B42318}.hor.c i{background:#B42318}
+.cu .ind{padding-left:17px;padding-right:17px}h2.ind{margin-left:0;margin-right:0}
+.du{text-align:center;font-size:14px;color:#6B5E55;margin:10px 0 0}.du a{color:#C4410C;font-weight:700;text-decoration:underline}
+.cd{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.k{font-size:14px;font-weight:800}
+.fi{display:flex;align-items:center;min-height:52px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}.fi:focus-within{border-color:#C4410C;background:#fff}
+.fi input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px;font-weight:600}
+.o{min-height:54px;border:0;border-radius:16px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.b2{min-height:48px;border:1px solid #E9DFD6;border-radius:14px;background:#fff;color:#1F1A17;font-weight:700;font-size:15px;cursor:pointer}
+.err{background:#FDECEC;color:#B42318;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.hide{display:none!important}
+.pe{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pe .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pe .h b{font-size:16px;font-weight:800}.pe .h span{font-size:13px;color:#6B5E55;font-weight:600}
+.est{font-size:15px;font-weight:800;color:#C4410C}.est.ok{color:#15803D}.est.no{color:#B42318}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.bar i{height:6px;border-radius:4px;background:#F1E4DA}.bar i.on{background:#C4410C}.bar.ok i.on{background:#15803D}
+.lb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px;color:#8A7B70;font-weight:600}
+.pe p{margin:0;font-size:14px;color:#6B5E55;line-height:1.4}
+.cIn{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid #E9DFD6;background:#fff;font-weight:800;font-size:14.5px;color:#1F1A17;cursor:pointer}
+.cAv{width:40px;height:40px;border-radius:50%;border:0;background:#FDEBDF;color:#C4410C;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.csh{position:fixed;inset:0;z-index:50;background:rgba(31,26,23,.45);display:none;align-items:flex-end;justify-content:center}.csh.on{display:flex}
+.csh .sC{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.sT{font-size:21px;font-weight:800;text-align:center}.sP{margin:0 0 4px;text-align:center;font-size:14.5px;color:#6B5E55;line-height:1.45}
+.sB{min-height:52px;border-radius:14px;border:1px solid #E9DFD6;background:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:16px;color:#1F1A17;cursor:pointer}
+.sX{min-height:44px;border:0;background:none;font-weight:700;font-size:15px;color:#B42318;cursor:pointer}
+.sM{font-size:14px;color:#B42318;text-align:center}.sM:empty{display:none}
+.sL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}.sL a{color:#C4410C;text-decoration:underline}
+.sU{display:flex;align-items:center;gap:12px}
+.csh .sC{max-height:80vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding-top:0;gap:0}
+.sIn{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.sTop{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px;border-bottom:1px solid #F1E4DA;margin-bottom:8px}
+.sTop b{font-size:19px;font-weight:800}
+.sCl{width:42px;height:42px;border-radius:12px;border:1px solid #E9DFD6;background:#fff;color:#1F1A17;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sK{font-size:14px;font-weight:800;margin-top:4px}.sF{display:flex;align-items:center;min-height:50px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}.sF:focus-within{border-color:#C4410C;background:#fff}
+.sF input{flex:1;min-width:0;border:0;background:none;outline:0;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
+.sG{min-height:52px;border:0;border-radius:14px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.sOk{font-size:13.5px;color:#15803D;font-weight:600;margin-top:-4px}.sOk:empty{display:none}
+.mdv,.mdm{position:fixed;inset:0;z-index:60;background:#FDF8F4;display:none;flex-direction:column}.mdv.on,.mdm.on{display:flex}.mdm{z-index:70}
+.mdT{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #F1E4DA;flex:none}
+.mdT small{display:block;font-size:12.5px;font-weight:700;color:#6B5E55}.mdT b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.mdX{width:46px;height:46px;border-radius:14px;border:1px solid #E9DFD6;background:#fff;color:#1F1A17;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.mdB{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.mdF{flex:none;background:#fff;border-top:1px solid #F1E4DA;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.mdF>*{max-width:520px;width:100%;margin:0 auto}
+.mdE{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.mdIn{display:flex;flex-direction:column;gap:12px;padding-top:6px}
+.cdh{padding:14px;border-radius:18px;border:1px solid #F1E4DA;background:#FFFFFF;display:flex;flex-direction:column;gap:10px}
+.lbh{font-size:14px;font-weight:800;color:#1F1A17}
+.nt{font-size:13px;color:#6B5E55;margin-top:-6px}
+.fh{display:flex;flex-direction:column;gap:6px}.fh label{font-size:14px;font-weight:700}
+.fh input{height:52px;border-radius:14px;border:1.5px solid #F1E4DA;background:#FFFFFF;padding:0 14px;font:500 16px Inter,system-ui,sans-serif;color:#1F1A17;outline:none;box-sizing:border-box;width:100%}.fh input:focus{border-color:#C4410C}
+.lc{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#FFF4EC}.lc.on{background:#E9F6EE}
+.lc .i{width:40px;height:40px;border-radius:12px;background:#FFFFFF;color:#C4410C;display:flex;align-items:center;justify-content:center;flex:none}.lc.on .i{color:#15803D}
+.lc .tx{display:flex;flex-direction:column;flex:1;min-width:0;font-size:13px;color:#6B5E55;line-height:1.35}.lc .tx b{font-size:15px;color:#1F1A17}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bs{min-height:48px;border-radius:14px;border:1px solid #E9DFD6;background:#fff;color:#1F1A17;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.bs svg{color:#C4410C}
+.bp{min-height:54px;border:0;border-radius:14px;background:#C4410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.bo{min-height:54px;border-radius:14px;border:1px solid #F4C7C3;background:#fff;color:#B42318;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.ava2{width:52px;height:52px;border-radius:50%;background:#FDEBDF center/cover no-repeat;color:#C4410C;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex:none}
+.ms{font-size:14px;font-weight:700;color:#B42318}.ms.ok{color:#15803D}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #F1E4DA;border-top-color:#C4410C;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.mmW{flex:1;position:relative}#mmMap{position:absolute;inset:0}
+.mmPin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);color:#C4410C;z-index:500;pointer-events:none}.mmPin svg{width:42px!important;height:42px!important;fill:#fff}
+.mmTip{position:absolute;left:12px;right:12px;top:12px;z-index:500;background:#fff;border:1px solid #F1E4DA;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;text-align:center}
+</style>
+</head>
 <body>
-
-<div id="horarioAlert" class="horarioAlert" role="status" aria-live="polite">
-  <div class="alertText" id="horarioAlertText"></div>
-  <button type="button" class="alertClose" id="horarioAlertClose" aria-label="Cerrar aviso" onclick="cerrarAvisoHorario(event)">×</button>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img alt="pidemas.pe" src="/icon-192.png"></a>
+    <div style="min-width:0;flex:1"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div><div id="cta"></div>
+  </header>
+  <main class="cu">
+    <h1 id="hola" class="ind">Hola, ¿en qué te ayudamos?</h1>
+    <div id="hor" class="ind" style="margin-top:-2px"></div>
+    <a class="op" href="/compra/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="tt"><b>Quiero que compren por mí</b><small>Compra</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="op" href="/recojo/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg></span><span class="tt"><b>Quiero enviar algo</b><small>Recojo y entrega</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="op" href="/encomienda/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="tt"><b>Quiero mandar a otra ciudad</b><small>Encomienda</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="op" href="/tienda/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="tt"><b>Quiero pedir de un negocio</b><small>Tienda</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="op" href="/seguir/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="tt"><b>Seguir mi pedido</b><small>Mira en qué va tu pedido</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <h2 class="ind">Trabaja con Pidemás</h2>
+    <a class="op ch2" href="/inscripcion/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="tt"><b>Inscribe tu negocio</b><small>Vende en la tienda de pidemas.pe</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="op ch2" href="/trabaja/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 10h4"/></svg></span><span class="tt"><b>Trabaja con nosotros</b><small>Únete como motorizado</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+  </main>
+  <footer style="margin:20px 18px 18px;padding-top:12px;border-top:1px solid #F1E4DA;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.5;color:#8A7B70">
+    <div class="pdAyuda" data-v="2" style="box-sizing:border-box;align-self:stretch;width:100%;max-width:560px;margin:0 auto 8px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px;text-align:left"><b style="display:block;font-size:15px;font-weight:800;color:#1F1A17;margin:0 2px 10px">¿Necesitas ayuda?</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="https://wa.me/51986233533" target="_blank" rel="noopener" aria-label="WhatsApp 986 233 533" style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:1px solid #E9DFD6;border-radius:12px;background:#FFFFFF;text-decoration:none;color:#1F1A17;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="#15803D" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp</a><a href="mailto:soporte@pidemas.pe" aria-label="Correo soporte@pidemas.pe" style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:1px solid #E9DFD6;border-radius:12px;background:#FFFFFF;text-decoration:none;color:#1F1A17;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Correo</a><a href="/reclamaciones/" style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:1px solid #E9DFD6;border-radius:12px;background:#FFFFFF;text-decoration:none;color:#1F1A17;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>Libro de Reclamaciones</a></div></div>
+    <span><a href="/terminos/" style="color:#6B5E55;text-decoration:none;font-weight:600">Términos</a> · <a href="/devoluciones/" style="color:#6B5E55;text-decoration:none;font-weight:600">Devoluciones</a> · <a href="/privacidad/" style="color:#6B5E55;text-decoration:none;font-weight:600">Privacidad</a></span>
+    <span>© <span id="anio">2026</span> GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</span>
+  </footer>
 </div>
+<script>const HOR={abre:540,ult:1290};
+function limaMin(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Lima',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>+(f.find(x=>x.type===k)||{}).value;return (g('hour')%24)*60+g('minute')}
+const hTxt=m=>{const h=Math.floor(m/60),mi=m%60;return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+' '+(h<12?'am':'pm')};
+function limaF(o){const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+(o||0)*864e5));return f}
+const dow=f=>new Date(f+'T12:00:00-05:00').getUTCDay();
+function proxAbre(m){if(dow(limaF())!==0&&m<HOR.abre)return 'hoy';for(let o=1;o<8;o++){const y=limaF(o);if(dow(y)!==0)return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y+'T12:00:00-05:00'))}return 'mañana'}
+(function(){const e=document.getElementById('hor');if(!e)return;const m=limaMin(),dom=dow(limaF())===0,ab=!dom&&m>=HOR.abre&&m<HOR.ult;
+e.innerHTML=ab?`<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`})();
 
-<div class="app">
-<header>
-  <img class="pidemas-header-logo" src="/a/pidemas-logo-47ed7e1bf652.png" alt="pidemas.pe" style="display:block;width:104px;height:46px;object-fit:contain;flex:0 0 auto;">
-  <div class="search"><span>⌕</span><input id="search" placeholder="Buscar negocios y productos..."></div>
-  <button class="cartBtn" onclick="openCart()">🛒<span id="cartCount" class="badge">0</span></button>
-  <button type="button" id="pdCustomerAccountBtn" class="pdCustomerAccountBtn" onclick="pdAbrirCuentaCliente()" aria-label="Mi cuenta" title="Mi cuenta">♙</button>
-</header>
-
-<section class="hero pdHero" aria-label="Bienvenido a Pidemás">
-  <span class="pdHeroKicker">Tu ciudad, todo más cerca</span>
-  <h1 class="pdHeroTitle">Pide de los negocios de Piura y recíbelo en tu puerta</h1>
-  <div class="pdHeroActions">
-    <button type="button" class="pdHeroPrimary" onclick="enableNearbyBusinesses()">Buscar cerca de mí</button>
-    <button type="button" class="pdHeroSecondary" onclick="document.getElementById('businessCategoriesSection')?.scrollIntoView({behavior:'smooth',block:'start'})">Ver categorías</button>
-  </div>
-</section>
-
-<button type="button" id="pdActiveOrder" class="pdActiveOrder" hidden onclick="openOrderTracking()"></button>
-
-<section class="section" id="restaurantsSection">
-  <div class="sectionHead" id="nearbySectionHead" style="display:none"><h2 id="businessesHeading">Negocios cerca de ti</h2><span class="count" id="restaurantCount">Cargando...</span></div>
-  <div class="nearbyTools"><span class="locationStatus" id="nearbyStatus" aria-live="polite"></span></div>
-  <div id="restaurants" class="grid" style="display:none"></div>
-</section>
-<section class="section" id="businessCategoriesSection">
-  <div class="sectionHead"><div><div class="sectionKicker">DESCUBRE PIDEMÁS</div><h2>¿Qué quieres pedir hoy?</h2></div><button type="button" class="seeAllCategories" onclick="document.getElementById('businessCategories')?.scrollBy({left:320,behavior:'smooth'})">Ver todas <span>→</span></button></div>
-  <div id="businessCategories" class="businessCategories"></div>
-</section>
-
-<section class="section">
-  <div class="sectionHead" id="productsSectionHead"><h2 id="productsTitle">Productos</h2><span class="count" id="productCount">Cargando...</span></div>
-  <div id="products" class="grid"></div>
-</section>
-
-</div>
-
-<div class="bottom"><nav>
-  <button class="navbtn active" onclick="scrollToTop()"><svg class="pdNavIco" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Inicio</span></button>
-  <button class="navbtn" onclick="openOrderHistory()"><svg class="pdNavIco" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2-3 2"></path><path d="M9 8h6"></path><path d="M9 12h6"></path><path d="M9 16h3"></path></svg><span>Pedidos</span></button>
-  <button class="navbtn" onclick="openOrderTracking()"><svg class="pdNavIco" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"></path></svg><span>Seguimiento</span></button>
-</nav></div>
-
-<div id="modal" class="hidden"></div>
-<div id="pdGoogleAuthOverlay" class="pdGoogleAuthOverlay" hidden></div>
-<div id="toast" class="toast"></div>
-
-<script src="a/pd-avisos-cliente-8afe929e5d.js"></script>
-<script src="a/pd-tienda-js-275f4e243bb2.js"></script>
-
-<script id="pidemas-tienda-pedido-en-curso" src="a/pidemas-tienda-pedido-en-curso-8ec8e16bb7.js"></script>
-
-<script id="pidemas-checkout-app" src="a/pidemas-checkout-app-63e42fbca8.js"></script>
-
-<script id="pidemas-extras-tienda" src="a/pidemas-extras-tienda-9c5b30cab3.js"></script>
-
-<script id="pd-horario-global-js" src="a/pd-horario-global-js-5b38f05397.js"></script>
-
-<script id="pdflow-tienda-js">
-/* Etapa 2 · El cliente ve la preparación del negocio y la llegada del motorizado al local. */
-(function(){
-  if(window.__pdFlowTienda||typeof window.renderTracking!=='function')return; window.__pdFlowTienda=true;
-  const orig=window.renderTracking;
-  const hhmm=d=>d.toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'America/Lima'});
-  function nota(o){
-    const s=String(o?.estado||'').toLowerCase();
-    if(['en_camino','en_entrega','camino_entrega','entregado','cancelado'].includes(s))return '';
-    if(s==='pendiente'&&o.negocio_id)return '<b>Esperando que el negocio confirme tu pedido.</b> Te escribirá por WhatsApp para coordinar el pago.';
-    if(o.en_local_en&&['asignado','aceptado','pedido_aceptado','camino_recojo'].includes(s))return '<b>Tu motorizado está en el local</b> recogiendo tu pedido.';
-    if(o.listo_para_recojo===true)return '<b>Tu pedido está listo.</b> El motorizado pasará a recogerlo.';
-    if(o.negocio_aceptado_en&&Number(o.tiempo_preparacion_min)>0){const t=new Date(new Date(o.negocio_aceptado_en).getTime()+Number(o.tiempo_preparacion_min)*60000);return '<b>Preparando tu pedido</b> · listo aprox. a las '+hhmm(t);}
-    return '';
-  }
-  window.renderTracking=function(o){
-    const html=orig.apply(this,arguments);const n=o?nota(o):'';
-    if(!n)return html;
-    return html.replace(/(<div class="pdTrkHead">[\s\S]*?<\/div>)/,'$1<div class="pdTrkNote"><i></i><span>'+n+'</span></div>');
-  };
-})();
 </script>
-
-<script id="pdtipo-tienda-js" src="a/pdtipo-tienda-js-93d090ab25.js"></script>
-
-<script id="pd-yape-modo-js">
-/* Yape: coordinar con el negocio por WhatsApp o pagar al motorizado con QR. Sin negocio, solo al motorizado. */
+<div class="csh" id="csh"><div class="sC" role="dialog" aria-modal="true"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 (function(){
-  if(typeof window.openCheckout!=='function')return;
-  const oc=window.openCheckout;
-  window.openCheckout=function(){
-    const out=oc.apply(this,arguments);
-    try{
-      const hayNegocio=(typeof cart!=='undefined'?cart:[]).some(x=>x.origen==='negocio');
-      const op=document.getElementById('pdYapeOpNegocio');
-      if(op){op.classList.toggle('pdOff',!hayNegocio);if(!hayNegocio){const m=document.querySelector('input[name="pdYapeModo"][value="motorizado"]');if(m)m.checked=true}}
-    }catch(e){}
-    return out;
-  };
-})();
-</script>
-
-<!-- ===== Pidemás · Motor de tarifas de delivery (mismo cálculo en Tienda, Admin, Negocio y Motorizado) ===== -->
-<script id="pidemas-tarifa-motor" src="a/pidemas-tarifa-motor-bca3b92294de.js"></script>
-<!-- ===== Fin motor de tarifas ===== -->
-
-<!-- ===== Pidemás · Horario de atención de Pidemás (lo edita el Admin; lo usa la Tienda) ===== -->
-<script id="pidemas-horario-motor" src="a/pidemas-horario-motor-98289a63898b.js"></script>
-
-<!-- ===== Pidemás · Admin: elegir ubicación en el mapa (recojo, entrega, encomienda, compra) ===== -->
-
-<script id="pidemas-mapa-admin-js" src="a/pidemas-mapa-admin-js-15ba07c458d2.js"></script>
-
-<!-- ===== Pidemás · Tienda: cuenta con Google estilo app + datos y ubicación para los pedidos ===== -->
-
-<script id="pidemas-tienda-cuenta-js" src="a/pidemas-tienda-cuenta-js-65c633a949bb.js"></script>
-<!-- ===== Fin cuenta Tienda ===== -->
-
-<!-- ===== Pidemás · Tienda: «Tu pedido» con aspecto de app (tarjetas) ===== -->
-
-<link rel="stylesheet" id="pidemas-estilos-body" href="a/pidemas-estilos-body-css-be1fc5939c.css">
-<script id="pidemas-checkout-v2-js" src="a/pidemas-checkout-v2-js-c13bfc1bef.js"></script>
-<!-- ===== Fin «Tu pedido» ===== -->
-
-<!-- ===== Pidemás · Tienda: carta y carrito con aspecto de app ===== -->
-
-<script id="pidemas-carta-app-js" src="a/pidemas-carta-app-js-29bf6e2ea3.js"></script>
-<!-- ===== Fin carta y carrito ===== -->
-
-<!-- ===== Pidemás · Tienda: Mis pedidos y Seguimiento con aspecto de app ===== -->
-
-<script id="pidemas-pedidos-app-js" src="a/pidemas-pedidos-app-js-5f61e6cfd5.js"></script>
-<!-- ===== Fin Mis pedidos y Seguimiento ===== -->
-
-<!-- ===== Pidemás · Tienda: inicio con aspecto de app ===== -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
-
-<script id="pidemas-inicio-app-js" src="a/pidemas-inicio-app-js-14228be75f.js"></script>
-<!-- ===== Fin inicio ===== -->
-
-<!-- ===== Pidemás · Tienda: sugerencias de negocios mientras se escribe ===== -->
-
-<!-- ===== Fin buscador ===== -->
-
-<!-- ===== Pidemás · Tienda: horario y avisos de apertura/cierre (app) ===== -->
-
-<script id="pidemas-tienda-horario-js" src="a/pidemas-tienda-horario-js-65cb5f691f.js"></script>
-
-<!-- ===== Pidemás · Tienda: pantalla «Estamos cerrados» y pedidos programados ===== -->
-
-<script id="pidemas-programar-js" src="a/pidemas-programar-js-d59392d3b8a3.js"></script>
-
-<!-- ===== Pidemás · Tienda: reservar solo dentro del horario de atención de cada negocio ===== -->
-
-<script id="pidemas-reserva-horario-js" src="a/pidemas-reserva-horario-js-ec94650268.js"></script>
-
-<script id="pidemas-carta-igual-horario-js" src="a/pidemas-carta-igual-horario-js-18198e81e8.js"></script>
-<script id="pidemas-app-total-js" src="a/pidemas-app-total-js-ab5a11d9b5.js"></script>
-<!-- ===== Pidemás · Botón «atrás» del celular: cierra la ventana abierta o vuelve a la pantalla principal ===== -->
-<script id="pidemas-boton-atras" src="a/pidemas-boton-atras-33e438ba28.js"></script>
-
-
-<script id="pd-solo-x" src="a/pd-solo-x-874f4444c1.js"></script>
-
-<script id="pd-ver-mapa" src="a/pd-ver-mapa-b070ce71cc.js"></script>
-
-<script id="pidemas-comprobante" src="a/pidemas-comprobante-68e00ee570.js"></script>
-
-<script id="pidemas-app-sw">
-/* App instalable: registra el service worker (funciona en GitHub Pages y en cualquier hosting con https) */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('SW:',e)})});
+const GOO='<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const FBI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#FFFFFF" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8h-2v2.4h2v6z"/></svg>';
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let sb=null,U=null;
+try{sb=supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',{auth:{storageKey:'pidemas-tienda-cliente',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(_){}
+const box=document.getElementById('cta');const sh=document.getElementById('csh');
+const nombre=()=>{const m=(U&&U.user_metadata)||{};return String(m.full_name||m.name||'').trim()};
+function pintar(){
+  if(!box)return;
+  if(!U){box.innerHTML='<button type="button" data-pd-no-a class="cIn" data-c="abrir">Ingresar</button>';return}
+  const n=nombre(),ini=(n||U.email||'C').trim().charAt(0).toUpperCase();
+  box.innerHTML='<button type="button" data-pd-no-a class="cAv" data-c="abrir" aria-label="Mi cuenta">'+E(ini)+'</button>';
+  const h=document.getElementById('hola');if(h&&n)h.textContent='Hola, '+n.split(/\s+/)[0]+', ¿en qué te ayudamos?';
 }
+const LS={get(){try{return JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){return {}}},set(o){try{localStorage.setItem('pidemas_customer_info',JSON.stringify(Object.assign(LS.get(),o)))}catch(_){}}};
+function datos(){const m=(U&&U.user_metadata)||{},l=LS.get();const n=v=>{const x=Number(v);return v!==''&&v!=null&&isFinite(x)?x:null};
+  return {nombre:m.full_name||m.name||l.nombre_cliente||'',telefono:String(m.phone||l.telefono_cliente||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''),direccion:m.address||l.direccion||'',referencia:m.address_reference||l.referencia||'',lat:n(m.delivery_lat??l.lat),lng:n(m.delivery_lng??l.lng)}}
+const fl=(id,lab,v,ex)=>'<label class="sK" for="'+id+'">'+lab+'</label><div class="sF"><input id="'+id+'" value="'+E(v||'')+'" '+(ex||'')+'></div>';
+async function guardar(b){const m=document.getElementById('sMsg');const v=id=>document.getElementById(id).value.trim();
+  const nom=v('pNom'),tel=v('pTel').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');
+  if(nom.length<2){m.textContent='Escribe tu nombre.';return}if(tel&&!/^9\d{8}$/.test(tel)){m.textContent='El celular tiene 9 dígitos y empieza con 9.';return}
+  const data={full_name:nom,phone:tel,address:v('pDir'),address_reference:v('pRef')};b.disabled=true;b.textContent='Guardando…';m.textContent='';
+  LS.set({nombre_cliente:nom,telefono_cliente:tel,direccion:data.address,referencia:data.address_reference});
+  try{const {data:r,error}=await sb.auth.updateUser({data});if(error)throw error;if(r&&r.user)U=r.user;pintar();b.textContent='Datos guardados';setTimeout(()=>{b.disabled=false;b.textContent='Guardar mis datos'},1600)}
+  catch(e){b.disabled=false;b.textContent='Guardar mis datos';m.textContent='No se pudo guardar. Revisa tu internet e inténtalo otra vez.'}}
+function ubi(b){const o=document.getElementById('sUb');if(!navigator.geolocation){o.textContent='Este teléfono no permite obtener la ubicación.';return}
+  b.disabled=true;o.textContent='Buscando tu ubicación…';
+  navigator.geolocation.getCurrentPosition(async p=>{const lat=+p.coords.latitude.toFixed(6),lng=+p.coords.longitude.toFixed(6);LS.set({lat,lng});
+    try{const {data:r,error}=await sb.auth.updateUser({data:{delivery_lat:lat,delivery_lng:lng}});if(error)throw error;if(r&&r.user)U=r.user;o.textContent='Ubicación guardada.'}catch(_){o.textContent='Se guardó en este teléfono.'}b.disabled=false},
+    ()=>{b.disabled=false;o.textContent='No se pudo obtener tu ubicación. Activa el GPS y dale permiso.'},{enableHighAccuracy:true,timeout:15000})}
+
+const S=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block!important">'+d+'</svg>';
+const IC={back:S('<path d="m15 6-6 6 6 6"/>'),pin:S('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),check:S('<path d="m5 12 5 5 9-10"/>'),gps:S('<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/>'),map:S('<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>'),out:S('<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>')};
+const V={f:null,lat:null,lng:null,msg:'',ok:0,loc:'',busc:false,busy:false};
+function vista(){const d=datos();V.f={nombre:d.nombre,telefono:d.telefono,direccion:d.direccion,referencia:d.referencia};V.lat=d.lat;V.lng=d.lng;V.msg='';V.loc='';V.busc=false;V.busy=false;
+  const XB='<button type="button" data-pd-no-a class="sCl" data-c="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display:block!important"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  sh.querySelector('.sC').innerHTML='<div class="sTop"><b>Mi perfil</b>'+XB+'</div><div class="mdIn" id="mdv"></div>';
+  if(!sh.classList.contains('on'))history.pushState({pd:'sh'},'');sh.classList.add('on');document.body.style.overflow='hidden';pv();sh.querySelector('.sC').scrollTop=0}
+function leeV(){const el=document.getElementById('mdv');if(!el)return;el.querySelectorAll('[data-hin]').forEach(i=>{V.f[i.dataset.hin]=i.value})}
+function pv(){const el=document.getElementById('mdv');if(!el)return;const m=(U&&U.user_metadata)||{},f=V.f,on=V.lat!=null&&V.lng!=null,av=m.avatar_url||m.picture||'';
+  const pvd=String((U&&U.app_metadata&&U.app_metadata.provider)||'').toLowerCase(),nm=pvd==='google'?'Google':pvd==='facebook'?'Facebook':'';
+  const ini=String(f.nombre||m.full_name||'C').trim().charAt(0).toUpperCase();
+  const sc=sh.querySelector('.sC').scrollTop;
+  el.innerHTML=
+   '<div class="cdh" style="flex-direction:row;align-items:center;gap:12px"><span class="ava2"'+(av?' style="background-image:url(\''+E(av)+'\')"':'')+'>'+(av?'':E(ini))+'</span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:16px">'+E(m.full_name||m.name||f.nombre||'Cliente')+'</b><span style="font-size:14px;color:#6B5E55;overflow:hidden;text-overflow:ellipsis">'+E(U.email||'')+'</span>'+(nm?'<span style="font-size:12.5px;font-weight:600;color:#6B5E55">Entraste con '+nm+'</span>':'')+'</span></div>'+
+   '<div class="cdh"><div class="lbh">Datos para tus pedidos</div><div class="nt">Así te contactarán el negocio y el motorizado.</div><div class="fh"><label for="hNo">Nombre</label><input id="hNo" value="'+E(f.nombre)+'" data-hin="nombre" autocomplete="name" maxlength="80"></div><div class="fh"><label for="hTe">Celular</label><input id="hTe" inputmode="tel" value="'+E(f.telefono)+'" data-hin="telefono" autocomplete="tel" placeholder="9 dígitos" maxlength="12"></div></div>'+
+   '<div class="cdh"><div class="lbh">Dirección de entrega</div><div class="fh"><label for="hDi">Dirección</label><input id="hDi" value="'+E(f.direccion)+'" data-hin="direccion" placeholder="Ej. Av. Grau 1234, Piura" autocomplete="street-address" maxlength="200"></div><div class="fh"><label for="hRe">Referencia</label><input id="hRe" value="'+E(f.referencia)+'" data-hin="referencia" placeholder="Ej. Frente al parque, portón negro" maxlength="200"></div>'+
+   '<div class="lc'+(on?' on':'')+'"><span class="i">'+(V.busc?'<span class="spin"></span>':on?IC.check:IC.pin)+'</span><span class="tx"><b>'+(V.busc?'Buscando tu ubicación…':on?'Ubicación guardada':'Sin ubicación guardada')+'</b><span>'+E(V.busc?'Acepta el permiso de ubicación si tu celular lo pide.':(V.loc||(on?'El delivery se calcula con este punto.':'Márcala para que el delivery se calcule solo.')))+'</span></span></div>'+
+   '<div class="two2"><button type="button" data-pd-no-a class="bs" data-c="vgps"'+(V.busc?' disabled':'')+'>'+IC.gps+'Mi ubicación</button><button type="button" data-pd-no-a class="bs" data-c="vmapa">'+IC.map+(on?'Cambiar':'Marcar')+' en mapa</button></div></div>'+
+   (V.msg?'<div class="ms'+(V.ok?' ok':'')+'">'+E(V.msg)+'</div>':'')+
+  '<div class="mdE"><button type="button" data-pd-no-a class="bp" data-c="vguardar"'+(V.busy?' disabled':'')+'>'+(V.busy?'Guardando…':'Guardar mis datos')+'</button><button type="button" data-pd-no-a class="bo" data-c="salir">'+IC.out+'Cerrar sesión</button></div>';
+  sh.querySelector('.sC').scrollTop=sc}
+async function guardaUb(lat,lng){V.lat=lat;V.lng=lng;LS.set({lat,lng});const {data:r,error}=await sb.auth.updateUser({data:{delivery_lat:lat,delivery_lng:lng}});if(error)throw error;if(r&&r.user)U=r.user}
+async function vGuardar(){leeV();const f=V.f;const tel=String(f.telefono||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');
+  if(String(f.nombre||'').trim().length<2){V.msg='Escribe tu nombre completo.';V.ok=0;return pv()}
+  if(tel&&!/^9\d{8}$/.test(tel)){V.msg='Revisa tu número de celular: 9 dígitos y empieza con 9.';V.ok=0;return pv()}
+  const data={full_name:String(f.nombre).trim(),phone:tel,address:String(f.direccion||'').trim(),address_reference:String(f.referencia||'').trim()};
+  LS.set({nombre_cliente:data.full_name,telefono_cliente:tel,direccion:data.address,referencia:data.address_reference});
+  V.busy=true;V.msg='';pv();
+  try{const {data:r,error}=await sb.auth.updateUser({data});if(error)throw error;if(r&&r.user)U=r.user;V.msg='Listo, tus datos quedaron guardados.';V.ok=1;pintar()}
+  catch(e){V.msg='No se pudo guardar. Revisa tu internet e inténtalo otra vez.';V.ok=0}
+  V.busy=false;pv()}
+function vGps(){leeV();if(!navigator.geolocation){V.loc='Este teléfono no permite obtener la ubicación.';return pv()}V.busc=true;pv();
+  navigator.geolocation.getCurrentPosition(async p=>{try{await guardaUb(+p.coords.latitude.toFixed(7),+p.coords.longitude.toFixed(7));V.loc='Listo, tomamos tu ubicación y quedó guardada.'}catch(e){V.loc='No se pudo guardar. Inténtalo otra vez.'}V.busc=false;pv()},
+    e=>{V.loc=e&&e.code===1?'El navegador bloqueó tu ubicación. Permítela en los ajustes del sitio y vuelve a intentarlo.':'No se pudo obtener tu ubicación. Activa el GPS del teléfono.';V.busc=false;pv()},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
+function cargaL(){return new Promise((ok,no)=>{if(window.L)return ok();const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const j=document.createElement('script');j.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';j.onload=()=>ok();j.onerror=no;document.head.appendChild(j)})}
+async function vMapa(){leeV();let mp=document.getElementById('mdm');if(!mp){mp=document.createElement('div');mp.id='mdm';mp.className='mdm';document.body.appendChild(mp)}
+  mp.innerHTML='<div class="mmW"><div id="mmMap"></div><span class="mmPin">'+IC.pin+'</span><div class="mmTip">Mueve el mapa hasta tu casa u oficina</div></div><div class="mdF"><button type="button" data-pd-no-a class="bp" data-c="musar">Usar este punto</button></div>';
+  if(!mp.classList.contains('on'))history.pushState({pd:'mm'},'');mp.classList.add('on');
+  try{await cargaL()}catch(_){mp.querySelector('.mmTip').textContent='No se pudo cargar el mapa. Revisa tu internet.';return}
+  const c=V.lat!=null?[V.lat,V.lng]:[-5.19449,-80.63282];
+  if(window.__mm){try{window.__mm.remove()}catch(_){}}
+  const m=L.map('mmMap',{zoomControl:false,attributionControl:true}).setView(c,V.lat!=null?17:14);window.__mm=m;
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);setTimeout(()=>m.invalidateSize(),60)}
+async function mUsar(b){const m=window.__mm;if(!m)return;const c=m.getCenter();b.disabled=true;b.textContent='Guardando…';
+  try{await guardaUb(+c.lat.toFixed(7),+c.lng.toFixed(7));V.loc='Ubicación guardada en tu cuenta.'}catch(_){V.loc='No se pudo guardar. Inténtalo otra vez.'}
+  history.back();pv()}
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('#mdv [data-hin]');if(i&&V.f)V.f[i.dataset.hin]=i.value});
+function hoja(){
+  if(U)return vista();
+  let h;const d=datos();
+  if(!U)h='<b class="sT">Inicia sesión</b><p class="sP">Tus datos se llenan solos en cada pedido y sigues tus pedidos desde cualquier teléfono.</p>'+
+    '<button type="button" data-pd-no-a class="sB" data-c="google">'+GOO+'Continuar con Google</button>'+
+    '<button type="button" data-pd-no-a class="sB" data-c="facebook">'+FBI+'Continuar con Facebook</button>'+
+    '<div class="sM" id="sMsg"></div><p class="sL">Solo usamos tus datos para tus pedidos. <a href="/privacidad/">Privacidad</a></p>';
+  else{const n=nombre(),ini=(n||U.email||'C').trim().charAt(0).toUpperCase();
+    h='<div class="sU"><span class="cAv" style="width:48px;height:48px;font-size:19px">'+E(ini)+'</span><div style="min-width:0"><b style="display:block;font-size:17px">'+E(n||'Cliente Pidemás')+'</b><small style="color:#6B5E55;font-size:13.5px">'+E(U.email||'')+'</small></div></div>'+
+      '<p class="sP" style="text-align:left;margin:4px 0 0">Datos para tus pedidos. Se llenan solos en Compra, Recojo y entrega y Encomienda.</p>'+
+      fl('pNom','Nombre completo',d.nombre,'autocomplete="name" maxlength="80"')+fl('pTel','Celular',d.telefono,'type="tel" inputmode="numeric" maxlength="12" autocomplete="tel"')+
+      fl('pDir','Dirección',d.direccion,'maxlength="200" autocomplete="street-address"')+fl('pRef','Referencia',d.referencia,'maxlength="200" placeholder="Ej. portón negro, frente al parque"')+
+      '<button type="button" data-pd-no-a class="sB" data-c="ubi" style="min-height:46px;font-size:15px">'+(d.lat!=null?'Actualizar mi ubicación (GPS)':'Guardar mi ubicación (GPS)')+'</button><div class="sOk" id="sUb">'+(d.lat!=null?'Ubicación guardada.':'')+'</div>'+
+      '<div class="sM" id="sMsg"></div><button type="button" data-pd-no-a class="sG" data-c="guardar">Guardar mis datos</button>'+
+      '<button type="button" data-pd-no-a class="sX" data-c="salir">Cerrar sesión</button>'}
+  sh.querySelector('.sC').innerHTML='<div class="sTop"><b>'+(U?'Mi perfil':'Mi cuenta')+'</b><button type="button" data-pd-no-a class="sCl" data-c="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display:block!important"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sIn">'+h+'</div>';
+  sh.querySelector('.sC').scrollTop=0;
+  if(!sh.classList.contains('on'))history.pushState({pd:'sh'},'');sh.classList.add('on');document.body.style.overflow='hidden';
+}
+function cerrar(){if(sh.classList.contains('on'))history.back()}
+function cierraTodo(){const mm=document.getElementById('mdm'),md=document.getElementById('mdv');
+  if(mm&&mm.classList.contains('on')){mm.classList.remove('on');return}
+  if(md&&md.classList.contains('on')){md.classList.remove('on');document.body.style.overflow='';return}
+  if(sh.classList.contains('on')){sh.classList.remove('on');document.body.style.overflow=''}}
+addEventListener('popstate',cierraTodo);
+async function oauth(p){const m=document.getElementById('sMsg');try{
+  const o={redirectTo:location.origin+location.pathname+'?v='+Date.now()};
+  if(p==='google')o.queryParams={access_type:'offline',prompt:'select_account'};else{o.scopes='email,public_profile';o.queryParams={display:'touch'}}
+  const {error}=await sb.auth.signInWithOAuth({provider:p,options:o});if(error)throw error}
+  catch(e){if(m)m.textContent='No se pudo iniciar sesión. Inténtalo otra vez.'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b){if(e.target===sh)cerrar();return}
+  const c=b.dataset.c;
+  if(c==='abrir')return hoja();if(c==='cerrar')return cerrar();
+  if(c==='google'||c==='facebook'){b.disabled=true;return oauth(c)}
+  if(c==='guardar')return guardar(b);if(c==='ubi')return ubi(b);
+  if(c==='vcerrar'){document.getElementById('mdv').classList.remove('on');document.body.style.overflow='';return}
+  if(c==='vguardar')return vGuardar();if(c==='vgps')return vGps();if(c==='vmapa')return vMapa();
+  if(c==='mcerrar'){document.getElementById('mdm').classList.remove('on');return}if(c==='musar')return mUsar(b);
+  if(c==='salir'){try{await sb.auth.signOut()}catch(_){}U=null;cerrar();{const v=document.getElementById('mdv');if(v&&v.classList.contains('on'))history.back()}document.body.style.overflow='';const h=document.getElementById('hola');if(h)h.textContent='Hola, ¿en qué te ayudamos?';pintar()}});
+pintar();
+if(sb){sb.auth.getSession().then(r=>{U=r&&r.data&&r.data.session?r.data.session.user:null;pintar();
+  if(/[?&]v=\d/.test(location.search))history.replaceState(null,'',location.pathname)}).catch(()=>{});
+  try{sb.auth.onAuthStateChange((_e,s)=>{U=s?s.user:null;pintar()})}catch(_){}}
+})();
 </script>
-<script id="pd-efectos-js" src="a/pd-efectos-js-40b5975695.js"></script>
-<script id="pd-pulido-js" src="a/pd-pulido-js-6e6efe618b.js"></script>
 
-<script id="pidemas-descartables-js" src="a/pidemas-descartables-js-e3342f0ab2.js"></script>
-
-<link rel="stylesheet" id="pd-nativo-css" href="a/pd-nativo-css-06570eed07.css">
-<script id="pd-nativo-js" src="a/pd-nativo-js-4eae40c38b.js"></script>
-
-<link rel="stylesheet" id="pd-select-hoja-css" href="a/pd-select-hoja-css-8791bac8b9.css">
-<script id="pd-select-hoja-js" src="a/pd-select-hoja-js-fad82af566.js"></script>
-<link rel="stylesheet" id="pd-fecha-hoja-css" href="a/pd-fecha-hoja-css-1ffe82788b.css">
-<script id="pd-fecha-hoja-js" src="a/pd-fecha-hoja-js-98cfc062c0.js"></script>
-<script id="pd-modal-unico-js" src="a/pd-modal-unico-js-387fce1e3a.js"></script>
-<script id="pd-ui-unico-js" src="a/pd-ui-unico-js-fb099c078f.js"></script>
-<script id="pd-pedidos-control-tienda" src="a/pd-pedidos-control-tienda-13c756e1e2.js"></script>
-<style id="pd-pedidos-control-tienda-css">html body #modal .pdpBody .pdpCard.pdCodEnt{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:#FFF9F5!important;border:1px solid #F1C9B6!important}html body #modal .pdpBody .pdCodEnt b{display:block;font:800 15px var(--font,Inter,sans-serif);color:#1F1A17}html body #modal .pdpBody .pdCodEnt small{display:block;margin-top:2px;font:500 12.5px/1.35 var(--font,Inter,sans-serif);color:#6E625A}html body #modal .pdpBody .pdCodEnt strong{font:900 30px var(--font,Inter,sans-serif);letter-spacing:6px;color:#C4410C;white-space:nowrap}</style>
-<style id="pd-tienda-titulo-unico">html:root body #pdGoogleAuthOverlay#pdGoogleAuthOverlay#pdGoogleAuthOverlay .pcSheet .pcTop strong::before{content:none!important;display:none!important}</style>
-<style id="pd-sin-velo-tienda">html:root body:not(#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt) #cartaModalNegocio#cartaModalNegocio.carta-modal-overlay{background:rgba(31,26,23,.22)!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}html:root body:not(#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt#pdQt) #cartaModalNegocio .carta-modal-sheet{box-shadow:none!important;border:1px solid #EFE3DA!important;border-bottom:0!important}</style>
-<script id="pd-sin-velo" src="a/pd-sin-velo-427dbff21e.js"></script>
-<script id="pd-hoja-suave" src="a/pd-hoja-suave-2dd7e0d841.js"></script>
-<style id="pd-hojas-sin-brinco">@keyframes pdAppFade{from{opacity:1}to{opacity:1}}@keyframes pdSelFade{from{opacity:1}to{opacity:1}}@keyframes pcSube{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdAppSheetUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdFhUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes pdSelUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}@keyframes ppUp{from{transform:translateY(100%);opacity:1}to{transform:none;opacity:1}}</style>
-<style id="pd-velo-recto">html body [data-pdm-velo][data-pdm-velo][data-pdm-velo],html body [data-pd-sin-velo][data-pd-sin-velo][data-pd-sin-velo]{border-radius:0!important;border:0!important;box-shadow:none!important;outline:0!important}</style>
-<script id="pd-guardado-auto" src="a/pd-guardado-auto-00f62a64a0.js"></script>
-<script id="pd-actualizar" src="a/pd-actualizar-656ce9eddf.js"></script>
-<link rel="stylesheet" id="pd-dialogos-css" href="a/pd-dialogos-css-1b271ab53d.css">
-<script id="pd-dialogos-js" src="a/pd-dialogos-js-ed8a62999c.js"></script>
-
-<style id="pd-ck-fix-css">html.pdTeclado body:not(#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK#pdK) #modal .pdCkSubmit{display:none!important}html:root body .pdDescRow{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important}html:root body .pdDescRow .pdDescN{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}html:root body .pdDescRow .pdDescN small{font:500 13px/1.35 Inter,system-ui,sans-serif;color:var(--fr-muted,#6F625A)}html:root body .pdDescRow>em{flex:0 0 auto!important;text-align:right!important;white-space:nowrap!important;font-style:normal!important;font-weight:700!important;color:var(--fr-ink,#1F1A17)!important}html:root body #cCompBox .compOpts{grid-template-columns:1fr 1fr!important}</style>
-<script id="pd-minusculas" src="a/pd-minusculas-bb210e9f8a.js"></script>
-<script id="pd-pasos-motor" src="a/pd-pasos-motor-ddde9e00e5a1.js"></script>
-<script id="pd-app-tienda" src="a/pd-app-tienda-669971bb8107.js"></script>
-<script src="a/pd-turnos-613b0b89c6.js"></script>
-<script src="a/pd-sin-tirar-7c274dd83c.js"></script>
-<script id="pd-subir-foto" src="a/pd-subir-foto-c3da21145d.js"></script>
-<script id="pd-latido" src="a/pd-latido-75feb1863a.js" defer></script>
 </body>
 </html>

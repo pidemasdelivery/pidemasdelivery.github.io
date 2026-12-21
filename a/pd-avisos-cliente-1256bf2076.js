@@ -10,8 +10,8 @@
   const llave=()=>{const s=VAPID.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((VAPID.length+3)%4);const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))};
   const cli=()=>{try{if(typeof sb!=='undefined'&&sb)return sb}catch(_){}return window.sb||window.db||null};
   async function registro(){
-    let r=await navigator.serviceWorker.getRegistration('./');
-    if(!r)r=await navigator.serviceWorker.register('sw.js');
+    let r=await navigator.serviceWorker.getRegistration('/');
+    if(!r)r=await navigator.serviceWorker.register('/sw.js',{scope:'/'});
     return navigator.serviceWorker.ready.then(x=>x||r);
   }
   async function suscribir(pedido,token){
