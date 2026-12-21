@@ -430,6 +430,13 @@ $('bAqui').onclick=()=>{if(!navigator.geolocation){err('Tu teléfono no permite 
 $('ubCam').onclick=()=>{st[PK]=null;st.costo=null;sincMk();textosUbi();guarda()};
 /* ---------- arranque ---------- */
 window.__pdWeb={st,pintar,poner};
+/* cliente con sesión (la misma de la tienda): sus datos se llenan solos */
+if(!ADM){db.auth.getSession().then(r=>{const u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;const m=u.user_metadata||{};let l={};try{l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){}
+  const nom=String(m.full_name||m.name||l.nombre_cliente||'').trim(),tel=dig(m.phone||(u.phone||'')||l.telefono_cliente||'').replace(/^51(?=9\d{8}$)/,'');
+  const la=Number(m.delivery_lat??l.lat),lo=Number(m.delivery_lng??l.lng),dr=m.address||l.direccion||'';let ch=false;
+  if(!st.nom&&nom.length>=2){st.nom=nom;ch=true}if(!st.tel&&/^9\d{8}$/.test(tel)){st.tel=tel;ch=true}
+  if(isFinite(la)&&isFinite(lo)&&la&&lo){const k=TIPO==='recojo'?'rec':'ubi';if(!st[k]){st[k]={lat:la,lng:lo,txt:dr||'Mi dirección guardada'};if(TIPO!=='recojo'&&!st.ref&&(m.address_reference||l.referencia))st.ref=m.address_reference||l.referencia;st.costo=null;ch=true;try{sincMk()}catch(_){}}}
+  if(ch){guarda();pintar()}}).catch(()=>{})}
 /* repetir el último pedido de este celular */
 if(!ADM&&/[?&]repetir=1/.test(location.search)){try{const u=JSON.parse(localStorage.getItem('pd_web_ult_'+TIPO)||'null');if(u){Object.assign(st,u,{paso:0,ok:null,costo:null,cCalc:false});guarda();pintar()}history.replaceState(null,'',location.pathname)}catch(_){}}
 /* cliente frecuente elegido en el admin: llega ya lleno */

@@ -47,6 +47,16 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.bar i{height:6px;border-radius:4px;background:#F1E4DA}.bar i.on{background:#C4410C}.bar.ok i.on{background:#15803D}
 .lb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px;color:#8A7B70;font-weight:600}
 .pe p{margin:0;font-size:14px;color:#6B5E55;line-height:1.4}
+.cIn{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid #E9DFD6;background:#fff;font-weight:800;font-size:14.5px;color:#1F1A17;cursor:pointer}
+.cAv{width:40px;height:40px;border-radius:50%;border:0;background:#FDEBDF;color:#C4410C;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.csh{position:fixed;inset:0;z-index:50;background:rgba(31,26,23,.45);display:none;align-items:flex-end;justify-content:center}.csh.on{display:flex}
+.csh .sC{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.sT{font-size:21px;font-weight:800;text-align:center}.sP{margin:0 0 4px;text-align:center;font-size:14.5px;color:#6B5E55;line-height:1.45}
+.sB{min-height:52px;border-radius:14px;border:1px solid #E9DFD6;background:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:16px;color:#1F1A17;cursor:pointer}
+.sX{min-height:44px;border:0;background:none;font-weight:700;font-size:15px;color:#B42318;cursor:pointer}
+.sM{font-size:14px;color:#B42318;text-align:center}.sM:empty{display:none}
+.sL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}.sL a{color:#C4410C;text-decoration:underline}
+.sU{display:flex;align-items:center;gap:12px}
 .ch{display:flex;flex-wrap:wrap;gap:8px}
 .ch button{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #E9DFD6;background:#fff;font-weight:700;font-size:15px;cursor:pointer;color:#1F1A17}
 .ch button.on{border:2px solid #C4410C;background:#FFF9F5;padding:0 15px}
@@ -60,7 +70,7 @@ a.b2{display:flex;align-items:center;justify-content:center;text-decoration:none
 <div class="wrap">
   <header class="top">
     <a class="logo" href="/"><img alt="pidemas.pe" src="/icon-192.png"></a>
-    <div style="min-width:0"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div>
+    <div style="min-width:0;flex:1"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div>
   </header>
   <main class="cu">
     <h1>Trabaja con nosotros</h1>
