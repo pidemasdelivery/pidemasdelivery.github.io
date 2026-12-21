@@ -111,7 +111,7 @@ addEventListener('popstate',cierraTodo);
 async function oauth(p){const m=document.getElementById('sMsg');try{
   if(TND){const f=p==='google'?window.pdIngresarConGoogle:window.pdIngresarConFacebook;if(typeof f==='function'){await f();return}}
   const o={redirectTo:location.origin+location.pathname+'?v='+Date.now()};
-  if(p==='google')o.queryParams={access_type:'offline',prompt:'select_account'};else{o.scopes='email,public_profile';o.queryParams={display:'touch'}}
+  if(p==='google')o.queryParams={access_type:'offline',prompt:'select_account'};else o.scopes='email,public_profile';
   const {error}=await sb.auth.signInWithOAuth({provider:p,options:o});if(error)throw error}
   catch(e){if(m)m.textContent='No se pudo iniciar sesión. Inténtalo otra vez.'}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-pdc]');if(!b){if(e.target===sh)cerrar();return}

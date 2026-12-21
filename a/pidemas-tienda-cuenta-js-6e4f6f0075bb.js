@@ -226,12 +226,12 @@
       const app=(()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||String(document.referrer).startsWith('android-app://')||navigator.standalone===true}catch(_){return false}})();
       const base=location.origin+location.pathname+(enlace?'?negocio='+encodeURIComponent(enlace)+'&':'?');
       if(!app){
-        const {error}=await sb.auth.signInWithOAuth({provider:'facebook',options:{redirectTo:base+'v='+Date.now(),scopes:'email,public_profile',queryParams:{display:'touch'}}});
+        const {error}=await sb.auth.signInWithOAuth({provider:'facebook',options:{redirectTo:base+'v='+Date.now(),scopes:'email,public_profile'}});
         if(error)throw error;return;
       }
       /* App instalada: Facebook se abre en una ventana aparte. Al terminar, esa ventana guarda la sesión
          (mismo almacenamiento que la app), se cierra sola y la app se recarga ya con la sesión. */
-      const {data,error}=await sb.auth.signInWithOAuth({provider:'facebook',options:{redirectTo:base+'pdfb=1&v='+Date.now(),scopes:'email,public_profile',skipBrowserRedirect:true,queryParams:{display:'touch'}}});
+      const {data,error}=await sb.auth.signInWithOAuth({provider:'facebook',options:{redirectTo:base+'pdfb=1&v='+Date.now(),scopes:'email,public_profile',skipBrowserRedirect:true}});
       if(error)throw error;
       /* Android: Facebook se abre dentro de la misma app y vuelve sola, sin dejar pestañas de Chrome abiertas. */
       if(/android/i.test(navigator.userAgent)){location.href=data.url;return}
