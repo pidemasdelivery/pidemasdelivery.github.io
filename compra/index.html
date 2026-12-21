@@ -233,9 +233,7 @@ function usarCliEnt(c){if(!c)return;st.cliEN=c.n;st.cliED=c.d||'';st.rn=c.n;st.r
   if(pt){st.ubi={lat:pt.lat,lng:pt.lng,txt:c.d||c.n};if(esMapa()&&PK==='ubi'){sincMk();try{mapa.setView([pt.lat,pt.lng],16)}catch(_){}}st.costo=null}
   if(c.ref)st.ref=c.ref}
 function cliCard(){if(!ADM)return '';
-  if(entCli()){if(st.cliEN)return `<div class="cd"><div class="k">Cliente que recibe</div><div class="ubOk" style="border:0;padding:0"><span class="pt"></span><div class="v"><b>${E(st.cliEN)}</b><small style="font-weight:500">${E([st.rtel,st.cliED].filter(Boolean).join(' · ')||'Cliente registrado')}</small></div><button type="button" class="lnk" data-pd-no-a data-r="clixE">Cambiar</button></div><div class="ay" style="margin-top:0">Si el punto exacto es otro, tócalo en el mapa.</div></div>`;
-    return `<div class="cd"><label class="k" for="iCli">Buscar cliente que recibe <small>(opcional)</small></label>${fld('iCli',IC.u,'Nombre o celular',st.cliEQ||'','autocomplete="off"')}<div id="cliR"></div><div class="ay">Al elegirlo se llenan el nombre y celular de quien recibe y su ubicación guardada.</div></div>`}
-  if(st.cliN)return `<div class="cd"><div class="k">Cliente</div><div class="ubOk" style="border:0;padding:0"><span class="pt"></span><div class="v"><b>${E(st.cliN)}</b><small style="font-weight:500">${E([st.tel,st.cliD].filter(Boolean).join(' · ')||'Cliente registrado')}</small></div><button type="button" class="lnk" data-pd-no-a data-r="clix">Cambiar</button></div>${TIPO==='recojo'?'<div class="ay" style="margin-top:0">Si el punto exacto es otro, tócalo en el mapa.</div>':''}</div>`;
+  if(entCli())return `<div class="cd"><label class="k" for="iCli">Buscar cliente que recibe <small>(opcional)</small></label>${fld('iCli',IC.u,'Nombre o celular',st.cliEQ||'','autocomplete="off"')}<div id="cliR"></div><div class="ay">Al elegirlo se llenan el nombre y celular de quien recibe y su ubicación guardada.</div></div>`;
   return `<div class="cd"><label class="k" for="iCli">Buscar cliente registrado <small>(opcional)</small></label>${fld('iCli',IC.u,'Nombre o celular',st.cliQ||'','autocomplete="off"')}<div id="cliR"></div><div class="ay">Al elegirlo se llenan su nombre, celular, DNI y su ubicación guardada.</div></div>`}
 async function buscaCli(){const cq=entCli()?st.cliEQ:st.cliQ,q=norm(cq),qd=dig(cq);const r=$('cliR');if(!r)return;if(q.length<2){r.innerHTML='';return}
   const L=await cargaCli();const R2=L.map((c,i)=>[c,i]).filter(([c])=>norm(c.n).includes(q)||(qd.length>=3&&dig(c.t).includes(qd))).slice(0,8);
@@ -277,7 +275,7 @@ function recCard(k){const o=P(k),varios=nPaq()>1,ig=k&&o.igual;
     ${o.pa==='pago_en_agencia'?'<div class="nota">El motorizado paga el envío en la agencia y te lo cobramos junto con el servicio. Te enviamos la guía y la clave.</div>':''}</div>`;
   return h}
 function vRecDatos(){const q=st.qp||'';
-  return `${cliCard()}<h1>Datos del pedido</h1>
+  return `${st.cliN||st.cliEN?'':cliCard()}<h1>Datos del pedido</h1>
   <div class="cd"><div class="k">¿Quién envía?</div>
     <label class="k" for="iNom" style="font-weight:700">Nombre</label>${fld('iNom',IC.u,'Nombre o negocio',st.nom,'maxlength="80" autocomplete="name"')}
     <label class="k" for="iTel" style="font-weight:700">Celular</label>${fld('iTel',IC.t,'9 dígitos',st.tel,'inputmode="tel" maxlength="12" autocomplete="tel"')}</div>
@@ -386,7 +384,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
   if(b.dataset.pdia){st.pd=b.dataset.pdia;st.ph='';st.per='';guarda();pintar();return}
   if(b.dataset.qp){st.qp=b.dataset.qp;err('');guarda();pintar();return}
   if(b.dataset.moto){st.moto=st.moto===b.dataset.moto?'':b.dataset.moto;guarda();pintar();return}
-  if(b.dataset.cli){const c=(CLI||[])[+b.dataset.cli];if(entCli())usarCliEnt(c);else usarCli(c);guarda();pintar();return}
+  if(b.dataset.cli){const c=(CLI||[])[+b.dataset.cli];if(entCli()){usarCliEnt(c);st.cliEQ=''}else{usarCli(c);st.cliQ=''}guarda();pintar();return}
   if(b.dataset.comp){st.comp=st.comp===b.dataset.comp?'':b.dataset.comp;err('');guarda();pintar();return}
   if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false}st.costo=null;guarda();pintar();return}
   const kv=v=>{const i=v.indexOf('|');return [P(+v.slice(0,i)),v.slice(i+1)]};
@@ -428,8 +426,7 @@ function textosUbi(){const L0=PK==='lug';
   $('uT').textContent=RC?'¿Dónde recogemos?':L0?'¿Dónde compramos?':TIPO==='compra'?'¿Dónde te llevamos la compra?':TIPO==='recojo'?'¿Dónde entregamos?':'¿Dónde recogemos tu encomienda?';
   $('uS').textContent=RC?'Marca el punto donde el motorizado recoge.':TIPO==='recojo'?'Marca el punto donde el motorizado entrega.':L0?'Marca la tienda o el mercado para calcular el delivery.':TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
   $('ubK').textContent=RC?'Recojo':L0?'Lugar de compra':TIPO==='compra'||TIPO==='recojo'?'Entrega':'Recojo';$('iRef').value=(RC?st.refRec:st.ref)||'';$('iRef').closest('.cd').classList.toggle('hide',L0);
-  const cp=ADM&&TIPO==='recojo'&&((PK==='rec'&&st.cliN)||(PK==='ubi'&&st.cliEN));/* el cliente ya muestra la dirección: no repetirla */
-  const q=st[PK];show('ubOk',!!q&&!cp);show('ubiCard',!q);$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
+  const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
 async function nombre(){const p=st[PK];if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
   const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st[PK]===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
 function poner(p,txt,sinNombre){err('');st[PK]={lat:+p.lat,lng:+p.lng,txt:txt||''};if(PK==='lug')st.lugSkip=false;st.costo=null;show('rB',false);$('qB').value='';
