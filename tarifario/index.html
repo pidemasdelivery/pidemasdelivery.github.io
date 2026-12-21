@@ -90,12 +90,12 @@ html.pdIni main.cu{visibility:hidden}
 </style>
 <style id="pd-tar-diseno">
 /* Tarifador: diseño Pidemás (tarjetas blancas, botones blancos con ícono naranja, pasos arriba) */
-.pasos{display:flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:14px;padding:10px 12px}
-.pasos .s{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#8A7B70;white-space:nowrap}
-.pasos .s i{width:24px;height:24px;border-radius:50%;border:1.5px solid #E9DFD6;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:#8A7B70;background:#FFFFFF}
-.pasos .s.on{color:#1F1A17}.pasos .s.on i{background:#C4410C;border-color:#C4410C;color:#FFFFFF}
-.pasos .s.ok{color:#1F1A17}.pasos .s.ok i{background:#FFF4EC;border-color:#FFF4EC;color:#C4410C}
-.pasos .ln{flex:1;min-width:8px;height:2px;border-radius:2px;background:#F1E4DA}.pasos .ln.ok{background:#C4410C}
+.pasos{display:flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:10px 12px}
+.pasos .s{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #E9DFD6;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#8A7B70;background:#FFFFFF}
+.pasos .s.ok{background:#FFF4EC;border-color:#FFF4EC;color:#C4410C}
+.pasos .s.on{width:auto;height:auto;border:0;border-radius:999px;background:#C4410C;color:#FFFFFF;padding:5px 16px 5px 5px;gap:9px;font-size:18px;font-weight:800;white-space:nowrap}
+.pasos .s.on i{width:30px;height:30px;border-radius:50%;background:#FFFFFF;color:#C4410C;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:800}
+.pasos .ln{flex:1;min-width:6px;height:2px;border-radius:2px;background:#F1E4DA}.pasos .ln.ok{background:#C4410C}
 .ubiCard{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .ubiCard .sq{border:1px solid #E9DFD6!important}
 .pegG,.aquiB{height:50px!important;border:1px solid #E9DFD6!important;border-radius:14px!important;background:#FFFFFF!important;color:#1F1A17!important;font:700 15px/1.2 PdInter,Inter,system-ui,sans-serif!important;box-shadow:none!important}
@@ -914,7 +914,7 @@ function pinta(){try{var st=window.__tarSt?window.__tarSt():null;if(!st)return;
   var cur=vis('pRes')&&st.rec&&st.ent?L.length-1:(st.neg?0:(st.paso==='rec'?0:1));
   var k=oculto+'|'+cur+'|'+L.length;if(k===last)return;last=k;
   Z.classList.toggle('hide',oculto);
-  Z.innerHTML=L.map(function(t,i){var c=i<cur?'ok':i===cur?'on':'';return (i?'<span class="ln'+(i<=cur?' ok':'')+'"></span>':'')+'<span class="s '+c+'"><i>'+(i<cur?'✓':(i+1))+'</i>'+t+'</span>'}).join('')}catch(e){}}
+  Z.innerHTML=L.map(function(t,i){var c=i<cur?'ok':i===cur?'on':'';return (i?'<span class="ln'+(i<=cur?' ok':'')+'"></span>':'')+(i===cur?'<span class="s on" aria-current="step"><i>'+(i+1)+'</i>'+t+'</span>':'<span class="s '+c+'" aria-label="Paso '+(i+1)+': '+t+'">'+(i<cur?'✓':(i+1))+'</span>')}).join('')}catch(e){}}
 new MutationObserver(pinta).observe(document.querySelector('main')||document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
 setInterval(pinta,600);pinta()})();
 </script>
