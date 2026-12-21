@@ -60,7 +60,7 @@ h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
 .hh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .hh button{min-height:40px;padding:0 2px;border:1px solid #E9DFD6;border-radius:10px;background:#FFFFFF;font-weight:700;font-size:13.5px;color:#1F1A17;cursor:pointer;white-space:nowrap}
 .hh button.on{border:2px solid #C4410C;background:#FFF9F5}
-.hor{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35;color:#6B5E55}.hor b{color:#1F1A17}.hor i{flex:none;width:10px;height:10px;border-radius:50%;background:#15803D}.hor.c i{background:#B42318}
+.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor i{flex:none;width:9px;height:9px;border-radius:50%;background:#15803D}.hor.c b{color:#B42318}.hor.c i{background:#B42318}
 select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3;padding:0 12px;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
 .nota{padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font-size:13.5px;line-height:1.45;color:#1F1A17}
 .sg{display:flex;flex-direction:column;border:1px solid #E9DFD6;border-radius:14px;overflow:hidden;background:#FFFFFF}
@@ -293,8 +293,8 @@ const dow=f=>new Date(f+'T12:00:00-05:00').getUTCDay();
 const abierto=()=>{const x=lima();return dow(x.f)!==0&&x.min>=HOR.abre&&x.min<HOR.ult};
 function proxAbre(){const x=lima();if(dow(x.f)!==0&&x.min<HOR.abre)return 'hoy';for(let o=1;o<8;o++){const y=lima(o);if(dow(y.f)!==0)return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y.f+'T12:00:00-05:00'))}return 'mañana'}
 const hTxt=m=>{const h=Math.floor(m/60),mi=m%60,h12=h%12||12;return h12+(mi?':'+String(mi).padStart(2,'0'):'')+' '+(h<12?'am':'pm')};
-function vHor(){if(ADM)return '';if(abierto())return `<div class="hor"><i></i><span><b>Abierto ahora</b> · pedidos hasta las ${hTxt(HOR.ult)}. También puedes programar tu pedido.</span></div>`;
-  const dom=dow(lima().f)===0;return `<div class="hor c"><i></i><span><b>${dom?'Hoy domingo no atendemos':'Cerrado ahora'}</b> · abrimos ${proxAbre()} a las ${hTxt(HOR.abre)}. Puedes dejar tu pedido programado.</span></div>`}
+function vHor(){if(ADM)return '';if(abierto())return `<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`;
+  const dom=dow(lima().f)===0;return `<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre()} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`}
 function dias(){const L=[];const n=lima().min;for(let o=0;o<7;o++){const x=lima(o);if(dow(x.f)===0)continue;if(o===0&&n>HOR.ult-45)continue;const d=new Date(x.f+'T12:00:00-05:00');L.push({f:x.f,t:o===0?'Hoy':new Intl.DateTimeFormat('es-PE',{weekday:'short',day:'numeric',timeZone:'America/Lima'}).format(d).replace('.','')})}return L.slice(0,3)}
 function horas(f){const hoy=f===lima().f,n=lima().min,L=[];for(let m=HOR.abre;m<=HOR.ult;m+=30){if(hoy&&m<n+45)continue;L.push(m)}return L}
 const vHm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');

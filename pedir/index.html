@@ -36,7 +36,7 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .op.pr{background:#C4410C;border-color:#C4410C;color:#FFFFFF}.op.pr .ic{background:rgba(255,255,255,.16);color:#FFFFFF}.op.pr small,.op.pr .ch{color:#FFE8DA}
 .op.ch2{min-height:64px;padding:10px 14px}.op.ch2 .ic{width:40px;height:40px;border-radius:12px}.op.ch2 b{font-size:15.5px}
 .op:active{transform:scale(.985)}
-.hor{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35;color:#6B5E55}.hor b{color:#1F1A17}.hor i{flex:none;width:10px;height:10px;border-radius:50%;background:#15803D}.hor.c i{background:#B42318}
+.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor i{flex:none;width:9px;height:9px;border-radius:50%;background:#15803D}.hor.c b{color:#B42318}.hor.c i{background:#B42318}
 .du{text-align:center;font-size:14px;color:#6B5E55;margin:10px 0 0}.du a{color:#C4410C;font-weight:700;text-decoration:underline}
 .cd{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .k{font-size:14px;font-weight:800}
@@ -106,8 +106,7 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
   </header>
   <main class="cu">
     <h1 id="hola">Hola, ¿en qué te ayudamos?</h1>
-    <p class="tx">Delivery en Piura, rápido y seguro.</p>
-    <div id="hor"></div>
+    <div id="hor" style="margin-top:-2px"></div>
     <div id="rep"></div>
     <a class="op" href="/compra/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="tt"><b>Quiero que compren por mí</b><small>Compra</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
     <a class="op" href="/recojo/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg></span><span class="tt"><b>Quiero enviar algo</b><small>Recojo y entrega</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
@@ -131,7 +130,7 @@ function limaF(o){const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lim
 const dow=f=>new Date(f+'T12:00:00-05:00').getUTCDay();
 function proxAbre(m){if(dow(limaF())!==0&&m<HOR.abre)return 'hoy';for(let o=1;o<8;o++){const y=limaF(o);if(dow(y)!==0)return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y+'T12:00:00-05:00'))}return 'mañana'}
 (function(){const e=document.getElementById('hor');if(!e)return;const m=limaMin(),dom=dow(limaF())===0,ab=!dom&&m>=HOR.abre&&m<HOR.ult;
-e.innerHTML=ab?`<div class="hor"><i></i><span><b>Abierto ahora</b> · pedidos hasta las ${hTxt(HOR.ult)}. También puedes programar tu pedido.</span></div>`:`<div class="hor c"><i></i><span><b>${dom?'Hoy domingo no atendemos':'Cerrado ahora'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}. Puedes dejar tu pedido programado.</span></div>`})();
+e.innerHTML=ab?`<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`})();
 (function(){try{const u=JSON.parse(localStorage.getItem('pd_web_ult')||'null');if(!u||!localStorage.getItem('pd_web_ult_'+u.tipo))return;
 const N={compra:['Repetir mi última compra','/compra/'],recojo:['Repetir mi último delivery','/recojo/'],encomienda:['Repetir mi última encomienda','/encomienda/']}[u.tipo];if(!N)return;
 document.getElementById('rep').innerHTML=`<a class="op ch2" href="${N[1]}?repetir=1"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M5 15a8 8 0 0 0 14 2M19 9A8 8 0 0 0 5 7"/></svg></span><span class="tt"><b>${N[0]}</b><small>Tus datos ya llenos, solo revisa y pide</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>`}catch(_){}})();
