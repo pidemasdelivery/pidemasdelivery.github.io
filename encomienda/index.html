@@ -116,6 +116,7 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
     <section id="pUbi" class="hide" style="display:flex;flex-direction:column;gap:12px">
       <h1 id="uT"></h1>
       <p class="tx" id="uS"></p>
+      <div id="uCli"></div>
       <div id="ubOk" class="ubOk hide"><span class="pt"></span><div class="v"><small id="ubK"></small><b id="ubV"></b></div><button type="button" class="lnk" id="ubCam">Cambiar</button></div>
       <div class="ubiCard" id="ubiCard">
         <div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
@@ -345,7 +346,8 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   if(esUbi){PK=MAPAS[st.paso];iniMapa();sincMk();textosUbi();setTimeout(()=>{try{mapa.invalidateSize();const q=st[PK];if(q)mapa.setView([q.lat,q.lng],16)}catch(_){}},60)}
   if(!st.ok&&st.paso===ULT&&!st.cCalc&&st.costo==null)calcPrecio();
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
-  $('vista').innerHTML=st.ok?vListo():esUbi?(ADM&&(TIPO==='recojo'?(st.paso===0||entCli()):MAPAS[st.paso]==='ubi')?cliCard():''):st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
+  {const u=$('uCli');if(u)u.innerHTML=!st.ok&&esUbi&&ADM&&(TIPO==='recojo'?(st.paso===0||entCli()):MAPAS[st.paso]==='ubi')?cliCard():''}/* buscador de clientes debajo del título del paso */
+  $('vista').innerHTML=st.ok?vListo():esUbi?'':st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
   $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}`;
 }
 /* ---------- validar y avanzar ---------- */
