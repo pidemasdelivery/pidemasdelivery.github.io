@@ -158,19 +158,20 @@ let CER=[];try{CER=JSON.parse(localStorage.getItem('pd_cerrados')||'[]')||[]}cat
 const cerr=f=>dow(f)===0||CER.includes(f);
 function proxAbre(m){if(!cerr(limaF())&&m<HOR.abre)return 'hoy';for(let o=1;o<15;o++){const y=limaF(o);if(!cerr(y))return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y+'T12:00:00-05:00'))}return 'mañana'}
 function pintaHor(){const e=document.getElementById('hor');if(!e)return;const m=limaMin(),dom=dow(limaF())===0,fer=!dom&&cerr(limaF()),ab=!dom&&!fer&&m>=HOR.abre&&m<HOR.ult;
-e.innerHTML=ab?`<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':fer?'Hoy no atendemos (feriado)':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`}
+e.innerHTML=ab?`<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`}
 pintaHor();
 /* Pantalla «Estamos cerrados», igual que en la tienda */
 function pdCerrado(){const H=document.documentElement,fin=()=>{H.classList.remove('pdCerr');const o=document.getElementById('pdCer');if(o)o.remove()};try{if(sessionStorage.getItem('pdCerVisto'))return fin()}catch(_){}
   const m=limaMin(),hoy=limaF(),dom=dow(hoy)===0,fer=!dom&&cerr(hoy),ab=!dom&&!fer&&m>=HOR.abre&&m<HOR.ult;if(ab)return fin();
   const t=x=>{const h=Math.floor(x/60),mi=x%60;return (h%12||12)+':'+String(mi).padStart(2,'0')+' '+(h<12?'a. m.':'p. m.')};
   const pa=proxAbre(m),D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],hd=dow(hoy);
-  const filas=[1,2,3,4,5,6,0].map(d=>{const c=d===0||(d===hd&&fer);return `<div class="tr${c?' ce':''}${d===hd?' hoy':''}"><span>${D[d]}${d===hd?' · hoy':''}</span><span>${d===0?'Cerrado':d===hd&&fer?'Cerrado por feriado':t(HOR.abre)+' – '+t(HOR.ult)}</span></div>`}).join('');
-  const FE=[];for(let o=0;o<10;o++){const y=limaF(o);if(dow(y)!==0&&CER.includes(y)&&!(o===0&&fer))FE.push(new Intl.DateTimeFormat('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Lima'}).format(new Date(y+'T12:00:00-05:00')))}
+  /* feriados de esta semana: «Cerrado», igual que el domingo */
+  const fd=d=>limaF((d-hd+7)%7);
+  const filas=[1,2,3,4,5,6,0].map(d=>{const c=cerr(fd(d));return `<div class="tr${c?' ce':''}${d===hd?' hoy':''}"><span>${D[d]}${d===hd?' · hoy':''}</span><span>${c?'Cerrado':t(HOR.abre)+' – '+t(HOR.ult)}</span></div>`}).join('');
   let el=document.getElementById('pdCer');const nuevo=!el;if(nuevo){el=document.createElement('div');el.id='pdCer';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','pdCerT')}
   el.innerHTML=`<div class="w"><div class="lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div>
     <h1 id="pdCerT">Estamos cerrados</h1><p class="vu">Volvemos a recibir pedidos<b>${pa} a las ${t(HOR.abre)}</b></p>
-    <div class="tb">${filas}</div>${FE.length?`<p class="nt" style="margin-top:10px">Feriado, no atendemos: <b style="color:#1F1A17">${FE.join(', ')}</b>.</p>`:''}
+    <div class="tb">${filas}</div>
     <button type="button" class="bp" id="pdCerP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Programar un pedido</button>
     <a class="bs" href="/seguir/">Seguir mi pedido</a>
     <p class="nt">Elige el servicio y programa la entrega. Lo atendemos apenas abramos.</p></div>`;
