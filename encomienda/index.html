@@ -329,8 +329,8 @@ function horas(f){const hoy=f===lima().f,n=lima().min,L=[];for(let m=HOR.abre;m<
 const vHm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function fechaTxt(f,ph){const d=dias().find(x=>x.f===f);const [h,mi]=String(ph||'').split(':').map(Number);return (d?d.t.toLowerCase():f)+' a las '+hTxt(h*60+mi)}
 function cuandoCard(){const ce=!abierto()&&!ADM;if(ce)st.cuando='prog';const q=st.cuando||'ya';
-  let h=`<div class="cd"><span class="k">¿Para cuándo?</span><div class="op"><button type="button" data-pd-no-a data-cu="ya" class="${q==='ya'?'on':''}"${ce?' disabled style="opacity:.45"':''}>Lo antes posible<small>${ce?'Ahora cerrado':'De 30 a 120 min'}</small></button><button type="button" data-pd-no-a data-cu="prog" class="${q==='prog'?'on':''}">Programar<small>Elige día y hora</small></button></div>`;
-  if(q==='ya')h+=`<div class="ay" style="margin-top:0">El tiempo de espera es de 30 a 120 minutos, según la distancia y los pedidos del momento.</div>`;
+  let h=`<div class="cd"><span class="k">¿Para cuándo?</span><div class="op"><button type="button" data-pd-no-a data-cu="ya" class="${q==='ya'?'on':''}"${ce?' disabled style="opacity:.45"':''}>Lo antes posible<small>${ce?'Ahora cerrado':'De 20 a 30 min'}</small></button><button type="button" data-pd-no-a data-cu="prog" class="${q==='prog'?'on':''}">Programar<small>Elige día y hora</small></button></div>`;
+  if(q==='ya')h+=`<div class="ay" style="margin-top:0">El tiempo de espera es de 20 a 30 minutos, según la distancia y los pedidos del momento.</div>`;
   if(q==='prog'){const D=dias();if(!D.some(x=>x.f===st.pd))st.pd=D[0]&&D[0].f;const H=horas(st.pd);if(!H.some(m=>vHm(m)===st.ph))st.ph='';
     h+=`<div class="op tres">${D.map(x=>`<button type="button" data-pd-no-a data-pdia="${x.f}" class="${st.pd===x.f?'on':''}">${E(x.t)}</button>`).join('')}</div>
     ${(()=>{const P=[['man','Mañana',0,720],['tar','Tarde',720,1080],['noc','Noche',1080,1440]].filter(x=>H.some(m=>m>=x[2]&&m<x[3]));if(!P.length)return '<div class="ay" style="margin-top:0">No quedan horas para este día. Elige otro día.</div>';
