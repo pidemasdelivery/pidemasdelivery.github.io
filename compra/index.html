@@ -277,7 +277,7 @@ function recCard(k){const o=P(k),varios=nPaq()>1,ig=k&&o.igual;
     ${o.pa==='pago_en_agencia'?'<div class="nota">El motorizado paga el envío en la agencia y te lo cobramos junto con el servicio. Te enviamos la guía y la clave.</div>':''}</div>`;
   return h}
 function vRecDatos(){const q=st.qp||'';
-  return `${st.cliN||st.cliEN?'':cliCard()}<h1>Datos del pedido</h1>
+  return `<h1>Datos del pedido</h1>
   <div class="cd"><div class="k">¿Quién envía?</div>
     <label class="k" for="iNom" style="font-weight:700">Nombre</label>${fld('iNom',IC.u,'Nombre o negocio',st.nom,'maxlength="80" autocomplete="name"')}
     <label class="k" for="iTel" style="font-weight:700">Celular</label>${fld('iTel',IC.t,'Ej. 987654321 o +34 612345678',st.tel,'inputmode="tel" maxlength="20" autocomplete="tel"')}</div>
@@ -346,7 +346,7 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   if(esUbi){PK=MAPAS[st.paso];iniMapa();sincMk();textosUbi();setTimeout(()=>{try{mapa.invalidateSize();const q=st[PK];if(q)mapa.setView([q.lat,q.lng],16)}catch(_){}},60)}
   if(!st.ok&&st.paso===ULT&&!st.cCalc&&st.costo==null)calcPrecio();
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
-  {const u=$('uCli');if(u)u.innerHTML=!st.ok&&esUbi&&ADM&&(TIPO==='recojo'?(st.paso===0||entCli()):MAPAS[st.paso]==='ubi')?cliCard():''}/* buscador de clientes debajo del título del paso */
+  {const u=$('uCli');if(u)u.innerHTML=''}/* clientes: se buscan en el mismo buscador de la ubicación */
   $('vista').innerHTML=st.ok?vListo():esUbi?'':st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
   $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}`;
 }
@@ -433,6 +433,7 @@ function textosUbi(){const L0=PK==='lug';
   $('uT').textContent=RC?'¿Dónde recogemos?':L0?(lgN?'¿Dónde queda '+lgN+'?':'Ubicación del lugar de compra'):TIPO==='compra'?'¿Dónde te llevamos la compra?':TIPO==='recojo'?'¿Dónde entregamos?':'¿Dónde recogemos tu encomienda?';
   $('uS').textContent=RC?'Marca el punto donde el motorizado recoge.':TIPO==='recojo'?'Marca el punto donde el motorizado entrega.':L0?'Búscalo o márcalo en el mapa para calcular el delivery.':TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
   $('ubK').textContent=RC?'Recojo':L0?'Lugar de compra':TIPO==='compra'||TIPO==='recojo'?'Entrega':'Recojo';$('iRef').value=(RC?st.refRec:st.ref)||'';$('iRef').closest('.cd').classList.toggle('hide',L0);
+  {const qb=$('qB');if(qb)qb.placeholder=cliPaso()?'Buscar cliente, lugar o dirección':'Buscar lugar, dirección o enlace'}
   const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);if(L0&&!q&&lgN&&!$('qB').value)$('qB').value=lgN;$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
 async function nombre(){const p=st[PK];if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
   const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st[PK]===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
@@ -444,17 +445,23 @@ async function enlace(v){const c=coords(v);if(c){poner(c);return}
   $('rB').innerHTML='<div class="cargando">Leyendo el enlace…</div>';show('rB',true);
   try{const r=await db.functions.invoke('mapa-enlace',{body:{url:v}});const d=r&&r.data;if(d&&d.ok&&isFinite(+d.lat)&&isFinite(+d.lng)){poner({lat:+d.lat,lng:+d.lng});return}}catch(_){}
   show('rB',false);err('No pudimos leer la ubicación de ese enlace. Busca la dirección o toca el mapa.')}
+const cliPaso=()=>ADM&&!st.ok&&(TIPO==='recojo'?(MAPAS[st.paso]==='rec'||entCli()):MAPAS[st.paso]==='ubi');
 async function buscar(){const q=$('qB').value.trim();if(q.length<2)return;if(coords(q)||/https?:\/\//i.test(q)){enlace(q);return}
-  const r0=$('rB');const nq=norm(q);
+  const r0=$('rB');const nq=norm(q),qd=dig(q);
+  let CL=[];if(cliPaso()){const L=await cargaCli();CL=L.map((c,i)=>[c,i]).filter(([c])=>norm(c.n).includes(nq)||(qd.length>=3&&dig(c.t).includes(qd))).slice(0,5)}
+  const cliH=CL.map(([c,i])=>`<button type="button" data-pd-no-a data-cb="${i}"><b>${E(c.n||'Cliente')}</b> <small style="font-size:11.5px;font-weight:800;color:#1E3A8A;background:#EEF4FF;border-radius:999px;padding:2px 7px">${c.neg?'Negocio':'Cliente'}</small><small style="display:block;font-size:12.5px;color:#6B5E55">${E([dig(c.t).slice(-9),c.d].filter(Boolean).join(' · ')||'Sin datos')}${(c.lat!=null&&c.lng!=null)||c.ur?'':' · sin ubicación guardada'}</small></button>`).join('');
   const loc=(CFG.sitios||[]).filter(x=>norm(x.n).includes(nq)||(nq.length>=4&&norm(x.d).includes(nq))).slice(0,5);
   const locH=loc.map((x,i)=>`<button type="button" data-pd-no-a data-s="${i}"><b>${E(x.n)}</b> <small style="font-size:11.5px;font-weight:800;color:#C4410C;background:#FFF4EC;border-radius:999px;padding:2px 7px">${E(x.t||'Registrado')}</small>${x.d?`<small style="display:block;font-size:12.5px;color:#6B5E55">${E(x.d)}</small>`:''}</button>`).join('');
-  r0.innerHTML=locH+(q.length>=3?'<div class="cargando">Buscando…</div>':'');show('rB',!!(locH||q.length>=3));
+  const soloNum=/^[\d\s+()-]+$/.test(q);
+  r0.innerHTML=cliH+locH+(q.length>=3&&!soloNum?'<div class="cargando">Buscando…</div>':'');show('rB',!!(cliH||locH||(q.length>=3&&!soloNum)));
   let L2=[];
-  if(q.length>=3){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(q));L2=await r.json()}catch(_){L2=null}}
+  if(q.length>=3&&!soloNum){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(q));L2=await r.json()}catch(_){L2=null}}
   if($('qB').value.trim()!==q)return;
   const osmH=(L2||[]).map((x,i)=>`<button type="button" data-pd-no-a data-i="${i}">${E(String(x.display_name||'').split(',').slice(0,3).join(','))}</button>`).join('');
-  r0.innerHTML=locH+osmH||(L2===null?'<div class="cargando">No se pudo buscar. Revisa tu internet o toca el mapa.</div>':'<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>');show('rB',true);
-  r0.onclick=e=>{const a=e.target.closest('[data-s]');if(a){const x=loc[+a.dataset.s];poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));return}
+  r0.innerHTML=cliH+locH+osmH||(soloNum?'<div class="cargando">No hay clientes con ese número.</div>':L2===null?'<div class="cargando">No se pudo buscar. Revisa tu internet o toca el mapa.</div>':'<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>');show('rB',true);
+  r0.onclick=e=>{const cb=e.target.closest('[data-cb]');if(cb){const c=(CLI||[])[+cb.dataset.cb];if(!c)return;if(entCli())usarCliEnt(c);else usarCli(c);show('rB',false);$('qB').value='';guarda();pintar();
+      if(!st[PK])err('Elegiste a '+(c.n||'el cliente')+'. No tiene ubicación guardada: márcala en el mapa.');return}
+    const a=e.target.closest('[data-s]');if(a){const x=loc[+a.dataset.s];poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));return}
     const b=e.target.closest('[data-i]');if(!b)return;const x=L2[+b.dataset.i];poner({lat:+x.lat,lng:+x.lon},String(x.display_name||'').split(',').slice(0,2).join(','))}}
 let tQ=null;$('qB').addEventListener('input',()=>{clearTimeout(tQ);const v=$('qB').value;tQ=setTimeout(buscar,/https?:\/\//i.test(v)?150:650)});
 $('qB').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tQ);buscar()}});
