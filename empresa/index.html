@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="pd-version" content="202612221151">
+<meta name="pd-version" content="202612221245">
 <meta name="robots" content="noindex">
 <title>Entregas empresariales · pidemas.pe</title>
 <meta name="theme-color" content="#FFFFFF">
@@ -91,6 +91,26 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
 .listo b{font-size:20px;font-weight:800}
 .adm .top,.adm footer{display:none!important}.adm .wrap{min-height:auto}
 
+.top .ayu{flex:none;height:38px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid #E9DFD6;border-radius:12px;background:#FFFFFF;color:#1F1A17;font-weight:700;font-size:13.5px;text-decoration:none}
+.emp{display:flex;flex-direction:column;gap:0}.emp small{font-size:13px;color:#6B5E55;font-weight:600}.emp b{font-size:20px;font-weight:800;line-height:1.2}
+.op button{gap:2px}
+.op.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}.op.cuatro button{min-height:46px;font-size:14px;padding:6px 4px}
+.add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.add button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:16px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;text-align:left;cursor:pointer;font:inherit}
+.add i{width:40px;height:40px;border-radius:12px;background:#FFF4EC;color:#C4410C;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.add b{font-size:15px;font-weight:800}.add small{font-size:12.5px;color:#6B5E55;line-height:1.3}
+.add button:active{border-color:#C4410C}
+.btnUb{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}.btnUb .v{display:flex;flex-direction:column}.btnUb .v small:first-child{font-size:12px;color:#6B5E55;font-weight:600}
+.btnUb .lnk{display:inline-flex;align-items:center}.btnUb.falta{border-color:#C4410C}.btnUb.falta .pt{background:#E9DFD6;box-shadow:none}
+.ent .n.ag{background:#EEF4FF;color:#1E3A8A}.ent .pr{flex:none;font-size:14.5px;font-weight:800;align-self:center}
+.pie{display:flex;gap:10px;position:sticky;bottom:0;background:#FDF8F4;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 6px);z-index:5}
+.pie .bs2{flex:1;min-height:56px}.pie .o{flex:1.7}
+.res3{gap:0;padding:4px 14px}.res3 .li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F1E4DA;font-size:14.5px}.res3 .li:first-child{border-top:0}
+.res3 .li span{color:#6B5E55}.res3 .li b{text-align:right;font-weight:700}.res3 .li.tot b{font-size:20px;font-weight:800}.res3 .li.tot span{color:#1F1A17;font-weight:800;font-size:15.5px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kp div{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:14px;padding:10px;text-align:center}.kp b{display:block;font-size:20px;font-weight:800}.kp small{font-size:12px;color:#6B5E55}
+.lk{border:0;background:none;color:#B42318;text-decoration:underline;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;padding:8px;align-self:center}
+.sg button{min-height:44px}
+
 .col{display:flex;flex-direction:column;gap:12px}.col8{display:flex;flex-direction:column;gap:8px}
 .op button.prim{background:#C4410C;border-color:#C4410C;color:#FFFFFF;font-weight:800}
 .seg.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -110,12 +130,11 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
 </head><body>
 <div class="wrap">
   <header class="top">
-    <div class="logo"><img alt="pidemas.pe" src="/icon-192.png"></div>
-    <div style="min-width:0"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div>
+    <a class="logo" href="/"><img alt="pidemas.pe" src="/icon-192.png"></a>
+    <div style="min-width:0;flex:1"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div>
+    <a class="ayu" href="/guia-empresas/" target="_blank" rel="noopener">¿Cómo funciona?</a>
   </header>
   <main class="cu">
-    <div id="err" class="err hide"></div>
-
     <section id="vCarga" class="cargando">Cargando…</section>
 
     <section id="vNo" class="hide cd listo">
@@ -124,76 +143,124 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
       <a class="wa" href="https://wa.me/51986233533?text=Hola%2C%20necesito%20mi%20enlace%20de%20entregas%20empresariales">Escribir a Pidemás</a>
     </section>
 
-    <!-- inicio: recojo + lista + enviar -->
-    <section id="vHome" class="hide col">
-      <h1>Entregas de <span id="eNom"></span></h1>
-      <p class="tx">Agrega todas tus entregas y envíalas juntas. Recogemos en tu local y llevamos cada una a su destino.</p>
+    <div id="zApp" class="hide col">
+      <div class="emp"><small>Entregas de</small><b id="eNom"></b></div>
+      <div class="seg dos" id="tabs"><button type="button" data-t="nuevo" class="on">Nuevo envío</button><button type="button" data-t="mis">Mis entregas</button></div>
+      <div id="err" class="err hide"></div>
 
-      <div class="k">Punto de recojo</div>
-      <div class="ubOk"><span class="pt"></span><div class="v"><b id="rTxt">Falta marcar</b><small id="rRef"></small></div><button type="button" class="lnk" id="bRec">Cambiar</button></div>
+      <!-- ===== Nuevo envío ===== -->
+      <div id="vNuevo" class="col">
+        <div class="pasos" id="pasos" aria-label="Pasos"></div>
 
-      <div class="k" id="kEnt">Entregas</div>
-      <div id="lista" class="col8"></div>
-      <div class="op">
-        <button type="button" id="bAdd" class="prim">Agregar entrega</button>
-        <button type="button" id="bPeg">Pegar lista</button>
+        <!-- paso 1: recojo -->
+        <section id="p0" class="col">
+          <h1>¿Dónde recogemos?</h1>
+          <p class="tx">Pasamos por tu local a recoger todas las entregas juntas.</p>
+          <button type="button" class="ubOk btnUb" id="bRec"><span class="pt"></span><span class="v"><small>Punto de recojo</small><b id="rTxt">Marca tu local</b><small id="rRef"></small></span><span class="lnk" id="rCam">Marcar</span></button>
+          <div class="k">¿Cuándo recogemos?</div>
+          <div class="op" id="cuando"><button type="button" data-c="ya" class="on">Lo antes posible<small>Salimos en 20 a 30 min</small></button><button type="button" data-c="prog">Programar<small>Elige día y hora</small></button></div>
+          <div id="zProg" class="hide col8">
+            <div class="fi"><input id="fDia" type="date" aria-label="Día"></div>
+            <select class="sel" id="fHora" aria-label="Hora"></select>
+          </div>
+        </section>
+
+        <!-- paso 2: entregas -->
+        <section id="p1" class="hide col">
+          <h1>¿A dónde llevamos?</h1>
+          <p class="tx">Agrega cada entrega. Puede ir a una dirección en Piura o a una agencia para enviar a otra ciudad.</p>
+          <div id="lista" class="col8"></div>
+          <div class="add">
+            <button type="button" data-n="dir"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i><b>A una dirección</b><small>En Piura y alrededores</small></button>
+            <button type="button" data-n="agencia"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></i><b>A una agencia</b><small>Shalom, Olva y otras</small></button>
+          </div>
+          <button type="button" class="bs2" id="bPeg">Pegar una lista de direcciones</button>
+        </section>
+
+        <!-- paso 3: revisar y enviar -->
+        <section id="p2" class="hide col">
+          <h1>Revisa y envía</h1>
+          <div class="cd res3" id="resumen"></div>
+          <p class="ay" style="margin:0 4px">El delivery se cobra a tu empresa en la liquidación. Lo cobrado contra entrega te lo rendimos ahí mismo.</p>
+        </section>
+
+        <div class="pie" id="pie"><button type="button" class="bs2 hide" id="bAtr">Atrás</button><button type="button" class="o" id="bSig">Siguiente</button></div>
       </div>
 
-      <div class="k">¿Cuándo recogemos?</div>
-      <div class="seg dos" id="cuando"><button type="button" data-c="ya" class="on">Lo antes posible</button><button type="button" data-c="prog">Programar</button></div>
-      <div id="zProg" class="hide col8">
-        <div class="fi"><input id="fDia" type="date" aria-label="Día"></div>
-        <select class="sel" id="fHora" aria-label="Hora"></select>
-      </div>
-
-      <div class="cd" id="resumen">
-        <div class="pr"><span>Delivery <small id="rN"></small></span><b id="rDel">S/ 0.00</b></div>
-        <div class="pr hide" id="rCobW"><span>Cobramos contra entrega</span><b id="rCob">S/ 0.00</b></div>
-        <p class="ay" style="margin:0" id="rNota">El delivery se liquida con tu empresa. Lo cobrado contra entrega te lo rendimos en la liquidación.</p>
-      </div>
-      <button type="button" class="o" id="bEnviar" disabled>Enviar entregas</button>
-
-      <div class="k" style="margin-top:8px">Tus entregas de los últimos 7 días</div>
-      <div id="mis" class="col8"><div class="cargando">Cargando…</div></div>
-    </section>
+      <!-- ===== Mis entregas ===== -->
+      <section id="vMis" class="hide col">
+        <div id="mis" class="col8"><div class="cargando">Cargando…</div></div>
+      </section>
+    </div>
 
     <!-- editar una entrega o el recojo -->
     <section id="vEnt" class="hide col">
       <h1 id="tEnt">Nueva entrega</h1>
-      <div class="cd" id="zDatos">
-        <div class="k">¿Quién recibe?</div>
-        <div class="fi"><input id="eNombre" placeholder="Nombre" autocomplete="off"></div>
-        <div class="fi"><input id="eTel" placeholder="Celular" inputmode="tel" autocomplete="off"></div>
+      <div id="zDir" class="col">
+        <div class="cd" id="zQuien">
+          <div class="k">¿Quién recibe?</div>
+          <div class="fi"><input id="eNombre" placeholder="Nombre" autocomplete="off"></div>
+          <div class="fi"><input id="eTel" placeholder="Celular" inputmode="tel" autocomplete="off"></div>
+        </div>
+        <div class="k" id="kUbi">¿Dónde se entrega?</div>
+        <div class="ubiCard">
+          <div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+            <input id="qB" placeholder="Buscar dirección, lugar o enlace" autocomplete="off" enterkeyhint="search"></div>
+          <div class="res hide" id="rB"></div>
+          <div class="tm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C4410C" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>O toca el mapa en el punto exacto</div>
+        </div>
+        <div id="mapa"></div>
+        <div class="ubOk hide" id="eUbi"><span class="pt"></span><div class="v"><b id="eUbiTxt"></b><small id="eZona"></small></div></div>
+        <div class="cd">
+          <div class="fi"><input id="eDir" placeholder="Dirección escrita (calle, número)" autocomplete="off"></div>
+          <div class="fi"><input id="eRef" placeholder="Referencia (opcional)" autocomplete="off"></div>
+        </div>
       </div>
-      <div class="k" id="kUbi">¿Dónde se entrega?</div>
-      <div class="ubiCard">
-        <div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
-          <input id="qB" placeholder="Buscar dirección, lugar o enlace" autocomplete="off" enterkeyhint="search"></div>
-        <div class="res hide" id="rB"></div>
-        <div class="tm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C4410C" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>O toca el mapa en el punto exacto</div>
+
+      <div id="zAg" class="col hide">
+        <div class="cd">
+          <div class="k">¿A qué ciudad va?</div>
+          <div class="fi"><input id="aDest" placeholder="Ej. Lima, Chiclayo, Trujillo" autocomplete="off"></div>
+          <div id="aSug"></div>
+          <div class="k">¿Por qué agencia?</div>
+          <div class="op" id="aAgs"></div>
+          <div class="fi hide" id="aOtraW"><input id="aOtra" placeholder="Nombre de la agencia" autocomplete="off"></div>
+        </div>
+        <div class="cd">
+          <div class="k">¿Quién lo recoge en destino?</div>
+          <div class="fi"><input id="aNombre" placeholder="Nombre completo (como en su DNI)" autocomplete="off"></div>
+          <div class="fi"><input id="aDni" placeholder="DNI (8 dígitos)" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+          <div class="fi"><input id="aTel" placeholder="Celular (opcional)" inputmode="tel" autocomplete="off"></div>
+        </div>
+        <div class="cd">
+          <div class="k">Tamaño</div>
+          <div class="op cuatro" id="aPaq"><button type="button" data-p="sobre">Sobre</button><button type="button" data-p="paquete_pequeno" class="on">Pequeño</button><button type="button" data-p="paquete_mediano">Mediano</button><button type="button" data-p="paquete_grande">Grande</button></div>
+          <div class="k">¿Quién paga el envío de la agencia?</div>
+          <div class="op" id="aPago"><button type="button" data-g="pago_a_destino" class="on">Quien lo recibe<small>Paga en destino</small></button><button type="button" data-g="pago_en_agencia">Mi empresa<small>Lo pagamos y te lo cobramos</small></button></div>
+        </div>
+        <div class="cd hide" id="aDocW">
+          <div class="k">DNI o RUC de tu empresa</div>
+          <p class="ay" style="margin:0">La agencia lo pide para registrar el envío. Solo se pide una vez.</p>
+          <div class="fi"><input id="aDoc" placeholder="8 u 11 dígitos" inputmode="numeric" maxlength="11" autocomplete="off"></div>
+        </div>
       </div>
-      <div id="mapa"></div>
-      <div class="ubOk hide" id="eUbi"><span class="pt"></span><div class="v"><b id="eUbiTxt"></b><small id="eZona"></small></div></div>
-      <div class="cd">
-        <div class="fi"><input id="eDir" placeholder="Dirección escrita (calle, número)" autocomplete="off"></div>
-        <div class="fi"><input id="eRef" placeholder="Referencia (opcional)" autocomplete="off"></div>
-      </div>
+
       <div class="cd" id="zExtra">
         <div class="k">Detalle <small>(opcional)</small></div>
         <div class="fi"><input id="eQue" placeholder="Qué se entrega (ej. 2 cajas)" autocomplete="off"></div>
-        <div class="fi"><i>S/</i><input id="eCob" placeholder="Cobrar contra entrega" inputmode="decimal" autocomplete="off"></div>
+        <div class="fi" id="eCobW"><i>S/</i><input id="eCob" placeholder="Cobrar contra entrega" inputmode="decimal" autocomplete="off"></div>
         <div class="fi"><input id="eCod" placeholder="Tu código de pedido" autocomplete="off"></div>
-        <div class="fi"><input id="eHora" placeholder="Horario (ej. antes de la 1 pm)" autocomplete="off"></div>
+        <div class="fi" id="eHoraW"><input id="eHora" placeholder="Horario (ej. antes de la 1 pm)" autocomplete="off"></div>
         <div class="fi"><input id="eNota" placeholder="Nota para el motorizado" autocomplete="off"></div>
       </div>
       <button type="button" class="o" id="bGuardar">Guardar entrega</button>
-      <button type="button" class="bs2" id="bQuitar">Quitar esta entrega</button>
       <button type="button" class="bs2" id="bVolver">Volver</button>
+      <button type="button" class="lk" id="bQuitar">Quitar esta entrega</button>
     </section>
 
     <!-- pegar una lista -->
     <section id="vPeg" class="hide col">
-      <h1>Pegar lista</h1>
+      <h1>Pegar una lista</h1>
       <p class="tx">Una entrega por línea: nombre, celular, dirección y, si se cobra, el monto al final. Puedes copiar las columnas desde Excel.</p>
       <textarea class="ta" id="tPeg" rows="8" placeholder="Luis Pérez, 912345678, Jr. Lima 450, 45&#10;Rosa Díaz	923456789	Av. Grau 1020 Castilla"></textarea>
       <button type="button" class="o" id="bLeer">Agregar a la lista</button>
@@ -209,8 +276,14 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
       </div>
       <div id="okL" class="sg"></div>
       <button type="button" class="o" id="bOtro">Hacer otro envío</button>
+      <button type="button" class="bs2" id="bVerMis">Ver mis entregas</button>
     </section>
   </main>
+  <footer style="margin:20px 18px 18px;padding-top:12px;border-top:1px solid #F1E4DA;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.5;color:#8A7B70">
+    <div class="pdAyuda" data-v="2" style="box-sizing:border-box;align-self:stretch;width:100%;max-width:560px;margin:0 auto 8px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px;text-align:left"><b style="display:block;font-size:15px;font-weight:800;color:#1F1A17;margin:0 2px 10px">¿Necesitas ayuda?</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a href="https://wa.me/51986233533" target="_blank" rel="noopener" aria-label="WhatsApp 986 233 533" style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:1px solid #E9DFD6;border-radius:12px;background:#FFFFFF;text-decoration:none;color:#1F1A17;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="#15803D" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp</a><a href="mailto:soporte@pidemas.pe" aria-label="Correo soporte@pidemas.pe" style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:1px solid #E9DFD6;border-radius:12px;background:#FFFFFF;text-decoration:none;color:#1F1A17;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Correo</a><a href="/reclamaciones/" style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:1px solid #E9DFD6;border-radius:12px;background:#FFFFFF;text-decoration:none;color:#1F1A17;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>Libro de Reclamaciones</a></div></div>
+    <span><a href="/terminos/" style="color:#6B5E55;text-decoration:none;font-weight:600">Términos</a> · <a href="/devoluciones/" style="color:#6B5E55;text-decoration:none;font-weight:600">Devoluciones</a> · <a href="/privacidad/" style="color:#6B5E55;text-decoration:none;font-weight:600">Privacidad</a></span>
+    <span>© <span id="anio">2026</span> GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</span>
+  </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -230,16 +303,19 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
   const telOk=v=>{let t=dg(v).replace(/^00/,'');if(/^51(9\d{8})$/.test(t))t=t.slice(2);return /^(9\d{8}|[1-9]\d{9,14})$/.test(t)};
   const nrm=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const PIURA={lat:-5.19449,lng:-80.63282};
-  let E=null,ST={rec:null,ents:[],cuando:'ya',dia:'',hora:''},edit=null,modo='ent',tmp=null;
+  const PAQ={sobre:'Sobre',paquete_pequeno:'Pequeño',paquete_mediano:'Mediano',paquete_grande:'Grande'};
+  let E=null,AGS=[],ST={paso:0,rec:null,ents:[],cuando:'ya',doc:''},edit=null,modo='dir',tmp=null;
   const KEY='pd_emp_'+TOK;
-  const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),rec:ST.rec,ents:ST.ents}))}catch(_){}};
+  const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),rec:ST.rec,ents:ST.ents,doc:ST.doc}))}catch(_){}};
   function err(m){const e=$('err');e.textContent=m||'';show('err',!!m);if(m)window.scrollTo({top:0,behavior:'smooth'})}
-  function vista(v){['vCarga','vNo','vHome','vEnt','vPeg','vOk'].forEach(x=>show(x,x===v));window.scrollTo(0,0)}
+  function vista(v){['vCarga','vNo','zApp','vEnt','vPeg','vOk'].forEach(x=>show(x,x===v));window.scrollTo(0,0)}
+  const completa=x=>x.tipo==='agencia'?(x.nombre&&/^\d{8}$/.test(dg(x.dni))&&x.destino&&(x.agencia_id||x.agencia_otra)):(x.nombre&&telOk(x.tel)&&x.lat!=null);
 
   /* ---------- zona y precio (misma regla que el servidor) ---------- */
   function km(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
   function zona(p){if(!p||!E)return null;const z=(E.zonas||[]).map(z=>({z,d:km({lat:+z.lat,lng:+z.lng},p)})).filter(x=>x.d<=+x.z.radio_km&&x.z.precio!=null).sort((a,b)=>a.d-b.d)[0];
     return z?{nombre:z.z.nombre,precio:+z.z.precio}:{nombre:'Fuera de zona',precio:E.otro==null?null:+E.otro}}
+  const precio=x=>x.tipo==='agencia'?(E.agencia==null?null:+E.agencia):(x.lat!=null?(zona(x)||{}).precio??null:null);
   const zTxt=z=>z?(z.nombre+' · '+(z.precio==null?'precio por confirmar':M(z.precio))):'';
 
   /* ---------- inicio ---------- */
@@ -247,33 +323,57 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
     if(!TOK){vista('vNo');return}
     try{const {data,error}=await db().rpc('empresa_web',{p_token:TOK});if(error)throw error;if(!data||!data.ok){vista('vNo');return}E=data}
     catch(_){$('vCarga').textContent='No se pudo cargar. Revisa tu internet y vuelve a abrir el enlace.';return}
+    pub.rpc('web_config').then(({data})=>{AGS=(data&&data.agencias)||[]}).catch(()=>{});
     $('eNom').textContent=E.nombre;document.title='Entregas de '+E.nombre+' · pidemas.pe';
-    try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Date.now()-d.t<3*864e5){ST.rec=d.rec||null;ST.ents=Array.isArray(d.ents)?d.ents:[]}}catch(_){}
+    try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Date.now()-d.t<3*864e5){ST.rec=d.rec||null;ST.ents=Array.isArray(d.ents)?d.ents:[];ST.doc=d.doc||''}}catch(_){}
     if(!ST.rec&&E.rec&&E.rec.lat!=null)ST.rec={lat:+E.rec.lat,lng:+E.rec.lng,dir:E.rec.dir||'',ref:E.rec.ref||''};
-    horas();pintar();vista('vHome');mis();
+    if(ST.ents.length&&ST.rec)ST.paso=1;
+    horas();pintar();vista('zApp');
   }
   function horas(){const s=$('fHora');let h='';for(let m=540;m<=1290;m+=30){const H=Math.floor(m/60),mi=m%60,ap=H>=12?'p. m.':'a. m.',h12=((H+11)%12)+1;h+=`<option value="${String(H).padStart(2,'0')}:${String(mi).padStart(2,'0')}">${h12}:${String(mi).padStart(2,'0')} ${ap}</option>`}s.innerHTML=h;
     const d=new Date(Date.now()+864e5);$('fDia').value=d.toLocaleDateString('en-CA',{timeZone:'America/Lima'});$('fDia').min=new Date().toLocaleDateString('en-CA',{timeZone:'America/Lima'})}
+
+  /* ---------- pintar el paso actual ---------- */
+  const PN=['Recojo','Entregas','Enviar'];
   function pintar(){
-    const r=ST.rec;$('rTxt').textContent=r?(r.dir||'Ubicación marcada en el mapa'):'Falta marcar';$('rRef').textContent=r&&r.ref?r.ref:'';$('bRec').textContent=r?'Cambiar':'Marcar';
-    const L=ST.ents;$('kEnt').textContent=L.length?'Entregas ('+L.length+')':'Entregas';
-    $('lista').innerHTML=L.length?L.map((x,i)=>{const z=x.lat!=null?zona(x):null;const falta=!x.nombre||!telOk(x.tel)||x.lat==null;
-      return `<button type="button" class="ent${falta?' mal':''}" data-i="${i}"><span class="n">${i+1}</span><span class="v"><b>${esc(x.nombre||'Falta el nombre')}</b><small>${esc([dg(x.tel)||'falta celular',x.dir||(x.lat!=null?'Ubicación marcada':'')].filter(Boolean).join(' · '))}</small>`
-        +`<small class="z">${x.lat==null?'<em>Falta marcar la ubicación</em>':esc(zTxt(z))+(x.aprox?' · <em>revisa la ubicación</em>':'')}${Number(x.cobro)>0?' · Cobrar '+M(x.cobro):''}</small></span></button>`}).join('')
-      :'<div class="vacio">Aún no agregas entregas.</div>';
-    let del=0,cob=0,sinP=0;L.forEach(x=>{const z=x.lat!=null?zona(x):null;if(z&&z.precio!=null)del+=z.precio;else sinP++;cob+=Number(x.cobro)||0});
-    $('rN').textContent=L.length?'('+L.length+' entrega'+(L.length===1?'':'s')+(sinP?', '+sinP+' por confirmar':'')+')':'';
-    $('rDel').textContent=M(del);$('rCob').textContent=M(cob);show('rCobW',cob>0);
-    const ok=L.length&&r&&L.every(x=>x.nombre&&telOk(x.tel)&&x.lat!=null);
-    $('bEnviar').disabled=!L.length;$('bEnviar').textContent=L.length?'Enviar '+L.length+' entrega'+(L.length===1?'':'s'):'Enviar entregas';
-    $('bEnviar').dataset.ok=ok?'1':'';guarda();
+    const p=ST.paso;
+    $('pasos').innerHTML=PN.map((n,i)=>(i?`<span class="ln${i<=p?' ok':''}"></span>`:'')+(i===p?`<span class="s on"><i>${i+1}</i>${n}</span>`:`<span class="s${i<p?' ok':''}">${i<p?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':i+1}</span>`)).join('');
+    [0,1,2].forEach(i=>show('p'+i,i===p));
+    const r=ST.rec;$('rTxt').textContent=r?(r.dir||'Ubicación marcada en el mapa'):'Marca tu local';$('rRef').textContent=r&&r.ref?r.ref:'';$('rCam').textContent=r?'Cambiar':'Marcar';$('bRec').classList.toggle('falta',!r);
+    const L=ST.ents;
+    $('lista').innerHTML=L.map((x,i)=>{const ag=x.tipo==='agencia',ok=completa(x),pr=precio(x);
+      const sub=ag?[x.destino&&('A '+x.destino),agNom(x),'DNI '+(dg(x.dni)||'falta')].filter(Boolean).join(' · '):[dg(x.tel)||'falta celular',x.dir||(x.lat!=null?'Ubicación marcada':'')].filter(Boolean).join(' · ');
+      const z=ag?'Agencia':(x.lat!=null?(zona(x)||{}).nombre:'');
+      return `<button type="button" class="ent${ok?'':' mal'}" data-i="${i}"><span class="n ${ag?'ag':''}">${ag?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/></svg>':i+1}</span><span class="v"><b>${esc(x.nombre||'Falta el nombre')}</b><small>${esc(sub)}</small>`
+        +`<small class="z">${!ok?'<em>'+(ag?'Faltan datos':(x.lat==null?'Falta marcar la ubicación':'Faltan datos'))+'</em>':esc(z||'')+(x.aprox?' · <em>revisa la ubicación</em>':'')}${Number(x.cobro)>0?' · Cobrar '+M(x.cobro):''}</small></span><b class="pr">${pr==null?'—':M(pr)}</b></button>`}).join('');
+    if(p===2)resumen();
+    show('bAtr',p>0);
+    const b=$('bSig');b.className='o';
+    b.textContent=p===0?'Siguiente':p===1?(L.length?'Siguiente · '+L.length+' entrega'+(L.length===1?'':'s'):'Agrega una entrega'):'Enviar '+L.length+' entrega'+(L.length===1?'':'s');
+    b.disabled=p===1&&!L.length;
+    guarda();
   }
+  function resumen(){const L=ST.ents;let del=0,cob=0,sinP=0,nd=0,na=0;L.forEach(x=>{const pr=precio(x);if(pr==null)sinP++;else del+=pr;cob+=Number(x.cobro)||0;x.tipo==='agencia'?na++:nd++});
+    const cuando=ST.cuando==='prog'?(()=>{const d=$('fDia').value,h=$('fHora').selectedOptions[0];try{return new Date(d+'T12:00:00').toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'})+' · '+(h?h.textContent:'')}catch(_){return 'Programado'}})():'Lo antes posible';
+    const li=(k,v,b)=>`<div class="li"><span>${k}</span><b${b?' class="gr"':''}>${v}</b></div>`;
+    $('resumen').innerHTML=li('Recojo',esc(ST.rec?(ST.rec.dir||'Punto marcado'):'Falta'))+li('Cuándo',esc(cuando))
+      +li('Entregas',(nd?nd+' a dirección':'')+(nd&&na?' · ':'')+(na?na+' a agencia':''))
+      +(cob>0?li('Cobramos contra entrega',M(cob)):'')
+      +`<div class="li tot"><span>Delivery${sinP?' <small>('+sinP+' por confirmar)</small>':''}</span><b>${M(del)}</b></div>`}
+  const agNom=x=>x.agencia_id?((AGS.find(a=>a.id===x.agencia_id)||{}).nombre||x.agencia_n||''):(x.agencia_otra||'');
+
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.t==='mis';show('vNuevo',!m);show('vMis',m);err('');if(m)mis()});
   $('lista').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)abrir(+b.dataset.i)});
+  document.querySelector('.add').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)abrir(-1,b.dataset.n)});
   $('cuando').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;ST.cuando=b.dataset.c;[...$('cuando').children].forEach(x=>x.classList.toggle('on',x===b));show('zProg',ST.cuando==='prog')});
-  $('bAdd').onclick=()=>abrir(-1);
   $('bRec').onclick=()=>abrirRec();
   $('bPeg').onclick=()=>{err('');vista('vPeg')};
-  $('bPegVolver').onclick=()=>vista('vHome');
+  $('bPegVolver').onclick=()=>vista('zApp');
+  $('bAtr').onclick=()=>{err('');ST.paso=Math.max(0,ST.paso-1);pintar();window.scrollTo(0,0)};
+  $('bSig').onclick=async()=>{err('');
+    if(ST.paso===0){if(!ST.rec){err('Marca el punto de recojo.');return}if(ST.cuando==='prog'&&!$('fDia').value){err('Elige el día.');return}ST.paso=1;pintar();window.scrollTo(0,0);return}
+    if(ST.paso===1){const i=ST.ents.findIndex(x=>!completa(x));if(i>=0){err('Completa la entrega '+(i+1)+'. Tócala para revisarla.');return}ST.paso=2;pintar();window.scrollTo(0,0);return}
+    enviar()};
 
   /* ---------- editor ---------- */
   let mapa=null,mk=null;
@@ -286,29 +386,58 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
     if(!mk){mk=L.marker([tmp.lat,tmp.lng],{icon:pin(modo==='rec'?'#C4410C':'#1F1A17'),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const q=mk.getLatLng();tmp.lat=q.lat;tmp.lng=q.lng;tmp.aprox=false;ubi()})}else mk.setLatLng([tmp.lat,tmp.lng]);
     mapa.setView([tmp.lat,tmp.lng],Math.max(mapa.getZoom(),16));show('rB',false);ubi()}
   function ubi(){const has=tmp&&tmp.lat!=null;show('eUbi',has);if(!has)return;$('eUbiTxt').textContent=modo==='rec'?'Punto de recojo marcado':'Punto de entrega marcado';$('eZona').textContent=modo==='rec'?'':zTxt(zona(tmp))}
-  function abrirComun(){err('');vista('vEnt');iniMapa();if(mk){mk.remove();mk=null}
-    $('qB').value='';show('rB',false);
+  function abrirMapa(){iniMapa();if(mk){mk.remove();mk=null}$('qB').value='';show('rB',false);
     if(tmp.lat!=null){setTimeout(()=>poner({lat:tmp.lat,lng:tmp.lng}),60)}else{mapa.setView([PIURA.lat,PIURA.lng],13);ubi()}}
-  function abrir(i){modo='ent';edit=i;const x=i>=0?ST.ents[i]:{};tmp={lat:x.lat??null,lng:x.lng??null,aprox:!!x.aprox};
-    $('tEnt').textContent=i>=0?'Entrega '+(i+1):'Nueva entrega';$('kUbi').textContent='¿Dónde se entrega?';
-    show('zDatos',true);show('zExtra',true);show('bQuitar',i>=0);$('bGuardar').textContent='Guardar entrega';
-    $('eNombre').value=x.nombre||'';$('eTel').value=x.tel||'';$('eDir').value=x.dir||'';$('eRef').value=x.ref||'';
+  const ponerOp=(id,attr,v)=>[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset[attr]===v));
+  function abrir(i,tipo){const x=i>=0?ST.ents[i]:{tipo};modo=x.tipo==='agencia'?'agencia':'dir';edit=i;err('');
+    $('tEnt').textContent=(i>=0?'Entrega '+(i+1):'Nueva entrega')+(modo==='agencia'?' · agencia':'');
+    show('zDir',modo==='dir');show('zAg',modo==='agencia');show('zQuien',true);show('zExtra',true);show('eCobW',modo==='dir');show('eHoraW',modo==='dir');show('bQuitar',i>=0);
+    $('bGuardar').textContent='Guardar entrega';
     $('eQue').value=x.que||'';$('eCob').value=Number(x.cobro)>0?x.cobro:'';$('eCod').value=x.codigo||'';$('eHora').value=x.hora||'';$('eNota').value=x.notas||'';
-    $('eDir').placeholder='Dirección escrita (calle, número)';abrirComun()}
-  function abrirRec(){modo='rec';const r=ST.rec||{};tmp={lat:r.lat??null,lng:r.lng??null};
-    $('tEnt').textContent='Punto de recojo';$('kUbi').textContent='¿Dónde recogemos?';show('zDatos',false);show('zExtra',false);show('bQuitar',false);$('bGuardar').textContent='Guardar recojo';
-    $('eDir').value=r.dir||'';$('eRef').value=r.ref||'';$('eDir').placeholder='Dirección de tu local';abrirComun()}
-  $('bVolver').onclick=()=>{vista('vHome')};
-  $('bQuitar').onclick=()=>{if(edit>=0){ST.ents.splice(edit,1);pintar()}vista('vHome')};
-  $('bGuardar').onclick=()=>{
-    if(tmp.lat==null){err(modo==='rec'?'Marca en el mapa dónde recogemos.':'Marca en el mapa dónde se entrega.');return}
-    if(modo==='rec'){ST.rec={lat:tmp.lat,lng:tmp.lng,dir:$('eDir').value.trim(),ref:$('eRef').value.trim()};pintar();vista('vHome');return}
-    const x={nombre:$('eNombre').value.trim(),tel:$('eTel').value.trim(),lat:tmp.lat,lng:tmp.lng,aprox:!!tmp.aprox,dir:$('eDir').value.trim(),ref:$('eRef').value.trim(),
-      que:$('eQue').value.trim(),cobro:$('eCob').value.replace(',','.').replace(/[^\d.]/g,''),codigo:$('eCod').value.trim(),hora:$('eHora').value.trim(),notas:$('eNota').value.trim()};
+    vista('vEnt');
+    if(modo==='dir'){tmp={lat:x.lat??null,lng:x.lng??null,aprox:!!x.aprox};$('kUbi').textContent='¿Dónde se entrega?';
+      $('eNombre').value=x.nombre||'';$('eTel').value=x.tel||'';$('eDir').value=x.dir||'';$('eRef').value=x.ref||'';$('eDir').placeholder='Dirección escrita (calle, número)';abrirMapa()}
+    else{tmp={agencia_id:x.agencia_id||'',agencia_otra:x.agencia_otra||'',paquete:x.paquete||'paquete_pequeno',pago:x.pago||'pago_a_destino'};
+      $('aDest').value=x.destino||'';$('aNombre').value=x.nombre||'';$('aDni').value=x.dni||'';$('aTel').value=x.tel||'';$('aOtra').value=x.agencia_otra||'';
+      $('aDoc').value=ST.doc||'';show('aDocW',!E.doc);ponerOp('aPaq','p',tmp.paquete);ponerOp('aPago','g',tmp.pago);agsPintar()}}
+  function abrirRec(){modo='rec';edit=null;const r=ST.rec||{};tmp={lat:r.lat??null,lng:r.lng??null};err('');
+    $('tEnt').textContent='Punto de recojo';$('kUbi').textContent='¿Dónde queda tu local?';show('zDir',true);show('zAg',false);show('zQuien',false);show('zExtra',false);show('bQuitar',false);$('bGuardar').textContent='Guardar recojo';
+    $('eDir').value=r.dir||'';$('eRef').value=r.ref||'';$('eDir').placeholder='Dirección de tu local';vista('vEnt');abrirMapa()}
+  $('bVolver').onclick=()=>{vista('zApp')};
+  $('bQuitar').onclick=()=>{if(edit>=0){ST.ents.splice(edit,1);pintar()}vista('zApp')};
+  /* agencias según el destino */
+  function agsPintar(){const q=nrm($('aDest').value);
+    const ds=[...new Set(AGS.flatMap(a=>a.destinos||[]))].sort((a,b)=>a.localeCompare(b,'es'));
+    const sug=q?ds.filter(d=>nrm(d).includes(q)&&nrm(d)!==q).slice(0,5):[];
+    $('aSug').innerHTML=sug.length?`<div class="sg">${sug.map(d=>`<button type="button" data-d="${esc(d)}">${esc(d)}</button>`).join('')}</div>`:'';
+    let L2=q?AGS.filter(a=>(a.destinos||[]).some(d=>nrm(d)===q)):[];if(!L2.length)L2=AGS.slice(0,6);
+    $('aAgs').innerHTML=L2.map(a=>`<button type="button" data-a="${esc(a.id)}" class="${tmp.agencia_id===a.id?'on':''}">${esc(a.nombre)}</button>`).join('')+`<button type="button" data-a="otra" class="${!tmp.agencia_id&&tmp.agencia_otra!==''?'on':''}">Otra agencia</button>`;
+    show('aOtraW',!tmp.agencia_id&&tmp.agencia_otra!=='')}
+  $('aDest').addEventListener('input',agsPintar);
+  $('aSug').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('aDest').value=b.dataset.d;agsPintar()});
+  $('aAgs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='otra'){tmp.agencia_id='';tmp.agencia_otra=$('aOtra').value||' '}else{tmp.agencia_id=b.dataset.a;tmp.agencia_otra=''}agsPintar()});
+  $('aPaq').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;tmp.paquete=b.dataset.p;ponerOp('aPaq','p',tmp.paquete)});
+  $('aPago').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;tmp.pago=b.dataset.g;ponerOp('aPago','g',tmp.pago)});
+  $('bGuardar').onclick=()=>{err('');
+    const extra={que:$('eQue').value.trim(),codigo:$('eCod').value.trim(),notas:$('eNota').value.trim()};
+    if(modo==='agencia'){const x=Object.assign({tipo:'agencia',destino:$('aDest').value.trim(),agencia_id:tmp.agencia_id,agencia_otra:tmp.agencia_id?'':$('aOtra').value.trim(),
+        nombre:$('aNombre').value.trim(),dni:dg($('aDni').value),tel:$('aTel').value.trim(),paquete:tmp.paquete,pago:tmp.pago},extra);
+      if(x.destino.length<2){err('Escribe la ciudad de destino.');return}
+      if(!x.agencia_id&&x.agencia_otra.length<2){err('Elige la agencia.');return}
+      x.agencia_n=agNom(x);
+      if(x.nombre.length<2){err('Escribe el nombre de quien lo recoge.');return}
+      if(!/^\d{8}$/.test(x.dni)){err('El DNI debe tener 8 dígitos.');return}
+      if(x.tel&&!telOk(x.tel)){err('Revisa el celular.');return}
+      if(!E.doc){const d=dg($('aDoc').value);if(!/^(\d{8}|\d{11})$/.test(d)){err('Escribe el DNI o RUC de tu empresa: lo pide la agencia.');return}ST.doc=d}
+      if(edit>=0)ST.ents[edit]=x;else ST.ents.push(x);pintar();vista('zApp');return}
+    if(tmp.lat==null){err(modo==='rec'?'Marca en el mapa dónde queda tu local.':'Marca en el mapa dónde se entrega.');return}
+    if(modo==='rec'){ST.rec={lat:tmp.lat,lng:tmp.lng,dir:$('eDir').value.trim(),ref:$('eRef').value.trim()};pintar();vista('zApp');return}
+    const x=Object.assign({tipo:'dir',nombre:$('eNombre').value.trim(),tel:$('eTel').value.trim(),lat:tmp.lat,lng:tmp.lng,aprox:!!tmp.aprox,dir:$('eDir').value.trim(),ref:$('eRef').value.trim(),
+      cobro:$('eCob').value.replace(',','.').replace(/[^\d.]/g,''),hora:$('eHora').value.trim()},extra);
     if(x.nombre.length<2){err('Escribe el nombre de quien recibe.');return}
     if(!telOk(x.tel)){err('Revisa el celular de quien recibe.');return}
     if(x.cobro&&!(Number(x.cobro)>=0&&Number(x.cobro)<=5000)){err('Revisa el monto a cobrar.');return}
-    if(edit>=0)ST.ents[edit]=x;else ST.ents.push(x);pintar();vista('vHome')};
+    if(edit>=0)ST.ents[edit]=x;else ST.ents.push(x);pintar();vista('zApp')};
 
   /* ---------- buscador: lugares registrados, direcciones y enlaces de Google Maps ---------- */
   let SIT=null,tQ=null;
@@ -339,7 +468,7 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
     else{const mt=l.match(/(\+?51[\s-]?)?9[\d\s-]{8,11}/);if(mt&&telOk(mt[0])){tel=mt[0];nombre=l.slice(0,mt.index);dir=l.slice(mt.index+mt[0].length)}else{const c=l.split(',');nombre=c.shift();dir=c.join(',')}
       const mc=dir.match(/,\s*(s\/\.?\s*)?(\d+([.,]\d{1,2})?)\s*$/i);if(mc){cob=mc[2];dir=dir.slice(0,mc.index)}}
     const cl=s=>String(s||'').replace(/^[\s,;:-]+|[\s,;:-]+$/g,'');
-    return {nombre:cl(nombre),tel:cl(tel),dir:cl(dir),cobro:String(cob).replace(/s\/\.?\s*/i,'').replace(',','.'),link,lat:null,lng:null,aprox:false}}
+    return {tipo:'dir',nombre:cl(nombre),tel:cl(tel),dir:cl(dir),cobro:String(cob).replace(/s\/\.?\s*/i,'').replace(',','.'),link,lat:null,lng:null,aprox:false}}
   $('bLeer').onclick=async()=>{const L2=$('tPeg').value.split(/\r?\n/).map(leerLinea).filter(Boolean);
     if(!L2.length){err('Pega al menos una línea.');return}
     if(ST.ents.length+L2.length>40){err('Puedes enviar hasta 40 entregas a la vez.');return}
@@ -349,36 +478,39 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
         if(!c&&x.dir){const R=await nomi(x.dir+', Piura');if(R&&R[0]){c={lat:+R[0].lat,lng:+R[0].lon};x.aprox=true}await new Promise(r=>setTimeout(r,1100))}
         if(c){x.lat=c.lat;x.lng=c.lng}}catch(_){}
       delete x.link;ST.ents.push(x)}
-    b.disabled=false;b.textContent='Agregar a la lista';$('tPeg').value='';pintar();vista('vHome');
+    b.disabled=false;b.textContent='Agregar a la lista';$('tPeg').value='';ST.paso=1;pintar();vista('zApp');
     const f=L2.filter(x=>x.lat==null||x.aprox).length;if(f)err('Revisa las entregas marcadas: la ubicación se buscó por la dirección y puede no ser exacta.')};
 
   /* ---------- enviar ---------- */
   const ERR={fuera_de_horario:'Ahora estamos cerrados. Programa el recojo de 9:00 a. m. a 9:30 p. m.',dia_cerrado:'Ese día no trabajamos. Elige otro día.',programar_invalido:'Elige un día y hora válidos (de lunes a sábado, de 9:00 a. m. a 9:30 p. m.).',
-    ubicacion_recojo:'Marca el punto de recojo.',demasiadas_entregas:'Puedes enviar hasta 40 entregas a la vez.',demasiados:'Llegaste al límite de entregas del día. Escríbenos.',empresa_invalida:'Este enlace ya no está activo. Escríbenos.'};
-  $('bEnviar').onclick=async()=>{err('');
-    if(!ST.rec){err('Marca el punto de recojo.');return}
-    const i=ST.ents.findIndex(x=>!x.nombre||!telOk(x.tel)||x.lat==null);if(i>=0){err('Completa la entrega '+(i+1)+': '+(!x0(i).nombre?'falta el nombre':!telOk(x0(i).tel)?'revisa el celular':'falta marcar la ubicación')+'.');return}
+    ubicacion_recojo:'Marca el punto de recojo.',demasiadas_entregas:'Puedes enviar hasta 40 entregas a la vez.',demasiados:'Llegaste al límite de entregas del día. Escríbenos.',empresa_invalida:'Este enlace ya no está activo. Escríbenos.',falta_doc:'Para enviar por agencia falta el DNI o RUC de tu empresa.'};
+  async function enviar(){
     let prog=null;if(ST.cuando==='prog'){const d=$('fDia').value,h=$('fHora').value;if(!d){err('Elige el día.');return}prog=d+'T'+h+':00-05:00'}
-    const b=$('bEnviar'),t0=b.textContent;b.disabled=true;b.textContent='Enviando…';
-    try{const {data,error}=await db().rpc('empresa_lote_crear',{p_token:TOK,p:{rec:{lat:ST.rec.lat,lng:ST.rec.lng,dir:ST.rec.dir,ref:ST.rec.ref},programar:prog,
-        entregas:ST.ents.map(x=>({nombre:x.nombre,tel:x.tel,lat:x.lat,lng:x.lng,dir:x.dir,ref:x.ref,que:x.que,cobro:x.cobro,codigo:x.codigo,hora:x.hora,notas:x.notas}))}});
+    const b=$('bSig'),t0=b.textContent;b.disabled=true;b.textContent='Enviando…';
+    try{const {data,error}=await db().rpc('empresa_lote_crear',{p_token:TOK,p:{rec:{lat:ST.rec.lat,lng:ST.rec.lng,dir:ST.rec.dir,ref:ST.rec.ref,doc:ST.doc||null},programar:prog,
+        entregas:ST.ents.map(x=>x.tipo==='agencia'?{tipo:'agencia',nombre:x.nombre,tel:x.tel,dni:x.dni,destino:x.destino,agencia_id:x.agencia_id||null,agencia_otra:x.agencia_otra,paquete:x.paquete,pago:x.pago,que:x.que,codigo:x.codigo,notas:x.notas}
+          :{nombre:x.nombre,tel:x.tel,lat:x.lat,lng:x.lng,dir:x.dir,ref:x.ref,que:x.que,cobro:x.cobro,codigo:x.codigo,hora:x.hora,notas:x.notas})}});
       if(error)throw error;
       const n=data.entregas.length;$('okT').textContent='Recibimos '+(n===1?'tu entrega':'tus '+n+' entregas');
-      $('okS').textContent='Delivery '+M(data.total)+(data.sin_precio?' · '+data.sin_precio+' por confirmar':'')+(prog?' · recojo programado':' · ya vamos a recoger');
+      $('okS').textContent=(prog?'Recojo programado.':'Ya vamos a recoger.')+' Delivery '+M(data.total)+(data.sin_precio?' ('+data.sin_precio+' por confirmar)':'')+'.';
       $('okL').innerHTML=data.entregas.map(x=>`<div class="fila"><span><b>${esc(x.nombre)}</b><small>#${esc(x.ref)} · ${esc(x.zona||'')}</small></span><b>${x.costo==null?'Por confirmar':M(x.costo)}</b></div>`).join('');
-      ST.ents=[];guarda();pintar();vista('vOk');mis()}
+      if(ST.doc&&!E.doc)E.doc=ST.doc;
+      ST.ents=[];ST.paso=0;guarda();pintar();vista('vOk')}
     catch(e){const m=String(e&&e.message||e);const k=Object.keys(ERR).find(k=>m.includes(k));const me=m.match(/entrega_(\d+)_(\w+)/);
-      err(k?ERR[k]:me?'Revisa la entrega '+me[1]+': '+({nombre:'falta el nombre',telefono:'el celular no es válido',ubicacion:'falta marcar la ubicación',cobro:'el monto no es válido'}[me[2]]||'faltan datos')+'.':'No se pudo enviar. Revisa tu internet e intenta de nuevo.')}
-    finally{b.textContent=t0;pintar()}};
-  const x0=i=>ST.ents[i];
-  $('bOtro').onclick=()=>{vista('vHome')};
+      err(k?ERR[k]:me?'Revisa la entrega '+me[1]+': '+({nombre:'falta el nombre',telefono:'el celular no es válido',ubicacion:'falta marcar la ubicación',cobro:'el monto no es válido',dni:'el DNI debe tener 8 dígitos',destino:'falta la ciudad de destino',agencia:'falta la agencia'}[me[2]]||'faltan datos')+'.':'No se pudo enviar. Revisa tu internet e intenta de nuevo.')}
+    finally{b.textContent=t0;pintar()}}
+  $('bOtro').onclick=()=>{vista('zApp')};
+  $('bVerMis').onclick=()=>{vista('zApp');$('tabs').children[1].click()};
 
-  /* ---------- historial ---------- */
+  /* ---------- mis entregas ---------- */
   const EST={pendiente:['Por asignar','pe'],confirmado:['Por asignar','pe'],asignado:['Asignado','pe'],en_camino:['En camino','vi'],recogido:['En camino','vi'],entregado:['Entregado','ok'],cancelado:['Cancelado','no'],rechazado:['Cancelado','no']};
   async function mis(){try{const {data}=await db().rpc('empresa_entregas',{p_token:TOK,p_dias:7});const L2=Array.isArray(data)?data:[];
-      $('mis').innerHTML=L2.length?'<div class="sg">'+L2.map(x=>{const e=EST[x.estado]||[x.estado==='en_recojo'?'Recogiendo':'En proceso','vi'];const f=new Date(x.creado).toLocaleString('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'2-digit',hour:'numeric',minute:'2-digit'});
-        return `<div class="fila"><span><b>${esc(x.nombre)}</b><small>#${esc(x.ref)}${x.codigo?' · '+esc(x.codigo):''} · ${esc(f)}${Number(x.cobro)>0?' · cobrar '+M(x.cobro):''}</small></span><i class="pill ${e[1]}">${e[0]}</i></div>`}).join('')+'</div>'
-        :'<div class="vacio">Aún no hay entregas.</div>'}catch(_){$('mis').innerHTML='<div class="vacio">No se pudo cargar.</div>'}}
+      if(!L2.length){$('mis').innerHTML='<div class="vacio">Aún no tienes entregas en los últimos 7 días.</div>';return}
+      const nE=L2.filter(x=>x.estado==='entregado').length,nC=L2.filter(x=>!['entregado','cancelado','rechazado'].includes(x.estado)).length;
+      $('mis').innerHTML=`<div class="kp"><div><b>${nC}</b><small>En curso</small></div><div><b>${nE}</b><small>Entregadas</small></div><div><b>${L2.length}</b><small>Últimos 7 días</small></div></div>`
+        +'<div class="sg">'+L2.map(x=>{const e=EST[x.estado]||[x.estado==='en_recojo'?'Recogiendo':'En proceso','vi'];const f=new Date(x.creado).toLocaleString('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'2-digit',hour:'numeric',minute:'2-digit'});
+        return `<div class="fila"><span><b>${esc(x.nombre)}</b><small>#${esc(x.ref)}${x.codigo?' · '+esc(x.codigo):''} · ${esc(f)}${Number(x.cobro)>0?' · cobrar '+M(x.cobro):''}</small></span><i class="pill ${e[1]}">${e[0]}</i></div>`}).join('')+'</div>'}
+    catch(_){$('mis').innerHTML='<div class="vacio">No se pudo cargar.</div>'}}
 
   iniciar();
 })();
