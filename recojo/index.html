@@ -376,6 +376,7 @@ async function enviar(){const b=$('bSig');b.disabled=true;b.textContent='Enviand
   if(TIPO==='compra')Object.assign(p,{lugar:st.lugar,detalle:st.detalle,monto_aprox:st.aprox,pagacon:st.met==='efectivo'?st.pc:''});
   else if(TIPO==='encomienda')Object.assign(p,{destino:st.destino,agencia_id:st.agencia==='otra'?'':st.agencia,agencia_otra:st.agencia==='otra'?String(st.ago||'').trim():'',tipo:st.tipo,contenido:st.contenido,rec_nombre:st.rn,rec_dni:st.rdni,env_dni:st.edni,adicional:adicional(),paquetes:(st.paqs||[]).map(q=>({agencia_id:q.agencia==='otra'?'':q.agencia,agencia_otra:q.agencia==='otra'?String(q.ago||'').trim():'',destino:q.destino,tipo:q.tipo,contenido:q.contenido,rec_nombre:q.igual?st.rn:q.rn,rec_dni:q.igual?st.rdni:q.rdni,rec_telefono:q.igual?st.rtel:q.rtel,pago_agencia:q.pa})),rec_telefono:st.rtel,pago_agencia:st.pa});
   try{const {data,error}=await ((ADM&&admDb())||db).rpc(EDIT?'web_pedido_editar':'web_pedido_crear',EDIT?{p_id:EDIT,p_tipo:TIPO,p,p_disp:DISP}:{p_tipo:TIPO,p,p_disp:DISP});if(error)throw error;
+    if(ADM&&TIPO==='compra'&&st.lug&&String(st.lugar||'').trim())try{const lx=(CFG.lugares||[]).find(z=>norm(z.nombre)===norm(st.lugar));if(lx&&lx.lat==null){admDb().rpc('lugar_ubicacion_guardar',{p_nombre:lx.nombre,p_lat:st.lug.lat,p_lng:st.lug.lng}).then(()=>{lx.lat=st.lug?st.lug.lat:null},()=>{})}}catch(_){}
     if(p.programar)data.prog=fechaTxt(st.pd,st.ph);guardaMio(data);guardaUlt();
     st.ok=data;st.cuando='ya';st.pd='';st.ph='';st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.paqs=[];st.rec=null;st.refRec='';st.que='';st.qp='';st.cob='';st.cobOn=false;st.cadm='';st.moto='';st.cliN='';st.cliD='';st.cliQ='';st.cliEN='';st.cliED='';st.cliEQ='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
   catch(e){const m=String(e&&e.message||e);b.disabled=false;pintar();
@@ -389,7 +390,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
   if(b.dataset.moto){st.moto=st.moto===b.dataset.moto?'':b.dataset.moto;guarda();pintar();return}
   if(b.dataset.cli){const c=(CLI||[])[+b.dataset.cli];if(entCli()){usarCliEnt(c);st.cliEQ=''}else{usarCli(c);st.cliQ=''}guarda();pintar();return}
   if(b.dataset.comp){st.comp=st.comp===b.dataset.comp?'':b.dataset.comp;err('');guarda();pintar();return}
-  if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false}st.costo=null;guarda();pintar();return}
+  if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false;st.lugAuto=1}else if(st.lugAuto){st.lug=null;st.lugAuto=0}st.costo=null;guarda();pintar();return}
   const kv=v=>{const i=v.indexOf('|');return [P(+v.slice(0,i)),v.slice(i+1)]};
   if(b.dataset.des){const [o,v]=kv(b.dataset.des);o.destino=v;o.agencia='';err('');guarda();pintar();return}
   if(b.dataset.ag){const [o,v]=kv(b.dataset.ag);o.agencia=v;st.costo=null;err('');guarda();pintar();return}
@@ -410,7 +411,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
   if(r==='sinlug'){st.lugSkip=true;st.lug=null;st.costo=null;st.paso++;err('');pintar();window.scrollTo({top:0,behavior:'smooth'});return}
   if(r==='sig'){const m=valida();if(m){err(m);return}err('');if(st.paso<ULT){st.paso++;if(st.paso===ULT)st.costo=null;pintar();window.scrollTo({top:0,behavior:'smooth'});return}enviar()}});
 document.addEventListener('input',e=>{if(e.target.id==='iCli'){if(entCli())st.cliEQ=e.target.value;else st.cliQ=e.target.value;clearTimeout(window.__tC);window.__tC=setTimeout(buscaCli,200);return}
-  if(e.target.id==='iLug'){st.lugar=e.target.value;guarda();$('lSug').innerHTML=lugSug();return}
+  if(e.target.id==='iLug'){st.lugar=e.target.value;const x=(CFG.lugares||[]).find(z=>norm(z.nombre)===norm(st.lugar)&&z.lat!=null&&isFinite(+z.lat));if(x){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugAuto=1;st.costo=null}else if(st.lugAuto&&st.lug){st.lug=null;st.lugAuto=0;st.costo=null}guarda();$('lSug').innerHTML=lugSug();return}
   if(e.target.dataset&&e.target.dataset.pk){const [k,f]=e.target.dataset.pk.split('|');const o=P(+k);if(!o)return;o[f]=e.target.value;
     if(f==='destino'){const ok=o.agencia==='otra'||(CFG.agencias||[]).some(a=>a.id===o.agencia&&(a.destinos||[]).some(d=>norm(d)===norm(o.destino)));if(!ok){o.agencia='';st.costo=null}$('dSug'+k).innerHTML=sugHtml(+k);$('dAgs'+k).innerHTML=agsHtml(+k)}guarda();return}
   if(ADM&&e.target.id==='iPc'){st.pc=e.target.value;const q=$('tQc');if(q)q.innerHTML=quienCobra()}
@@ -433,7 +434,7 @@ function textosUbi(){const L0=PK==='lug';
   const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);if(L0&&!q&&lgN&&!$('qB').value)$('qB').value=lgN;$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
 async function nombre(){const p=st[PK];if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
   const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st[PK]===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
-function poner(p,txt,sinNombre){err('');st[PK]={lat:+p.lat,lng:+p.lng,txt:txt||''};if(PK==='lug')st.lugSkip=false;st.costo=null;show('rB',false);$('qB').value='';
+function poner(p,txt,sinNombre){err('');st[PK]={lat:+p.lat,lng:+p.lng,txt:txt||''};if(PK==='lug'){st.lugSkip=false;st.lugAuto=0}st.costo=null;show('rB',false);$('qB').value='';
   if(mapa){sincMk();mapa.setView([p.lat,p.lng],16)}
   textosUbi();guarda();if(!txt&&!sinNombre)nombre()}
 const coords=v=>{const m=/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/.exec(decodeURIComponent(String(v||'')))||/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/.exec(String(v||''));return m?{lat:+m[1],lng:+m[2]}:null};
