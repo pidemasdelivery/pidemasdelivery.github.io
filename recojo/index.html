@@ -89,6 +89,11 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
 /* precio y botones */
 .pr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;color:#6B5E55}
 .pr b{font-size:20px;font-weight:800;color:#1F1A17;white-space:nowrap;flex:none}.pr span{min-width:0}
+.sl{position:relative;height:62px;border-radius:999px;background:#C4410C;color:#FFFFFF;font-weight:800;font-size:16.5px;display:flex;align-items:center;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer}
+.sl .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:rgba(255,255,255,.18);width:0}
+.sl .lb{position:relative;flex:1;text-align:center;padding:0 16px 0 64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl .kn{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:#FFFFFF;color:#C4410C;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.sl.va .kn,.sl.va .fill{transition:transform .25s ease,width .25s ease}
 .o{min-height:56px;border-radius:16px;border:0;background:#C4410C;color:#FFFFFF;font-weight:800;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;padding:12px}
 .o:disabled{opacity:.55}
 .b2{min-height:50px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font-weight:700;font-size:15px;cursor:pointer;width:100%}
@@ -353,7 +358,7 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
   {const u=$('uCli');if(u)u.innerHTML=''}/* clientes: se buscan en el mismo buscador de la ubicación */
   $('vista').innerHTML=st.ok?vListo():esUbi?'':st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
-  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}`;
+  $('pie').innerHTML=st.ok?'':(st.paso===ULT&&!EDIT?`<div class="sl" id="bSig" role="button" tabindex="0" aria-label="Desliza para confirmar"><span class="fill"></span><span class="lb">${ADM?'Desliza para crear el pedido':TIPO==='compra'?'Desliza para pedir tu compra':TIPO==='recojo'?'Desliza para pedir el delivery':'Desliza para pedir el recojo'}</span><span class="kn" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><button type="button" hidden data-pd-no-a data-r="sig" id="bSigH"></button>`:`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>`)+`${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}`;
 }
 /* ---------- validar y avanzar ---------- */
 function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
@@ -517,6 +522,19 @@ if(EDIT){(async()=>{const D=admDb();if(!D){err('Abre esta página desde el admin
   }catch(e){err('No se pudo cargar el pedido para editarlo.')}})()}
 /* repetir el último pedido de este celular */
 if(!ADM&&/[?&]repetir=1/.test(location.search)){try{const u=JSON.parse(localStorage.getItem('pd_web_ult_'+TIPO)||'null');if(u){Object.assign(st,u,{paso:0,ok:null,costo:null,cCalc:false});guarda();pintar()}history.replaceState(null,'',location.pathname)}catch(_){}}
+
+/* botón deslizante para confirmar el pedido (evita toques sin querer) */
+(function(){let d=null;
+  const fin=ok=>{if(!d)return;const {el,kn,fl,max}=d;d=null;el.classList.add('va');
+    if(ok){kn.style.transform='translateX('+max+'px)';fl.style.width='100%';setTimeout(()=>{const h=document.getElementById('bSigH');if(h)h.click();setTimeout(()=>{if(el.isConnected){el.classList.add('va');kn.style.transform='';fl.style.width='0'}},1200)},120)}
+    else{kn.style.transform='';fl.style.width='0'}};
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('#bSig.sl');if(!el)return;const kn=el.querySelector('.kn'),fl=el.querySelector('.fill');
+    const max=el.clientWidth-kn.offsetWidth-10;d={el,kn,fl,max,x0:e.clientX,id:e.pointerId,mov:false};el.classList.remove('va');try{el.setPointerCapture(e.pointerId)}catch(_){}});
+  document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const dx=Math.max(0,Math.min(d.max,e.clientX-d.x0));if(dx>4)d.mov=true;d.kn.style.transform='translateX('+dx+'px)';d.fl.style.width=(dx+57)+'px'});
+  const up=e=>{if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x0;fin(dx>=d.max*0.85)};
+  document.addEventListener('pointerup',up);document.addEventListener('pointercancel',e=>{if(d&&e.pointerId===d.id)fin(false)});
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.id==='bSig'&&document.activeElement.classList.contains('sl')){e.preventDefault();const h=document.getElementById('bSigH');if(h)h.click()}});
+})();
 /* cliente frecuente elegido en el admin: llega ya lleno */
 if(ADM){try{const fv=window.parent&&window.parent.pdWebPre;if(fv&&fv.cot){window.parent.pdWebPre=null;const c=fv.cot;Object.assign(st,DEF());if(c.rlat!=null)st.rec={lat:+c.rlat,lng:+c.rlng,txt:c.rtxt||''};if(c.elat!=null)st.ubi={lat:+c.elat,lng:+c.elng,txt:c.etxt||''};if(Number(c.tarifa)>0)st.cadm=String(c.tarifa);st.cotId=c.id;guarda()}else if(fv){window.parent.pdWebPre=null;usarCli({n:fv.rnom,t:fv.rtel,d:fv.rdir,dr:fv.rdir,ur:fv.rubi,ref:fv.rref,que:fv.lleva,costo:fv.costo,quien:/recib/i.test(fv.quien||'')?'recibe':(fv.quien?'envia':'')});guarda()}}catch(_){}}
 pintar();
