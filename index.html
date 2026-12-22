@@ -128,6 +128,23 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <span>© <span id="anio">2026</span> GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</span>
   </footer>
 </div>
+<style>
+#pdCer{position:fixed;inset:0;z-index:2147482000;background:#FFFFFF;overflow-y:auto;overscroll-behavior:contain;font-family:inherit;color:#1F1A17;animation:cerIn .2s ease}
+@keyframes cerIn{from{opacity:0}to{opacity:1}}
+#pdCer[hidden]{display:none}
+#pdCer .w{max-width:440px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 22px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;box-sizing:border-box;min-height:100%}
+#pdCer .lu{width:86px;height:86px;border-radius:50%;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center;margin:12px 0 20px}#pdCer .lu svg{width:34px;height:34px}
+#pdCer h1{margin:0;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+#pdCer .vu{margin:12px 0 0;font-size:18px;line-height:1.4;color:#6B5E55}#pdCer .vu b{display:block;color:#1F1A17;font-weight:800}
+#pdCer .tb{width:100%;margin:26px 0 0;background:#fff;border:1px solid #F1E4DA;border-radius:18px;padding:6px;box-sizing:border-box}
+#pdCer .tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;font-size:16.5px;font-weight:700}
+#pdCer .tr span:last-child{white-space:nowrap}#pdCer .tr.ce span:last-child{color:#6B5E55}
+#pdCer .tr.hoy{background:#FDEBDF;color:#9A3412;font-weight:800}
+#pdCer .bp{width:100%;height:56px;margin-top:16px;border:0;border-radius:16px;background:#C4410C;color:#fff;font:inherit;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}#pdCer .bp svg{width:22px;height:22px}
+#pdCer .bs{width:100%;height:56px;margin-top:10px;border:1px solid #E9DFD6;border-radius:16px;background:#fff;color:#1F1A17;font:inherit;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+#pdCer .bp:active,#pdCer .bs:active{transform:scale(.98)}
+#pdCer .nt{margin:16px 6px 0;font-size:14.5px;line-height:1.45;color:#6B5E55}
+</style>
 <script>const HOR={abre:540,ult:1290};
 function limaMin(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Lima',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>+(f.find(x=>x.type===k)||{}).value;return (g('hour')%24)*60+g('minute')}
 const hTxt=m=>{const h=Math.floor(m/60),mi=m%60;return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+' '+(h<12?'am':'pm')};
@@ -136,7 +153,22 @@ const dow=f=>new Date(f+'T12:00:00-05:00').getUTCDay();
 function proxAbre(m){if(dow(limaF())!==0&&m<HOR.abre)return 'hoy';for(let o=1;o<8;o++){const y=limaF(o);if(dow(y)!==0)return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y+'T12:00:00-05:00'))}return 'mañana'}
 (function(){const e=document.getElementById('hor');if(!e)return;const m=limaMin(),dom=dow(limaF())===0,ab=!dom&&m>=HOR.abre&&m<HOR.ult;
 e.innerHTML=ab?`<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`})();
-
+/* Pantalla «Estamos cerrados», igual que en la tienda */
+(function(){try{if(sessionStorage.getItem('pdCerVisto'))return}catch(_){}
+  const m=limaMin(),hoy=limaF(),dom=dow(hoy)===0,ab=!dom&&m>=HOR.abre&&m<HOR.ult;if(ab)return;
+  const t=x=>{const h=Math.floor(x/60),mi=x%60;return (h%12||12)+':'+String(mi).padStart(2,'0')+' '+(h<12?'a. m.':'p. m.')};
+  const pa=proxAbre(m),D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],hd=dow(hoy);
+  const filas=[1,2,3,4,5,6,0].map(d=>`<div class="tr${d===0?' ce':''}${d===hd?' hoy':''}"><span>${D[d]}${d===hd?' · hoy':''}</span><span>${d===0?'Cerrado':t(HOR.abre)+' – '+t(HOR.ult)}</span></div>`).join('');
+  const el=document.createElement('div');el.id='pdCer';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','pdCerT');
+  el.innerHTML=`<div class="w"><div class="lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div>
+    <h1 id="pdCerT">Estamos cerrados</h1><p class="vu">Volvemos a recibir pedidos<b>${pa} a las ${t(HOR.abre)}</b></p>
+    <div class="tb">${filas}</div>
+    <button type="button" class="bp" id="pdCerP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Programar un pedido</button>
+    <a class="bs" href="/seguir/">Seguir mi pedido</a>
+    <p class="nt">Elige el servicio y programa la entrega. Lo atendemos apenas abramos.</p></div>`;
+  document.body.appendChild(el);document.documentElement.style.overflow='hidden';
+  document.getElementById('pdCerP').onclick=()=>{try{sessionStorage.setItem('pdCerVisto','1')}catch(_){}el.remove();document.documentElement.style.overflow=''};
+})();
 </script>
 <div class="csh" id="csh"><div class="sC" role="dialog" aria-modal="true"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
