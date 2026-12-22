@@ -162,7 +162,7 @@ const EDIT=ADM?(new URLSearchParams(location.search).get('editar')||''):'';
 const GUARDA='pd_web_'+(ADM?'adm_':'')+TIPO+(EDIT?'_ed':'');
 const norm=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let CFG={tarifas:{},agencias:[]};
-const DEF=()=>({paso:0,ubi:null,lug:null,lugSkip:false,costo:null,km:null,cCalc:false,ref:'',lugar:'',detalle:'',aprox:'',destino:'',agencia:'',tipo:'',contenido:'',rn:'',rdni:'',edni:'',paqs:[],rec:null,refRec:'',que:'',qp:'',cob:'',cobOn:false,rtel:'',nom:'',tel:'',met:'',pc:'',pa:'',ok:null});
+const DEF=()=>({paso:0,ubi:null,lug:null,lugSkip:false,costo:null,km:null,cCalc:false,ref:'',lugar:'',detalle:'',aprox:'',destino:'',agencia:'',tipo:'',contenido:'',rn:'',rdni:'',edni:'',paqs:[],rec:null,refRec:'',que:'',qp:'',cob:'',cobOn:false,rtel:'',nom:'',tel:'',met:'',pc:'',pa:'',ok:null,cotId:null});
 /* admin: el borrador dura 2 horas; después empieza limpio */
 const st=(()=>{try{const g=EDIT?null:JSON.parse(localStorage.getItem(GUARDA)||'null');if(g&&g.v===1&&!(ADM&&!(Date.now()-(g.t||0)<2*3600e3)))return Object.assign({paqs:[]},g.d,{paso:0,ok:null,costo:null,cCalc:false})}catch(_){}return null})()||DEF();
 const guarda=()=>{try{const d=Object.assign({},st);delete d.ok;localStorage.setItem(GUARDA,JSON.stringify({v:1,t:Date.now(),d}))}catch(_){}};
@@ -389,6 +389,7 @@ async function enviar(){const b=$('bSig');
     if(win){const tx=TIPO==='compra'?'una nueva compra asignada':TIPO==='encomienda'?'una nueva encomienda asignada':'un nuevo servicio de recojo y entrega asignado';try{win.location.href='https://wa.me/'+wt+'?text='+encodeURIComponent(['*pidemas.pe*','¡Hola, '+String(mo.nombre_completo||'motorizado').trim()+'!','Tienes '+tx+'.','Pedido: #'+String(data.ref||String(data.id||'').slice(0,8)).replace(/^#/,'').toUpperCase(),'Entra al panel para revisarlo:','https://pidemas.pe/motorizado/'].join('\n'));win=null}catch(_){}}
     if(ADM&&TIPO==='compra'&&st.lug&&String(st.lugar||'').trim())try{const lx=(CFG.lugares||[]).find(z=>norm(z.nombre)===norm(st.lugar));if(lx&&lx.lat==null){admDb().rpc('lugar_ubicacion_guardar',{p_nombre:lx.nombre,p_lat:st.lug.lat,p_lng:st.lug.lng}).then(()=>{lx.lat=st.lug?st.lug.lat:null},()=>{})}}catch(_){}
     if(p.programar)data.prog=fechaTxt(st.pd,st.ph);guardaMio(data);guardaUlt();
+    if(ADM&&st.cotId&&data&&data.id){try{admDb().rpc('cot_pedido_vincular',{p_id:st.cotId,p_pedido:data.id}).then(()=>{},()=>{})}catch(_){}}
     if(ADM){Object.assign(st,DEF());st.ok=data}/* admin: el siguiente pedido empieza sin los datos del anterior */
     st.ok=data;st.cuando='ya';st.pd='';st.ph='';st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.paqs=[];st.rec=null;st.refRec='';st.que='';st.qp='';st.cob='';st.cobOn=false;st.cadm='';st.moto='';st.cliN='';st.cliD='';st.cliQ='';st.cliEN='';st.cliED='';st.cliEQ='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
   catch(e){try{win&&win.close()}catch(_){}const m=String(e&&e.message||e);b.disabled=false;pintar();
@@ -517,7 +518,7 @@ if(EDIT){(async()=>{const D=admDb();if(!D){err('Abre esta página desde el admin
 /* repetir el último pedido de este celular */
 if(!ADM&&/[?&]repetir=1/.test(location.search)){try{const u=JSON.parse(localStorage.getItem('pd_web_ult_'+TIPO)||'null');if(u){Object.assign(st,u,{paso:0,ok:null,costo:null,cCalc:false});guarda();pintar()}history.replaceState(null,'',location.pathname)}catch(_){}}
 /* cliente frecuente elegido en el admin: llega ya lleno */
-if(ADM){try{const fv=window.parent&&window.parent.pdWebPre;if(fv){window.parent.pdWebPre=null;usarCli({n:fv.rnom,t:fv.rtel,d:fv.rdir,dr:fv.rdir,ur:fv.rubi,ref:fv.rref,que:fv.lleva,costo:fv.costo,quien:/recib/i.test(fv.quien||'')?'recibe':(fv.quien?'envia':'')});guarda()}}catch(_){}}
+if(ADM){try{const fv=window.parent&&window.parent.pdWebPre;if(fv&&fv.cot){window.parent.pdWebPre=null;const c=fv.cot;Object.assign(st,DEF());if(c.rlat!=null)st.rec={lat:+c.rlat,lng:+c.rlng,txt:c.rtxt||''};if(c.elat!=null)st.ubi={lat:+c.elat,lng:+c.elng,txt:c.etxt||''};if(Number(c.tarifa)>0)st.cadm=String(c.tarifa);st.cotId=c.id;guarda()}else if(fv){window.parent.pdWebPre=null;usarCli({n:fv.rnom,t:fv.rtel,d:fv.rdir,dr:fv.rdir,ur:fv.rubi,ref:fv.rref,que:fv.lleva,costo:fv.costo,quien:/recib/i.test(fv.quien||'')?'recibe':(fv.quien?'envia':'')});guarda()}}catch(_){}}
 pintar();
 db.rpc('web_config').then(({data})=>{if(data){CFG=data;if(!st.ok&&!esMapa()){lee();pintar()}}},()=>{});
 })();
