@@ -426,10 +426,11 @@ function iniMapa(){if(mapa)return;mapa=L.map('mapa',{zoomControl:false}).setView
 function sincMk(){const q=st[PK];try{if(!q){if(mk){mk.remove();mk=null}return}if(!mk){mk=L.marker([q.lat,q.lng],{icon:pin(),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const z=mk.getLatLng();st[PK]={lat:z.lat,lng:z.lng,txt:''};st.costo=null;textosUbi();nombre()})}else mk.setLatLng([q.lat,q.lng])}catch(_){}}
 function textosUbi(){const L0=PK==='lug';
   const RC=PK==='rec';
-  $('uT').textContent=RC?'¿Dónde recogemos?':L0?'¿Dónde compramos?':TIPO==='compra'?'¿Dónde te llevamos la compra?':TIPO==='recojo'?'¿Dónde entregamos?':'¿Dónde recogemos tu encomienda?';
-  $('uS').textContent=RC?'Marca el punto donde el motorizado recoge.':TIPO==='recojo'?'Marca el punto donde el motorizado entrega.':L0?'Marca la tienda o el mercado para calcular el delivery.':TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
+  const lgN=String(st.lugar||'').trim();
+  $('uT').textContent=RC?'¿Dónde recogemos?':L0?(lgN?'¿Dónde queda '+lgN+'?':'Ubicación del lugar de compra'):TIPO==='compra'?'¿Dónde te llevamos la compra?':TIPO==='recojo'?'¿Dónde entregamos?':'¿Dónde recogemos tu encomienda?';
+  $('uS').textContent=RC?'Marca el punto donde el motorizado recoge.':TIPO==='recojo'?'Marca el punto donde el motorizado entrega.':L0?'Búscalo o márcalo en el mapa para calcular el delivery.':TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
   $('ubK').textContent=RC?'Recojo':L0?'Lugar de compra':TIPO==='compra'||TIPO==='recojo'?'Entrega':'Recojo';$('iRef').value=(RC?st.refRec:st.ref)||'';$('iRef').closest('.cd').classList.toggle('hide',L0);
-  const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
+  const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);if(L0&&!q&&lgN&&!$('qB').value)$('qB').value=lgN;$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
 async function nombre(){const p=st[PK];if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
   const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st[PK]===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
 function poner(p,txt,sinNombre){err('');st[PK]={lat:+p.lat,lng:+p.lng,txt:txt||''};if(PK==='lug')st.lugSkip=false;st.costo=null;show('rB',false);$('qB').value='';
