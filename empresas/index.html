@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="pd-version" content="202612221303">
+<meta name="pd-version" content="202612221324">
 <title>Entregas para empresas · pidemas.pe</title>
 <meta name="description" content="Registra tu empresa en pidemas.pe y envía todas tus entregas juntas: a domicilio en Piura o a la agencia, con factura y precio fijo por zona.">
 <meta name="theme-color" content="#FFFFFF">
@@ -130,9 +130,6 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
     <div class="op" id="cVol"><button type="button" data-v="Hasta 20 por semana">Hasta 20</button><button type="button" data-v="20 a 50 por semana">20 a 50</button><button type="button" data-v="50 a 150 por semana">50 a 150</button><button type="button" data-v="Más de 150 por semana">Más de 150</button></div>
     <div class="k">¿A dónde van? <small>(puedes marcar varias)</small></div>
     <div class="chips" id="cDest"><button type="button" data-v="Piura">Piura</button><button type="button" data-v="Castilla">Castilla</button><button type="button" data-v="Veintiséis de Octubre">Veintiséis de Octubre</button><button type="button" data-v="Catacaos">Catacaos</button><button type="button" data-v="Otros distritos">Otros distritos</button><button type="button" data-v="Otras ciudades por agencia">Otras ciudades por agencia</button></div>
-    <div class="k">¿Cobramos el producto contra entrega?</div>
-    <div class="op" id="cCob"><button type="button" data-v="si">Sí<small>Algunas o todas</small></button><button type="button" data-v="no">No<small>Ya vienen pagadas</small></button></div>
-    <div class="lbl2">¿Qué vendes? (opcional)</div><div class="fi"><input id="fRub" placeholder="Ej. ropa, cosméticos, repuestos" autocomplete="off"></div>
   </div>
 
   <div class="cd"><div class="ti"><i>4</i><b>Recojo</b></div>
@@ -167,7 +164,7 @@ const rucOk=r=>{if(!/^(10|15|17|20)\d{9}$/.test(r))return false;const f=[5,4,3,2
 const telOk=v=>{let t=dg(v).replace(/^00/,'');if(/^51(9\d{8})$/.test(t))t=t.slice(2);return /^(9\d{8}|[1-9]\d{9,14})$/.test(t)};
 const S={vol:'',dest:[],cob:'',hor:'',liq:'',fre:''};
 const uno=(id,k)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S[k]=S[k]===b.dataset.v?'':b.dataset.v;[...$(id).children].forEach(x=>x.classList.toggle('on',x.dataset.v===S[k]))});
-uno('cVol','vol');uno('cCob','cob');uno('cHor','hor');uno('cLiq','liq');uno('cFre','fre');
+uno('cVol','vol');uno('cHor','hor');uno('cLiq','liq');uno('cFre','fre');
 $('cDest').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v,i=S.dest.indexOf(v);if(i>=0)S.dest.splice(i,1);else S.dest.push(v);b.classList.toggle('on',i<0)});
 function err(m,id){const e=$('err');e.textContent=m||'';e.classList.toggle('hide',!m);document.querySelectorAll('.fi.mal').forEach(x=>x.classList.remove('mal'));
   if(id){const f=$(id).closest('.fi');f.classList.add('mal');f.scrollIntoView({behavior:'smooth',block:'center'})}else if(m)e.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -183,7 +180,7 @@ $('bEnviar').onclick=async()=>{err('');
   if(!S.vol){err('Elige cuántas entregas harías aproximadamente.');return}
   if(!S.dest.length){err('Marca a dónde van tus entregas.');return}
   const b=$('bEnviar');b.disabled=true;b.textContent='Enviando…';
-  try{const {error}=await db.rpc('empresa_solicitud_crear',{p:{ruc,razon_social:raz,nombre_comercial:$('fCom').value.trim(),direccion_fiscal:dirF,correo:cor,contacto:con,celular:cel,rubro:$('fRub').value.trim(),
+  try{const {error}=await db.rpc('empresa_solicitud_crear',{p:{ruc,razon_social:raz,nombre_comercial:$('fCom').value.trim(),direccion_fiscal:dirF,correo:cor,contacto:con,celular:cel,
       volumen:S.vol,destinos:S.dest,contraentrega:S.cob,liquidacion:S.liq,frecuencia:S.fre,horario:S.hor,dir_recojo:$('fRec').value.trim(),comentarios:$('fCom2').value.trim()}});
     if(error)throw error;$('vForm').classList.add('hide');$('vOk').classList.remove('hide');window.scrollTo(0,0)}
   catch(e){const m=String(e&&e.message||e);err(/ruc_invalido/.test(m)?'Revisa el RUC.':/celular/.test(m)?'Revisa el celular.':/correo/.test(m)?'Revisa el correo.':/demasiados/.test(m)?'Ya recibimos tus datos. Te escribiremos pronto.':'No se pudo enviar. Revisa tu internet e intenta de nuevo.')}
