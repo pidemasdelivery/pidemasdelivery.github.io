@@ -92,6 +92,7 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
 .o{min-height:56px;border-radius:16px;border:0;background:#C4410C;color:#FFFFFF;font-weight:800;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;padding:12px}
 .o:disabled{opacity:.55}
 .b2{min-height:50px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+.bs2{min-height:52px;border-radius:16px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font:800 16px Inter,system-ui,sans-serif;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;padding:10px 12px}.bs2:active{transform:scale(.98)}
 .lk{border:0;background:none;color:#C4410C;text-decoration:underline;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;padding:8px;align-self:center}
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:#15803D;color:#FFFFFF!important;font-weight:800;font-size:16px;text-decoration:none;padding:10px 14px}
 .listo{text-align:center;align-items:center}
@@ -338,14 +339,14 @@ function vListo(){const r=st.ok;if(EDIT)return `<div class="cd listo"><div class
   return `<div class="cd listo"><div class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <b>¡Listo! Tu ${TIPO==='compra'?'compra':TIPO==='recojo'?'delivery':'encomienda'} ya está en Pidemás</b><p class="tx">Pedido #${E(r.ref)}. ${r.prog?' Programado para '+E(r.prog)+'.':''} Te escribiremos por WhatsApp al ${E(st.tel)} para confirmarlo${r.costo==null?' y decirte el precio':''}.</p></div>
   <a class="b2" data-pd-no-a href="/seguir/" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box">Seguir mi pedido</a>
-  <button type="button" class="lk" data-pd-no-a data-r="otro">Hacer otro pedido</button>`}
+  <button type="button" class="bs2" data-pd-no-a data-r="otro">Hacer otro pedido</button>`}
 function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   const esUbi=esMapa();show('pUbi',esUbi);
   if(esUbi){PK=MAPAS[st.paso];iniMapa();sincMk();textosUbi();setTimeout(()=>{try{mapa.invalidateSize();const q=st[PK];if(q)mapa.setView([q.lat,q.lng],16)}catch(_){}},60)}
   if(!st.ok&&st.paso===ULT&&!st.cCalc&&st.costo==null)calcPrecio();
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
   $('vista').innerHTML=st.ok?vListo():esUbi?(ADM&&(TIPO==='recojo'?(st.paso===0||entCli()):MAPAS[st.paso]==='ubi')?cliCard():''):st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
-  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="lk" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="lk" data-pd-no-a data-r="atras">Volver</button>':''}${ADM&&st.paso===0?'<button type="button" class="lk" data-pd-no-a data-r="completo" style="color:#6B5E55;font-weight:600">Usar el formulario completo</button>':''}`;
+  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}${ADM&&st.paso===0?'<button type="button" class="bs2" data-pd-no-a data-r="completo">Usar el formulario completo</button>':''}`;
 }
 /* ---------- validar y avanzar ---------- */
 function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
