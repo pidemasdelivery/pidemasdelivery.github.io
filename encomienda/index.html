@@ -222,7 +222,7 @@ function lugSug(){const q=norm(st.lugar);if(q.length<2)return '';const L=(CFG.lu
 let CLI=null,MOTOS=null;
 function usarCli(c){if(!c)return;st.cliN=c.n;st.cliD=c.d||'';st.nom=c.n;st.tel=dig(c.t).replace(/^51(?=9\d{8}$)/,'');if(c.doc)st.edni=dig(c.doc);
   const ll=(c.lat!=null&&c.lng!=null&&isFinite(+c.lat))?{lat:+c.lat,lng:+c.lng}:null;const ur=c.ur&&coords(c.ur);
-  const pt=TIPO==='compra'?(ll||ur):(ur||ll);if(pt){const o2={lat:pt.lat,lng:pt.lng,txt:(TIPO!=='compra'&&c.dr)||c.d||c.n};if(TIPO==='recojo'){st.rec=o2;if(esMapa()&&PK==='rec'){sincMk();try{mapa.setView([o2.lat,o2.lng],16)}catch(_){}}}else st.ubi=o2;st.costo=null}
+  const pt=TIPO==='compra'?(ll||ur):(ur||ll);if(pt){const o2={lat:pt.lat,lng:pt.lng,txt:(TIPO!=='compra'&&c.dr)||c.d||c.n};if(TIPO==='recojo'){st.rec=o2;if(esMapa()&&PK==='rec'){sincMk();try{mapa.setView([o2.lat,o2.lng],16)}catch(_){}}}else{st.ubi=o2;if(esMapa()&&PK==='ubi'){sincMk();try{mapa.setView([o2.lat,o2.lng],16)}catch(_){}}}st.costo=null}
   if(c.ref){if(TIPO==='recojo')st.refRec=c.ref;else st.ref=c.ref}if(c.que)st.que=c.que;if(c.costo)st.cadm=String(c.costo);if(c.quien)st.qp=c.quien}
 async function cargaCli(){if(CLI)return CLI;const d=admDb();if(!d)return CLI=[];try{const [a,b]=await Promise.all([d.from('clientes').select('id,nombre_completo,telefono,documento,direccion,latitud,longitud,referencia,direccion_recojo,ubicacion_recojo_url,activo'),d.from('negocios').select('id,nombre,telefono,direccion,latitud,longitud')]);
   CLI=((a.data||[]).filter(c=>c.activo!==false).map(c=>({n:String(c.nombre_completo||'').trim(),t:c.telefono,doc:c.documento,d:c.direccion,lat:c.latitud,lng:c.longitud,ur:c.ubicacion_recojo_url,dr:c.direccion_recojo}))).concat((b.data||[]).map(x=>({n:String(x.nombre||'').trim(),t:x.telefono,d:x.direccion,lat:x.latitud,lng:x.longitud,neg:1})))}catch(_){CLI=[]}return CLI}
@@ -240,7 +240,7 @@ async function buscaCli(){const cq=entCli()?st.cliEQ:st.cliQ,q=norm(cq),qd=dig(c
   r.innerHTML=R2.length?`<div class="sg">${R2.map(([c,i])=>`<button type="button" data-pd-no-a data-cli="${i}"><b>${E(c.n||'Cliente')}</b>${c.neg?' <small style="color:#C4410C;font-weight:800">Negocio</small>':''}<small style="display:block;font-size:12.5px;color:#6B5E55;font-weight:500">${E([dig(c.t).slice(-9),c.d].filter(Boolean).join(' · ')||'Sin datos')}${(c.lat!=null&&c.lng!=null)||c.ur?' · <b style="color:#15803D">ubicación guardada</b>':''}</small></button>`).join('')}</div>`:'<div class="ay" style="margin-top:0">No hay clientes con ese nombre o número.</div>'}
 function motoCard(){if(!ADM)return '';const L=MOTOS;
   return `<div class="cd"><div class="k">Asignar motorizado <small>(opcional)</small></div>${L==null?'<div class="ay" style="margin-top:0">Cargando motorizados…</div>':L.length?`<div class="op">${L.map(m=>`<button type="button" data-pd-no-a data-moto="${E(m.id)}" class="${st.moto===m.id?'on':''}">${E(m.nombre_completo||'Motorizado')}</button>`).join('')}</div>`:'<div class="ay" style="margin-top:0">No hay motorizados activos.</div>'}<div class="ay">${st.moto?'Se le asigna y le llega el aviso.':'Si no eliges, queda pendiente para asignar después.'}</div></div>`}
-function vCompra0(){return `${cliCard()}<h1>${ADM?'Nueva compra':'¿Qué compramos por ti?'}</h1><p class="tx">Dinos dónde comprar y qué necesitas. Un motorizado lo compra y te lo lleva.</p>
+function vCompra0(){return `<h1>${ADM?'Nueva compra':'¿Qué compramos por ti?'}</h1><p class="tx">Dinos dónde comprar y qué necesitas. Un motorizado lo compra y te lo lleva.</p>
   <div class="cd"><label class="k" for="iLug">¿Dónde compramos?</label>${fld('iLug',IC.s,'Ej. Metro de Grau, mercado, botica',st.lugar,'maxlength="150"')}<div id="lSug">${lugSug()}</div>
   <label class="k" for="iDet">¿Qué compramos?</label><textarea class="ta" id="iDet" maxlength="800" placeholder="Una cosa por línea. Ej.&#10;1 kg de arroz&#10;2 leches Gloria">${E(st.detalle)}</textarea>
   <label class="k" for="iApr">¿Cuánto costaría más o menos? <small>(opcional)</small></label>${fld('iApr',IC.m,'Ej. 40',st.aprox,'inputmode="decimal" maxlength="8"')}
@@ -261,7 +261,7 @@ function paqCard(k){const o=P(k),varios=nPaq()>1;
     <div class="k">¿En qué agencia?</div><div id="dAgs${k}">${agsHtml(k)}</div>
     <div class="k">¿Qué tamaño tiene?</div><div class="op">${TIPOS.map(([t,n])=>`<button type="button" data-pd-no-a data-tp="${k}|${t}" class="${o.tipo===t?'on':''}">${n}</button>`).join('')}</div>
     <label class="k" for="iCon${k}">¿Qué envías? <small>(opcional)</small></label>${fld('iCon'+k,IC.s,'Ej. ropa, documentos, repuestos',o.contenido,`maxlength="300" data-pk="${k}|contenido"`)}</div>`}
-function vEnc0(){let h=`${cliCard()}<h1>${ADM?'Nueva encomienda':'Envía tu encomienda'}</h1><p class="tx">La recogemos donde estés y la dejamos en la agencia que elijas. Si envías a varias agencias, agrega otro paquete.</p>`;
+function vEnc0(){let h=`<h1>${ADM?'Nueva encomienda':'Envía tu encomienda'}</h1><p class="tx">La recogemos donde estés y la dejamos en la agencia que elijas. Si envías a varias agencias, agrega otro paquete.</p>`;
   for(let k=0;k<nPaq();k++)h+=paqCard(k);
   if(nPaq()<6)h+=`<button type="button" class="b2" data-pd-no-a data-r="addpaq" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C4410C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar otro paquete</button>`;
   return h}
@@ -344,7 +344,7 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   if(esUbi){PK=MAPAS[st.paso];iniMapa();sincMk();textosUbi();setTimeout(()=>{try{mapa.invalidateSize();const q=st[PK];if(q)mapa.setView([q.lat,q.lng],16)}catch(_){}},60)}
   if(!st.ok&&st.paso===ULT&&!st.cCalc&&st.costo==null)calcPrecio();
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
-  $('vista').innerHTML=st.ok?vListo():esUbi?(TIPO==='recojo'&&(st.paso===0||entCli())&&ADM?cliCard():''):st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
+  $('vista').innerHTML=st.ok?vListo():esUbi?(ADM&&(TIPO==='recojo'?(st.paso===0||entCli()):MAPAS[st.paso]==='ubi')?cliCard():''):st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
   $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="lk" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="lk" data-pd-no-a data-r="atras">Volver</button>':''}${ADM&&st.paso===0?'<button type="button" class="lk" data-pd-no-a data-r="completo" style="color:#6B5E55;font-weight:600">Usar el formulario completo</button>':''}`;
 }
 /* ---------- validar y avanzar ---------- */
