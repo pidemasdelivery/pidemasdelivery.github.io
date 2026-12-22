@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="pd-version" content="202612221151">
+<meta name="robots" content="noindex">
+<title>Entregas empresariales · pidemas.pe</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#FDF8F4;color:#1F1A17;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{box-shadow:none!important}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:500}
+.logo{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none}.logo img{width:100%;height:100%;object-fit:cover}
+.cu{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+h1{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 0}
+.tx{font-size:15px;color:#6B5E55;line-height:1.45;margin:0}
+.hide{display:none!important}
+.err{background:#FDECEC;color:#B42318;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.pasos{display:flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:10px 12px}
+.pasos .s{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #E9DFD6;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#8A7B70;background:#FFFFFF}
+.pasos .s.ok{background:#FFF4EC;border-color:#FFF4EC;color:#C4410C}
+.pasos .s.on{width:auto;height:auto;border:0;border-radius:999px;background:#C4410C;color:#FFFFFF;padding:5px 16px 5px 5px;gap:9px;font-size:18px;font-weight:800;white-space:nowrap}
+.pasos .s.on i{width:30px;height:30px;border-radius:50%;background:#FFFFFF;color:#C4410C;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:800}
+.pasos .ln{flex:1;min-width:6px;height:2px;border-radius:2px;background:#F1E4DA}.pasos .ln.ok{background:#C4410C}
+.cd{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.k{font-size:14px;font-weight:800;color:#1F1A17}
+.k small{font-weight:500;color:#8A7B70}
+.ay{font-size:13px;color:#6B5E55;line-height:1.4;margin-top:-6px}
+.fi{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}
+.fi:focus-within{border-color:#C4410C;background:#FFFFFF}
+.fi i{flex:none;color:#C4410C;font-style:normal;font-weight:800;font-size:15px;display:flex}
+.fi input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
+.fi input::placeholder,.ta::placeholder{color:#A8988C;font-weight:500}
+.ta{width:100%;min-height:96px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3;padding:12px 14px;font:500 16px/1.45 Inter,system-ui,sans-serif;color:#1F1A17;outline:none;resize:vertical}
+.ta:focus{border-color:#C4410C;background:#FFFFFF}
+.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.op button{min-height:54px;padding:8px 10px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font:700 15px/1.25 Inter,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.op button small{font-weight:600;font-size:13px;color:#6B5E55}
+.op button.on{border:2px solid #C4410C;padding:7px 9px;background:#FFF9F5;font-weight:800}
+.op button.on small{color:#C4410C}
+.op.uno{grid-template-columns:1fr}
+.op.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#F5EEE8;border-radius:12px;padding:4px}
+.seg button{min-height:38px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:14px;color:#6B5E55;cursor:pointer}
+.seg button.on{background:#FFFFFF;color:#1F1A17;border:1px solid #E9DFD6}
+.hh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hh button{min-height:40px;padding:0 2px;border:1px solid #E9DFD6;border-radius:10px;background:#FFFFFF;font-weight:700;font-size:13.5px;color:#1F1A17;cursor:pointer;white-space:nowrap}
+.hh button.on{border:2px solid #C4410C;background:#FFF9F5}
+.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor i{flex:none;width:9px;height:9px;border-radius:50%;background:#15803D}.hor.c b{color:#B42318}.hor.c i{background:#B42318}
+select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3;padding:0 12px;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
+.nota{padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font-size:13.5px;line-height:1.45;color:#1F1A17}
+.sg{display:flex;flex-direction:column;border:1px solid #E9DFD6;border-radius:14px;overflow:hidden;background:#FFFFFF}
+.sg button{min-height:48px;padding:10px 14px;border:0;border-top:1px solid #F1E4DA;background:#FFFFFF;text-align:left;font:600 15px Inter,system-ui,sans-serif;color:#1F1A17;cursor:pointer}.sg button:first-child{border-top:0}
+/* ubicación (igual al tarifario) */
+.ubiCard{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sq{display:flex;align-items:center;gap:8px;height:52px;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;padding:0 14px 0 12px;color:#9C8F86}
+.sq:focus-within{border-color:#C4410C}
+.sq input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:500 16px/1.2 Inter,system-ui,sans-serif;color:#1F1A17}
+.res{display:flex;flex-direction:column;border:1px solid #F1E4DA;border-radius:14px;overflow:hidden;background:#FFFFFF}
+.res button{text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #F1E4DA;background:#FFFFFF;font-size:14px;cursor:pointer}.res button:last-child{border-bottom:0}
+.cargando{font-size:15px;color:#6B5E55;text-align:center;padding:10px}
+.bb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;color:#1F1A17;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;position:relative}
+.bb svg{color:#C4410C}.bb:disabled{opacity:.6}
+.bb.late{border-color:#C4410C}
+.bb.late::after{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;animation:cLateU 1.6s ease-out infinite}
+@keyframes cLateU{0%{box-shadow:0 0 0 0 rgba(196,65,12,.45)}100%{box-shadow:0 0 0 12px rgba(196,65,12,0)}}
+@media (prefers-reduced-motion:reduce){.bb.late::after{animation:none;box-shadow:0 0 0 4px rgba(196,65,12,.25)}}
+.tm{display:flex;align-items:center;justify-content:center;gap:6px;color:#6B5E55;font-weight:600;font-size:14px}
+#mapa{height:280px;border-radius:18px;border:1px solid #F1E4DA;overflow:hidden;background:#EEF1EA;z-index:1}
+.ubOk{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px 14px}
+.ubOk .pt{width:12px;height:12px;border-radius:50%;background:#C4410C;flex:none;box-shadow:0 0 0 3px #FFF4EC}
+.ubOk .v{flex:1;min-width:0}.ubOk .v small{display:block;font-size:12px;color:#6B5E55;font-weight:600}.ubOk .v b{display:block;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk{flex:none;height:36px;padding:0 12px;border:1px solid #E9DFD6;border-radius:10px;background:#FFFFFF;color:#1F1A17;font-size:13.5px;font-weight:700;cursor:pointer}
+/* precio y botones */
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;color:#6B5E55}
+.pr b{font-size:20px;font-weight:800;color:#1F1A17;white-space:nowrap;flex:none}.pr span{min-width:0}
+.o{min-height:56px;border-radius:16px;border:0;background:#C4410C;color:#FFFFFF;font-weight:800;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;padding:12px}
+.o:disabled{opacity:.55}
+.b2{min-height:50px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+.bs2{min-height:52px;border-radius:16px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font:800 16px Inter,system-ui,sans-serif;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;padding:10px 12px}.bs2:active{transform:scale(.98)}
+.lk{border:0;background:none;color:#C4410C;text-decoration:underline;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;padding:8px;align-self:center}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:#15803D;color:#FFFFFF!important;font-weight:800;font-size:16px;text-decoration:none;padding:10px 14px}
+.listo{text-align:center;align-items:center}
+.listo .ic{width:56px;height:56px;border-radius:50%;background:#E8F5EC;color:#15803D;display:flex;align-items:center;justify-content:center}
+.listo b{font-size:20px;font-weight:800}
+.adm .top,.adm footer{display:none!important}.adm .wrap{min-height:auto}
+
+.col{display:flex;flex-direction:column;gap:12px}.col8{display:flex;flex-direction:column;gap:8px}
+.op button.prim{background:#C4410C;border-color:#C4410C;color:#FFFFFF;font-weight:800}
+.seg.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ent{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:1px solid #F1E4DA;border-radius:16px;background:#FFFFFF;cursor:pointer;font:inherit}
+.ent .n{flex:none;width:28px;height:28px;border-radius:50%;background:#FFF4EC;color:#C4410C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.ent .v{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ent .v b{font-size:15px;font-weight:800}
+.ent .v small{font-size:13px;color:#6B5E55;line-height:1.35}.ent .v small.z{color:#1F1A17;font-weight:600}
+.ent em{font-style:normal;color:#B42318;font-weight:700}.ent.mal{border-color:#F3C9C4}
+.vacio{padding:14px;border:1px dashed #E9DFD6;border-radius:14px;text-align:center;color:#8A7B70;font-size:14px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #F1E4DA;background:#FFFFFF}.fila:first-child{border-top:0}
+.fila span{min-width:0;display:flex;flex-direction:column}.fila span b{font-size:14.5px;font-weight:700}.fila small{font-size:12.5px;color:#6B5E55}
+.fila>b{flex:none;font-size:14.5px}
+.pill{flex:none;font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#F5EEE8;color:#6B5E55}
+.pill.ok{background:#E8F5EC;color:#15803D}.pill.vi{background:#EEF4FF;color:#1E3A8A}.pill.pe{background:#FFF4EC;color:#C4410C}.pill.no{background:#FDECEC;color:#B42318}
+.res .tag{font-size:11.5px;font-weight:800;color:#C4410C;background:#FFF4EC;border-radius:999px;padding:2px 7px}.res .sub{display:block;font-size:12.5px;color:#6B5E55}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><img alt="pidemas.pe" src="/icon-192.png"></div>
+    <div style="min-width:0"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div>
+  </header>
+  <main class="cu">
+    <div id="err" class="err hide"></div>
+
+    <section id="vCarga" class="cargando">Cargando…</section>
+
+    <section id="vNo" class="hide cd listo">
+      <b>Este enlace no es válido</b>
+      <p class="tx">Pide a Pidemás el enlace de entregas de tu empresa.</p>
+      <a class="wa" href="https://wa.me/51986233533?text=Hola%2C%20necesito%20mi%20enlace%20de%20entregas%20empresariales">Escribir a Pidemás</a>
+    </section>
+
+    <!-- inicio: recojo + lista + enviar -->
+    <section id="vHome" class="hide col">
+      <h1>Entregas de <span id="eNom"></span></h1>
+      <p class="tx">Agrega todas tus entregas y envíalas juntas. Recogemos en tu local y llevamos cada una a su destino.</p>
+
+      <div class="k">Punto de recojo</div>
+      <div class="ubOk"><span class="pt"></span><div class="v"><b id="rTxt">Falta marcar</b><small id="rRef"></small></div><button type="button" class="lnk" id="bRec">Cambiar</button></div>
+
+      <div class="k" id="kEnt">Entregas</div>
+      <div id="lista" class="col8"></div>
+      <div class="op">
+        <button type="button" id="bAdd" class="prim">Agregar entrega</button>
+        <button type="button" id="bPeg">Pegar lista</button>
+      </div>
+
+      <div class="k">¿Cuándo recogemos?</div>
+      <div class="seg dos" id="cuando"><button type="button" data-c="ya" class="on">Lo antes posible</button><button type="button" data-c="prog">Programar</button></div>
+      <div id="zProg" class="hide col8">
+        <div class="fi"><input id="fDia" type="date" aria-label="Día"></div>
+        <select class="sel" id="fHora" aria-label="Hora"></select>
+      </div>
+
+      <div class="cd" id="resumen">
+        <div class="pr"><span>Delivery <small id="rN"></small></span><b id="rDel">S/ 0.00</b></div>
+        <div class="pr hide" id="rCobW"><span>Cobramos contra entrega</span><b id="rCob">S/ 0.00</b></div>
+        <p class="ay" style="margin:0" id="rNota">El delivery se liquida con tu empresa. Lo cobrado contra entrega te lo rendimos en la liquidación.</p>
+      </div>
+      <button type="button" class="o" id="bEnviar" disabled>Enviar entregas</button>
+
+      <div class="k" style="margin-top:8px">Tus entregas de los últimos 7 días</div>
+      <div id="mis" class="col8"><div class="cargando">Cargando…</div></div>
+    </section>
+
+    <!-- editar una entrega o el recojo -->
+    <section id="vEnt" class="hide col">
+      <h1 id="tEnt">Nueva entrega</h1>
+      <div class="cd" id="zDatos">
+        <div class="k">¿Quién recibe?</div>
+        <div class="fi"><input id="eNombre" placeholder="Nombre" autocomplete="off"></div>
+        <div class="fi"><input id="eTel" placeholder="Celular" inputmode="tel" autocomplete="off"></div>
+      </div>
+      <div class="k" id="kUbi">¿Dónde se entrega?</div>
+      <div class="ubiCard">
+        <div class="sq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+          <input id="qB" placeholder="Buscar dirección, lugar o enlace" autocomplete="off" enterkeyhint="search"></div>
+        <div class="res hide" id="rB"></div>
+        <div class="tm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C4410C" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>O toca el mapa en el punto exacto</div>
+      </div>
+      <div id="mapa"></div>
+      <div class="ubOk hide" id="eUbi"><span class="pt"></span><div class="v"><b id="eUbiTxt"></b><small id="eZona"></small></div></div>
+      <div class="cd">
+        <div class="fi"><input id="eDir" placeholder="Dirección escrita (calle, número)" autocomplete="off"></div>
+        <div class="fi"><input id="eRef" placeholder="Referencia (opcional)" autocomplete="off"></div>
+      </div>
+      <div class="cd" id="zExtra">
+        <div class="k">Detalle <small>(opcional)</small></div>
+        <div class="fi"><input id="eQue" placeholder="Qué se entrega (ej. 2 cajas)" autocomplete="off"></div>
+        <div class="fi"><i>S/</i><input id="eCob" placeholder="Cobrar contra entrega" inputmode="decimal" autocomplete="off"></div>
+        <div class="fi"><input id="eCod" placeholder="Tu código de pedido" autocomplete="off"></div>
+        <div class="fi"><input id="eHora" placeholder="Horario (ej. antes de la 1 pm)" autocomplete="off"></div>
+        <div class="fi"><input id="eNota" placeholder="Nota para el motorizado" autocomplete="off"></div>
+      </div>
+      <button type="button" class="o" id="bGuardar">Guardar entrega</button>
+      <button type="button" class="bs2" id="bQuitar">Quitar esta entrega</button>
+      <button type="button" class="bs2" id="bVolver">Volver</button>
+    </section>
+
+    <!-- pegar una lista -->
+    <section id="vPeg" class="hide col">
+      <h1>Pegar lista</h1>
+      <p class="tx">Una entrega por línea: nombre, celular, dirección y, si se cobra, el monto al final. Puedes copiar las columnas desde Excel.</p>
+      <textarea class="ta" id="tPeg" rows="8" placeholder="Luis Pérez, 912345678, Jr. Lima 450, 45&#10;Rosa Díaz	923456789	Av. Grau 1020 Castilla"></textarea>
+      <button type="button" class="o" id="bLeer">Agregar a la lista</button>
+      <button type="button" class="bs2" id="bPegVolver">Volver</button>
+    </section>
+
+    <!-- enviado -->
+    <section id="vOk" class="hide col">
+      <div class="cd listo">
+        <div class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <b id="okT">Recibimos tus entregas</b>
+        <p class="tx" id="okS"></p>
+      </div>
+      <div id="okL" class="sg"></div>
+      <button type="button" class="o" id="bOtro">Hacer otro envío</button>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>(function(){
+  const $=id=>document.getElementById(id);
+  const show=(id,v)=>$(id).classList.toggle('hide',!v);
+  const P=new URLSearchParams(location.search),TOK=(P.get('k')||'').trim();
+  const ADM=P.get('pd')==='admin';
+  if(ADM)document.documentElement.classList.add('adm');
+  const admDb=()=>{try{return window.parent&&window.parent!==window&&window.parent.pdAdmDb&&window.parent.pdAdmDb()}catch(_){return null}};
+  const pub=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',{auth:{persistSession:false,autoRefreshToken:false}});
+  const db=()=>(ADM&&admDb())||pub;
+  const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const M=v=>'S/ '+(Math.round((Number(v)||0)*100)/100).toFixed(2);
+  const dg=v=>String(v||'').replace(/\D/g,'');
+  const telOk=v=>{let t=dg(v).replace(/^00/,'');if(/^51(9\d{8})$/.test(t))t=t.slice(2);return /^(9\d{8}|[1-9]\d{9,14})$/.test(t)};
+  const nrm=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const PIURA={lat:-5.19449,lng:-80.63282};
+  let E=null,ST={rec:null,ents:[],cuando:'ya',dia:'',hora:''},edit=null,modo='ent',tmp=null;
+  const KEY='pd_emp_'+TOK;
+  const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),rec:ST.rec,ents:ST.ents}))}catch(_){}};
+  function err(m){const e=$('err');e.textContent=m||'';show('err',!!m);if(m)window.scrollTo({top:0,behavior:'smooth'})}
+  function vista(v){['vCarga','vNo','vHome','vEnt','vPeg','vOk'].forEach(x=>show(x,x===v));window.scrollTo(0,0)}
+
+  /* ---------- zona y precio (misma regla que el servidor) ---------- */
+  function km(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+  function zona(p){if(!p||!E)return null;const z=(E.zonas||[]).map(z=>({z,d:km({lat:+z.lat,lng:+z.lng},p)})).filter(x=>x.d<=+x.z.radio_km&&x.z.precio!=null).sort((a,b)=>a.d-b.d)[0];
+    return z?{nombre:z.z.nombre,precio:+z.z.precio}:{nombre:'Fuera de zona',precio:E.otro==null?null:+E.otro}}
+  const zTxt=z=>z?(z.nombre+' · '+(z.precio==null?'precio por confirmar':M(z.precio))):'';
+
+  /* ---------- inicio ---------- */
+  async function iniciar(){
+    if(!TOK){vista('vNo');return}
+    try{const {data,error}=await db().rpc('empresa_web',{p_token:TOK});if(error)throw error;if(!data||!data.ok){vista('vNo');return}E=data}
+    catch(_){$('vCarga').textContent='No se pudo cargar. Revisa tu internet y vuelve a abrir el enlace.';return}
+    $('eNom').textContent=E.nombre;document.title='Entregas de '+E.nombre+' · pidemas.pe';
+    try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Date.now()-d.t<3*864e5){ST.rec=d.rec||null;ST.ents=Array.isArray(d.ents)?d.ents:[]}}catch(_){}
+    if(!ST.rec&&E.rec&&E.rec.lat!=null)ST.rec={lat:+E.rec.lat,lng:+E.rec.lng,dir:E.rec.dir||'',ref:E.rec.ref||''};
+    horas();pintar();vista('vHome');mis();
+  }
+  function horas(){const s=$('fHora');let h='';for(let m=540;m<=1290;m+=30){const H=Math.floor(m/60),mi=m%60,ap=H>=12?'p. m.':'a. m.',h12=((H+11)%12)+1;h+=`<option value="${String(H).padStart(2,'0')}:${String(mi).padStart(2,'0')}">${h12}:${String(mi).padStart(2,'0')} ${ap}</option>`}s.innerHTML=h;
+    const d=new Date(Date.now()+864e5);$('fDia').value=d.toLocaleDateString('en-CA',{timeZone:'America/Lima'});$('fDia').min=new Date().toLocaleDateString('en-CA',{timeZone:'America/Lima'})}
+  function pintar(){
+    const r=ST.rec;$('rTxt').textContent=r?(r.dir||'Ubicación marcada en el mapa'):'Falta marcar';$('rRef').textContent=r&&r.ref?r.ref:'';$('bRec').textContent=r?'Cambiar':'Marcar';
+    const L=ST.ents;$('kEnt').textContent=L.length?'Entregas ('+L.length+')':'Entregas';
+    $('lista').innerHTML=L.length?L.map((x,i)=>{const z=x.lat!=null?zona(x):null;const falta=!x.nombre||!telOk(x.tel)||x.lat==null;
+      return `<button type="button" class="ent${falta?' mal':''}" data-i="${i}"><span class="n">${i+1}</span><span class="v"><b>${esc(x.nombre||'Falta el nombre')}</b><small>${esc([dg(x.tel)||'falta celular',x.dir||(x.lat!=null?'Ubicación marcada':'')].filter(Boolean).join(' · '))}</small>`
+        +`<small class="z">${x.lat==null?'<em>Falta marcar la ubicación</em>':esc(zTxt(z))+(x.aprox?' · <em>revisa la ubicación</em>':'')}${Number(x.cobro)>0?' · Cobrar '+M(x.cobro):''}</small></span></button>`}).join('')
+      :'<div class="vacio">Aún no agregas entregas.</div>';
+    let del=0,cob=0,sinP=0;L.forEach(x=>{const z=x.lat!=null?zona(x):null;if(z&&z.precio!=null)del+=z.precio;else sinP++;cob+=Number(x.cobro)||0});
+    $('rN').textContent=L.length?'('+L.length+' entrega'+(L.length===1?'':'s')+(sinP?', '+sinP+' por confirmar':'')+')':'';
+    $('rDel').textContent=M(del);$('rCob').textContent=M(cob);show('rCobW',cob>0);
+    const ok=L.length&&r&&L.every(x=>x.nombre&&telOk(x.tel)&&x.lat!=null);
+    $('bEnviar').disabled=!L.length;$('bEnviar').textContent=L.length?'Enviar '+L.length+' entrega'+(L.length===1?'':'s'):'Enviar entregas';
+    $('bEnviar').dataset.ok=ok?'1':'';guarda();
+  }
+  $('lista').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)abrir(+b.dataset.i)});
+  $('cuando').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;ST.cuando=b.dataset.c;[...$('cuando').children].forEach(x=>x.classList.toggle('on',x===b));show('zProg',ST.cuando==='prog')});
+  $('bAdd').onclick=()=>abrir(-1);
+  $('bRec').onclick=()=>abrirRec();
+  $('bPeg').onclick=()=>{err('');vista('vPeg')};
+  $('bPegVolver').onclick=()=>vista('vHome');
+
+  /* ---------- editor ---------- */
+  let mapa=null,mk=null;
+  function iniMapa(){if(mapa){setTimeout(()=>mapa.invalidateSize(),50);return}
+    mapa=L.map('mapa',{zoomControl:false}).setView([PIURA.lat,PIURA.lng],13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
+    mapa.on('click',e=>poner({lat:e.latlng.lat,lng:e.latlng.lng}))}
+  function pin(c){return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:'<span style="display:block;width:22px;height:22px;border-radius:50%;background:'+c+';border:4px solid #fff"></span>'})}
+  function poner(p,txt){tmp.lat=+p.lat;tmp.lng=+p.lng;tmp.aprox=false;if(txt&&!$('eDir').value.trim())$('eDir').value=txt;
+    if(!mk){mk=L.marker([tmp.lat,tmp.lng],{icon:pin(modo==='rec'?'#C4410C':'#1F1A17'),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const q=mk.getLatLng();tmp.lat=q.lat;tmp.lng=q.lng;tmp.aprox=false;ubi()})}else mk.setLatLng([tmp.lat,tmp.lng]);
+    mapa.setView([tmp.lat,tmp.lng],Math.max(mapa.getZoom(),16));show('rB',false);ubi()}
+  function ubi(){const has=tmp&&tmp.lat!=null;show('eUbi',has);if(!has)return;$('eUbiTxt').textContent=modo==='rec'?'Punto de recojo marcado':'Punto de entrega marcado';$('eZona').textContent=modo==='rec'?'':zTxt(zona(tmp))}
+  function abrirComun(){err('');vista('vEnt');iniMapa();if(mk){mk.remove();mk=null}
+    $('qB').value='';show('rB',false);
+    if(tmp.lat!=null){setTimeout(()=>poner({lat:tmp.lat,lng:tmp.lng}),60)}else{mapa.setView([PIURA.lat,PIURA.lng],13);ubi()}}
+  function abrir(i){modo='ent';edit=i;const x=i>=0?ST.ents[i]:{};tmp={lat:x.lat??null,lng:x.lng??null,aprox:!!x.aprox};
+    $('tEnt').textContent=i>=0?'Entrega '+(i+1):'Nueva entrega';$('kUbi').textContent='¿Dónde se entrega?';
+    show('zDatos',true);show('zExtra',true);show('bQuitar',i>=0);$('bGuardar').textContent='Guardar entrega';
+    $('eNombre').value=x.nombre||'';$('eTel').value=x.tel||'';$('eDir').value=x.dir||'';$('eRef').value=x.ref||'';
+    $('eQue').value=x.que||'';$('eCob').value=Number(x.cobro)>0?x.cobro:'';$('eCod').value=x.codigo||'';$('eHora').value=x.hora||'';$('eNota').value=x.notas||'';
+    $('eDir').placeholder='Dirección escrita (calle, número)';abrirComun()}
+  function abrirRec(){modo='rec';const r=ST.rec||{};tmp={lat:r.lat??null,lng:r.lng??null};
+    $('tEnt').textContent='Punto de recojo';$('kUbi').textContent='¿Dónde recogemos?';show('zDatos',false);show('zExtra',false);show('bQuitar',false);$('bGuardar').textContent='Guardar recojo';
+    $('eDir').value=r.dir||'';$('eRef').value=r.ref||'';$('eDir').placeholder='Dirección de tu local';abrirComun()}
+  $('bVolver').onclick=()=>{vista('vHome')};
+  $('bQuitar').onclick=()=>{if(edit>=0){ST.ents.splice(edit,1);pintar()}vista('vHome')};
+  $('bGuardar').onclick=()=>{
+    if(tmp.lat==null){err(modo==='rec'?'Marca en el mapa dónde recogemos.':'Marca en el mapa dónde se entrega.');return}
+    if(modo==='rec'){ST.rec={lat:tmp.lat,lng:tmp.lng,dir:$('eDir').value.trim(),ref:$('eRef').value.trim()};pintar();vista('vHome');return}
+    const x={nombre:$('eNombre').value.trim(),tel:$('eTel').value.trim(),lat:tmp.lat,lng:tmp.lng,aprox:!!tmp.aprox,dir:$('eDir').value.trim(),ref:$('eRef').value.trim(),
+      que:$('eQue').value.trim(),cobro:$('eCob').value.replace(',','.').replace(/[^\d.]/g,''),codigo:$('eCod').value.trim(),hora:$('eHora').value.trim(),notas:$('eNota').value.trim()};
+    if(x.nombre.length<2){err('Escribe el nombre de quien recibe.');return}
+    if(!telOk(x.tel)){err('Revisa el celular de quien recibe.');return}
+    if(x.cobro&&!(Number(x.cobro)>=0&&Number(x.cobro)<=5000)){err('Revisa el monto a cobrar.');return}
+    if(edit>=0)ST.ents[edit]=x;else ST.ents.push(x);pintar();vista('vHome')};
+
+  /* ---------- buscador: lugares registrados, direcciones y enlaces de Google Maps ---------- */
+  let SIT=null,tQ=null;
+  async function sitios(){if(SIT)return SIT;try{const {data}=await pub.rpc('web_sitios');SIT=Array.isArray(data)?data:[]}catch(_){SIT=[]}return SIT}
+  function coords(v){const s=decodeURIComponent(String(v||''));for(const re of [/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/,/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/,/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/]){const m=s.match(re);if(m){const a=+m[1],b=+m[2];if(Number.isFinite(a)&&Number.isFinite(b))return {lat:a,lng:b}}}return null}
+  async function enlace(v){const c=coords(v);if(c)return c;if(!/https?:\/\//i.test(v))return null;
+    try{const r=await pub.functions.invoke('mapa-enlace',{body:{url:v}});const d=r&&r.data;if(d&&d.ok&&Number.isFinite(+d.lat))return {lat:+d.lat,lng:+d.lng}}catch(_){}return null}
+  async function nomi(q){const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(q));return await r.json()}
+  async function buscar(){const q=$('qB').value.trim(),r0=$('rB');if(q.length<3){show('rB',false);return}
+    if(coords(q)||/https?:\/\//i.test(q)){r0.innerHTML='<div class="cargando">Leyendo el enlace…</div>';show('rB',true);const c=await enlace(q);if(c){$('qB').value='';poner(c)}else{r0.innerHTML='<div class="cargando">No pudimos leer ese enlace. Busca la dirección o toca el mapa.</div>'}return}
+    const nq=nrm(q),loc=(await sitios()).filter(x=>nrm(x.n).includes(nq)||(nq.length>=4&&nrm(x.d).includes(nq))).slice(0,4);
+    const pinta=(L2,carg,fallo)=>{r0.innerHTML='';
+      loc.forEach(x=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b></b> <small class="tag"></small>'+(x.d?'<small class="sub"></small>':'');b.querySelector('b').textContent=x.n;b.querySelector('.tag').textContent=x.t||'Registrado';if(x.d)b.querySelector('.sub').textContent=x.d;b.onclick=()=>poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));r0.appendChild(b)});
+      (L2||[]).forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.display_name.split(',').slice(0,3).join(',');b.onclick=()=>poner({lat:+x.lat,lng:+x.lon},b.textContent);r0.appendChild(b)});
+      if(carg)r0.insertAdjacentHTML('beforeend','<div class="cargando">Buscando…</div>');
+      else if(!loc.length&&!(L2||[]).length)r0.innerHTML='<div class="cargando">'+(fallo?'No se pudo buscar. Revisa tu internet.':'No encontramos esa dirección. Prueba con otra o toca el mapa.')+'</div>';
+      show('rB',true)};
+    pinta(null,true);try{const L2=await nomi(q);if($('qB').value.trim()!==q)return;pinta(L2,false,false)}catch(_){pinta(null,false,true)}}
+  $('qB').addEventListener('input',()=>{clearTimeout(tQ);const v=$('qB').value;tQ=setTimeout(buscar,/https?:\/\//i.test(v)?150:650)});
+
+  /* ---------- pegar lista ---------- */
+  function leerLinea(l){l=l.trim();if(!l)return null;let nombre='',tel='',dir='',cob='',link='';
+    const m0=l.match(/https?:\/\/\S+/);if(m0){link=m0[0];l=l.replace(link,' ')}
+    if(l.includes('\t')){const c=l.split('\t').map(s=>s.trim()).filter(Boolean);
+      const it=c.findIndex(s=>telOk(s));tel=it>=0?c.splice(it,1)[0]:'';
+      const im=c.length>1?c.length-1:-1;if(im>0&&/^(s\/\.?\s*)?\d+([.,]\d{1,2})?$/i.test(c[im]))cob=c.splice(im,1)[0];
+      nombre=c.shift()||'';dir=c.join(', ')}
+    else{const mt=l.match(/(\+?51[\s-]?)?9[\d\s-]{8,11}/);if(mt&&telOk(mt[0])){tel=mt[0];nombre=l.slice(0,mt.index);dir=l.slice(mt.index+mt[0].length)}else{const c=l.split(',');nombre=c.shift();dir=c.join(',')}
+      const mc=dir.match(/,\s*(s\/\.?\s*)?(\d+([.,]\d{1,2})?)\s*$/i);if(mc){cob=mc[2];dir=dir.slice(0,mc.index)}}
+    const cl=s=>String(s||'').replace(/^[\s,;:-]+|[\s,;:-]+$/g,'');
+    return {nombre:cl(nombre),tel:cl(tel),dir:cl(dir),cobro:String(cob).replace(/s\/\.?\s*/i,'').replace(',','.'),link,lat:null,lng:null,aprox:false}}
+  $('bLeer').onclick=async()=>{const L2=$('tPeg').value.split(/\r?\n/).map(leerLinea).filter(Boolean);
+    if(!L2.length){err('Pega al menos una línea.');return}
+    if(ST.ents.length+L2.length>40){err('Puedes enviar hasta 40 entregas a la vez.');return}
+    const b=$('bLeer');b.disabled=true;err('');
+    for(let i=0;i<L2.length;i++){const x=L2[i];b.textContent='Ubicando '+(i+1)+' de '+L2.length+'…';
+      try{let c=x.link?await enlace(x.link):null;
+        if(!c&&x.dir){const R=await nomi(x.dir+', Piura');if(R&&R[0]){c={lat:+R[0].lat,lng:+R[0].lon};x.aprox=true}await new Promise(r=>setTimeout(r,1100))}
+        if(c){x.lat=c.lat;x.lng=c.lng}}catch(_){}
+      delete x.link;ST.ents.push(x)}
+    b.disabled=false;b.textContent='Agregar a la lista';$('tPeg').value='';pintar();vista('vHome');
+    const f=L2.filter(x=>x.lat==null||x.aprox).length;if(f)err('Revisa las entregas marcadas: la ubicación se buscó por la dirección y puede no ser exacta.')};
+
+  /* ---------- enviar ---------- */
+  const ERR={fuera_de_horario:'Ahora estamos cerrados. Programa el recojo de 9:00 a. m. a 9:30 p. m.',dia_cerrado:'Ese día no trabajamos. Elige otro día.',programar_invalido:'Elige un día y hora válidos (de lunes a sábado, de 9:00 a. m. a 9:30 p. m.).',
+    ubicacion_recojo:'Marca el punto de recojo.',demasiadas_entregas:'Puedes enviar hasta 40 entregas a la vez.',demasiados:'Llegaste al límite de entregas del día. Escríbenos.',empresa_invalida:'Este enlace ya no está activo. Escríbenos.'};
+  $('bEnviar').onclick=async()=>{err('');
+    if(!ST.rec){err('Marca el punto de recojo.');return}
+    const i=ST.ents.findIndex(x=>!x.nombre||!telOk(x.tel)||x.lat==null);if(i>=0){err('Completa la entrega '+(i+1)+': '+(!x0(i).nombre?'falta el nombre':!telOk(x0(i).tel)?'revisa el celular':'falta marcar la ubicación')+'.');return}
+    let prog=null;if(ST.cuando==='prog'){const d=$('fDia').value,h=$('fHora').value;if(!d){err('Elige el día.');return}prog=d+'T'+h+':00-05:00'}
+    const b=$('bEnviar'),t0=b.textContent;b.disabled=true;b.textContent='Enviando…';
+    try{const {data,error}=await db().rpc('empresa_lote_crear',{p_token:TOK,p:{rec:{lat:ST.rec.lat,lng:ST.rec.lng,dir:ST.rec.dir,ref:ST.rec.ref},programar:prog,
+        entregas:ST.ents.map(x=>({nombre:x.nombre,tel:x.tel,lat:x.lat,lng:x.lng,dir:x.dir,ref:x.ref,que:x.que,cobro:x.cobro,codigo:x.codigo,hora:x.hora,notas:x.notas}))}});
+      if(error)throw error;
+      const n=data.entregas.length;$('okT').textContent='Recibimos '+(n===1?'tu entrega':'tus '+n+' entregas');
+      $('okS').textContent='Delivery '+M(data.total)+(data.sin_precio?' · '+data.sin_precio+' por confirmar':'')+(prog?' · recojo programado':' · ya vamos a recoger');
+      $('okL').innerHTML=data.entregas.map(x=>`<div class="fila"><span><b>${esc(x.nombre)}</b><small>#${esc(x.ref)} · ${esc(x.zona||'')}</small></span><b>${x.costo==null?'Por confirmar':M(x.costo)}</b></div>`).join('');
+      ST.ents=[];guarda();pintar();vista('vOk');mis()}
+    catch(e){const m=String(e&&e.message||e);const k=Object.keys(ERR).find(k=>m.includes(k));const me=m.match(/entrega_(\d+)_(\w+)/);
+      err(k?ERR[k]:me?'Revisa la entrega '+me[1]+': '+({nombre:'falta el nombre',telefono:'el celular no es válido',ubicacion:'falta marcar la ubicación',cobro:'el monto no es válido'}[me[2]]||'faltan datos')+'.':'No se pudo enviar. Revisa tu internet e intenta de nuevo.')}
+    finally{b.textContent=t0;pintar()}};
+  const x0=i=>ST.ents[i];
+  $('bOtro').onclick=()=>{vista('vHome')};
+
+  /* ---------- historial ---------- */
+  const EST={pendiente:['Por asignar','pe'],confirmado:['Por asignar','pe'],asignado:['Asignado','pe'],en_camino:['En camino','vi'],recogido:['En camino','vi'],entregado:['Entregado','ok'],cancelado:['Cancelado','no'],rechazado:['Cancelado','no']};
+  async function mis(){try{const {data}=await db().rpc('empresa_entregas',{p_token:TOK,p_dias:7});const L2=Array.isArray(data)?data:[];
+      $('mis').innerHTML=L2.length?'<div class="sg">'+L2.map(x=>{const e=EST[x.estado]||[x.estado==='en_recojo'?'Recogiendo':'En proceso','vi'];const f=new Date(x.creado).toLocaleString('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'2-digit',hour:'numeric',minute:'2-digit'});
+        return `<div class="fila"><span><b>${esc(x.nombre)}</b><small>#${esc(x.ref)}${x.codigo?' · '+esc(x.codigo):''} · ${esc(f)}${Number(x.cobro)>0?' · cobrar '+M(x.cobro):''}</small></span><i class="pill ${e[1]}">${e[0]}</i></div>`}).join('')+'</div>'
+        :'<div class="vacio">Aún no hay entregas.</div>'}catch(_){$('mis').innerHTML='<div class="vacio">No se pudo cargar.</div>'}}
+
+  iniciar();
+})();
+</script>
+</body></html>
