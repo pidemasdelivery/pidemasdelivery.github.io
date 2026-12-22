@@ -346,7 +346,7 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   if(!st.ok&&st.paso===ULT&&!st.cCalc&&st.costo==null)calcPrecio();
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
   $('vista').innerHTML=st.ok?vListo():esUbi?(ADM&&(TIPO==='recojo'?(st.paso===0||entCli()):MAPAS[st.paso]==='ubi')?cliCard():''):st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
-  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}${ADM&&st.paso===0?'<button type="button" class="bs2" data-pd-no-a data-r="completo">Usar el formulario completo</button>':''}`;
+  $('pie').innerHTML=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}`;
 }
 /* ---------- validar y avanzar ---------- */
 function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
