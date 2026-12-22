@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   if(r.method!=='GET')return;
   const u=new URL(r.url);
   if(u.origin!==self.location.origin)return;
-  if(/\/a\/[^/]+-[0-9a-f]{10}\.(js|css|svg|png)$/.test(u.pathname)){
+  if(/\/a\/[^/]+-[0-9a-f]{10,12}\.(js|css|svg|png)$/.test(u.pathname)){
     e.respondWith(caches.open(PD_CACHE).then(async c=>{const hit=await c.match(r);if(hit)return hit;const res=await fetch(r);if(res&&res.ok)c.put(r,res.clone()).catch(()=>{});return res}));
   }
 });
