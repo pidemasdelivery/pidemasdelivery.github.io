@@ -133,17 +133,17 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 @keyframes cerIn{from{opacity:0}to{opacity:1}}
 #pdCer[hidden]{display:none}
 #pdCer .w{max-width:440px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 22px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;box-sizing:border-box;min-height:100%}
-#pdCer .lu{width:86px;height:86px;border-radius:50%;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center;margin:12px 0 20px}#pdCer .lu svg{width:34px;height:34px}
-#pdCer h1{margin:0;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
-#pdCer .vu{margin:12px 0 0;font-size:18px;line-height:1.4;color:#6B5E55}#pdCer .vu b{display:block;color:#1F1A17;font-weight:800}
-#pdCer .tb{width:100%;margin:26px 0 0;background:#fff;border:1px solid #F1E4DA;border-radius:18px;padding:6px;box-sizing:border-box}
-#pdCer .tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;font-size:16.5px;font-weight:700}
+#pdCer .lu{width:64px;height:64px;border-radius:50%;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center;margin:8px 0 16px}#pdCer .lu svg{width:26px;height:26px}
+#pdCer h1{margin:0;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+#pdCer .vu{margin:8px 0 0;font-size:15px;line-height:1.4;color:#6B5E55}#pdCer .vu b{display:block;color:#1F1A17;font-weight:800}
+#pdCer .tb{width:100%;margin:20px 0 0;background:#fff;border:1px solid #F1E4DA;border-radius:18px;padding:6px;box-sizing:border-box}
+#pdCer .tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600}
 #pdCer .tr span:last-child{white-space:nowrap}#pdCer .tr.ce span:last-child{color:#6B5E55}
-#pdCer .tr.hoy{background:#FDEBDF;color:#9A3412;font-weight:800}
-#pdCer .bp{width:100%;height:56px;margin-top:16px;border:0;border-radius:16px;background:#C4410C;color:#fff;font:inherit;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}#pdCer .bp svg{width:22px;height:22px}
-#pdCer .bs{width:100%;height:56px;margin-top:10px;border:1px solid #E9DFD6;border-radius:16px;background:#fff;color:#1F1A17;font:inherit;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+#pdCer .tr.hoy{background:#FDEBDF;color:#9A3412;font-weight:700}
+#pdCer .bp{width:100%;height:48px;margin-top:14px;border:0;border-radius:14px;background:#C4410C;color:#fff;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}#pdCer .bp svg{width:18px;height:18px}
+#pdCer .bs{width:100%;height:48px;margin-top:8px;border:1px solid #E9DFD6;border-radius:14px;background:#fff;color:#1F1A17;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
 #pdCer .bp:active,#pdCer .bs:active{transform:scale(.98)}
-#pdCer .nt{margin:16px 6px 0;font-size:14.5px;line-height:1.45;color:#6B5E55}
+#pdCer .nt{margin:14px 6px 0;font-size:13px;line-height:1.45;color:#6B5E55}
 </style>
 <script>const HOR={abre:540,ult:1290};
 function limaMin(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Lima',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>+(f.find(x=>x.type===k)||{}).value;return (g('hour')%24)*60+g('minute')}
