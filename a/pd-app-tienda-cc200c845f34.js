@@ -540,7 +540,7 @@
 .vtT{top:4px;left:4px;padding:3px 6px;font-size:11px;border-radius:8px}
 .vtI.en .vtF{border:2px solid #C4410C}
 .stp.vtStp{right:4px;bottom:auto;top:76px;width:100px;height:30px;border-radius:10px;animation:none}.stp.vtStp button{flex:0 0 26px;height:30px}.stp.vtStp button svg{width:15px;height:15px}.stp.vtStp b{font-size:13px}
-.vtA{position:absolute;top:54px;right:4px;width:30px;height:30px;border-radius:10px;border:2px solid #fff;background:#C4410C;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(196,65,12,.3)}.vtA.en{background:#15803D}.vtA svg{width:16px;height:16px}
+.vtA{position:absolute;top:76px;right:4px;width:30px;height:30px;border-radius:10px;border:2px solid #fff;background:#C4410C;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(196,65,12,.3)}.vtA.en{background:#15803D}.vtA svg{width:16px;height:16px}
 .vtN{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .vtP{font-size:13.5px;line-height:1.25;font-weight:800;color:#1F1A17}.vtP.of{color:#C4410C}.vtP s{display:block;font-size:11px;font-weight:600;color:#A8988C}
 .vtD{font-size:12px;color:#6B5E55;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
