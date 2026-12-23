@@ -3,7 +3,7 @@
 <head>
 <script src="/a/pd-boton-a-538076ded11c.js"></script>
 <meta name="pd-instalacion" content="1">
-<meta name="pd-version" content="202612231115">
+<meta name="pd-version" content="202612231117">
 <meta charset="utf-8">
 <style id="pd-modal-unico-css">
 /* ===== pd-modal-unico · todas las ventanas iguales en todas las apps de Pidemás =====
@@ -327,6 +327,16 @@ footer{padding:20px 0 40px;color:var(--mu);font-size:13.5px;text-align:center}
   .okBtns{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Pasos con el mismo diseño de los formularios (recojo, compra, encomienda) */
+.prog.pasos3{padding:10px 12px;border-radius:16px}
+.pasos3 #stepsNav{display:flex;align-items:center;gap:6px;margin:0}
+.pasos3 #stepsNav .s{flex:none;flex-direction:row;width:30px;height:30px;border-radius:50%;border:1.5px solid #E9DFD6;display:flex;align-items:center;justify-content:center;font:800 13px var(--f,Inter,sans-serif);color:#8A7B70;background:#FFFFFF;padding:0;cursor:pointer}
+.pasos3 #stepsNav .s:disabled{cursor:default}
+.pasos3 #stepsNav .s.ok{background:#FFF4EC;border-color:#FFF4EC;color:#C4410C}
+.pasos3 #stepsNav .s.on{width:auto;height:auto;border:0;border-radius:999px;background:#C4410C;color:#FFFFFF;padding:5px 16px 5px 5px;gap:9px;font-size:17px;white-space:nowrap;cursor:default}
+.pasos3 #stepsNav .s.on i{width:30px;height:30px;border-radius:50%;background:#FFFFFF;color:#C4410C;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:800}
+.pasos3 #stepsNav .ln{flex:1;min-width:6px;height:2px;border-radius:2px;background:#F1E4DA}.pasos3 #stepsNav .ln.ok{background:#C4410C}
 </style>
 <style id="pd-alinear">.top .wrap{height:64px!important}.top .brand{line-height:0}.hero{padding-top:0!important;margin-top:-4px}.hero .kick{margin-top:0!important}</style><script src="/a/pd-sin-tirar-7c274dd83c.js"></script><script src="/a/pd-sin-copiar-d284ebbfa7.js"></script><style id="pd-cab">.pdTop{margin-bottom:20px!important}.pdTop+header.top{margin-top:-8px!important;padding-top:6px!important}</style></head>
 <body><header class="pdTop" style="position:sticky;top:0;z-index:1000;background:#FFFFFF;border-bottom:1px solid #F1E4DA;margin:0"><div style="max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="/" aria-label="pidemas.pe" style="display:flex;align-items:center;gap:12px;text-decoration:none;line-height:0"><img src="/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;display:block;flex:none"><img src="/pidemas-texto.png" alt="pidemas.pe" height="26" style="height:26px;width:auto;display:block"></a><a class="btn light sm" href="https://pidemas.pe/demo/" style="flex:none;white-space:nowrap;padding:0 14px;height:42px;min-height:42px;display:inline-flex;align-items:center;font-size:15px">Ver la demo</a></div></header>
@@ -341,8 +351,8 @@ footer{padding:20px 0 40px;color:var(--mu);font-size:13.5px;text-align:center}
 <div class="wrap main">
   <div>
     <div id="formArea">
-      <div class="prog" aria-live="polite">
-        <div class="progT"><b id="pt">Tu negocio</b><span id="pn">Paso 1 de 4</span></div>
+      <div class="prog pasos3" aria-live="polite">
+        <div class="progT" hidden><b id="pt">Tu negocio</b><span id="pn">Paso 1 de 4</span></div>
         <div class="steps" id="stepsNav">
           <button type="button" data-go="1"><s></s>Tu negocio</button>
           <button type="button" data-go="2"><s></s>Representante</button>
@@ -1081,7 +1091,7 @@ function show(n){
   steps.forEach(f=>f.classList.toggle('on',+f.dataset.step===n));
   $('pn').textContent='Paso '+n+' de '+TOTAL;
   $('pt').textContent=steps.find(f=>+f.dataset.step===n).dataset.title;
-  document.querySelectorAll('#stepsNav button').forEach(b=>{const k=+b.dataset.go;b.classList.toggle('done',k<n);b.classList.toggle('on',k===n);b.disabled=k>maxVisto});
+  {const T=steps.map(f=>f.dataset.title);$('stepsNav').innerHTML=T.map((t,i)=>{const k=i+1;return (i?`<span class="ln${k<=n?' ok':''}"></span>`:'')+(k===n?`<button type="button" class="s on" data-go="${k}" aria-current="step"><i>${k}</i>${t}</button>`:`<button type="button" class="s${k<n?' ok':''}" data-go="${k}" aria-label="Paso ${k}: ${t}"${k>maxVisto?' disabled':''}>${k<n?'&#10003;':k}</button>`)}).join('')}
   backB.hidden=n===1;nextB.hidden=n===TOTAL;btn.hidden=n!==TOTAL;
   if(n===4){resumen();if(!rv('abre'))requestAnimationFrame(centrarHoras)}
   const top=$('formArea').getBoundingClientRect().top+scrollY-80;if(scrollY>top)window.scrollTo({top,behavior:'smooth'});
