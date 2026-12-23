@@ -379,6 +379,10 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       :['Hola Pidemás 👋','Quiero un delivery.','','*RECOJO*',rec.txt||null,'Ubicación: '+gm(rec),'','*ENTREGA*',ent.txt||null,'Ubicación: '+gm(ent),'','*DELIVERY:* '+M(t.total)+kmT,'','_Calculado en pidemas.pe/tarifario_'];
     {const f=lineas.filter(x=>x!==null);lineas.length=0;f.forEach(x=>lineas.push(x))}
     $('bEnviar').href='https://wa.me/'+dest+'?text='+encodeURIComponent(lineas.join('\n'));
+    /* Tarifario público (sin negocio): el pedido se arma solo en el formulario de recojo con los dos puntos ya marcados */
+    if(!neg&&!YO){const qs=s=>encodeURIComponent(String(s||'').slice(0,200));const u='/recojo/?r='+rec.lat.toFixed(6)+','+rec.lng.toFixed(6)+'&rt='+qs(rec.txt)+'&e='+ent.lat.toFixed(6)+','+ent.lng.toFixed(6)+'&et='+qs(ent.txt);
+      const wa=$('bEnviar').href;$('bEnviar').href=u;$('bEnviar').removeAttribute('target');$('bEnviar').className='o';$('bEnviar').textContent='Pedir este delivery';
+      $('enviaTx').innerHTML='Los dos puntos ya quedan marcados: solo completas los datos y el pedido llega a Pidemás. <a href="'+wa.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" style="color:#15803D;font-weight:700">o pídelo por WhatsApp</a>';return}
     $('bEnviar').innerHTML=WAI+'<span>'+(neg&&!YO?'Enviar mi ubicación al negocio':'Pedir este delivery por WhatsApp')+'</span>';
     if(neg&&neg.compartido){$('bEnviar').innerHTML=WAI+'<span>'+(dest===WA_PD?'Pedir este delivery por WhatsApp':'Enviar mi ubicación')+'</span>';$('enviaTx').textContent=dest===WA_PD?'Se abre WhatsApp de Pidemás con tu ubicación y la tarifa.':'Se abre WhatsApp de quien te envió el enlace con tu ubicación y la tarifa.';return}
     $('enviaTx').textContent=YO?'Se abre WhatsApp de Pidemás con la ubicación de tu cliente y la tarifa.':neg?(dest===WA_PD?'Se abre WhatsApp de Pidemás con tu ubicación y la tarifa.':'Se abre el WhatsApp de '+neg.nombre+' con tu ubicación y la tarifa.'):'Se abre WhatsApp de Pidemás con los dos puntos y la tarifa.';

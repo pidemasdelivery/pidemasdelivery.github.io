@@ -537,6 +537,8 @@ if(!ADM&&/[?&]repetir=1/.test(location.search)){try{const u=JSON.parse(localStor
 })();
 /* cliente frecuente elegido en el admin: llega ya lleno */
 if(ADM){try{const fv=window.parent&&window.parent.pdWebPre;if(fv&&fv.cot){window.parent.pdWebPre=null;const c=fv.cot;Object.assign(st,DEF());if(c.rlat!=null)st.rec={lat:+c.rlat,lng:+c.rlng,txt:c.rtxt||''};if(c.elat!=null)st.ubi={lat:+c.elat,lng:+c.elng,txt:c.etxt||''};if(Number(c.tarifa)>0)st.cadm=String(c.tarifa);st.cotId=c.id;guarda()}else if(fv){window.parent.pdWebPre=null;usarCli({n:fv.rnom,t:fv.rtel,d:fv.rdir,dr:fv.rdir,ur:fv.rubi,ref:fv.rref,que:fv.lleva,costo:fv.costo,quien:/recib/i.test(fv.quien||'')?'recibe':(fv.quien?'envia':'')});guarda()}}catch(_){}}
+/* Desde el tarifario público: ?r=lat,lng&rt=texto&e=lat,lng&et=texto llena los dos puntos y el cliente solo completa sus datos */
+else{try{const Q=new URLSearchParams(location.search),r=Q.get('r'),e=Q.get('e');if(r&&e){const [a,b]=r.split(',').map(Number),[c,d]=e.split(',').map(Number);if([a,b,c,d].every(Number.isFinite)&&Math.abs(a)<=90&&Math.abs(c)<=90&&Math.abs(b)<=180&&Math.abs(d)<=180){Object.assign(st,DEF());st.rec={lat:a,lng:b,txt:String(Q.get('rt')||'').slice(0,200)};st.ubi={lat:c,lng:d,txt:String(Q.get('et')||'').slice(0,200)};guarda()}history.replaceState(null,'',location.pathname)}}catch(_){}}
 pintar();
 db.rpc('web_config').then(({data})=>{if(data){CFG=data;if(!st.ok&&!esMapa()){lee();pintar()}}},()=>{});
 })();
