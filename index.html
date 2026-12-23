@@ -42,7 +42,10 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .op.pr{background:#C4410C;border-color:#C4410C;color:#FFFFFF}.op.pr .ic{background:rgba(255,255,255,.16);color:#FFFFFF}.op.pr small,.op.pr .ch{color:#FFE8DA}
 .op.ch2{min-height:72px;padding:12px 16px}.op.ch2 b{font-size:15.5px}
 .op:active{transform:scale(.985)}
-.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor svg{flex:none;width:16px;height:16px;color:#15803D}.hor.c b{color:#1F1A17}.hor.c svg{color:#6B5E55}
+.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor svg{flex:none;width:16px;height:16px;color:#15803D}.hor.c b{color:#1F1A17}.hor.c svg{color:#6B5E55}.hor em{font-style:normal}.hor small{font-size:inherit}
+.hola2{font-size:16px;color:#6B5E55;margin:-6px 0 0}
+.horCard .hor{gap:12px;padding:12px 14px;border-radius:16px;background:#FFFFFF;border:1px solid #F1E4DA}.horCard .hor svg{width:38px;height:38px;padding:9.5px;box-sizing:border-box;border-radius:11px;background:#E9F6EE}.horCard .hor.c svg{background:#F4EEE9}
+.horCard .hor span{display:flex;flex-direction:column;gap:1px}.horCard .hor b{font-size:15px}.horCard .hor em{display:none}.horCard .hor small{display:block;font-size:13.5px;color:#6B5E55}.horCard .hor small::first-letter{text-transform:uppercase}
 .bus{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 16px;border-radius:16px;background:#FFFFFF;border:2px solid #C4410C;color:#6B5E55;font-size:16px;font-weight:500;text-decoration:none;margin-top:4px}.bus svg{color:#C4410C;flex:none}
 .kk{font-size:13.5px;font-weight:700;color:#6B5E55;margin:8px 2px 0}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -122,8 +125,9 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <div style="min-width:0;flex:1"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div><div id="cta"></div>
   </header>
   <main class="cu">
-    <h1 id="hola" class="ind">Hola, ¿en qué te ayudamos?</h1>
-    <div id="hor" class="ind" style="margin-top:-2px"></div>
+    <h1 id="hola" class="ind">¡Hola!</h1>
+    <p class="ind hola2">¿En qué te ayudamos hoy?</p>
+    <div id="hor" class="horCard"></div>
     <div id="cur" style="display:contents"></div>
     <a class="op" href="/compra/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="tt"><b>Quiero que compren por mí</b><small>Compra</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
     <a class="op" href="/recojo/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg></span><span class="tt"><b>Quiero enviar algo</b><small>Recojo y entrega</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
@@ -166,7 +170,7 @@ let CER=[];try{CER=JSON.parse(localStorage.getItem('pd_cerrados')||'[]')||[]}cat
 const cerr=f=>dow(f)===0||CER.includes(f);
 function proxAbre(m){if(!cerr(limaF())&&m<HOR.abre)return 'hoy';for(let o=1;o<15;o++){const y=limaF(o);if(!cerr(y))return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y+'T12:00:00-05:00'))}return 'mañana'}
 function pintaHor(){const e=document.getElementById('hor');if(!e)return;const m=limaMin(),dom=dow(limaF())===0,fer=!dom&&cerr(limaF()),ab=!dom&&!fer&&m>=HOR.abre&&m<HOR.ult;
-e.innerHTML=ab?`<div class="hor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`}
+e.innerHTML=ab?`<div class="hor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Abierto ahora</b><em> · </em><small>Delivery en Piura hasta las ${hTxt(HOR.ult)}</small></span></div>`:`<div class="hor c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>${dom?'Domingo cerrado':'Cerrado'}</b><em> · </em><small>abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</small></span></div>`}
 pintaHor();
 /* Pantalla «Estamos cerrados», igual que en la tienda */
 function pdCerrado(){const H=document.documentElement,fin=()=>{H.classList.remove('pdCerr');const o=document.getElementById('pdCer');if(o)o.remove()};try{if(sessionStorage.getItem('pdCerVisto'))return fin()}catch(_){}
@@ -220,7 +224,7 @@ function pintar(){
   if(!U){box.innerHTML='<button type="button" data-pd-no-a class="cIn" data-pdc="abrir">Ingresar</button>';return}
   const n=nombre(),ini=(n||U.email||'C').trim().charAt(0).toUpperCase();
   box.innerHTML='<button type="button" data-pd-no-a class="cAv" data-pdc="abrir" aria-label="Mi cuenta">'+E(ini)+'</button>';
-  const h=document.getElementById('hola');if(h&&n)h.textContent='Hola, '+n.split(/\s+/)[0]+', ¿en qué te ayudamos?';
+  const h=document.getElementById('hola');if(h&&n)h.textContent='Hola, '+n.split(/\s+/)[0];
 }
 const LS={get(){try{return JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){return {}}},set(o){try{localStorage.setItem('pidemas_customer_info',JSON.stringify(Object.assign(LS.get(),o)))}catch(_){}}};
 function datos(){const m=(U&&U.user_metadata)||{},l=LS.get();const n=v=>{const x=Number(v);return v!==''&&v!=null&&isFinite(x)?x:null};
