@@ -535,11 +535,11 @@
 .vtH .lg{width:48px;height:48px;border-radius:50%}.vtH .tx{flex:1 1 0%;min-width:0;display:flex;flex-direction:column;gap:2px}.vtH .tx b{font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vtH .tx>span{font-size:14px;color:#6B5E55;font-weight:600}
 .vtC{font-style:normal;color:#B42318;font-weight:800;margin-right:6px}
 .vtS{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px;-webkit-overflow-scrolling:touch}.vtS::-webkit-scrollbar{display:none}
-.vtI{flex:0 0 88px;min-width:0;position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
-.vtF{width:88px;height:88px;border-radius:14px;border:1px solid #F1E4DA;background:#fff center/contain no-repeat;cursor:pointer;padding:0}
+.vtI{flex:0 0 110px;min-width:0;position:relative;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.vtF{width:110px;height:110px;border-radius:14px;border:1px solid #F1E4DA;background:#fff center/contain no-repeat;cursor:pointer;padding:0}
 .vtT{top:4px;left:4px;padding:3px 6px;font-size:11px;border-radius:8px}
 .vtI.en .vtF{border:2px solid #C4410C}
-.stp.vtStp{right:4px;bottom:auto;top:54px;width:80px;height:30px;border-radius:10px;animation:none}.stp.vtStp button{flex:0 0 26px;height:30px}.stp.vtStp button svg{width:15px;height:15px}.stp.vtStp b{font-size:13px}
+.stp.vtStp{right:4px;bottom:auto;top:76px;width:100px;height:30px;border-radius:10px;animation:none}.stp.vtStp button{flex:0 0 26px;height:30px}.stp.vtStp button svg{width:15px;height:15px}.stp.vtStp b{font-size:13px}
 .vtA{position:absolute;top:54px;right:4px;width:30px;height:30px;border-radius:10px;border:2px solid #fff;background:#C4410C;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(196,65,12,.3)}.vtA.en{background:#15803D}.vtA svg{width:16px;height:16px}
 .vtN{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .vtP{font-size:13.5px;line-height:1.25;font-weight:800;color:#1F1A17}.vtP.of{color:#C4410C}.vtP s{display:block;font-size:11px;font-weight:600;color:#A8988C}
