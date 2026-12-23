@@ -42,7 +42,15 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .op.pr{background:#C4410C;border-color:#C4410C;color:#FFFFFF}.op.pr .ic{background:rgba(255,255,255,.16);color:#FFFFFF}.op.pr small,.op.pr .ch{color:#FFE8DA}
 .op.ch2{min-height:72px;padding:12px 16px}.op.ch2 b{font-size:15.5px}
 .op:active{transform:scale(.985)}
-.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor i{flex:none;width:9px;height:9px;border-radius:50%;background:#15803D}.hor.c b{color:#B42318}.hor.c i{background:#B42318}
+.hor{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.4;color:#6B5E55}.hor b{color:#15803D;font-weight:800}.hor svg{flex:none;width:16px;height:16px;color:#15803D}.hor.c b{color:#1F1A17}.hor.c svg{color:#6B5E55}
+.bus{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 16px;border-radius:16px;background:#FFFFFF;border:2px solid #C4410C;color:#6B5E55;font-size:16px;font-weight:500;text-decoration:none;margin-top:4px}.bus svg{color:#C4410C;flex:none}
+.kk{font-size:13.5px;font-weight:700;color:#6B5E55;margin:8px 2px 0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.t3{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px;border-radius:16px;background:#FFFFFF;border:1px solid #F1E4DA;color:#1F1A17;text-decoration:none;text-align:center}.t3:active{transform:scale(.97)}
+.t3 .ic{width:46px;height:46px;border-radius:13px;background:#FFF4EC;color:#C4410C;display:flex;align-items:center;justify-content:center}.t3 b{font-size:14px;font-weight:800;line-height:1.25}
+.cur{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:18px;background:#FFFFFF;border:1px solid #F1E4DA;color:#1F1A17;text-decoration:none}
+.cur .h{display:flex;justify-content:space-between;align-items:center;gap:10px}.cur small{display:block;font-size:12.5px;font-weight:700;color:#6B5E55}.cur b{font-size:16px;font-weight:800}.cur .v{font-size:14px;font-weight:800;color:#C4410C;flex:none}
+.cur .br{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.cur .br i{height:5px;border-radius:3px;background:#F1E4DA}.cur .br i.d{background:#15803D}.cur .br i.c{background:#C4410C}.cur p{margin:0;font-size:13.5px;color:#6B5E55;line-height:1.4}
 .cu .ind{padding-left:17px;padding-right:17px}h2.ind{margin-left:0;margin-right:0}
 .du{text-align:center;font-size:14px;color:#6B5E55;margin:10px 0 0}.du a{color:#C4410C;font-weight:700;text-decoration:underline}
 .cd{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
@@ -114,13 +122,17 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <div style="min-width:0;flex:1"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></div><div id="cta"></div>
   </header>
   <main class="cu">
-    <h1 id="hola" class="ind">Hola, ¿en qué te ayudamos?</h1>
+    <h1 id="hola" class="ind">¿Qué necesitas hoy?</h1>
     <div id="hor" class="ind" style="margin-top:-2px"></div>
-    <a class="op" href="/compra/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="tt"><b>Quiero que compren por mí</b><small>Compra</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-    <a class="op" href="/recojo/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg></span><span class="tt"><b>Quiero enviar algo</b><small>Recojo y entrega</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-    <a class="op" href="/encomienda/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="tt"><b>Quiero mandar a otra ciudad</b><small>Encomienda</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-    <a class="op" href="/tienda/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="tt"><b>Quiero pedir de un negocio</b><small>Tienda</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
-    <a class="op" href="/seguir/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="tt"><b>Seguir mi pedido</b><small>Mira en qué va tu pedido</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="bus" href="/tienda/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Busca un negocio o producto</span></a>
+    <div id="cur"></div>
+    <div class="kk">Otros servicios</div>
+    <div class="g3">
+      <a class="t3" href="/compra/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><b>Compra</b></a>
+      <a class="t3" href="/recojo/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg></span><b>Recojo y entrega</b></a>
+      <a class="t3" href="/encomienda/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><b>Encomienda</b></a>
+    </div>
+    <a class="op ch2" href="/seguir/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="tt"><b>Seguir mi pedido</b><small>Mira en qué va tu pedido</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
     <h2 class="ind">Trabaja con Pidemás</h2>
     <a class="op ch2" href="/inscripcion/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="tt"><b>Inscribe tu negocio</b><small>Vende en la tienda de pidemas.pe</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
     <a class="op ch2" href="/trabaja/"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 10h4"/></svg></span><span class="tt"><b>Trabaja con nosotros</b><small>Únete como motorizado</small></span><span class="ch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
@@ -158,7 +170,7 @@ let CER=[];try{CER=JSON.parse(localStorage.getItem('pd_cerrados')||'[]')||[]}cat
 const cerr=f=>dow(f)===0||CER.includes(f);
 function proxAbre(m){if(!cerr(limaF())&&m<HOR.abre)return 'hoy';for(let o=1;o<15;o++){const y=limaF(o);if(!cerr(y))return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y+'T12:00:00-05:00'))}return 'mañana'}
 function pintaHor(){const e=document.getElementById('hor');if(!e)return;const m=limaMin(),dom=dow(limaF())===0,fer=!dom&&cerr(limaF()),ab=!dom&&!fer&&m>=HOR.abre&&m<HOR.ult;
-e.innerHTML=ab?`<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`}
+e.innerHTML=ab?`<div class="hor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`:`<div class="hor c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre(m)} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`}
 pintaHor();
 /* Pantalla «Estamos cerrados», igual que en la tienda */
 function pdCerrado(){const H=document.documentElement,fin=()=>{H.classList.remove('pdCerr');const o=document.getElementById('pdCer');if(o)o.remove()};try{if(sessionStorage.getItem('pdCerVisto'))return fin()}catch(_){}
@@ -180,6 +192,16 @@ function pdCerrado(){const H=document.documentElement,fin=()=>{H.classList.remov
 }
 pdCerrado();
 /* feriados actualizados desde el admin */
+/* pedido en curso (pedidos hechos desde este celular) */
+(function(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mios')||'[]')}catch(_){}L=L.filter(x=>x&&x.id&&x.tel&&Date.now()-x.t<2*864e5);if(!L.length)return;
+const G={};L.forEach(x=>{(G[x.tel]=G[x.tel]||[]).push(x.id)});
+const TIP=t=>/compra/.test(t)?'Compra':/encomienda/.test(t)?'Encomienda':/recojo/.test(t)?'Recojo y entrega':'Pedido';
+const fase=e=>{e=String(e||'').toLowerCase();if(/cancel|anul|rechaz|no_entreg/.test(e))return -1;if(/entregad|complet|finaliz/.test(e))return 3;if(/camino|entrega|recog/.test(e))return 2;if(/asign|acept|prepar|listo/.test(e))return 1;return 0};
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+Promise.all(Object.keys(G).map(t=>fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/web_seguir',{method:'POST',headers:{apikey:'sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU','Content-Type':'application/json'},body:JSON.stringify({p_tel:t,p_ref:null,p_ids:G[t]})}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(A=>{
+  const R=[].concat(...A).filter(x=>{const f=fase(x.estado);return f>=0&&f<3}).sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));const x=R[0],el=document.getElementById('cur');if(!x||!el)return;
+  const f=fase(x.estado),txt=f===2?(x.moto?E(x.moto)+' va en camino.':'Tu pedido va en camino.'):f===1?(x.moto?'Asignado a '+E(x.moto)+'.':'Ya tiene motorizado.'):x.programado_para?'Programado.':'Recibido, estamos buscando un motorizado.';
+  el.innerHTML='<a class="cur" href="/seguir/"><span class="h"><span><small>Tu pedido en curso'+(R.length>1?' · '+R.length+' pedidos':'')+'</small><b>'+TIP(x.tipo)+' #'+E(x.ref)+'</b></span><span class="v">Ver</span></span><span class="br">'+[0,1,2,3].map(i=>'<i class="'+(i<f?'d':i===f?'c':'')+'"></i>').join('')+'</span><p>'+txt+'</p></a>'})})();
 fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/horario_cerrados',{method:'POST',headers:{apikey:'sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU','Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(L=>{if(!Array.isArray(L))return;const nv=JSON.stringify(L.slice().sort());if(nv===JSON.stringify(CER.slice().sort()))return;CER=L;try{localStorage.setItem('pd_cerrados',nv)}catch(_){}pintaHor();pdCerrado()}).catch(()=>{});
 </script>
 <div class="csh" id="csh"><div class="sC" role="dialog" aria-modal="true"></div></div>
@@ -202,7 +224,7 @@ function pintar(){
   if(!U){box.innerHTML='<button type="button" data-pd-no-a class="cIn" data-pdc="abrir">Ingresar</button>';return}
   const n=nombre(),ini=(n||U.email||'C').trim().charAt(0).toUpperCase();
   box.innerHTML='<button type="button" data-pd-no-a class="cAv" data-pdc="abrir" aria-label="Mi cuenta">'+E(ini)+'</button>';
-  const h=document.getElementById('hola');if(h&&n)h.textContent='Hola, '+n.split(/\s+/)[0]+', ¿en qué te ayudamos?';
+  const h=document.getElementById('hola');if(h&&n)h.textContent='Hola, '+n.split(/\s+/)[0];
 }
 const LS={get(){try{return JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){return {}}},set(o){try{localStorage.setItem('pidemas_customer_info',JSON.stringify(Object.assign(LS.get(),o)))}catch(_){}}};
 function datos(){const m=(U&&U.user_metadata)||{},l=LS.get();const n=v=>{const x=Number(v);return v!==''&&v!=null&&isFinite(x)?x:null};
