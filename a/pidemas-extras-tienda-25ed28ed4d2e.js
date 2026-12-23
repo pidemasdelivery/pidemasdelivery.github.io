@@ -46,17 +46,6 @@
   }
   window.pdToggleFav=toggleFav;
 
-  /* ---------- Calificaciones promedio por negocio ---------- */
-  let ratingMap=new Map();
-  async function loadRatings(){
-    try{
-      const {data,error}=await sb.from('negocio_calificaciones').select('negocio_id,promedio,total');
-      if(error||!Array.isArray(data))return;
-      ratingMap=new Map(data.map(x=>[String(x.negocio_id),x]));
-      enhanceRestaurants();
-    }catch(e){}
-  }
-
   /* ---------- Tarjetas de negocios ---------- */
   function enhanceRestaurants(){
     const el=document.getElementById('restaurants');if(!el)return;
@@ -71,13 +60,10 @@
       const on=favs.includes(String(id));
       card.insertAdjacentHTML('afterbegin',`<button type="button" class="pdFav ${on?'is-on':''}" aria-pressed="${on}" aria-label="${on?'Quitar de favoritos':'Agregar a favoritos'}" onclick="event.stopPropagation();pdToggleFav('${escH(id)}')">${HEART}</button>`);
       const open=isRestaurantOpen(r);
-      const rt=ratingMap.get(String(id));
-      const stars=rt&&Number(rt.total)>=3?`<span class="pdStars">★ ${Number(rt.promedio).toFixed(1)}</span>`:'';
       const status=card.querySelector('.restaurantStatus');
       if(open){
-        status?.insertAdjacentHTML('beforebegin',`<div class="pdEta">${CLOCK}<span>${escH(etaOf(r))}</span>${stars}</div>`);
+        status?.insertAdjacentHTML('beforebegin',`<div class="pdEta">${CLOCK}<span>${escH(etaOf(r))}</span></div>`);
       }else{
-        if(stars)status?.insertAdjacentHTML('beforebegin',`<div class="pdEta">${stars}</div>`);
         const label=nextOpeningLabel(r);
         if(label&&status)status.textContent=label;
       }
@@ -210,9 +196,7 @@
     };
   }
 
-  /* ---------- Historial: estado real, volver a pedir y calificar ---------- */
-  const RATED_KEY='pidemas_calificados';
-  const getRated=()=>{const r=LS.get(RATED_KEY,{});return r&&typeof r==='object'?r:{}};
+  /* ---------- Historial: estado real, volver a pedir ---------- */
   async function syncHistory(){
     const h=getOrderHistory();const ids=h.map(x=>x&&x.id).filter(Boolean).slice(0,20);
     if(!ids.length)return false;
@@ -224,7 +208,7 @@
     return changed;
   }
   function enhanceHistory(){
-    const rated=getRated();const h=getOrderHistory();
+    const h=getOrderHistory();
     document.querySelectorAll('#modal .pdHistCard').forEach(card=>{
       const del=card.querySelector('[onclick*="deleteOrderHistoryItem"]');
       const id=idFromOnclick(del);if(!id)return;
@@ -235,10 +219,6 @@
       card.querySelector('.pdRated')?.remove();
       if(idx===5||idx===-1){
         if((o.items||[]).length)actions.insertAdjacentHTML('afterbegin',`<button type="button" class="pdBtnDark pdReorderBtn" onclick="pdReorder('${escH(id)}')">Volver a pedir</button>`);
-      }
-      if(idx===5){
-        if(rated[id])actions.insertAdjacentHTML('beforebegin',`<div class="pdRated">Tu calificación: <strong>${'★'.repeat(Number(rated[id])||0)}</strong></div>`);
-        else del.insertAdjacentHTML('beforebegin',`<button type="button" class="pdBtnLight pdRateBtn" onclick="pdOpenRating('${escH(id)}')">Calificar</button>`);
       }
     });
   }
@@ -283,47 +263,6 @@
     if(!r)openCart();
   };
 
-  window.pdOpenRating=function(orderId){
-    const o=getOrderHistory().find(x=>String(x.id)===String(orderId));if(!o)return;
-    const negName=(o.negocio_id&&getRestaurantNameById(o.negocio_id))||'el negocio';
-    const stars=g=>`<div class="pdRateStars" data-group="${g}">${[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" aria-label="${n} estrella${n>1?'s':''}">★</button>`).join('')}</div>`;
-    showModal(`<div class="sheet pdRateSheet"><div class="sheetTop"><h2>Califica tu pedido</h2><button class="close" onclick="closeModal()" aria-label="Cerrar">×</button></div>
-      <div class="pdKicker">Pedido #${escH(String(o.id).slice(0,8).toUpperCase())}</div>
-      ${o.negocio_id?`<div class="pdRateGroup"><span>¿Qué tal la comida de ${escH(negName)}?</span>${stars('negocio')}</div>`:''}
-      ${o.motorizado_id?`<div class="pdRateGroup"><span>¿Qué tal el servicio del motorizado?</span>${stars('motorizado')}</div>`:''}
-      <textarea id="pdRateComment" maxlength="300" placeholder="Comentario (opcional)"></textarea>
-      <button type="button" class="pdRateSend" id="pdRateSend" disabled>Enviar calificación</button>
-    </div>`);
-    const val={negocio:0,motorizado:0};
-    const need=['negocio','motorizado'].filter(g=>document.querySelector(`.pdRateStars[data-group="${g}"]`));
-    const send=document.getElementById('pdRateSend');
-    if(!need.length)send.disabled=false;
-    document.querySelectorAll('.pdRateStars').forEach(box=>{
-      box.addEventListener('click',ev=>{
-        const b=ev.target.closest('button[data-v]');if(!b)return;
-        const g=box.dataset.group;val[g]=Number(b.dataset.v);
-        box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',Number(x.dataset.v)<=val[g]));
-        send.disabled=!need.every(k=>val[k]>0);
-      });
-    });
-    send.addEventListener('click',async()=>{
-      send.disabled=true;send.textContent='Enviando…';
-      const row={pedido_id:o.id,negocio_id:o.negocio_id||null,motorizado_id:o.motorizado_id||null,
-        estrellas_negocio:val.negocio||null,estrellas_motorizado:val.motorizado||null,
-        comentario:(document.getElementById('pdRateComment')?.value||'').trim()||null};
-      const {error}=await sb.from('calificaciones').insert(row);
-      const rated=getRated();
-      if(error&&String(error.code)!=='23505'){
-        console.warn('calificaciones',error);
-        toast('No se pudo enviar la calificación. Inténtalo más tarde.');
-        send.disabled=false;send.textContent='Enviar calificación';return;
-      }
-      rated[o.id]=val.negocio||val.motorizado||5;LS.set(RATED_KEY,rated);
-      toast('¡Gracias por tu calificación!');
-      openOrderHistory();
-    });
-  };
-
   /* ---------- Avisos cuando cambia el estado del pedido ---------- */
   const STATUS_MSG={asignado:'Ya tienes un motorizado asignado',aceptado:'El motorizado aceptó tu pedido',en_camino:'Tu pedido va en camino',en_entrega:'El motorizado está llegando a tu dirección',entregado:'Pedido entregado. ¡Buen provecho!',cancelado:'Tu pedido fue cancelado'};
   const baseTitle=document.title;
@@ -365,7 +304,6 @@
   /* ---------- Arranque ---------- */
   function boot(){
     try{enhanceRestaurants()}catch(e){}
-    setTimeout(loadRatings,1500);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();

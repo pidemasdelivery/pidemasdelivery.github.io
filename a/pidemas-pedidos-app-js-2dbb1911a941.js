@@ -116,19 +116,15 @@
   };
 
   /* ---------- Mis pedidos ---------- */
-  const calificados=()=>{try{return JSON.parse(localStorage.getItem('pidemas_calificados')||'{}')||{}}catch(e){return {}}};
   function tarjeta(o){
     const s=est(o),canc=['cancelado','anulado','rechazado'].includes(s),fin=s==='entregado';
     const pill=canc?'<span class="pdpPill off">Cancelado</span>':fin?'<span class="pdpPill ok">Entregado</span>':'<span class="pdpPill">'+E(trackingLabel(o.estado))+'</span>';
-    const r=calificados()[o.id];
     const n=(o.items||[]).reduce((a,x)=>a+Number(x.cantidad||1),0);
     let btns='';
     if(!fin&&!canc)btns+='<button type="button" class="pdpBtn" data-acc="seguir" data-id="'+E(o.id)+'">Ver seguimiento</button>';
-    if((fin||canc)&&(o.items||[]).length)btns+='<button type="button" class="pdpBtn'+(fin&&!r?' light':'')+'" data-acc="repetir" data-id="'+E(o.id)+'">Volver a pedir</button>';
-    if(fin&&!r)btns+='<button type="button" class="pdpBtn" data-acc="calificar" data-id="'+E(o.id)+'">Calificar</button>';
+    if((fin||canc)&&(o.items||[]).length)btns+='<button type="button" class="pdpBtn" data-acc="repetir" data-id="'+E(o.id)+'">Volver a pedir</button>';
     return '<div class="pdpCard"><div class="pdpRow"><div style="min-width:0"><div class="pdpNeg">'+E(negNombre(o))+'</div><div class="pdpMeta">'+E(fecha(o.creado_en))+' · '+E(code(o))+'</div></div>'+pill+'</div>'+
       '<div class="pdpItems">'+E(itemsTxt(o)||'Pedido de productos')+'</div>'+
-      (r?'<div class="pdpStars">Tu calificación: <b>'+'★'.repeat(Number(r)||0)+'</b></div>':'')+
       '<div class="pdpFoot"><span>'+(n?n+' producto'+(n===1?'':'s')+' · ':'')+E(pagoTxt(o.metodo_pago))+'</span><strong>'+money(o.total)+'</strong></div>'+
       '<button type="button" class="pdpLink" data-acc="detalle">Ver detalle</button><div class="pdpDet" hidden>'+detalle(o)+'</div>'+
       (btns?'<div class="pdpBtns">'+btns+'</div>':'')+'</div>';
@@ -148,7 +144,6 @@
       if(a==='detalle'){const d=b.nextElementSibling;d.hidden=!d.hidden;b.textContent=d.hidden?'Ver detalle':'Ocultar detalle';return}
       if(a==='seguir'){window.openOrderTracking(id);return}
       if(a==='repetir'){try{window.pdReorder(id)}catch(_){}return}
-      if(a==='calificar'){try{window.pdOpenRating(id)}catch(_){}return}
     };
   };
 })();
