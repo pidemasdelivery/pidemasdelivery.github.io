@@ -1,0 +1,14 @@
+/* Menú inferior de pidemas.pe (igual al de la tienda) para formularios y cotizador */
+(function(){if(document.getElementById('pdBnv'))return;
+const S=p=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const st=document.createElement('style');st.textContent='body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}#pdBnv{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#FFFFFF;border-top:1px solid #F1E4DA;padding:2px 6px calc(env(safe-area-inset-bottom,0px) + 8px);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}#pdBnv a{position:relative;flex:1 1 0%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 4px;color:#6B5E55;font-size:12px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}#pdBnv a .i{width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}#cta{display:none!important}';
+document.head.appendChild(st);
+const n=document.createElement('nav');n.id='pdBnv';n.setAttribute('aria-label','Menú principal');
+n.innerHTML='<a href="/"><span class="i">'+S('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>')+'</span>Inicio</a>'+
+ '<a href="/tienda/?tab=buscar"><span class="i">'+S('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')+'</span>Buscar</a>'+
+ '<a href="/seguir/" data-b="ped"><span class="i">'+S('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M10 13h4"/>')+'</span>Pedidos</a>'+
+ '<a href="/tienda/?tab=perfil" data-b="per"><span class="i">'+S('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')+'</span>Perfil</a>';
+n.addEventListener('click',e=>{const a=e.target.closest('a[data-b]');if(!a)return;
+  if(a.dataset.b==='per'&&typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal()}
+  if(a.dataset.b==='ped'&&typeof window.pdPerfilPedidos==='function'&&window.pdPerfilPedidos())e.preventDefault()});
+document.body.appendChild(n)})();
