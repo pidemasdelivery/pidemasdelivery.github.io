@@ -773,9 +773,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       '','Ya está registrado en la página; solo falta asignar motorizado.'].filter((x,i,a)=>x!==''||(a[i-1]!==''&&a[i-1]!==undefined)).join('\n')}
   /* pago del servicio: quién paga, cómo, si se cobra un producto y con cuánto paga el cliente */
   const TG='display:flex;gap:8px',BT=(g,v,t)=>'<button type="button" class="dfOp" data-pd-no-a data-g="'+g+'" data-v="'+v+'">'+t+'</button>';
-  const pagoHtml=()=>'<div class="dfC" style="gap:8px"><div class="ct" style="font-size:15px">Pago del servicio</div>'
-    +'<div class="tx" style="font-size:13px">¿Quién paga el servicio?</div><div style="'+TG+'">'+BT('quien','envia','Quien envía<br><small>al recoger</small>')+BT('quien','recibe','Quien recibe<br><small>al entregar</small>')+'</div>'
-    +'<div class="tx" style="font-size:13px">¿Cómo paga el servicio?</div><div style="'+TG+'">'+BT('metodo','efectivo','Efectivo')+BT('metodo','yape','Yape')+'</div>'
+  const pagoHtml=()=>'<div class="dfC" style="gap:8px"><div class="ct" style="font-size:15px">Pago del delivery</div>'
+    +'<div class="tx" style="font-size:13px">¿Quién paga el delivery?</div><div style="'+TG+'">'+BT('quien','envia','Yo pago<br><small>cuando recogen</small>')+BT('quien','recibe','Mi cliente paga<br><small>cuando le entregan</small>')+'</div>'
+    +'<div class="tx" style="font-size:13px">¿Cómo se paga?</div><div style="'+TG+'">'+BT('metodo','efectivo','Efectivo')+BT('metodo','yape','Yape')+'</div>'
     +'<div class="tx" style="font-size:13px">¿Hay que cobrar un producto al entregar?</div><div style="'+TG+'">'+BT('cobra','no','No')+BT('cobra','si','Sí')+'</div>'
     +'<div class="hide" data-pm><span class="dfI"><i>S/</i><input data-f="m" placeholder="¿Cuánto cuesta el producto?" inputmode="decimal" maxlength="8"></span></div>'
     +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div class="ct" style="font-size:14px" data-tot></div><span class="dfI"><i>S/</i><input data-f="pc" placeholder="¿Con cuánto paga? (para el vuelto)" inputmode="decimal" maxlength="8"></span></div></div>';
