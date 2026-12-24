@@ -273,7 +273,7 @@ function pv(){const el=document.getElementById('mdv');if(!el)return;const m=(U&&
   const XB='<button type="button" data-pd-no-a class="sCl" data-pdc="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display:block!important"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   const BK='<button type="button" data-pd-no-a class="sCl" data-pdc="vatras" aria-label="Volver"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:block!important"><path d="M15 18l-6-6 6-6"/></svg></button>';
   const BC=BK.replace('data-pdc="vatras"','data-pdc="cerrar"');
-  const tab=!V.sec||V.solo;
+  const tab=true;
   if(top)top.innerHTML=(tab?'<span style="width:42px;flex:none"></span>':BK)+'<b>'+(V.sec==='datos'?'Mis datos':V.sec==='dir'?'Mi dirección':V.sec==='ped'?'Mis pedidos':'Mi perfil')+'</b><span style="width:42px;flex:none"></span>';
   const msg=V.msg?'<div class="ms'+(V.ok?' ok':'')+'">'+E(V.msg)+'</div>':'';
   if(!V.sec){
@@ -314,14 +314,14 @@ function pv(){const el=document.getElementById('mdv');if(!el)return;const m=(U&&
   else{if(nv)nv.remove();sh.classList.remove('cnv')}
   sh.querySelector('.sC').scrollTop=V.sec===V._s?sc:0;V._s=V.sec}
 function navIr(n){
-  if(n==='per'){if(V.sec==='ped'){V.sec=null;V.solo=0;V.msg='';pv()}return}
-  if(n==='ped'&&!TND){if(V.sec!=='ped'){V.sec='ped';V.solo=1;V.ped=null;pCarga();pv()}return}
+  if(n==='per'){if(!V.sec)return;if(V.solo){V.sec=null;V.solo=0;V.msg='';pv();return}leeV();history.back();return}
+  if(n==='ped'&&!TND){if(V.sec==='ped')return;if(V.sec&&!V.solo){leeV();V._aPed=1;history.back();return}V.sec='ped';V.solo=1;V.ped=null;pCarga();pv();return}
   /* salir del perfil y luego ir */
   const ir=()=>{if(TND&&typeof window.pdIrTab==='function'){window.pdIrTab(n==='ini'?'inicio':n==='bus'?'buscar':'pedidos');return}
     if(n==='ini'){if(location.pathname!=='/')location.href='/';return}
     if(n==='bus')location.href='/tienda/?tab=buscar'};
-  V.solo=0;V.sec=null;sh.classList.remove('on','cnv');document.body.style.overflow='';const nv=sh.querySelector('#pdcNav');if(nv)nv.remove();
-  if(history.state&&history.state.pd){V._salta=1;history.back();setTimeout(ir,120)}else ir()}
+  const pasos=V.sec&&!V.solo?2:1;V.solo=0;V.sec=null;sh.classList.remove('on','cnv');document.body.style.overflow='';const nv=sh.querySelector('#pdcNav');if(nv)nv.remove();
+  if(history.state&&history.state.pd){V._salta=pasos;history.go(-pasos);setTimeout(ir,160)}else ir()}
 function avisaT(){try{if(typeof window.pdActualizarCuentaCliente==='function'&&U)window.pdActualizarCuentaCliente(U)}catch(_){}}
 async function guardaUb(lat,lng){V.lat=lat;V.lng=lng;LS.set({lat,lng});const {data:r,error}=await sb.auth.updateUser({data:{delivery_lat:lat,delivery_lng:lng}});if(error)throw error;if(r&&r.user)U=r.user;avisaT()}
 async function vGuardar(){leeV();const f=V.f;const tel=String(f.telefono||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');
@@ -373,7 +373,7 @@ function cerrar(){if(sh.classList.contains('on'))history.back()}
 function cierraTodo(){if(V._salta){V._salta=0;return}const mm=document.getElementById('mdm'),md=document.getElementById('mdv');
   if(mm&&mm.classList.contains('on')){mm.classList.remove('on');return}
   if(V.sec&&V.solo&&sh.classList.contains('on')){V.solo=0;V.sec=null;sh.classList.remove('on');document.body.style.overflow='';return}
-  if(V.sec&&sh.classList.contains('on')){leeV();V.sec=null;if(!V._volver)V.msg='';V._volver=0;pv();return}
+  if(V.sec&&sh.classList.contains('on')){leeV();V.sec=null;if(!V._volver)V.msg='';V._volver=0;if(V._aPed){V._aPed=0;V.sec='ped';V.solo=1;V.ped=null;pCarga()}pv();return}
   if(md&&md.classList.contains('on')){md.classList.remove('on');document.body.style.overflow='';return}
   if(sh.classList.contains('on')){sh.classList.remove('on');document.body.style.overflow=''}}
 addEventListener('popstate',cierraTodo);
