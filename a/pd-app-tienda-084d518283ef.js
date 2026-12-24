@@ -1120,12 +1120,22 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
       on(a){if(a==='seg'){hojaCerrar();F.seg=null;if(C.seg)C.seg.t=0;setTimeout(seguirAlerta,60)}if(a==='g'){hojaCerrar();try{window.pdIngresarConGoogle()}catch(_){}}}})}
   function perfil(){
     const u=SES(),m=(u&&u.user_metadata)||{},nom=m.full_name||m.name||'';
-    const head=top('Mi cuenta',nom||'Perfil');
+    const head=top('Mi cuenta','Mi perfil');
     if(!u)return {head,body:loginCard('Inicia sesión','Guarda tus datos y direcciones, y sigue tus pedidos desde cualquier teléfono.')+legalPie()};
     const d=(window.pdDatosClienteGuardados&&window.pdDatosClienteGuardados())||{};
-    let h=`<div class="cd" style="flex-direction:row;align-items:center;gap:14px"><span class="lg" style="border-radius:50%${m.avatar_url||m.picture?`;background-image:url('${E(m.avatar_url||m.picture)}')`:''}">${m.avatar_url||m.picture?'':ini(nom||'Cliente')}</span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-size:17px">${E(nom||'Cliente')}</b><span style="font-size:14px;color:#6B5E55;overflow:hidden;text-overflow:ellipsis">${E(u.email||'')}</span></span></div>`;
-    h+=`<div class="cd"><div class="lbl">Datos de entrega</div><div class="li"><span>Celular</span><b>${E(d.telefono||'—')}</b></div><div class="li"><span>Dirección</span><b style="text-align:right">${E(d.direccion||'—')}</b></div></div>`;
-    h+=`<button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:14px;border:1px solid #F4C7C3;background:#FFFFFF;color:#B42318;font:800 16px PdInter,Inter,system-ui,sans-serif;cursor:pointer" data-a="salirCuenta"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>Cerrar sesión</button>`;
+    const av=m.avatar_url||m.picture||'',pv=String((u.app_metadata&&u.app_metadata.provider)||'').toLowerCase(),pn=pv==='google'?'Google':pv==='facebook'?'Facebook':pv==='phone'?'WhatsApp':'';
+    const tl=String(d.telefono||'').replace(/\D/g,''),tf=tl.length===9?tl.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):'';
+    const CH='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B5A69B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M9 6l6 6-6 6"/></svg>';
+    const ic=(p,bg,c)=>`<span style="width:40px;height:40px;border-radius:12px;background:${bg||'#FFF4EC'};color:${c||'#C4410C'};display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></span>`;
+    const fila=(at,i,t,sub,ult)=>`<${at.startsWith('href')?'a '+at:'button type="button" '+at} style="display:flex;align-items:center;gap:14px;padding:14px 16px;width:100%;box-sizing:border-box;background:#FFFFFF;border:0;${ult?'':'border-bottom:1px solid #F1E4DA;'}text-align:left;color:#1F1A17;text-decoration:none;font:inherit;cursor:pointer">${i}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:15.5px">${t}</b>${sub?`<span style="font-size:13px;color:#6B5E55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(sub)}</span>`:''}</span>${CH}</${at.startsWith('href')?'a':'button'}>`;
+    const caja=x=>`<div style="background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">${x}</div>`;
+    let h=`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 6px;text-align:center"><span style="width:88px;height:88px;border-radius:50%;background:#FDEBDF${av?` url('${E(av)}') center/cover`:''};color:#C4410C;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800">${av?'':E(String(nom||'C').trim().charAt(0).toUpperCase())}</span><b style="font-size:22px;margin-top:8px">${E(nom||'Cliente')}</b><span style="font-size:14px;color:#6B5E55">${[tf,pn?'Entraste con '+pn:''].filter(Boolean).join(' · ')}</span></div>`;
+    h+=caja(fila('data-a="perfilDatos"',ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),'Mis datos','Nombre y celular')+
+      fila('data-a="perfilDatos"',ic('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),'Mi dirección',d.direccion?'Casa · '+d.direccion:'Agrega dónde te entregamos')+
+      fila('data-a="perfilPedidos"',ic('<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),'Mis pedidos','Sigue y repite tus pedidos',1));
+    h+=caja(fila('href="https://wa.me/51986233533" target="_blank" rel="noopener"',ic('<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.2z"/>','#ECF7EF','#15803D'),'Ayuda por WhatsApp','')+
+      fila('href="/terminos/"',ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>','#F6F1EC','#6B5E55'),'Términos y privacidad','',1));
+    h+=`<button type="button" style="width:100%;min-height:50px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font:700 15px PdInter,Inter,system-ui,sans-serif;cursor:pointer" data-a="salirCuenta">Cerrar sesión</button>`;
     return {head,body:h+legalPie()};
   }
 
@@ -1426,7 +1436,8 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
           catch(e){this.busy=0;this.msg='Se guardó en este teléfono, pero no en tu cuenta: '+(e.message||'inténtalo de nuevo.');this.ok=0;repintarHoja()}return}
         if(a==='salir'){if(!(await window.pdConfirmar('¿Cerrar sesión en este teléfono?')))return;try{const {error}=await SB().auth.signOut();if(error)throw error;try{localStorage.removeItem('pidemas_last_order');localStorage.removeItem('pidemas_customer_info')}catch(_){}try{window.pdActualizarCuentaCliente&&window.pdActualizarCuentaCliente(null)}catch(_){}aviso('Sesión cerrada.');C.hist=null;key='';pintar()}catch(e){aviso('No se pudo cerrar la sesión: '+(e.message||''))}}}});
   }
-  window.pdAbrirCuentaCliente=function(){SES()?misDatos():entrar()};
+  window.pdAbrirCuentaCliente=function(){SES()?ir('perfil'):entrar()};
+  window.pdIrTab=function(t){try{ir(t)}catch(_){}};
   window.pdMostrarPerfilCliente=window.pdAbrirCuentaCliente;
   window.pdMisDatos=misDatos;
 
@@ -1575,8 +1586,6 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
   function ir(t){
     /* Sin sesión ya no salta la alerta de iniciar sesión: la misma página de Pedidos o Perfil ofrece entrar, sin insistir */
     /* Mi perfil se edita directo: al tocar Perfil se abren los datos listos para cambiar */
-    if(t==='perfil'&&SES()){const prev=tab==='perfil'?'inicio':tab;if(sub&&history.state&&history.state.pdt){ignorarPop=true;history.back()}sub=null;tab='perfil';key='';pintar();
-      misDatos({alCerrar(){setTimeout(()=>{if(HO&&(HO.t==='mapa'||HO.t==='datos'))return;if(tab==='perfil'&&!sub){tab=prev;key='';pintar()}},0)}});return}
     if(sub&&history.state&&history.state.pdt){ignorarPop=true;history.back()}
     volviendo=t==='inicio'&&sub==='negocio';/* de la tienda al inicio: donde estabas */
     sub=null;pila=[];
@@ -1689,6 +1698,8 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
       case 'carrito':if(!CART().length){aviso('Tu carrito está vacío. Elige un negocio y agrega productos.');break}abrir('carrito');break;
       case 'agregar':{const ok=agregar(F.pid,F.qty);if(ok){sub='negocio';key='';pintar()}break}
       case 'horario':{try{window.showRestaurantSchedule(F.neg)}catch(_){}break}
+      case 'perfilDatos':{misDatos();break}
+      case 'perfilPedidos':{ir('pedidos');break}
       case 'cuenta':{try{window.pdAbrirCuentaCliente()}catch(_){}break}
       case 'salirCuenta':{if(!(await window.pdConfirmar('¿Cerrar sesión en este teléfono?')))break;try{const {error}=await SB().auth.signOut();if(error)throw error;try{localStorage.removeItem('pidemas_last_order');localStorage.removeItem('pidemas_customer_info')}catch(_){}try{window.pdActualizarCuentaCliente&&window.pdActualizarCuentaCliente(null)}catch(_){}aviso('Sesión cerrada.');C.hist=null;key='';pintar()}catch(e){aviso('No se pudo cerrar la sesión: '+(e.message||''))}break}
       case 'whatsappLogin':{waIr();break}
