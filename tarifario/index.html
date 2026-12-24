@@ -164,7 +164,9 @@ html.pdIni main.cu{visibility:hidden}
     <div class="logo" id="logo"><img alt="pidemas.pe" src="/icon-192.png"></div>
     <div style="min-width:0"><b id="neg"><img src="/pidemas-texto.png" alt="pidemas.pe" height="22" style="height:26px;width:auto;display:block"></b></div>
     <button type="button" class="hb hide" id="bCuenta">Entrar</button>
+      <div id="cta"></div>
   </header>
+<script>(function(){const q=new URLSearchParams(location.search);if(['u','t','n','c','r','neg'].some(k=>q.has(k))){document.getElementById('cta').remove();return}const s=document.createElement('script');s.src='/cuenta.js';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})()})();</script>
   <main class="cu">
     <div id="err" class="err hide"></div>
     <div class="pasos hide" id="pdPasos" aria-label="Pasos"></div>
