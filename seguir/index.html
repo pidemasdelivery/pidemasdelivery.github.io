@@ -61,7 +61,7 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
 .err{background:#FDECEC;color:#B42318;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
 .hide{display:none!important}
 .pe{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.pe .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pe .h b{font-size:16px;font-weight:800}.pe .h span{font-size:13px;color:#6B5E55;font-weight:600}
+.pe .h{display:flex;flex-direction:column;gap:2px}.pe .h b{font-size:16px;font-weight:800}.pe .h span{font-size:13px;color:#6B5E55;font-weight:600}
 .est{font-size:15px;font-weight:800;color:#C4410C}.est.ok{color:#15803D}.est.no{color:#B42318}
 .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.bar i{height:6px;border-radius:4px;background:#F1E4DA}.bar i.on{background:#C4410C}.bar.ok i.on{background:#15803D}
 .lb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px;color:#8A7B70;font-weight:600}
@@ -124,7 +124,8 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <h1>Seguir mi pedido</h1>
     <p class="tx">Mira en qué va tu pedido.</p>
     <div id="mios"></div>
-    <div class="cd">
+    <button type="button" class="b2 hide" id="bForm" style="width:100%">Buscar otro pedido con su código</button>
+    <div class="cd" id="fBus">
       <label class="k" for="sTel">Tu celular</label><div class="fi"><input id="sTel" type="tel" inputmode="numeric" maxlength="12" placeholder="Ej. 987654321" autocomplete="tel"></div>
       <label class="k" for="sRef">Código del pedido</label><div class="fi"><input id="sRef" maxlength="9" placeholder="Ej. AB12CD34" autocapitalize="characters" autocomplete="off"></div>
       <div style="font-size:13px;color:#6B5E55;margin-top:-6px">Está en el mensaje de confirmación de tu pedido.</div>
@@ -149,14 +150,16 @@ const fh=d=>d?new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'
 function fase(e){e=String(e||'').toLowerCase();if(/cancel|anul|rechaz|no_entreg/.test(e))return -1;if(/entregad|complet|finaliz/.test(e))return 3;if(/camino|entrega|recog/.test(e))return 2;if(/asign|acept|prepar|listo/.test(e))return 1;return 0}
 function tarjeta(x){const f=fase(x.estado),T=['Recibido','Asignado','En camino','Entregado'];
   const est=f<0?'Cancelado':f===3?'Entregado':f===2?'En camino':f===1?(x.moto?'Asignado a '+E(x.moto):'Asignado'):x.programado_para?'Programado':'Recibido, buscando motorizado';
-  const nota=f===3?'Entregado '+fh(x.entregado_en)+'.':x.programado_para&&f<2&&f>=0?'Programado para '+fh(x.programado_para)+'.':f===2&&x.moto?E(x.moto)+' ya va en camino.':f===0?'Te escribiremos por WhatsApp para confirmarlo.':'';
-  return `<div class="pe"><div class="h"><b>${TIP(x.tipo)} #${E(x.ref)}</b><span>${E(fh(x.creado_en))}</span></div><div class="est${f===3?' ok':f<0?' no':''}">${est}</div>${f>=0?`<div class="bar${f===3?' ok':''}">${T.map((_,i)=>`<i class="${i<=f?'on':''}"></i>`).join('')}</div><div class="lb">${T.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${nota?`<p>${nota}</p>`:''}</div>`}
+  const nota=f===3?(x.entregado_en?'Entregado el '+fh(x.entregado_en)+'.':''):x.programado_para&&f<2&&f>=0?'Programado para '+fh(x.programado_para)+'.':f===2&&x.moto?E(x.moto)+' ya va en camino.':f===0?'Te escribiremos por WhatsApp para confirmarlo.':'';
+  return `<div class="pe"><div class="h"><b>${TIP(x.tipo)} · #${E(x.ref)}</b><span>Pedido el ${E(fh(x.creado_en))}</span></div><div class="est${f===3?' ok':f<0?' no':''}">${est}</div>${f>=0?`<div class="bar${f===3?' ok':''}">${T.map((_,i)=>`<i class="${i<=f?'on':''}"></i>`).join('')}</div><div class="lb">${T.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${nota?`<p>${nota}</p>`:''}</div>`}
 function err(t){$('err').textContent=t||'';$('err').classList.toggle('hide',!t)}
 async function mios(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mios')||'[]')}catch(_){}L=L.filter(x=>Date.now()-x.t<30*864e5);if(!L.length)return;
   const G={};L.forEach(x=>{(G[x.tel]=G[x.tel]||[]).push(x.id)});let R=[];
   for(const t in G){try{const {data}=await db.rpc('web_seguir',{p_tel:t,p_ref:null,p_ids:G[t]});R=R.concat(data||[])}catch(_){}}
   if(!R.length)return;R.sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));
-  $('mios').innerHTML=`<h2 style="margin-top:0">Tus pedidos en este celular</h2><div style="display:flex;flex-direction:column;gap:10px">${R.slice(0,5).map(tarjeta).join('')}</div><button type="button" class="b2" id="sAct" style="width:100%;margin-top:10px">Actualizar</button><h2>Buscar otro pedido</h2>`}
+  $('mios').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${R.slice(0,5).map(tarjeta).join('')}</div><p class="tx ind" style="margin:8px 0 0;font-size:13px">Se actualiza solo.</p>`;
+  const bf=$('bForm'),fm=$('fBus');if(bf&&fm&&!fm.dataset.abierto){fm.classList.add('hide');bf.classList.remove('hide')}
+  clearTimeout(window.__segT);window.__segT=setTimeout(()=>{if(!document.hidden)mios()},30000)}
 async function buscar(){err('');const t=dig($('sTel').value),r=String($('sRef').value).replace(/[^0-9a-f]/gi,'');
   if(!/^9\d{8}$/.test(t))return err('Escribe tu celular de 9 dígitos.');if(r.length<6)return err('Escribe el código del pedido (8 letras y números).');
   const b=$('sBus');b.disabled=true;b.textContent='Buscando…';
@@ -164,7 +167,8 @@ async function buscar(){err('');const t=dig($('sTel').value),r=String($('sRef').
     $('res').innerHTML=(data&&data.length)?`<div style="display:flex;flex-direction:column;gap:10px">${data.map(tarjeta).join('')}</div>`:'';if(!data||!data.length)err('No encontramos un pedido con ese celular y código. Revisa los datos o escríbenos.')}
   catch(e){err('No se pudo buscar. Revisa tu internet e inténtalo otra vez.')}
   b.disabled=false;b.textContent='Buscar mi pedido'}
-document.addEventListener('click',e=>{if(e.target.id==='sBus')buscar();if(e.target.id==='sAct'){e.target.textContent='Actualizando…';mios()}});
+document.addEventListener('click',e=>{if(e.target.id==='sBus')buscar();if(e.target.closest&&e.target.closest('#bForm')){const fm=$('fBus');fm.dataset.abierto='1';fm.classList.remove('hide');$('bForm').classList.add('hide')}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)mios()});
 mios();
 </script>
 </body>

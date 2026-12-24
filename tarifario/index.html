@@ -190,6 +190,7 @@ html.pdIni main.cu{visibility:hidden}
       <div class="res hide" id="rBuscar"></div>
       <button type="button" class="pegG" id="bPegarG"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pegar enlace de Google Maps</button>
       <button type="button" class="aquiB late" id="bAqui"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Usar mi ubicación actual</span></button>
+      <button type="button" class="pegG hide" id="bMia" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9v11h13V9"/></svg><span>Usar mi dirección guardada</span></button>
       <div class="lt hide" id="pegGTip" style="text-align:center;font-size:14px;color:#6B5E55">Mantén presionado el buscador y toca «Pegar».</div>
       <div class="lt" id="tMapa" style="text-align:center;color:#9A330A">o toca el mapa donde estás</div></div>
       <div class="hide" id="zBuscar"></div><div class="hide" id="zPegar"><input id="qPegar"><button type="button" id="bPegarIr">Usar</button></div><button type="button" class="hide" id="bBuscar"></button><button type="button" class="hide" id="bPegar"></button><button type="button" class="hide" id="bBuscarIr"></button>
@@ -458,6 +459,13 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     $('aInv').onclick=()=>{if(!rec||!ent)return;const a=rec;rec=ent;ent=a;$('vRec').textContent=rec.txt||'Ubicación marcada';$('vEnt').textContent=ent.txt||'Ubicación marcada';okA('');pintar();calcular()};
     $('aNueva').onclick=()=>{rec=null;ent=null;ultima=null;okA('');try{if(mRec){mRec.remove();mRec=null}}catch(_){}try{if(typeof mEnt!=='undefined'&&mEnt){mEnt.remove();mEnt=null}}catch(_){}paso='rec';show('pRes',false);show('zAdm',false);show('pMarca',true);textos();pintar();window.scrollTo({top:0,behavior:'smooth'})};
   }
+  /* perfil del cliente con sesión (la misma de la tienda): su dirección guardada y sus datos */
+  window.__pdPerfil=null;
+  (async()=>{try{const {data}=await db.auth.getSession();const u=data&&data.session&&data.session.user;if(!u)return;const m=u.user_metadata||{};let l={};try{l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){}
+    const P={nom:String(m.full_name||m.name||l.nombre_cliente||'').trim(),tel:String(m.phone||u.phone||l.telefono_cliente||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''),lat:Number(m.delivery_lat??l.lat),lng:Number(m.delivery_lng??l.lng),dir:m.address||l.direccion||'',ref:m.address_reference||l.referencia||''};
+    if(!(P.lat&&P.lng)){try{const q=await db.from('clientes').select('nombre_completo,telefono,direccion,latitud,longitud,referencia').eq('usuario_id',u.id).maybeSingle();const c=q&&q.data;if(c){P.lat=Number(c.latitud);P.lng=Number(c.longitud);P.dir=P.dir||c.direccion||'';P.ref=P.ref||c.referencia||'';P.nom=P.nom||c.nombre_completo||'';P.tel=P.tel||String(c.telefono||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'')}}catch(_){}}
+    window.__pdPerfil=P;if(Number.isFinite(P.lat)&&Number.isFinite(P.lng)&&P.lat&&P.lng)show('bMia',true)}catch(_){}})();
+  $('bMia').onclick=()=>{const P=window.__pdPerfil;if(!P||!P.lat)return;poner({lat:P.lat,lng:P.lng},[P.dir,P.ref].filter(Boolean).join(' · ')||'Mi dirección guardada')};
   $('bAqui').onclick=()=>{
     if(!navigator.geolocation){err('Tu teléfono no permite leer la ubicación. Busca tu dirección o toca el mapa.');return}
     $('bAqui').classList.remove('late');
@@ -851,6 +859,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
       +'<button type="button" class="o dfOk" data-ok>'+(YO&&l==='recibe'?'Crear el pedido':d.btn)+'</button><button type="button" class="dfNo" data-pd-no-a data-no>Ahora no</button></div>';
     document.body.appendChild(ov);
+    {const P=window.__pdPerfil;if(P){const f=(k,v)=>{const x=ov.querySelector('[data-f="'+k+'"]');if(x&&!x.value.trim()&&v)x.value=v};f('n',P.nom);f('t',/^9\d{8}$/.test(P.tel)?P.tel:'');f('d',[P.dir,P.ref].filter(Boolean).join(', '))}}
     const leerPago=l==='envia'?pagoInit(ov,c):null;
     let pm2=null;const TAR=Number(c.tarifa)||0,pcI=ov.querySelector('[data-f="pc"]'),vu=ov.querySelector('[data-vu]'),pcx=ov.querySelector('[data-pcx]');
     const pcVal=()=>{const v=(pcI&&pcI.value||'').replace(',','.').replace(/[^\d.]/g,'');return v?Number(v):NaN};

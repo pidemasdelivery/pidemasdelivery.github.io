@@ -129,6 +129,7 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
         <div class="res hide" id="rB"></div>
         <button type="button" class="bb" id="bPeg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pegar enlace de Google Maps</button>
         <button type="button" class="bb late" id="bAqui"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span>Usar mi ubicación actual</span></button>
+        <button type="button" class="bb hide" id="bMia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9v11h13V9"/></svg><span>Usar mi dirección guardada</span></button>
         <div class="tm" id="tM"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C4410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>O toca el mapa en el punto exacto</span></div>
       </div>
       <div id="mapa" role="application" aria-label="Mapa para marcar la ubicación"></div>
@@ -487,6 +488,7 @@ $('bPeg').onclick=async()=>{let v='';try{v=(await navigator.clipboard.readText()
 $('bAqui').onclick=()=>{if(!navigator.geolocation){err('Tu teléfono no permite leer la ubicación. Busca tu dirección o toca el mapa.');return}
   const b=$('bAqui'),s=b.querySelector('span');b.disabled=true;b.classList.remove('late');s.textContent='Buscando tu ubicación…';const listo=()=>{b.disabled=false;s.textContent='Usar mi ubicación actual'};
   navigator.geolocation.getCurrentPosition(p=>{listo();poner({lat:p.coords.latitude,lng:p.coords.longitude})},()=>{listo();err('No se pudo leer tu ubicación. Activa la ubicación del teléfono o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+$('bMia').onclick=()=>{const p=window.__pdPerfil;if(!p||!p.lat)return;poner({lat:p.lat,lng:p.lng},p.dir||'Mi dirección guardada');if(PK!=='lug'&&p.ref&&!st.ref){st.ref=p.ref;try{$('iRef').value=p.ref}catch(_){}guarda()}};
 $('ubCam').onclick=()=>{st[PK]=null;st.costo=null;sincMk();textosUbi();guarda()};
 /* ---------- arranque ---------- */
 window.__pdWeb={st,pintar,poner};
@@ -495,6 +497,9 @@ if(!ADM){db.auth.getSession().then(r=>{const u=r&&r.data&&r.data.session&&r.data
   const nom=String(m.full_name||m.name||l.nombre_cliente||'').trim(),tel=dig(m.phone||(u.phone||'')||l.telefono_cliente||'').replace(/^51(?=9\d{8}$)/,'');
   const la=Number(m.delivery_lat??l.lat),lo=Number(m.delivery_lng??l.lng),dr=m.address||l.direccion||'';let ch=false;
   if(!st.nom&&nom.length>=2){st.nom=nom;ch=true}if(!st.tel&&/^9\d{8}$/.test(tel)){st.tel=tel;ch=true}
+  window.__pdPerfil={lat:la,lng:lo,dir:dr,ref:m.address_reference||l.referencia||''};
+  if(!(isFinite(la)&&isFinite(lo)&&la&&lo)){db.from('clientes').select('direccion,latitud,longitud,referencia').eq('usuario_id',u.id).maybeSingle().then(q=>{const c=q&&q.data;if(c&&Number(c.latitud)&&Number(c.longitud)){window.__pdPerfil={lat:+c.latitud,lng:+c.longitud,dir:c.direccion||'',ref:c.referencia||''};try{$('bMia').classList.remove('hide')}catch(_){}}}).catch(()=>{})}
+  else try{$('bMia').classList.remove('hide')}catch(_){}
   if(isFinite(la)&&isFinite(lo)&&la&&lo){const k=TIPO==='recojo'?'rec':'ubi';if(!st[k]){st[k]={lat:la,lng:lo,txt:dr||'Mi dirección guardada'};if(TIPO!=='recojo'&&!st.ref&&(m.address_reference||l.referencia))st.ref=m.address_reference||l.referencia;st.costo=null;ch=true;try{sincMk()}catch(_){}}}
   if(ch){guarda();pintar()}}).catch(()=>{})}
 /* editar un pedido desde el admin con este mismo formulario */
