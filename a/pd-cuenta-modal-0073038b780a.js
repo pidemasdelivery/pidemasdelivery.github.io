@@ -82,7 +82,7 @@ async function vGuardar(){leeV();const f=V.f;const tel=String(f.telefono||'').re
   const data={full_name:String(f.nombre).trim(),phone:tel,address:String(f.direccion||'').trim(),address_reference:String(f.referencia||'').trim()};
   LS.set({nombre_cliente:data.full_name,telefono_cliente:tel,direccion:data.address,referencia:data.address_reference});
   V.busy=true;V.msg='';pv();
-  try{const {data:r,error}=await sb.auth.updateUser({data});if(error)throw error;if(r&&r.user)U=r.user;V.msg='Listo, tus datos quedaron guardados.';V.ok=1;V.sec=null;pintar();avisaT()}
+  try{const {data:r,error}=await sb.auth.updateUser({data});if(error)throw error;if(r&&r.user)U=r.user;V.msg='Listo, tus datos quedaron guardados.';V.ok=1;pintar();avisaT();if(V.sec){V.busy=false;V._volver=1;history.back();return}}
   catch(e){V.msg='No se pudo guardar. Revisa tu internet e inténtalo otra vez.';V.ok=0}
   V.busy=false;pv()}
 function vGps(){leeV();if(!navigator.geolocation){V.loc='Este teléfono no permite obtener la ubicación.';return pv()}V.busc=true;pv();
@@ -124,6 +124,7 @@ function hoja(){
 function cerrar(){if(sh.classList.contains('on'))history.back()}
 function cierraTodo(){const mm=document.getElementById('mdm'),md=document.getElementById('mdv');
   if(mm&&mm.classList.contains('on')){mm.classList.remove('on');return}
+  if(V.sec&&sh.classList.contains('on')){leeV();V.sec=null;if(!V._volver)V.msg='';V._volver=0;pv();return}
   if(md&&md.classList.contains('on')){md.classList.remove('on');document.body.style.overflow='';return}
   if(sh.classList.contains('on')){sh.classList.remove('on');document.body.style.overflow=''}}
 addEventListener('popstate',cierraTodo);
@@ -140,7 +141,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-pdc]
   if(c==='guardar')return guardar(b);if(c==='ubi')return ubi(b);
   if(c==='vcerrar'){document.getElementById('mdv').classList.remove('on');document.body.style.overflow='';return}
   if(c==='vped'&&TND&&typeof window.pdIrTab==='function'){e.preventDefault();cierraTodo();try{history.back()}catch(_){}setTimeout(()=>window.pdIrTab('pedidos'),80);return}
-  if(c==='vsec'){leeV();V.sec=b.dataset.s;V.msg='';return pv()}if(c==='vatras'){leeV();V.sec=null;V.msg='';return pv()}
+  if(c==='vsec'){leeV();V.sec=b.dataset.s;V.msg='';history.pushState({pd:'shs'},'');return pv()}if(c==='vatras'){leeV();return history.back()}
   if(c==='vguardar')return vGuardar();if(c==='vgps')return vGps();if(c==='vmapa')return vMapa();
   if(c==='mcerrar'){document.getElementById('mdm').classList.remove('on');return}if(c==='musar')return mUsar(b);
   if(c==='salir'){try{await sb.auth.signOut()}catch(_){}if(TND){try{sessionStorage.setItem('pd_salio','1')}catch(_){}location.replace(location.pathname);return}U=null;cerrar();{const v=document.getElementById('mdv');if(v&&v.classList.contains('on'))history.back()}document.body.style.overflow='';const h=document.getElementById('hola');if(h)h.textContent='Hola, ¿en qué te ayudamos?';pintar()}});
