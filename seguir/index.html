@@ -154,10 +154,12 @@ function tarjeta(x){const f=fase(x.estado),T=['Recibido','Asignado','En camino',
   const nota=f===3?(x.entregado_en?'Entregado el '+fh(x.entregado_en)+'.':''):x.programado_para&&f<2&&f>=0?'Programado para '+fh(x.programado_para)+'.':f===2&&x.moto?E(x.moto)+' ya va en camino.':f===0?'Te escribiremos por WhatsApp para confirmarlo.':'';
   return `<div class="pe"><div class="h"><b>${TIP(x.tipo)} · #${E(x.ref)}</b><span>Pedido el ${E(fh(x.creado_en))}</span></div><div class="est${f===3?' ok':f<0?' no':''}">${est}</div>${f>=0?`<div class="bar${f===3?' ok':''}">${T.map((_,i)=>`<i class="${i<=f?'on':''}"></i>`).join('')}</div><div class="lb">${T.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${nota?`<p>${nota}</p>`:''}</div>`}
 function err(t){$('err').textContent=t||'';$('err').classList.toggle('hide',!t)}
-async function mios(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mios')||'[]')}catch(_){}L=L.filter(x=>Date.now()-x.t<30*864e5);if(!L.length)return;
+async function mios(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mios')||'[]')}catch(_){}L=L.filter(x=>Date.now()-x.t<30*864e5);
   const G={};L.forEach(x=>{(G[x.tel]=G[x.tel]||[]).push(x.id)});let R=[];
   for(const t in G){try{const {data}=await db.rpc('web_seguir',{p_tel:t,p_ref:null,p_ids:G[t]});R=R.concat(data||[])}catch(_){}}
-  if(!R.length)return;R.sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));
+  /* con sesión: también los pedidos de su cuenta */
+  let tk='';try{tk=(JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null')||{}).access_token||'';if(tk){const r=await fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/web_mis_pedidos',{method:'POST',headers:{apikey:'sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:'{}'});if(r.ok){const A=await r.json();if(Array.isArray(A))A.forEach(x=>{if(!R.some(y=>y.id===x.id))R.push(x)})}}}catch(_){}
+  if(!R.length){if(tk)$('mios').innerHTML='<p class="tx ind" style="margin:0">Aún no tienes pedidos en tu cuenta. Los que hagas con tu sesión iniciada aparecerán aquí solos.</p>';return}R.sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));
   $('mios').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${R.slice(0,5).map(tarjeta).join('')}</div><p class="tx ind" style="margin:8px 0 0;font-size:13px">Se actualiza solo.</p>`;
   const bf=$('bForm'),fm=$('fBus');if(bf&&fm&&!fm.dataset.abierto){fm.classList.add('hide');bf.classList.remove('hide')}
   clearTimeout(window.__segT);window.__segT=setTimeout(()=>{if(!document.hidden)mios()},30000)}
