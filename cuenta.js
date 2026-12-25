@@ -69,7 +69,8 @@ function pv(){const el=document.getElementById('mdv');if(!el)return;const m=(U&&
   const SV=p=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
   let der='';if(V.sec==='ped')der+=IB('precarga','Actualizar',SV('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'));
   if(typeof window.pdAbrirCarrito==='function'){const n=typeof window.pdCarritoN==='function'?window.pdCarritoN():0;der+=IB('pcarrito','Ver tu pedido',SV('<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>'),n?'<span class="cBd">'+n+'</span>':'')}
-  if(top)top.innerHTML='<div class="cTt"><div class="cKk">'+kk+'</div><div class="cH1">'+tit+'</div></div>'+(der?'<div style="display:flex;gap:10px;flex:none">'+der+'</div>':'');
+  const izq=IB(V.sec&&!V.solo?'vatras':'cerrar','Volver',SV('<path d="M15 18l-6-6 6-6"/>'));
+  if(top)top.innerHTML=izq+'<div class="cTt"><div class="cKk">'+kk+'</div><div class="cH1">'+tit+'</div></div>'+(der?'<div style="display:flex;gap:10px;flex:none">'+der+'</div>':'');
   const msg=V.msg?'<div class="ms'+(V.ok?' ok':'')+'">'+E(V.msg)+'</div>':'';
   if(!V.sec){
     const tl=String(f.telefono||'').replace(/\D/g,''),tf=tl.length===9?tl.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):'';
