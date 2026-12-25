@@ -223,7 +223,7 @@ body.conbar .waf{bottom:96px}
 <a class="waf" id="waf" href="#" target="_blank" rel="noopener" aria-label="Escribir a Élixir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
 
 <div class="menu" id="menu" hidden><nav class="p" aria-label="Menú de Élixir">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span class="brand" style="flex:none"><img src="/elixir/logo-dorado.png" alt=""><b class="t1">ÉLIXIR</b></span><button type="button" class="ic" id="menuX" aria-label="Cerrar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span class="brand" style="flex:none"><img class="lgP" crossorigin="anonymous" src="https://escxesvzndmyfuteawey.supabase.co/storage/v1/object/public/restaurantes/productos/0c04314d-4681-4053-a151-a98f5c8fce77/portada-1796442622868.webp" alt="Élixir"></span><button type="button" class="ic" id="menuX" aria-label="Cerrar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="t">CATEGORÍAS</div>
   <div id="menuCats"></div>
   <div class="t">ÉLIXIR</div>
@@ -590,7 +590,7 @@ $('bEnviar').onclick=async()=>{
 })();
 </script>
 <script>
-(function(){var im=document.querySelector('img.lgP');if(!im)return;var hecho=false;
+document.querySelectorAll('img.lgP').forEach(function(im){var hecho=false;
 function ver(){im.classList.add('lgV')}
 function recortar(){if(hecho)return;hecho=true;try{var w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,w,h).data,a=w,b=h,e=-1,f=-1;
 for(var y=0;y<h;y++)for(var i=0;i<w;i++){var k=(y*w+i)*4;if(d[k+3]>40&&(d[k]+d[k+1]+d[k+2])<600){if(i<a)a=i;if(i>e)e=i;if(y<b)b=y;if(y>f)f=y}}
@@ -598,7 +598,7 @@ if(e<0){ver();return}var m=2;a=Math.max(0,a-m);b=Math.max(0,b-m);e=Math.min(w-1,
 var c2=document.createElement('canvas');c2.width=e-a+1;c2.height=f-b+1;c2.getContext('2d').drawImage(c,a,b,c2.width,c2.height,0,0,c2.width,c2.height);
 im.onload=ver;im.src=c2.toDataURL('image/png')}catch(_){ver()}}
 if(im.complete&&im.naturalWidth)recortar();else{im.addEventListener('load',recortar);im.addEventListener('error',ver)}
-setTimeout(ver,3000)})();
+setTimeout(ver,3000)});
 </script>
 </body>
 </html>
