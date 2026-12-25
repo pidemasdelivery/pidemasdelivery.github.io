@@ -607,7 +607,7 @@ function pausa(e){var r=e.target.closest&&e.target.closest('.row');if(!r){var b=
 setInterval(function(){if(document.hidden)return;var ck=document.getElementById('ck');if(ck&&!ck.hidden&&ck.offsetParent)return;var ahora=Date.now(),vh=innerHeight;
 document.querySelectorAll('.row.nos:not(.grid)').forEach(function(r){if((P.get(r)||0)>ahora)return;var b=r.getBoundingClientRect();if(b.bottom<0||b.top>vh||!r.firstElementChild)return;var max=r.scrollWidth-r.clientWidth;if(max<4)return;
 var paso=r.firstElementChild.getBoundingClientRect().width+12;
-if(r.scrollLeft>=max-4)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:paso,behavior:'smooth'})})},1000)})();
+if(r.scrollLeft>=max-4)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:paso,behavior:'smooth'})})},3000)})();
 </script>
 </body>
 </html>
