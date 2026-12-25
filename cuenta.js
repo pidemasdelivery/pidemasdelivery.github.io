@@ -1,4 +1,41 @@
 (function(){if(document.getElementById('pdCtaCss'))return;const s=document.createElement('style');s.id='pdCtaCss';s.textContent='.cIn{min-height:40px;padding:0 16px;border-radius:12px;border:1px solid #E9DFD6;background:#fff;font-weight:800;font-size:14.5px;color:#1F1A17;cursor:pointer;font-family:inherit}.cAv{width:40px;height:40px;border-radius:50%;border:0;background:#FDEBDF;color:#C4410C;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;font-family:inherit}#cta{margin-left:auto;flex:none}';document.head.appendChild(s)})();
+/* Tarjeta de seguimiento de pedido: el mismo diseño de la pestaña Pedidos de la tienda.
+   window.pdSegCard(x) con x de web_seguir / web_mis_pedidos: {id,ref,tipo,estado,creado_en,asignado_en,en_camino_en,entregado_en,moto,costo} */
+(function(){if(window.pdSegCard)return;
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const css=`.pdSc{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:#FFFFFF;border:1px solid #F1E4DA;box-shadow:0 6px 20px rgba(31,26,23,.07);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1F1A17;text-align:left}
+.pdSc.fin{box-shadow:0 6px 20px rgba(31,26,23,.05)}.pdSc.x{opacity:.75}
+.pdSc .h{display:flex;align-items:center;gap:12px}
+.pdSc .lg{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#FFF4EC;border:1px solid #F1E4DA;display:flex;align-items:center;justify-content:center;color:#C4410C;box-sizing:border-box}
+.pdSc .lg svg{width:22px;height:22px}
+.pdSc .t{flex:1 1 0%;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pdSc .t b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdSc .t small{font-size:12.5px;color:#6B5E55;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdSc .m{font-size:16px;font-weight:800;white-space:nowrap}
+.pdSc .b5{display:grid;gap:6px}.pdSc .b5 i{height:6px;border-radius:999px;background:#EDE2DA}.pdSc .b5 i.d{background:#15803D}.pdSc .b5 i.c{background:#C4410C}
+.pdSc .f{font-size:12.5px;color:#6B5E55;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdSc .st{align-self:flex-start;display:inline-block;line-height:26px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.pdSc .st::before{content:'';display:inline-block;vertical-align:middle;margin:-2px 7px 0 0;width:7px;height:7px;border-radius:50%}
+.pdSc .st.on{background:#E9F6EE;color:#0F5E2E}.pdSc .st.on::before{background:#16A34A}
+.pdSc .st.off{background:#F6EFE9;color:#6B5E55}.pdSc .st.off::before{background:#A8988C}`;
+function estilo(){if(document.getElementById('pdScCss'))return;const s=document.createElement('style');s.id='pdScCss';s.textContent=css;(document.head||document.documentElement).appendChild(s)}
+const SV=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const IC={compra:SV('<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),recojo:SV('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),encomienda:SV('<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),pedido:SV('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M10 13h4"/>')};
+const tipoK=t=>/compra/.test(t)?'compra':/encomienda/.test(t)?'encomienda':/recojo/.test(t)?'recojo':'pedido';
+const TIP={compra:'Compra',recojo:'Recojo y entrega',encomienda:'Encomienda',pedido:'Pedido'};
+function fechaC(t){try{const d=new Date(t),k=x=>x.toLocaleDateString('en-CA',{timeZone:'America/Lima'});const h=d.toLocaleTimeString('es-PE',{timeZone:'America/Lima',hour:'numeric',minute:'2-digit'});return k(d)===k(new Date())?'Hoy '+h:k(d)===k(new Date(Date.now()-864e5))?'Ayer '+h:d.toLocaleDateString('es-PE',{timeZone:'America/Lima',day:'numeric',month:'short'}).replace('.','')+' · '+h}catch(e){return ''}}
+function pasos(o){const s=String(o.estado||'').toLowerCase();
+  const L=[{t:'Pedido recibido',at:o.creado_en},{t:'Motorizado asignado',at:o.asignado_en},{t:o.moto?o.moto+' va en camino':'Va en camino',at:o.en_camino_en},{t:'Tu motorizado llegó',at:o.en_entrega_en},{t:'Pedido entregado',at:o.entregado_en}];
+  const pe={pendiente:0,confirmado:0,asignado:1,aceptado:1,pedido_aceptado:1,camino_recojo:1,recogido:2,en_camino:2,camino_entrega:2,en_entrega:3,confirmando_pago:3,entregado:4};
+  let cur=pe[s]??0;L.forEach((p,i)=>{if(p.at&&i>cur&&i<4)cur=i});return {L,cur}}
+window.pdSegCard=function(o){estilo();const s=String(o.estado||'').toLowerCase(),canc=/cancel|anul|rechaz/.test(s),fin=/entregad|complet|finaliz/.test(s),k=tipoK(String(o.tipo||''));
+  const ref='#'+String(o.ref||String(o.id||'').replace(/-/g,'').slice(0,8)).toUpperCase(),cost=Number(o.costo);
+  const head='<div class="h"><span class="lg">'+IC[k]+'</span><span class="t"><b>'+TIP[k]+'</b><small>'+E(ref)+' · '+E(fechaC(o.creado_en))+'</small></span>'+(cost>0?'<b class="m">S/ '+cost.toFixed(2)+'</b>':'')+'</div>';
+  if(canc||fin)return '<div class="pdSc fin'+(canc?' x':'')+'">'+head+'<span class="st '+(canc?'off':'on')+'">'+(canc?'Cancelado':'Entregado')+'</span></div>';
+  const p=pasos(o),n=p.L.length,c=Math.min(p.cur,n-1);
+  return '<div class="pdSc">'+head+'<span class="b5" style="grid-template-columns:repeat('+n+',minmax(0,1fr))" aria-hidden="true">'+p.L.map((_,i)=>'<i class="'+(i<c?'d':i===c?'c':'')+'"></i>').join('')+'</span><span class="f">Paso '+(c+1)+' de '+n+' · '+E(p.L[c].t)+'</span></div>'};
+})();
+
 (function(){
 const GOO='<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const FBI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#FFFFFF" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8h-2v2.4h2v6z"/></svg>';
@@ -46,10 +83,7 @@ function leeV(){const el=document.getElementById('mdv');if(!el)return;el.querySe
 const pTIP=t=>/compra/.test(t)?'Compra':/encomienda/.test(t)?'Encomienda':/recojo/.test(t)?'Recojo y entrega':'Pedido';
 const pfh=d=>d?new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(d)).replace(/a\.?\s?m\.?/,'am').replace(/p\.?\s?m\.?/,'pm').replace(/\./g,'').replace(/\u00a0/g,' '):'';
 function pFase(e){e=String(e||'').toLowerCase();if(/cancel|anul|rechaz|no_entreg/.test(e))return -1;if(/entregad|complet|finaliz/.test(e))return 3;if(/camino|entrega|recog/.test(e))return 2;if(/asign|acept|prepar|listo/.test(e))return 1;return 0}
-function pTar(x){const f=pFase(x.estado),T=['Recibido','Asignado','En camino','Entregado'];
-  const est=f<0?'Cancelado':f===3?'Entregado':f===2?'En camino':f===1?(x.moto?'Asignado a '+E(x.moto):'Asignado'):x.programado_para?'Programado':'Recibido, buscando motorizado';
-  const nota=f===3?(x.entregado_en?'Entregado el '+pfh(x.entregado_en)+'.':''):x.programado_para&&f<2&&f>=0?'Programado para '+pfh(x.programado_para)+'.':f===2&&x.moto?E(x.moto)+' ya va en camino.':f===0?'Te escribiremos por WhatsApp para confirmarlo.':'';
-  return '<div class="pe"><div class="h"><b>'+pTIP(x.tipo)+' · #'+E(x.ref)+'</b><span>Pedido el '+E(pfh(x.creado_en))+'</span></div><div class="est'+(f===3?' ok':f<0?' no':'')+'">'+est+'</div>'+(f>=0?'<div class="bar'+(f===3?' ok':'')+'">'+T.map((_,i)=>'<i class="'+(i<=f?'on':'')+'"></i>').join('')+'</div><div class="lb">'+T.map(t=>'<span>'+t+'</span>').join('')+'</div>':'')+(nota?'<p>'+nota+'</p>':'')+'</div>'}
+function pTar(x){return window.pdSegCard?window.pdSegCard(x):''}
 async function pCarga(){let R=[];
   try{const {data}=await sb.rpc('web_mis_pedidos');if(Array.isArray(data))R=data}catch(_){}
   try{let L=JSON.parse(localStorage.getItem('pd_web_mios')||'[]').filter(x=>x&&x.id&&x.tel&&Date.now()-x.t<30*864e5);const G={};L.forEach(x=>{(G[x.tel]=G[x.tel]||[]).push(x.id)});

@@ -166,7 +166,7 @@ html.pdIni main.cu{visibility:hidden}
     <button type="button" class="hb hide" id="bCuenta">Entrar</button>
       <div id="cta"></div>
   </header>
-<script>(function(){const q=new URLSearchParams(location.search);if(['u','t','n','c','r','neg'].some(k=>q.has(k))){document.getElementById('cta').remove();return}const s=document.createElement('script');s.src='/cuenta.js?v=202612242000';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612241957';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);const hr=document.createElement('script');hr.src='/hor.js?v=202612241957';document.body.appendChild(hr)})})();</script>
+<script>(function(){const q=new URLSearchParams(location.search);if(['u','t','n','c','r','neg'].some(k=>q.has(k))){document.getElementById('cta').remove();return}const s=document.createElement('script');s.src='/cuenta.js?v=202612242008';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612242008';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);const hr=document.createElement('script');hr.src='/hor.js?v=202612242008';document.body.appendChild(hr)})})();</script>
   <main class="cu">
     <div id="err" class="err hide"></div>
     <div class="pasos hide" id="pdPasos" aria-label="Pasos"></div>
@@ -268,6 +268,7 @@ html.pdIni main.cu{visibility:hidden}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/segcard.js?v=202612242008"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* Misma sesión que la tienda: si ya entró en pidemas.pe, aquí también */
@@ -582,7 +583,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       const f=segFase(x.estado),T=['Recibido','Asignado','En camino','Entregado'];
       const est=f<0?'Cancelado':f===3?'Entregado':f===2?'En camino':f===1?(x.moto?'Asignado a '+esc(x.moto):'Asignado'):x.programado_para?'Programado':'Recibido, buscando motorizado';
       const nota=f===3?'Entregado '+segFh(x.entregado_en)+'.':x.programado_para&&f<2&&f>=0?'Programado para '+segFh(x.programado_para)+'.':f===2&&x.moto?esc(x.moto)+' ya va en camino.':f===0?'Pidemás asignará un motorizado y se comunicará contigo.':'';
-      SEG.html='<div class="sg" role="status" aria-live="polite"><div class="sgH"><b>Seguimiento · #'+esc(x.ref)+'</b><span>'+esc(segFh(x.creado_en))+'</span></div><div class="sgE'+(f===3?' ok':f<0?' no':'')+'">'+est+'</div>'
+      if(window.pdSegCard)SEG.html='<div role="status" aria-live="polite">'+window.pdSegCard(x)+'</div>';else SEG.html='<div class="sg" role="status" aria-live="polite"><div class="sgH"><b>Seguimiento · #'+esc(x.ref)+'</b><span>'+esc(segFh(x.creado_en))+'</span></div><div class="sgE'+(f===3?' ok':f<0?' no':'')+'">'+est+'</div>'
         +(f>=0?'<div class="sgB'+(f===3?' ok':'')+'">'+T.map((_,i)=>'<i class="'+(i<=f?'on':'')+'"></i>').join('')+'</div><div class="sgL">'+T.map(t=>'<span>'+t+'</span>').join('')+'</div>':'')+(nota?'<p>'+nota+'</p>':'')+'</div>';
       if(f===3||f<0){SEG.fin=true;clearInterval(SEG.t);SEG.t=null}
       const z=$(segZona());if(z){z.innerHTML=SEG.html;z.classList.remove('hide');z.style.display='block';show('zHecho',false)}}catch(_){}}

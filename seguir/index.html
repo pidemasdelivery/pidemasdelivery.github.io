@@ -141,6 +141,7 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <span>© <span id="anio">2026</span> GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</span>
   </footer>
 </div>
+<script src="/segcard.js?v=202612242008"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',{auth:{persistSession:false,autoRefreshToken:false}});
@@ -149,7 +150,7 @@ const dig=v=>String(v||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'');
 const TIP=t=>/compra/.test(t)?'Compra':/encomienda/.test(t)?'Encomienda':/recojo/.test(t)?'Recojo y entrega':'Pedido';
 const fh=d=>d?new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(d)).replace(/a\.?\s?m\.?/,'am').replace(/p\.?\s?m\.?/,'pm').replace(/\./g,'').replace(/\u00a0/g,' '):'';
 function fase(e){e=String(e||'').toLowerCase();if(/cancel|anul|rechaz|no_entreg/.test(e))return -1;if(/entregad|complet|finaliz/.test(e))return 3;if(/camino|entrega|recog/.test(e))return 2;if(/asign|acept|prepar|listo/.test(e))return 1;return 0}
-function tarjeta(x){const f=fase(x.estado),T=['Recibido','Asignado','En camino','Entregado'];
+function tarjeta(x){if(window.pdSegCard)return window.pdSegCard(x);const f=fase(x.estado),T=['Recibido','Asignado','En camino','Entregado'];
   const est=f<0?'Cancelado':f===3?'Entregado':f===2?'En camino':f===1?(x.moto?'Asignado a '+E(x.moto):'Asignado'):x.programado_para?'Programado':'Recibido, buscando motorizado';
   const nota=f===3?(x.entregado_en?'Entregado el '+fh(x.entregado_en)+'.':''):x.programado_para&&f<2&&f>=0?'Programado para '+fh(x.programado_para)+'.':f===2&&x.moto?E(x.moto)+' ya va en camino.':f===0?'Te escribiremos por WhatsApp para confirmarlo.':'';
   return `<div class="pe"><div class="h"><b>${TIP(x.tipo)} · #${E(x.ref)}</b><span>Pedido el ${E(fh(x.creado_en))}</span></div><div class="est${f===3?' ok':f<0?' no':''}">${est}</div>${f>=0?`<div class="bar${f===3?' ok':''}">${T.map((_,i)=>`<i class="${i<=f?'on':''}"></i>`).join('')}</div><div class="lb">${T.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${nota?`<p>${nota}</p>`:''}</div>`}
@@ -176,7 +177,7 @@ document.addEventListener('click',e=>{if(e.target.id==='sBus')buscar();if(e.targ
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mios()});
 mios();
 </script>
-<script src="/cuenta.js?v=202612242000" defer></script>
-<script src="/hor.js?v=202612241957" defer></script>
+<script src="/cuenta.js?v=202612242008" defer></script>
+<script src="/hor.js?v=202612242008" defer></script>
 </body>
 </html>
