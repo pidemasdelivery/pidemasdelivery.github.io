@@ -136,17 +136,17 @@ footer{background:#141C2E;color:#FFFFFF;margin-top:10px}
 .pad{display:block;margin:14px 16px 0;width:calc(100% - 32px);height:56px;border:0;border-radius:10px;background:#1E2A44;color:#FFFFFF;font:800 17px Inter,sans-serif;cursor:pointer}
 .pin{margin:18px 16px 0;padding:14px;border-radius:12px;background:#EEF1F7;display:flex;flex-direction:column;gap:8px;font-size:15px;color:#1F1A17}.pin .t{color:#4B5568;font-size:14px}
 .cart{position:fixed;inset:0;z-index:42;background:#FFFFFF;display:flex;flex-direction:column}
-.cth{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 22px;border-bottom:1px solid #E6E9F0}.cth h2{margin:0;font-family:Montserrat,sans-serif;font-size:22px;color:#1E2A44}
-.cth button{width:44px;height:44px;border:0;background:transparent;color:#4B5568;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cth{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:0 56px;border-bottom:1px solid #E6E9F0}.cth h2{margin:0;font:600 22px Inter,sans-serif;letter-spacing:.02em;color:#1E2A44;text-align:center}
+.cth button{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#1F1A17!important;width:44px;height:44px;border:0;background:transparent;color:#4B5568;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ctb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 22px}
 .ctv{height:100%;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;color:#1F1A17;padding:20px}
 .cti{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #EEF1F7}.cti .ph{width:84px;height:84px;flex:none;border-radius:10px}.cti .cin{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.cti .n{font-weight:700;font-size:15.5px;color:#1F1A17}.cti .d{font-size:13.5px;color:#4B5568}.cti .pr{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;color:#1F1A17}
+.cti .n{font-weight:700;font-size:15.5px;color:#1F1A17}.cti .d{font-size:13.5px;color:#4B5568}.cti .pr{font:700 17px Inter,sans-serif;color:#1F1A17}
 .cti .ac{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.cti .qty{width:120px}.cti .qx{border:0;background:transparent;color:#B42318;font:600 14px Inter,sans-serif;cursor:pointer;padding:8px 0}
 .ctf{border-top:1px solid #E6E9F0;padding:16px 22px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;background:#FFFFFF}
-.cup b{display:block;font-family:Montserrat,sans-serif;font-size:18px;margin-bottom:10px}.cupr{display:flex;gap:10px}.cupr input{flex:1;min-width:0;height:50px;border:1px solid #C9D1E2;border-radius:8px;padding:0 14px;font:500 16px Inter,sans-serif;text-transform:uppercase}.cupr input::placeholder{text-transform:none}
+.cup b{display:block;font:700 18px Inter,sans-serif;color:#1F1A17;margin-bottom:10px}.cupr{display:flex;gap:10px}.cupr input{flex:1;min-width:0;height:50px;border:1px solid #C9D1E2;border-radius:8px;padding:0 14px;font:500 16px Inter,sans-serif;text-transform:uppercase}.cupr input::placeholder{text-transform:none}
 .cupr button{height:50px;padding:0 20px;border:0;border-radius:8px;background:#1E2A44;color:#FFFFFF;font:700 16px Inter,sans-serif;cursor:pointer}.cupm{display:block;font-size:14px;margin-top:8px}
-.ctt{border-top:1px solid #E6E9F0;padding-top:12px;display:flex;flex-direction:column;gap:4px}.ctt div{display:flex;justify-content:space-between;font-family:Montserrat,sans-serif;font-weight:800;font-size:19px}.ctt span{font-size:14px;color:#4B5568}
+.ctt{border-top:1px solid #E6E9F0;padding-top:12px;display:flex;flex-direction:column;gap:4px}.ctt div{display:flex;justify-content:space-between;font:700 18px Inter,sans-serif;color:#1F1A17}.ctt span{font-size:14px;color:#4B5568}
 .ctgo{height:56px;border:0;border-radius:10px;background:#1E2A44;color:#FFFFFF;font:800 17px Inter,sans-serif;cursor:pointer}
 .bnr{padding:6px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bnr .bi{display:block;min-width:0}.bnr .bf{grid-column:1/-1}.bnr img{display:block;width:100%;height:auto;border-radius:14px}
 .wa{width:100%;min-height:52px;border-radius:999px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -305,7 +305,7 @@ body.conbar .waf{bottom:96px}
 
 
 <div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="ctT">
-  <div class="cth"><h2 id="ctT">Carrito de compras</h2><button type="button" id="ctX" aria-label="Cerrar carrito"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="cth"><button type="button" id="ctX" aria-label="Cerrar carrito"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="ctT">CARRITO</h2></div>
   <div class="ctb" id="ctItems"></div>
   <div class="ctf">
     <div class="cup"><b>Cupón de descuento</b><div class="cupr"><input id="cupIn" placeholder="Ingresa tu código de cupón" autocomplete="off" aria-label="Código de cupón" maxlength="30"><button type="button" id="cupBt">Aplicar</button></div><span class="cupm" id="cupM" hidden></span></div>
