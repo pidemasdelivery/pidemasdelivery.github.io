@@ -11,7 +11,6 @@
 <meta property="og:title" content="Élixir · Licorería Premium">
 <meta property="og:description" content="Whisky, ron, espumantes y cervezas con delivery en Piura.">
 <meta property="og:image" content="https://pidemas.pe/elixir/icono.png">
-<link rel="preload" as="image" href="/elixir/fondo1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +39,8 @@ button{font-family:inherit}
 .in:focus{border-color:#1E2A44}
 textarea.in{padding:12px 14px;min-height:74px;resize:vertical}
 /* portada */
-.hero{position:relative;background:#0B0B0B url(/elixir/fondo1.webp) center/cover no-repeat;color:#FFFFFF;overflow:hidden;padding:44px 20px 28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero.esp>*{opacity:0}.hero>*{transition:opacity .25s}
+.hero{position:relative;background:#141C2E center/cover no-repeat;color:#FFFFFF;overflow:hidden;padding:44px 20px 28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,11,.92) 0%,rgba(11,11,11,.55) 55%,rgba(11,11,11,.25) 100%)}
 .hero .bg{display:none}
 .kick{position:relative;z-index:1;font-size:12px;font-weight:800;letter-spacing:.16em;color:#F5B800}
@@ -236,7 +236,15 @@ body.conbar .waf{bottom:96px}
 
 <div class="w" id="vista" hidden></div>
 <div class="w" id="inicio">
-  <section class="hero" id="hero">
+  <section class="hero esp" id="hero"><script>
+(function(){var h=document.getElementById('hero');function ap(c){if(!c)return false;h.style.backgroundImage='url("'+String(c.portada_url||'/elixir/fondo1.webp').replace(/"/g,'%22')+'")';h.dataset.pm=JSON.stringify({e:c.etiqueta||'',t:c.titulo||'',s:c.subtitulo||''});return true}
+var c=null;try{c=JSON.parse(localStorage.getItem('elixir_pm')||'null')}catch(_){}
+window.__elxHero=function(x,guarda){ap(x||{});try{if(guarda)localStorage.setItem('elixir_pm',JSON.stringify({portada_url:x&&x.portada_url||'',etiqueta:x&&x.etiqueta||'',titulo:x&&x.titulo||'',subtitulo:x&&x.subtitulo||''}))}catch(_){}
+  var d={};try{d=JSON.parse(h.dataset.pm||'{}')}catch(_){}var k=document.getElementById('hKick'),t=document.getElementById('hTit'),s=document.getElementById('hSub');
+  if(k&&d.e)k.textContent=d.e;if(t&&d.t)t.innerHTML=d.t.replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]}).replace(/\n/g,'<br>');if(s&&d.s)s.textContent=d.s;h.classList.remove('esp')};
+if(c){ap(c);document.addEventListener('DOMContentLoaded',function(){window.__elxHero(c,false)})}
+setTimeout(function(){if(h.classList.contains('esp'))window.__elxHero(c||{},false)},2500)})();
+</script>
     <img class="bg" src="/elixir/logo-dorado.png" alt="" aria-hidden="true">
     <div class="kick" id="hKick">LICORERÍA PREMIUM</div>
     <h1 id="hTit">Brinda<br>con todo.</h1>
@@ -758,7 +766,7 @@ $('bEnviar').onclick=async()=>{
     const n=await api('negocios?slug=eq.'+SLUG+'&activo=eq.true&select=id,nombre,horario,telefono,direccion,pausado_hasta,tiempo_estimado,latitud,longitud&limit=1');
     NEG=n[0];if(!NEG)throw new Error('sin negocio');
     Promise.all([api('pagina_marca?negocio_id=eq.'+NEG.id+'&select=portada_url,etiqueta,titulo,subtitulo,textos,empresa,fotos_cat'),api('pagina_marca_banners?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=imagen_url,enlace,despues_de,orden,ancho&order=orden')]).then(([pm,bs])=>{
-      const c=pm&&pm[0];PMK=c||{textos:{},empresa:{}};if(PRODS.length&&PMK.fotos_cat&&Object.keys(PMK.fotos_cat).length)pintarFavs();if(/^#i\//.test(location.hash)&&window.__elxRuta)window.__elxRuta();if(c){if(c.portada_url)$('hero').style.backgroundImage='url("'+String(c.portada_url).replace(/"/g,'%22')+'")';if(c.etiqueta)$('hKick').textContent=c.etiqueta;if(c.titulo)$('hTit').innerHTML=esc(c.titulo).replace(/\n/g,'<br>');if(c.subtitulo)$('hSub').textContent=c.subtitulo}
+      const c=pm&&pm[0];PMK=c||{textos:{},empresa:{}};if(PRODS.length&&PMK.fotos_cat&&Object.keys(PMK.fotos_cat).length)pintarFavs();if(/^#i\//.test(location.hash)&&window.__elxRuta)window.__elxRuta();window.__elxHero&&window.__elxHero(c||{},true);
       BANS=bs||[];if(BANS.length&&PRODS.length)pintarSecs()}).catch(()=>{});
     const [cs,ps]=await Promise.all([
       api('categorias_negocio?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=id,nombre,orden&order=orden'),
