@@ -458,6 +458,12 @@
 .ubV .rs button:last-child{border-bottom:0}.ubV .rs button svg{width:18px;height:18px;flex:none;color:#9A330A}
 .ubV .rs small{display:block;font-weight:400;font-size:12.5px;color:#6B5E55;margin-top:2px}
 .ubV .rs .nada{padding:11px 12px;font-size:13.5px;color:#6B5E55}.ubV .rs .nada.mal{color:#B42318}
+.fvt{display:flex;flex-direction:column;gap:8px}.fvt .k{font-size:14px;font-weight:800;color:#1F1A17}.fvt .k small{font-weight:500;color:#8A7B70;font-size:14px}
+.fvt .fi{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 12px;border-radius:14px;border:1px solid #E9DFD6;background:#FBF7F3}
+.fvt .fi i{flex:none;color:#C4410C;font-style:normal;font-weight:800;font-size:15px;display:flex}
+.fvt .fi input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0;font:600 16px Inter,system-ui,sans-serif;color:#1F1A17}
+.fvt .fi input::placeholder{color:#A8988C;font-weight:500}
+.fvt .ay{font-size:13px;color:#6B5E55;line-height:1.4}
 .nota{padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font-size:13.5px;line-height:1.45;color:#1F1A17}
 .ubOk{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px 14px}
 .ubOk .pt{width:12px;height:12px;border-radius:50%;background:#C4410C;flex:none;box-shadow:0 0 0 3px #FFF4EC}
@@ -997,12 +1003,12 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const cqV=cqOn(),cqS=cqSel(),cqY=pago==='yape'&&!cqS;
     /* Licorería: el interruptor «Soy mayor de 18 años» va dentro de Pago. Al activarlo se despliegan las formas de pago; al apagarlo se recogen. */
     let hp='';
-    hp+=`<div class="pay"${cqV?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':''}><button type="button" class="${pago==='efectivo'?'on':''}" data-pago="efectivo" aria-pressed="${pago==='efectivo'}">Al motorizado<small>En efectivo</small></button><button type="button" class="${cqY?'on':''}" data-pago="yape" aria-pressed="${cqY}">Al negocio<small>Por Yape</small></button>${cqV?`<button type="button" class="${cqS?'on':''}" data-pago="culqi" aria-pressed="${cqS}" style="line-height:1.15;font-size:14px">Yape en línea</button>`:''}</div>`;
+    hp+=`<div class="pay"${cqV?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':''}><button type="button" class="${pago==='efectivo'?'on':''}" data-pago="efectivo" aria-pressed="${pago==='efectivo'}">Al motorizado</button><button type="button" class="${cqY?'on':''}" data-pago="yape" aria-pressed="${cqY}">Al negocio</button>${cqV?`<button type="button" class="${cqS?'on':''}" data-pago="culqi" aria-pressed="${cqS}" style="line-height:1.15;font-size:14px">Yape en línea</button>`:''}</div>`;
     if(cqV&&(cqY||cqS))hp+=`<div style="font-size:13px;color:#6B5E55;margin-top:-2px">${cqS?`Pagas ahora · incluye comisión Culqi: <b style="color:#9A330A">${M(cqFee(cqBase()))}</b>`:'Pagas al recibir · sin recargo'}</div>`;
     if(F.cqMsg)hp+=`<div style="font-size:14px;font-weight:700;color:#9A330A">${E(F.cqMsg)}</div>`;
     if(cqS&&!window.__pdCqCharge)hp+=`<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#FFF4EC;border:1px solid #F1C9B6"><span style="flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#C4410C;color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:14.5px;color:#1F1A17">Pago seguro con Culqi</b><span style="font-size:13px;color:#6B5E55;line-height:1.4">Al tocar «Pagar con Yape» se abre la pasarela. Ten a mano tu app Yape: te pedirá tu celular y el código de aprobación (vence en 2 min).</span></span></div>`;
     if(cqS&&window.__pdCqCharge)hp+=`<div style="display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#E9F6EE;color:#0F5E2E;font-size:14.5px;font-weight:800">✓ Pago aprobado · ${M(window.__pdCqCharge.total||0)}. Toca «Confirmar pedido».</div>`;
-    if(pago==='efectivo')hp+=`<div class="fld"><label for="tMon">¿Con cuánto pagas? (para tu vuelto)</label><input id="tMon" inputmode="decimal" value="${E(val('cMontoPago'))}" data-ck="cMontoPago" placeholder="Ej. 100"></div><div id="tVto">${vueltoH()}</div>`;
+    if(pago==='efectivo')hp+=`<div class="fvt"><label class="k" for="tMon">¿Con cuánto vas a pagar? <small>(opcional)</small></label><div class="fi"><i>S/</i><input id="tMon" inputmode="decimal" value="${E(val('cMontoPago'))}" data-ck="cMontoPago" placeholder="Ej. 100" autocomplete="off"></div><div class="ay">Para que el motorizado lleve tu vuelto.</div></div><div id="tVto">${vueltoH()}</div>`;
     if(pago==='yape'&&!cqS){/* con Yape solo se coordina con el negocio: él avisa si el motorizado cobra con su Yape o si ya pagó */const rs=[...document.querySelectorAll('#modal input[name="pdYapeModo"]')].filter(x=>x.value!=='motorizado');{const rn=rs.find(x=>x.value==='negocio');if(rn&&!rn.checked){rn.checked=true;try{rn.dispatchEvent(new Event('change',{bubbles:true}))}catch(_){}}}
 }
 
