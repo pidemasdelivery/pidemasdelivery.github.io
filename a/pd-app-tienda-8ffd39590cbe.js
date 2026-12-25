@@ -456,6 +456,11 @@
 .ubV .rs button:last-child{border-bottom:0}.ubV .rs button svg{width:18px;height:18px;flex:none;color:#9A330A}
 .ubV .rs small{display:block;font-weight:400;font-size:12.5px;color:#6B5E55;margin-top:2px}
 .ubV .rs .nada{padding:11px 12px;font-size:13.5px;color:#6B5E55}.ubV .rs .nada.mal{color:#B42318}
+.ubOk{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px 14px}
+.ubOk .pt{width:12px;height:12px;border-radius:50%;background:#C4410C;flex:none;box-shadow:0 0 0 3px #FFF4EC}
+.ubOk .v{flex:1;min-width:0}.ubOk .v small{display:block;font-size:12px;color:#6B5E55;font-weight:600}
+.ubOk .v b{display:block;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1F1A17}
+.ubOk .cb{flex:none;border:0;background:none;padding:8px 4px;font:inherit;font-weight:700;font-size:14.5px;color:#9A330A;cursor:pointer}
 .ubM{display:flex;align-items:center;gap:12px;border:1.5px solid #EBB896;border-radius:16px;background:#FFFFFF;padding:10px;margin-bottom:4px}
 .ubM .th{position:relative;width:68px;height:68px;flex:none;border-radius:12px;border:0;padding:0;background-color:#EEF0EA;cursor:pointer;overflow:hidden}
 .ubM .dt{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#C4410C;border:3px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -973,7 +978,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const la=val('cLat'),ln=val('cLng'),on=!!(la&&ln),stx=String(($('cLocationStatus')||{}).textContent||'');
     const busc=ubicT&&Date.now()-ubicT<(ubicPrev?2500:12000)&&!(on&&!ubicPrev);if(on&&ubicT&&(!ubicPrev||Date.now()-ubicT>2500)){ubicT=0;setTimeout(()=>aviso('Listo, tomamos tu ubicación.'),50)}if(ubicT&&!busc)ubicT=0;
     {const LUP='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>';
-    const ub=on?`<div class="ubM"><button type="button" class="th" data-a="mapa" aria-label="Ver en el mapa" style="${ubTh(la,ln)}"><span class="dt"></span></button><div class="tx"><small>Entregar aquí</small><b>${E(val('cDireccion')||'Punto marcado en el mapa')}</b></div><button type="button" class="cb" data-a="mapa">Cambiar</button></div>`
+    const ub=on?`<div class="ub3" style="display:flex;flex-direction:column"><div class="ubOk"><span class="pt"></span><div class="v"><small>Entregar aquí</small><b>${E(val('cDireccion')||'Punto marcado en el mapa')}</b></div><button type="button" class="cb" data-a="mapa">Cambiar</button></div><button type="button" class="mp" data-a="mapa" aria-label="Mover el punto en el mapa" style="height:280px;${ubBig(la,ln)}"><i></i><span>Toca para mover el punto</span></button></div>`
       :`<div class="ubV ub3"><div class="sq">${LUP}<input id="tUbQ" placeholder="Buscar dirección, lugar o enlace" enterkeyhint="search" autocomplete="off" value="${E(UBQ.q)}"></div><div id="tUbRs" class="rs"${UBQ.html?'':' hidden'}>${UBQ.html||''}</div><button type="button" class="b3" data-a="ubpegar">${UB3.link}<span>Pegar enlace de Google Maps</span></button><button type="button" class="b3" data-a="ubic">${busc?'<span class="spin"></span>':IC.gps}<span>${busc?'Buscando tu ubicación…':'Usar mi ubicación actual'}</span></button>${UBQ.tip?'<span class="nt">Mantén presionado el buscador y toca «Pegar».</span>':''}${busc?'<span class="nt">Acepta el permiso si tu celular lo pide.</span>':''}<div class="o3">${UB3.pin}<span>o toca el mapa en el punto exacto</span></div><button type="button" class="mp" data-a="mapa" aria-label="Elegir en el mapa" style="${UB3.bg()}"><i></i><span>Toca para marcar</span></button></div>`;
     h+=`<div class="cd"><div class="lbl">Dónde entregamos</div>${ub}
       <div class="fld"><label for="tDir">Dirección</label><input id="tDir" value="${E(val('cDireccion'))}" data-ck="cDireccion" placeholder="Ej. Urb. Miraflores Mz B Lt 7" autocomplete="street-address"></div>
@@ -1635,6 +1640,9 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 
   /* ubicación de entrega, modelo Pidemás: buscar dirección o enlace, «Estoy aquí», elegir en el mapa */
   const UBQ={t:0,q:'',html:'',n:0};
+  function ubBig(la,ln){const z=16,n=2**z,x=(+ln+180)/360*n,r=+la*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,tx=Math.floor(x),ty=Math.floor(y),px=(x-tx)*256,py=(y-ty)*256,bg=[],ps=[];
+    for(let dx=-2;dx<=2;dx++)for(let dy=-1;dy<=1;dy++){bg.push('url(https://tile.openstreetmap.org/'+z+'/'+(tx+dx)+'/'+(ty+dy)+'.png)');ps.push('calc(50% + '+Math.round(-px+dx*256+128)+'px) calc(50% + '+Math.round(-py+dy*256+128)+'px)')}
+    return 'background-image:'+bg.join(',')+';background-position:'+ps.join(',')+';background-repeat:no-repeat;background-size:256px 256px'}
   function ubTh(la,ln){const z=16,n=2**z,x=(+ln+180)/360*n,r=+la*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,tx=Math.floor(x),ty=Math.floor(y),px=(x-tx)*256,py=(y-ty)*256,W=68,bg=[],ps=[];
     for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){bg.push('url(https://tile.openstreetmap.org/'+z+'/'+(tx+dx)+'/'+(ty+dy)+'.png)');ps.push(Math.round(W/2-px+dx*256)+'px '+Math.round(W/2-py+dy*256)+'px')}
     return 'background-image:'+bg.join(',')+';background-position:'+ps.join(',')+';background-repeat:no-repeat;background-size:256px 256px'}
