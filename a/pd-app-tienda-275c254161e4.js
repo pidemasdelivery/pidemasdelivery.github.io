@@ -1004,7 +1004,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     if(cqS&&window.__pdCqCharge)hp+=`<div style="display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#E9F6EE;color:#0F5E2E;font-size:14.5px;font-weight:800">✓ Pago aprobado · ${M(window.__pdCqCharge.total||0)}. Toca «Confirmar pedido».</div>`;
     if(pago==='efectivo')hp+=`<div class="fld"><label for="tMon">¿Con cuánto pagas? (para tu vuelto)</label><input id="tMon" inputmode="decimal" value="${E(val('cMontoPago'))}" data-ck="cMontoPago" placeholder="Ej. 100"></div><div id="tVto">${vueltoH()}</div>`;
     if(pago==='yape'&&!cqS){/* con Yape solo se coordina con el negocio: él avisa si el motorizado cobra con su Yape o si ya pagó */const rs=[...document.querySelectorAll('#modal input[name="pdYapeModo"]')].filter(x=>x.value!=='motorizado');{const rn=rs.find(x=>x.value==='negocio');if(rn&&!rn.checked){rn.checked=true;try{rn.dispatchEvent(new Event('change',{bubbles:true}))}catch(_){}}}
-      hp+=`<div class="nota"><b>Pagas por Yape al negocio.</b> Te escribirá por WhatsApp para que le yapees.</div>`}
+}
 
     if(!is18)h+=`<div class="cd"><div class="lbl">¿A quién pagas?</div>${hp}</div>`;
     else{const prev=F.m18v;F.m18v=on18;const anim=prev===undefined||prev===on18?'':on18?'pdPgAbre .38s ease-out':'pdPgCierra .3s ease-in forwards';
