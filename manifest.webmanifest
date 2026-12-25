@@ -3,7 +3,7 @@
   "name": "pidemas.pe",
   "short_name": "Pidemás",
   "description": "Pide comida, compras, recojos y encomiendas en Piura.",
-  "start_url": "/tienda/",
+  "start_url": "/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

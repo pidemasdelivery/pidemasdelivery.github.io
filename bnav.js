@@ -20,3 +20,6 @@ const st=document.createElement('style');st.textContent='html.pdKb #pdBnv,html.p
 const esCampo=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!/^(button|checkbox|radio|submit|range|color|file)$/i.test(el.type)));
 const ver=()=>{const a=document.activeElement;document.documentElement.classList.toggle('pdKb',esCampo(a))};
 document.addEventListener('focusin',ver);document.addEventListener('focusout',()=>setTimeout(ver,60));})();
+
+/* pidemas.pe como app (manifiesto, service worker, instalar) */
+(function(){if(window.__pdApp||document.querySelector('script[src^="/app.js"]'))return;var s=document.createElement('script');s.src='/app.js?v=202612242346';s.defer=true;document.head.appendChild(s)})();
