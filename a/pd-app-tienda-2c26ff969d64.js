@@ -783,7 +783,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
             <button type="button" class="vtN" data-prod="${E(p.id)}" data-pneg="${E(r.id)}"><span class="vtP${an?' of':''}">${M(precioP(p))}${an?` <s>${M(an)}</s>`:''}</span><span class="vtD">${E(p.nombre||'Producto')}</span></button></div>`}).join('')}</div></div>`}).join('')}
   function inicio(){
     const dir=SES()?dirTxt():'';
-    const head=`<div class="hd"><div class="hrow"><a href="/" aria-label="Ir a pidemas.pe" style="flex:1 1 0%;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:48px"><img src="/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px;display:block;flex:none"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></a>${cartBtn()}</div>
+    const head=`<div class="hd"><div class="hrow"><a href="/" aria-label="Ir a pidemas.pe" style="flex:1 1 0%;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px;padding-left:2px"><img src="/icon-192.png" alt="" style="width:44px;height:44px;border-radius:12px;display:block;flex:none"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></a>${cartBtn()}</div>
       </div>`;
     const buscador=`<label class="srch inicio">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar</span><input id="tQ" type="search" placeholder="Busca un negocio o un producto" value="${E(F.q)}" data-in="q" autocomplete="off"></label>`;
     const L=negs();
