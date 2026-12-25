@@ -404,23 +404,24 @@ async function enviar(){const b=$('bSig');
   catch(e){try{win&&win.close()}catch(_){}const m=String(e&&e.message||e);b.disabled=false;pintar();
     err(/dia_cerrado/.test(m)?'Ese día no atendemos por feriado. Elige otro día.':/fuera_de_horario/.test(m)?'Ahora estamos cerrados. Programa tu pedido para cuando abramos.':/programar/.test(m)?'Elige otra hora: atendemos de lunes a sábado, de 9 am a 9:30 pm.':/demasiados/.test(m)?'Ya hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.':/bloqueado/.test(m)?'En este momento no puedes pedir desde aquí. Escríbenos por WhatsApp.':/ubicacion/.test(m)?'Tu ubicación está fuera de nuestra zona. Escríbenos por WhatsApp.':/telefono/.test(m)?'Revisa el celular: 9 dígitos, o con + y código de país.':/comp_ruc/.test(m)?'Revisa el RUC y la razón social de la factura.':/comp_dni/.test(m)?'Revisa el DNI de la boleta.':/dni_envia/.test(m)?'Revisa tu DNI: 8 dígitos, o RUC de 11.':/dni/.test(m)?'Revisa el DNI de quien recibe.':'No se pudo enviar tu pedido. Revisa tu internet e inténtalo otra vez.')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-ag],[data-tp],[data-met],[data-pa],[data-des],[data-lug],[data-comp],[data-igual],[data-rmpaq],[data-cli],[data-moto],[data-qp],[data-cu],[data-pdia],[data-ph],[data-per]');if(!b)return;lee();
-  if(b.dataset.cu){if(b.disabled)return;st.cuando=b.dataset.cu;err('');guarda();pintar();return}
-  if(b.dataset.per){st.per=b.dataset.per;guarda();pintar();return}
-  if(b.dataset.ph){st.ph=b.dataset.ph;err('');guarda();pintar();return}
+  if(b.dataset.cu){if(b.disabled)return;st.cuando=st.cuando===b.dataset.cu&&b.dataset.cu!=='ya'?'ya':b.dataset.cu;err('');guarda();pintar();return}
+  if(b.dataset.per){st.per=st.per===b.dataset.per?'':b.dataset.per;guarda();pintar();return}
+  if(b.dataset.ph){st.ph=st.ph===b.dataset.ph?'':b.dataset.ph;err('');guarda();pintar();return}
   if(b.dataset.pdia){st.pd=b.dataset.pdia;st.ph='';st.per='';guarda();pintar();return}
-  if(b.dataset.qp){st.qp=b.dataset.qp;err('');guarda();pintar();return}
+  if(b.dataset.qp){st.qp=st.qp===b.dataset.qp?'':b.dataset.qp;err('');guarda();pintar();return}
   if(b.dataset.moto){st.moto=st.moto===b.dataset.moto?'':b.dataset.moto;guarda();pintar();return}
   if(b.dataset.cli){const c=(CLI||[])[+b.dataset.cli];if(entCli()){usarCliEnt(c);st.cliEQ=''}else{usarCli(c);st.cliQ=''}guarda();pintar();return}
   if(b.dataset.comp){st.comp=st.comp===b.dataset.comp?'':b.dataset.comp;err('');guarda();pintar();return}
+  if(b.dataset.lug&&st.lugar===b.dataset.lug){st.lugar='';if(st.lugAuto){st.lug=null;st.lugAuto=0}st.costo=null;guarda();pintar();return}
   if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false;st.lugAuto=1}else if(st.lugAuto){st.lug=null;st.lugAuto=0}st.costo=null;guarda();pintar();return}
   const kv=v=>{const i=v.indexOf('|');return [P(+v.slice(0,i)),v.slice(i+1)]};
-  if(b.dataset.des){const [o,v]=kv(b.dataset.des);o.destino=v;o.agencia='';err('');guarda();pintar();return}
+  if(b.dataset.des){const [o,v]=kv(b.dataset.des);o.destino=o.destino===v?'':v;o.agencia='';err('');guarda();pintar();return}
   if(b.dataset.ag){const [o,v]=kv(b.dataset.ag);o.agencia=o.agencia===v?'':v;st.costo=null;err('');guarda();pintar();return}
-  if(b.dataset.tp){const [o,v]=kv(b.dataset.tp);o.tipo=v;err('');guarda();pintar();return}
-  if(b.dataset.pa){const [o,v]=kv(b.dataset.pa);o.pa=v;err('');guarda();pintar();return}
+  if(b.dataset.tp){const [o,v]=kv(b.dataset.tp);o.tipo=o.tipo===v?'':v;err('');guarda();pintar();return}
+  if(b.dataset.pa){const [o,v]=kv(b.dataset.pa);o.pa=o.pa===v?'':v;err('');guarda();pintar();return}
   if(b.dataset.igual){const o=P(+b.dataset.igual);o.igual=!o.igual;err('');guarda();pintar();return}
   if(b.dataset.rmpaq){st.paqs.splice(+b.dataset.rmpaq-1,1);st.costo=null;err('');guarda();pintar();return}
-  if(b.dataset.met){st.met=b.dataset.met;err('');pintar();return}
+  if(b.dataset.met){st.met=st.met===b.dataset.met?'':b.dataset.met;err('');pintar();return}
   const r=b.dataset.r;
   if(r==='addpaq'){st.paqs=st.paqs||[];st.paqs.push({destino:'',agencia:'',tipo:'',contenido:'',rn:'',rdni:'',rtel:'',pa:'',igual:true});st.costo=null;guarda();pintar();setTimeout(()=>{const c=document.querySelectorAll('#vista .cd');const l=c[c.length-1];if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
   if(r==='cobro'){st.cobOn=!st.cobOn;guarda();pintar();return}
