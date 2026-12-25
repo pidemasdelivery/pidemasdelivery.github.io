@@ -135,6 +135,19 @@ footer{background:#141C2E;color:#FFFFFF;margin-top:10px}
 .pq{display:flex;align-items:center;justify-content:space-between;margin:22px 16px 0;height:54px;border:1px solid #C9D1E2;border-radius:10px;max-width:280px}.pq button{width:56px;height:100%;border:0;background:transparent;font:500 26px Inter,sans-serif;color:#1F1A17;cursor:pointer}.pq b{font-size:18px}
 .pad{display:block;margin:14px 16px 0;width:calc(100% - 32px);height:56px;border:0;border-radius:10px;background:#1E2A44;color:#FFFFFF;font:800 17px Inter,sans-serif;cursor:pointer}
 .pin{margin:18px 16px 0;padding:14px;border-radius:12px;background:#EEF1F7;display:flex;flex-direction:column;gap:8px;font-size:15px;color:#1F1A17}.pin .t{color:#4B5568;font-size:14px}
+.cart{position:fixed;inset:0;z-index:42;background:#FFFFFF;display:flex;flex-direction:column}
+.cth{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 22px;border-bottom:1px solid #E6E9F0}.cth h2{margin:0;font-family:Montserrat,sans-serif;font-size:22px;color:#1E2A44}
+.cth button{width:44px;height:44px;border:0;background:transparent;color:#4B5568;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ctb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 22px}
+.ctv{height:100%;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;color:#1F1A17;padding:20px}
+.cti{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #EEF1F7}.cti .ph{width:84px;height:84px;flex:none;border-radius:10px}.cti .cin{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cti .n{font-weight:700;font-size:15.5px;color:#1F1A17}.cti .d{font-size:13.5px;color:#4B5568}.cti .pr{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;color:#1F1A17}
+.cti .ac{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.cti .qty{width:120px}.cti .qx{border:0;background:transparent;color:#B42318;font:600 14px Inter,sans-serif;cursor:pointer;padding:8px 0}
+.ctf{border-top:1px solid #E6E9F0;padding:16px 22px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;background:#FFFFFF}
+.cup b{display:block;font-family:Montserrat,sans-serif;font-size:18px;margin-bottom:10px}.cupr{display:flex;gap:10px}.cupr input{flex:1;min-width:0;height:50px;border:1px solid #C9D1E2;border-radius:8px;padding:0 14px;font:500 16px Inter,sans-serif;text-transform:uppercase}.cupr input::placeholder{text-transform:none}
+.cupr button{height:50px;padding:0 20px;border:0;border-radius:8px;background:#1E2A44;color:#FFFFFF;font:700 16px Inter,sans-serif;cursor:pointer}.cupm{display:block;font-size:14px;margin-top:8px}
+.ctt{border-top:1px solid #E6E9F0;padding-top:12px;display:flex;flex-direction:column;gap:4px}.ctt div{display:flex;justify-content:space-between;font-family:Montserrat,sans-serif;font-weight:800;font-size:19px}.ctt span{font-size:14px;color:#4B5568}
+.ctgo{height:56px;border:0;border-radius:10px;background:#1E2A44;color:#FFFFFF;font:800 17px Inter,sans-serif;cursor:pointer}
 .bnr{padding:6px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bnr .bi{display:block;min-width:0}.bnr .bf{grid-column:1/-1}.bnr img{display:block;width:100%;height:auto;border-radius:14px}
 .wa{width:100%;min-height:52px;border-radius:999px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .fb{padding:24px 24px 6px;display:flex;flex-direction:column;gap:10px}
@@ -291,6 +304,15 @@ body.conbar .waf{bottom:96px}
 </div>
 
 
+<div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="ctT">
+  <div class="cth"><h2 id="ctT">Carrito de compras</h2><button type="button" id="ctX" aria-label="Cerrar carrito"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ctb" id="ctItems"></div>
+  <div class="ctf">
+    <div class="cup"><b>Cupón de descuento</b><div class="cupr"><input id="cupIn" placeholder="Ingresa tu código de cupón" autocomplete="off" aria-label="Código de cupón" maxlength="30"><button type="button" id="cupBt">Aplicar</button></div><span class="cupm" id="cupM" hidden></span></div>
+    <div class="ctt"><div><span style="font:inherit;color:inherit">Subtotal</span><b id="ctSub">S/0.00</b></div><div><span style="font:inherit;color:inherit">Total</span><b id="ctTot">S/0.00</b></div><span>Costo de envío se calcula antes de finalizar</span></div>
+    <button type="button" class="ctgo" id="ctGo">Empezar a comprar</button>
+  </div>
+</div>
 <div class="ck" id="ck" hidden role="dialog" aria-modal="true" aria-labelledby="ckT">
   <div class="w">
     <div class="ckh">
@@ -504,7 +526,7 @@ function pintarCk(){
   $('ckCerrado').innerHTML=EST.abierto?'':'<div class="ubOk" style="border-color:#F3B4B4;background:#FDECEC">Élixir está cerrado ahora. '+esc(EST.txt.replace(/^Cerrado · ?/,'').replace(/^abre/,'Abre'))+'.</div>';
   resumen();
 }
-function resumen(){if(!$('rSub'))return;const st=subT(),d=CKS.del;$('rSub').textContent=m(st);$('rDel').textContent=d==null?(CKS.lat?'Calculando…':'Elige tu ubicación'):m(d)+(CKS.km!=null?' · '+CKS.km.toFixed(1)+' km':'');$('rTot').textContent=m(st+(d||0));$('bEnviar').textContent='Confirmar pedido'+(d!=null?' · '+m(st+d):'')}
+function resumen(){if(!$('rSub'))return;const st=subT(),d0=CKS.del,ds=typeof descDe==='function'?descDe(d0):0,d=d0==null?null:Math.round((d0-ds)*100)/100;$('rSub').textContent=m(st);$('rDel').textContent=d==null?(CKS.lat?'Calculando…':'Elige tu ubicación'):m(d)+(ds>0?' (cupón −'+m(ds)+')':'')+(CKS.km!=null?' · '+CKS.km.toFixed(1)+' km':'');$('rTot').textContent=m(st+(d||0));$('bEnviar').textContent='Confirmar pedido'+(d!=null?' · '+m(st+d):'')}
 /* mapa (Leaflet, OpenStreetMap) */
 let mapa=null,pin=null,LP=null;
 function leaflet(){if(window.L&&L.map)return Promise.resolve();if(LP)return LP;LP=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';t.onload=ok;t.onerror=ko;document.head.appendChild(t)});return LP}
@@ -554,10 +576,34 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 /* abrir / cerrar */
 function abrirCk(){if(!misItems().length){toast('Agrega algo a tu pedido primero.');return}$('ck').hidden=false;document.body.style.overflow='hidden';try{history.pushState({elx:'ck'},'','#pedido')}catch(_){}rellenar();pintarCk()}
 function cerrarCk(){$('ck').hidden=true;document.body.style.overflow='';pintarBar();pintarTodo()}
-$('abrirCk').onclick=e=>{e.preventDefault();abrirCk()};$('bCart').onclick=()=>abrirCk();
+$('abrirCk').onclick=e=>{e.preventDefault();abrirCart()};$('bCart').onclick=()=>abrirCart();
 $('ckX').onclick=()=>{if(history.state&&history.state.elx==='ck')history.back();else cerrarCk()};
 window.addEventListener('popstate',()=>{if(!$('ck').hidden)cerrarCk()});
-const _pt=pintarTodo;pintarTodo=function(){_pt();if(!$('ck').hidden&&!ENVIADO){pintarCk();if(CKS.lat)calcular()}};
+/* carrito */
+let CUP=null;
+const S2=v=>m(v).replace('S/ ','S/');
+function pintarCart(){if($('cart').hidden)return;const it=misItems(),st=subT();
+  $('ctItems').innerHTML=it.length?it.map(x=>{const p=PRODS.find(y=>String(y.id)===String(x.id));return '<div class="cti">'+(p?foto(p):'<div class="ph d">'+BOT+'</div>')+'<div class="cin"><span class="n">'+esc(p?nom(p):x.nombre)+'</span>'+(p&&det(p)?'<span class="d">'+esc(det(p))+'</span>':'')+'<span class="pr">'+S2(Number(x.precio)*Number(x.cantidad))+'</span><div class="ac"><div class="qty"><button type="button" data-menos="'+esc(x.id)+'" aria-label="Quitar uno">−</button><b>'+x.cantidad+'</b><button type="button" class="mas" data-mas="'+esc(x.id)+'" aria-label="Agregar uno">+</button></div><button type="button" class="qx" data-qx="'+esc(x.id)+'">Eliminar</button></div></div></div>'}).join(''):'<div class="ctv">Aún no tienes productos en tu carrito</div>';
+  $('ctSub').textContent=S2(st);$('ctTot').textContent=S2(st);$('ctGo').textContent=it.length?'Finalizar pedido':'Empezar a comprar';
+  if(CUP&&st<CUP.minimo){cupMsg('Este cupón pide una compra mínima de '+m(CUP.minimo)+'.',false)}}
+function cupMsg(t,ok){const e=$('cupM');e.textContent=t;e.style.color=ok?'#15803D':'#B42318';e.hidden=!t}
+function cupTxt(c){return c.tipo==='porcentaje'?Number(c.valor)+'% de descuento en el delivery':m(c.valor)+' de descuento en el delivery'}
+function abrirCart(){$('cart').hidden=false;document.body.style.overflow='hidden';try{if(!(history.state&&history.state.elx==='cart'))history.pushState({elx:'cart'},'','#carrito')}catch(_){}if(CUP){$('cupIn').value=CUP.codigo;cupMsg('Cupón '+CUP.codigo+': '+cupTxt(CUP)+'.',true)}pintarCart()}
+function cerrarCart(){$('cart').hidden=true;if($('ck').hidden)document.body.style.overflow=''}
+$('ctX').onclick=()=>{if(history.state&&history.state.elx==='cart')history.back();else cerrarCart()};
+$('ctGo').onclick=()=>{if(!misItems().length){if(history.state&&history.state.elx==='cart')history.back();else cerrarCart();return}$('cart').hidden=true;abrirCk()};
+window.addEventListener('popstate',()=>{const st=history.state&&history.state.elx;if(st==='cart'){$('cart').hidden=false;document.body.style.overflow='hidden';pintarCart()}else if(!$('cart').hidden)cerrarCart()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-qx]');if(!b)return;setC(getC().filter(x=>!(String(x.id)===b.dataset.qx&&x.origen==='negocio')))});
+$('cupBt').onclick=async()=>{const code=$('cupIn').value.trim().toUpperCase();if(!code){CUP=null;cupMsg('Escribe tu código.',false);resumen();return}
+  $('cupBt').disabled=true;cupMsg('Revisando…',true);
+  try{const r=await api('codigos_delivery?codigo=eq.'+encodeURIComponent(code)+'&activo=eq.true&select=id,codigo,tipo,valor,fecha_inicio,fecha_fin,compra_minima,usos,max_usos&limit=1'),d=r[0];
+    const now=Date.now();let mal='';
+    if(!d)mal='Código inválido o inactivo.';else if(d.fecha_inicio&&now<Date.parse(d.fecha_inicio))mal='Este código todavía no está vigente.';else if(d.fecha_fin&&now>Date.parse(d.fecha_fin))mal='Este código ya venció.';else if(Number(d.max_usos||0)>0&&Number(d.usos||0)>=Number(d.max_usos))mal='Este código ya alcanzó su límite de usos.';else if(subT()<Number(d.compra_minima||0))mal='Compra mínima para este código: '+m(Number(d.compra_minima))+'.';else if(!(Number(d.valor)>0))mal='Este código no tiene descuento.';
+    if(mal){CUP=null;cupMsg(mal,false)}else{CUP={id:d.id,codigo:code,tipo:String(d.tipo),valor:Number(d.valor),minimo:Number(d.compra_minima||0)};cupMsg('Cupón '+code+': '+cupTxt(CUP)+'. Se aplica al finalizar.',true)}}
+  catch(_){cupMsg('No se pudo revisar el código. Intenta otra vez.',false)}
+  $('cupBt').disabled=false;resumen()};
+function descDe(d){if(!CUP||d==null||subT()<CUP.minimo)return 0;const v=CUP.tipo==='porcentaje'?d*Math.min(100,CUP.valor)/100:CUP.valor;return Math.round(Math.min(d,Math.max(0,v))*100)/100}
+const _pt=pintarTodo;pintarTodo=function(){_pt();pintarCart();if(!$('ck').hidden&&!ENVIADO){pintarCk();if(CKS.lat)calcular()}};
 /* enviar */
 let ENVIADO=false,ENVIANDO=false;
 const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
@@ -571,7 +617,7 @@ $('bEnviar').onclick=async()=>{
   if(dir.length<4){toast('Escribe la dirección de entrega.');$('fDir').focus();return}
   if(CKS.del==null){toast('Estamos calculando el delivery, espera un momento.');return}
   if(!CKS.pago){toast('Elige a quién pagas.');return}
-  const sub=Math.round(subT()*100)/100,del=Math.round(CKS.del*100)/100,tot=Math.round((sub+del)*100)/100;
+  const sub=Math.round(subT()*100)/100,del0=Math.round(CKS.del*100)/100,dsc=descDe(del0),cupC=dsc>0?CUP.codigo:'',cupId=dsc>0?CUP.id:null,del=Math.round((del0-dsc)*100)/100,tot=Math.round((sub+del)*100)/100;
   const monto=Number(String($('fMonto').value).replace(',','.'))||0;
   if(CKS.pago==='efectivo'&&monto<tot){toast('Con cuánto pagas: escribe un monto igual o mayor a '+m(tot)+'.');$('fMonto').focus();return}
   let comp='';const lim=v=>String(v||'').replace(/\s+[·|]\s+/g,' ').replace(/[{}]/g,'').trim();
@@ -596,14 +642,15 @@ $('bEnviar').onclick=async()=>{
       if(error||!(data===true||(Array.isArray(data)&&data[0]===true))){for(const r of res){try{await sb.rpc('liberar_stock',{p_pedido:id,p_tabla:'productos_negocio',p_producto:r.id,p_variante:null,p_cantidad:r.q})}catch(_){}}return fin('No hay suficiente stock de '+x.nombre+'.')}
       res.push({id:String(x.id),q:Number(x.cantidad)})}
     const obs=[$('fObs').value.trim(),CKS.pago==='yape'?'Pago Yape: prefiere coordinar con el negocio por WhatsApp':'','PRODUCTO_MAYOR_18_VERIFICAR_DNI','Pedido desde la página de Élixir',
-      CKS.pago==='efectivo'?'__PIDEMAS_PAGO_EFECTIVO__'+JSON.stringify({monto:monto,vuelto:Math.round((monto-tot)*100)/100,subtotal:sub,delivery:del,total:tot,delivery_original:del,descuento_delivery:0,codigo_descuento:''}):'',
-      comp,'__PIDEMAS_DELIVERY__'+JSON.stringify({aproximado:CKS.aprox,zona:CKS.zona,detalle:null,programado:null,programado_txt:null,km:CKS.km,costo:del,delivery_original:del,descuento_delivery:0,codigo_descuento:''})].filter(Boolean).join(' · ');
+      CKS.pago==='efectivo'?'__PIDEMAS_PAGO_EFECTIVO__'+JSON.stringify({monto:monto,vuelto:Math.round((monto-tot)*100)/100,subtotal:sub,delivery:del,total:tot,delivery_original:del0,descuento_delivery:dsc,codigo_descuento:cupC}):'',
+      comp,'__PIDEMAS_DELIVERY__'+JSON.stringify({aproximado:CKS.aprox,zona:CKS.zona,detalle:null,programado:null,programado_txt:null,km:CKS.km,costo:del,delivery_original:del0,descuento_delivery:dsc,codigo_descuento:cupC})].filter(Boolean).join(' · ');
     const pedido={id,token_cliente:token,tipo_pedido:'negocio',negocio_id:NEG.id,estado:'pendiente',motorizado_id:null,pago_confirmado:false,nombre_cliente:nomC,telefono_cliente:tel,direccion_entrega:dir,referencia_entrega:$('fRef').value.trim(),latitud_entrega:CKS.lat,longitud_entrega:CKS.lng,metodo_pago:CKS.pago,subtotal:sub,costo_delivery:del,total:tot,observaciones:obs,comprobante_pago_url:null};
     const {error}=await sb.from('pedidos').insert(pedido);
     if(error){for(const r of res){try{await sb.rpc('liberar_stock',{p_pedido:id,p_tabla:'productos_negocio',p_producto:r.id,p_variante:null,p_cantidad:r.q})}catch(_){}}
       const msg=String(error.message||'');return fin(/DELIVERY|delivery/.test(msg)?'El costo de delivery cambió. Vuelve a marcar tu ubicación.':/PRECIOS/.test(msg)?'Cambiaron los precios. Recarga la página.':/CLIENTE_BLOQUEADO/.test(msg)?'No pudimos registrar tu pedido. Escríbenos por WhatsApp.':'No se pudo enviar tu pedido. Inténtalo de nuevo.')}
     const det2=it.map(x=>({pedido_id:id,producto_id:null,producto_ref:String(x.id),origen:'negocio',variante:null,nombre_producto:x.nombre,precio_unitario:Number(x.precio),cantidad:Number(x.cantidad),subtotal:Math.round(Number(x.precio)*Number(x.cantidad)*100)/100}));
     try{await sb.from('detalle_pedidos').insert(det2)}catch(_){}
+    if(cupId){try{await sb.rpc('usar_codigo_delivery',{p_id:cupId,p_pedido:id})}catch(_){}CUP=null}
     try{const k='pd_tokens_pedido',mm=JSON.parse(localStorage.getItem(k)||'{}');mm[id]=token;localStorage.setItem(k,JSON.stringify(mm))}catch(_){}
     try{let l={};try{l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){}localStorage.setItem('pidemas_customer_info',JSON.stringify({...l,nombre_cliente:nomC,telefono_cliente:tel,direccion:dir,referencia:$('fRef').value.trim(),lat:CKS.lat,lng:CKS.lng}))}catch(_){}
     try{localStorage.setItem('pidemas_last_order',JSON.stringify({id,total:tot,metodo_pago:CKS.pago,nombre_cliente:nomC,items:it,latitud_entrega:CKS.lat,longitud_entrega:CKS.lng,estado:'pendiente',pago_confirmado:false}))}catch(_){}
