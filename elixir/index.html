@@ -387,8 +387,6 @@ function pintarSecs(){
   if(ofs.length)h+=sec('ofertas','Ofertas',ofs);
   ids.forEach((id,i)=>{
     h+=sec(id,CATS[id],PRODS.filter(p=>p.categoria_id===id));
-    if(i===0)h+='<a class="bn" href="#secPack" style="background:linear-gradient(90deg,rgba(11,11,11,.9),rgba(11,11,11,.45)),url(/elixir/fondo2.webp) center/cover"><span><span class="k">PARA TU REUNIÓN</span><b>Packs listos<br>para brindar</b></span><img src="/elixir/logo-dorado.png" alt=""></a>';
-    if(i===1&&ce)h+='<a class="bn" href="#sec-'+esc(ce)+'" style="background:linear-gradient(90deg,rgba(30,42,68,.92),rgba(30,42,68,.55)),url(/elixir/fondo1.webp) center 70%/cover"><span><span class="k">CERVEZAS</span><b>Six packs desde<br>'+m(ceMin)+'</b></span><img src="/elixir/logo-dorado.png" alt=""></a>';
   });
   $('secs').innerHTML=h;
 }
