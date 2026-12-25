@@ -824,7 +824,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       const tot=cob>0?Math.round((cob+(st.metodo==='efectivo'&&st.quien==='recibe'?costo:0))*100)/100:costo;
       const efec=st.metodo==='efectivo'||cob>0,box=ov.querySelector('[data-pc]');box.classList.toggle('hide',!efec);
       ov.querySelector('[data-tot]').textContent='Total a cobrar en efectivo: '+M(tot);st.tot=tot;st.cob=cob;st.efec=efec};
-    ov.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st[b.dataset.g]=b.dataset.v;pintar()});
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g,v=b.dataset.v;st[g]=g==='cobra'?(st.cobra===v&&v!=='no'?'no':v):(st[g]===v?null:v);pintar()});
     ov.querySelector('[data-f="m"]').addEventListener('input',pintar);pintar();
     return ()=>{
       if(!st.quien)return {e:'Elige quién paga el servicio.'};
