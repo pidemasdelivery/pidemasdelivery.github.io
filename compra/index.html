@@ -147,6 +147,7 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/cuenta.js" defer></script>
 <script src="/bnav.js" defer></script>
+<script src="/hor.js" defer></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/a/pidemas-tarifa-motor-bca3b92294de.js"></script>
 <script>
@@ -332,7 +333,7 @@ const cerr=f=>dow(f)===0||(((typeof CFG!=='undefined'&&CFG&&CFG.cerrados)||[]).i
 const abierto=()=>{const x=lima();return !cerr(x.f)&&x.min>=HOR.abre&&x.min<HOR.ult};
 function proxAbre(){const x=lima();if(!cerr(x.f)&&x.min<HOR.abre)return 'hoy';for(let o=1;o<15;o++){const y=lima(o);if(!cerr(y.f))return o===1?'mañana':'el '+new Intl.DateTimeFormat('es-PE',{weekday:'long',timeZone:'America/Lima'}).format(new Date(y.f+'T12:00:00-05:00'))}return 'mañana'}
 const hTxt=m=>{const h=Math.floor(m/60),mi=m%60,h12=h%12||12;return h12+(mi?':'+String(mi).padStart(2,'0'):'')+' '+(h<12?'am':'pm')};
-function vHor(){if(ADM)return '';if(abierto())return `<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`;
+function vHor(){return '';if(abierto())return `<div class="hor"><i></i><span><b>Abierto</b> · Delivery en Piura hasta las ${hTxt(HOR.ult)}</span></div>`;
   const dom=dow(lima().f)===0,fer=!dom&&cerr(lima().f);return `<div class="hor c"><i></i><span><b>${dom?'Domingo cerrado':'Cerrado'}</b> · abrimos ${proxAbre()} a las ${hTxt(HOR.abre)}, puedes programar tu pedido</span></div>`}
 function dias(){const L=[];const n=lima().min;for(let o=0;o<10;o++){const x=lima(o);if(cerr(x.f))continue;if(o===0&&n>HOR.ult-45)continue;const d=new Date(x.f+'T12:00:00-05:00');L.push({f:x.f,t:o===0?'Hoy':new Intl.DateTimeFormat('es-PE',{weekday:'short',day:'numeric',timeZone:'America/Lima'}).format(d).replace('.','')})}return L.slice(0,3)}
 function horas(f){const hoy=f===lima().f,n=lima().min,L=[];for(let m=HOR.abre;m<=HOR.ult;m+=30){if(hoy&&m<n+45)continue;L.push(m)}return L}
