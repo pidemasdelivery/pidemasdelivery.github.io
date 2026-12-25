@@ -85,10 +85,41 @@ footer{padding:22px 22px 130px;border-top:1px solid #241F18;display:flex;flex-di
 .ov .bt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:6px}
 .ov .bt button{min-height:50px;border-radius:14px;font:800 15px Inter,sans-serif;cursor:pointer}
 .y{border:0;background:#F5B800;color:#0B0B0B}.n2{border:1px solid #3A3227;background:transparent;color:#FFFFFF}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#FFFFFF;color:#0B0B0B;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;z-index:60;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#FFFFFF;color:#0B0B0B;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;z-index:60;max-width:90vw;text-align:center}
 .toast[hidden]{display:none}
 .sk{height:150px;border-radius:18px;background:#151310}
+
+/* ---- carrito y pago propios de Élixir ---- */
+.ck{position:fixed;inset:0;z-index:40;background:#0B0B0B;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ck[hidden]{display:none}
+.ckh{position:sticky;top:0;z-index:2;background:#0B0B0B;display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #241F18}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid #2E2820;background:#151310;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ckb{padding:18px 20px 40px;display:flex;flex-direction:column;gap:14px}
+.ckc{border-radius:18px;background:#151310;border:1px solid #241F18;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ckc>b.t{font-size:16px}
+.ln{display:flex;align-items:center;gap:12px}
+.ln .ph{width:54px;height:64px;flex:none;border-radius:10px}
+.lbl{font-size:13px;font-weight:600;color:#C9C0B4;margin-bottom:6px;display:block}
+.in{width:100%;min-height:50px;border-radius:12px;border:1px solid #3A3227;background:#0F0E0C;color:#FFFFFF;font:500 16px Inter,sans-serif;padding:0 14px;outline:none}
+.in:focus{border-color:#F5B800}
+textarea.in{padding:12px 14px;min-height:74px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.op{min-height:56px;border-radius:12px;border:1px solid #3A3227;background:transparent;color:#FFFFFF;font:700 15px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.op small{font-size:12px;font-weight:600;color:#C9C0B4}
+.op.on{border:2px solid #F5B800;background:#1E1A12}.op.on small{color:#F5B800}
+.sec{min-height:46px;border-radius:12px;border:1px solid #3A3227;background:transparent;color:#FFFFFF;font:700 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.map{height:220px;border-radius:14px;overflow:hidden;background:#1E1B16;position:relative}
+.ubOk{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#1E1A12;border:1px solid #4A3B12;font-size:14px;color:#EDE6DC}
+.dl{font-size:14px;color:#C9C0B4}
+.ok{text-align:center;padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ok .ic{width:72px;height:72px;border-radius:50%;background:#1E1A12;border:2px solid #F5B800;color:#F5B800;display:flex;align-items:center;justify-content:center}
+.ok h2{margin:6px 0 0;font-size:26px}
+.ok p{margin:0;color:#C9C0B4;font-size:15px;line-height:1.5}
+.tk{width:100%;border-radius:16px;background:#151310;border:1px solid #241F18;padding:14px 16px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.leaflet-container{background:#1E1B16;font-family:Inter,sans-serif}
+.sec[hidden],.ubOk[hidden],.op[hidden]{display:none}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <div class="w">
@@ -135,7 +166,7 @@ footer{padding:22px 22px 130px;border-top:1px solid #241F18;display:flex;flex-di
   </footer>
 </div>
 
-<div class="bar" id="bar" hidden><a href="/tienda/?tab=carrito"><span style="display:flex;align-items:center;font-weight:800;font-size:16px"><span class="n" id="barN">0</span>Ver mi pedido</span><b class="mt" style="font-size:18px" id="barT">S/ 0.00</b></a></div>
+<div class="bar" id="bar" hidden><a href="#pedido" id="abrirCk"><span style="display:flex;align-items:center;font-weight:800;font-size:16px"><span class="n" id="barN">0</span>Ver mi pedido</span><b class="mt" style="font-size:18px" id="barT">S/ 0.00</b></a></div>
 
 <div class="ov" id="edad" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
   <div class="m">
@@ -154,8 +185,60 @@ footer{padding:22px 22px 130px;border-top:1px solid #241F18;display:flex;flex-di
   </div>
 </div>
 
+
+<div class="ck" id="ck" hidden role="dialog" aria-modal="true" aria-labelledby="ckT">
+  <div class="w">
+    <div class="ckh">
+      <button type="button" class="ib" id="ckX" aria-label="Volver a Élixir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div><div style="font-size:12px;font-weight:800;color:#F5B800;letter-spacing:.08em">ÉLIXIR</div><div class="mt" id="ckT" style="font-weight:800;font-size:22px">Tu pedido</div></div>
+    </div>
+    <div id="ckCuerpo" class="ckb">
+      <div id="ckCerrado"></div>
+      <div class="list" id="ckItems"></div>
+      <div class="ckc">
+        <b class="t">Tus datos</b>
+        <label><span class="lbl">Nombre</span><input class="in" id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
+        <label><span class="lbl">Celular</span><input class="in" id="fTel" inputmode="tel" autocomplete="tel" placeholder="9 dígitos"></label>
+      </div>
+      <div class="ckc">
+        <b class="t">¿Dónde entregamos?</b>
+        <div id="ubOk" class="ubOk" hidden></div>
+        <div class="map" id="mapa"></div>
+        <div class="two"><button type="button" class="sec" id="bGps">Usar mi ubicación</button><button type="button" class="sec" id="bMia" hidden>Mi dirección guardada</button></div>
+        <span class="dl">O toca el mapa en el lugar exacto de entrega.</span>
+        <label><span class="lbl">Dirección</span><input class="in" id="fDir" autocomplete="street-address" placeholder="Calle, número, urbanización"></label>
+        <label><span class="lbl">Referencia (opcional)</span><input class="in" id="fRef" placeholder="Ej. frente al parque, casa de rejas negras"></label>
+      </div>
+      <div class="ckc">
+        <b class="t">¿A quién pagas?</b>
+        <div class="two"><button type="button" class="op" data-pago="efectivo">Al motorizado<small>En efectivo</small></button><button type="button" class="op" data-pago="yape">Al negocio<small>Por Yape</small></button></div>
+        <label id="vueltoBox" hidden><span class="lbl">¿Con cuánto pagas? (para tu vuelto)</span><input class="in" id="fMonto" inputmode="decimal" placeholder="Ej. 100"></label>
+        <div class="ubOk"><b style="color:#F5B800">18+</b><span>Soy mayor de 18 años. El motorizado revisará mi DNI al entregar.</span></div>
+      </div>
+      <div class="ckc">
+        <b class="t">Comprobante (opcional)</b>
+        <div class="two"><button type="button" class="op" data-comp="boleta" style="min-height:48px">Boleta</button><button type="button" class="op" data-comp="factura" style="min-height:48px">Factura</button></div>
+        <div id="compBol" hidden><label><span class="lbl">DNI</span><input class="in" id="fDni" inputmode="numeric" maxlength="8" placeholder="8 dígitos"></label></div>
+        <div id="compFac" hidden><div style="display:flex;flex-direction:column;gap:10px"><label><span class="lbl">RUC</span><input class="in" id="fRuc" inputmode="numeric" maxlength="11" placeholder="11 dígitos"></label><label><span class="lbl">Razón social</span><input class="in" id="fRaz"></label><label><span class="lbl">Dirección fiscal (opcional)</span><input class="in" id="fDirF"></label></div></div>
+      </div>
+      <div class="ckc">
+        <b class="t">Notas para el pedido (opcional)</b>
+        <textarea class="in" id="fObs" placeholder="Ej. bien heladas, llamar al llegar"></textarea>
+      </div>
+      <div class="ckc" style="gap:8px">
+        <div class="li"><span style="color:#C9C0B4">Productos</span><b id="rSub">S/ 0.00</b></div>
+        <div class="li"><span style="color:#C9C0B4">Delivery</span><b id="rDel">Elige tu ubicación</b></div>
+        <div class="hr"></div>
+        <div class="li" style="align-items:baseline"><b style="font-size:16px">Total</b><b class="mt" id="rTot" style="font-size:22px;color:#F5B800">S/ 0.00</b></div>
+      </div>
+      <button type="button" class="big" id="bEnviar" style="min-height:58px;font-size:17px">Confirmar pedido</button>
+      <p class="dl" style="text-align:center;margin:0">Tu pedido llega a Élixir y lo entrega un motorizado de pidemas.pe.</p>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden role="status"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 const SB='https://escxesvzndmyfuteawey.supabase.co',K='sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',SLUG='elixir',CK='pidemas_cart_v1';
@@ -175,7 +258,7 @@ let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;c
 /* carrito compartido con la tienda de pidemas.pe */
 const getC=()=>{try{const c=JSON.parse(localStorage.getItem(CK)||'[]');return Array.isArray(c)?c:[]}catch(_){return[]}};
 const setC=c=>{try{localStorage.setItem(CK,JSON.stringify(c))}catch(_){}pintarBar();pintarTodo()};
-let NEG=null,PRODS=[],CATS={},catSel='',grupo=6,pend=null;
+let EST={abierto:true,txt:''},NEG=null,PRODS=[],CATS={},catSel='',grupo=6,pend=null;
 const qtyDe=id=>{const x=getC().find(y=>String(y.id)===String(id)&&y.origen==='negocio');return x?Number(x.cantidad||0):0};
 function otroNegocio(){return getC().some(x=>x.origen!=='negocio'||String(x.negocio_id)!==String(NEG.id))}
 function sumar(lista){ /* lista: [[producto,cantidad]] */
@@ -186,7 +269,7 @@ function sumar(lista){ /* lista: [[producto,cantidad]] */
     const key=String(p.id)+'|negocio';let o=c.find(x=>x.key===key);
     const ya=o?Number(o.cantidad||0):0,st=Number(p.stock);
     if(Number.isFinite(st)&&st>=0&&ya+q>st){toast('No hay suficiente stock de '+nom(p));continue}
-    if(o)o.cantidad=ya+q;else c.push({key,id:String(p.id),origen:'negocio',negocio_id:String(NEG.id),nombre:p.nombre,categoria:(CATS[p.categoria_id]||''),precio:Number(p.precio),cantidad:q});
+    if(o)o.cantidad=ya+q;else c.push({key,id:String(p.id),origen:'negocio',negocio_id:String(NEG.id),nombre:p.nombre+(det(p)?' · '+det(p):''),categoria:(CATS[p.categoria_id]||''),precio:Number(p.precio),cantidad:q});
   }
   setC(c);toast(lista.length>1?'Pack agregado a tu pedido':'Agregado a tu pedido');
 }
@@ -214,6 +297,7 @@ function horario(){
   let txt;
   if(abierto)txt='Abierto · hasta las '+hora(hoy[1])+(NEG.tiempo_estimado?' · '+NEG.tiempo_estimado.replace('–',' a '):'');
   else{let s='';for(let i=0;i<8;i++){const d=new Date(now);d.setDate(now.getDate()+i);const h=H[DIAS[d.getDay()]];if(!h)continue;if(i===0&&mins>=toM(h[0]))continue;s=(i===0?'hoy':i===1?'mañana':'el '+DN[d.getDay()])+' a las '+hora(h[0]);break}txt='Cerrado'+(s?' · abre '+s:'')}
+  EST={abierto,txt};
   $('est').innerHTML='<span class="dot'+(abierto?'':' off')+'"></span><span>'+esc(txt)+'</span>';
   const lv=['lunes','martes','miercoles','jueves','viernes','sabado'].every(d=>H[d]&&H[d].join()===(H.lunes||[]).join());
   $('hor').textContent=lv&&H.lunes?('Lunes a sábado, '+hora(H.lunes[0])+' a '+hora(H.lunes[1])+(H.domingo?' · Domingo, '+hora(H.domingo[0])+' a '+hora(H.domingo[1]):'')):'';
@@ -256,10 +340,147 @@ document.addEventListener('click',e=>{
 window.addEventListener('storage',e=>{if(e.key===CK){pintarBar();pintarTodo()}});
 window.addEventListener('pageshow',()=>{pintarBar();pintarTodo()});
 
+
+/* ================= carrito y pago propios de Élixir ================= */
+let sb=null;try{sb=window.supabase.createClient(SB,K,{auth:{storageKey:'pidemas-tienda-cliente',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});window.sb=sb}catch(_){}
+const CKS={lat:null,lng:null,pago:'',comp:'',km:null,del:null,aprox:false,zona:null,calc:0},dig=v=>String(v||'').replace(/\D/g,'');
+const misItems=()=>NEG?getC().filter(x=>x.origen==='negocio'&&String(x.negocio_id)===String(NEG.id)):[];
+const subT=()=>misItems().reduce((a,x)=>a+Number(x.precio||0)*Number(x.cantidad||0),0);
+let perfil=null;
+function rellenar(){
+  let l={};try{l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){}
+  if(!$('fNom').value&&l.nombre_cliente)$('fNom').value=l.nombre_cliente;
+  if(!$('fTel').value&&l.telefono_cliente)$('fTel').value=dig(l.telefono_cliente).replace(/^51(?=9\d{8}$)/,'');
+  const la=Number(l.lat),lo=Number(l.lng);if(la&&lo)perfil={lat:la,lng:lo,dir:l.direccion||'',ref:l.referencia||''};
+  if(sb)sb.auth.getSession().then(r=>{const u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;const m=u.user_metadata||{};
+    const nom=String(m.full_name||m.name||'').trim(),tel=dig(m.phone||u.phone||'').replace(/^51(?=9\d{8}$)/,'');
+    if(!$('fNom').value&&nom.length>=2)$('fNom').value=nom;if(!$('fTel').value&&/^9\d{8}$/.test(tel))$('fTel').value=tel;
+    const a=Number(m.delivery_lat),b=Number(m.delivery_lng);if(a&&b)perfil={lat:a,lng:b,dir:m.address||'',ref:m.address_reference||''};
+    $('bMia').hidden=!perfil;
+    if(!perfil)sb.from('clientes').select('direccion,latitud,longitud,referencia').eq('usuario_id',u.id).maybeSingle().then(q=>{const c=q&&q.data;if(c&&Number(c.latitud)&&Number(c.longitud)){perfil={lat:+c.latitud,lng:+c.longitud,dir:c.direccion||'',ref:c.referencia||''};$('bMia').hidden=false}}).catch(()=>{});
+  }).catch(()=>{});
+  $('bMia').hidden=!perfil;
+}
+function pintarCk(){
+  const it=misItems();
+  $('ckItems').innerHTML=it.length?it.map(x=>{const p=PRODS.find(y=>String(y.id)===String(x.id));return '<div class="ckc" style="padding:12px"><div class="ln">'+(p?foto(p):'<div class="ph d">'+BOT+'</div>')+'<div style="flex:1;min-width:0"><div class="pn">'+esc(p?nom(p):x.nombre)+'</div>'+(p&&det(p)?'<div class="pd" style="margin:2px 0 0">'+esc(det(p))+'</div>':'')+'<div class="pr" style="font-size:15px;margin-top:4px">'+m(Number(x.precio)*Number(x.cantidad))+'</div></div><div class="qty"><button type="button" data-menos="'+esc(x.id)+'" aria-label="Quitar uno">−</button><b>'+x.cantidad+'</b><button type="button" class="mas" data-mas="'+esc(x.id)+'" aria-label="Agregar uno">+</button></div></div></div>'}).join(''):'<div class="ckc"><b>Tu pedido está vacío</b><span class="dl">Vuelve a Élixir y agrega tus bebidas.</span></div>';
+  $('ckCerrado').innerHTML=EST.abierto?'':'<div class="ubOk" style="border-color:#7F1D1D;background:#2A1212">Élixir está cerrado ahora. '+esc(EST.txt.replace(/^Cerrado · ?/,'').replace(/^abre/,'Abre'))+'.</div>';
+  resumen();
+}
+function resumen(){if(!$('rSub'))return;const st=subT(),d=CKS.del;$('rSub').textContent=m(st);$('rDel').textContent=d==null?(CKS.lat?'Calculando…':'Elige tu ubicación'):m(d)+(CKS.km!=null?' · '+CKS.km.toFixed(1)+' km':'');$('rTot').textContent=m(st+(d||0));$('bEnviar').textContent='Confirmar pedido'+(d!=null?' · '+m(st+d):'')}
+/* mapa (Leaflet, OpenStreetMap) */
+let mapa=null,pin=null,LP=null;
+function leaflet(){if(window.L&&L.map)return Promise.resolve();if(LP)return LP;LP=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';t.onload=ok;t.onerror=ko;document.head.appendChild(t)});return LP}
+async function abrirMapa(){
+  try{await leaflet()}catch(_){$('mapa').innerHTML='<p class="dl" style="padding:16px">No se pudo cargar el mapa. Usa tu ubicación.</p>';return}
+  if(mapa){setTimeout(()=>mapa.invalidateSize(),50);return}
+  const c=CKS.lat?[CKS.lat,CKS.lng]:[Number(NEG.latitud)||-5.1945,Number(NEG.longitud)||-80.6328];
+  mapa=L.map('mapa',{zoomControl:false,attributionControl:true}).setView(c,15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
+  mapa.on('click',e=>poner(e.latlng.lat,e.latlng.lng));
+  if(CKS.lat)poner(CKS.lat,CKS.lng,null,true);
+}
+const ico=()=>L.divIcon({className:'',html:'<svg width="34" height="44" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51c0 0 18-18.6 18-31A18 18 0 0 0 2 20c0 12.4 18 31 18 31z" fill="#F5B800"/><circle cx="20" cy="20" r="7" fill="#0B0B0B"/></svg>',iconSize:[34,44],iconAnchor:[17,44]});
+function poner(lat,lng,dir,sinCalc){
+  CKS.lat=lat;CKS.lng=lng;
+  if(mapa){if(pin)pin.setLatLng([lat,lng]);else{pin=L.marker([lat,lng],{icon:ico(),draggable:true}).addTo(mapa);pin.on('dragend',()=>{const q=pin.getLatLng();poner(q.lat,q.lng)})}mapa.setView([lat,lng],Math.max(mapa.getZoom(),16))}
+  $('ubOk').hidden=false;$('ubOk').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Ubicación marcada. Puedes mover el pin si hace falta.</span>';
+  if(dir&&!$('fDir').value)$('fDir').value=dir;
+  if(!dir&&!$('fDir').value)fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+lat+'&lon='+lng).then(r=>r.json()).then(j=>{const a=j&&j.address||{};const t=[a.road,a.house_number].filter(Boolean).join(' ')+(a.suburb||a.neighbourhood?', '+(a.suburb||a.neighbourhood):'');if(t.trim()&&!$('fDir').value)$('fDir').value=t.trim()}).catch(()=>{});
+  if(!sinCalc)calcular();else calcular();
+}
+$('bGps').onclick=()=>{const b=$('bGps');if(!navigator.geolocation){toast('Tu celular no comparte la ubicación. Toca el mapa.');return}b.disabled=true;b.textContent='Buscando…';navigator.geolocation.getCurrentPosition(p=>{b.disabled=false;b.textContent='Usar mi ubicación';poner(p.coords.latitude,p.coords.longitude)},()=>{b.disabled=false;b.textContent='Usar mi ubicación';toast('No se pudo leer tu ubicación. Actívala o toca el mapa.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+$('bMia').onclick=()=>{if(!perfil)return;if(perfil.dir)$('fDir').value=perfil.dir;if(perfil.ref&&!$('fRef').value)$('fRef').value=perfil.ref;poner(perfil.lat,perfil.lng,perfil.dir||null)};
+/* delivery: misma tarifa de pidemas.pe (motor de tarifas de la tienda) */
+let TP=null;
+function tarifa(){if(window.pdTarifa)return Promise.resolve(window.pdTarifa);if(TP)return TP;TP=fetch('/tienda/',{cache:'no-store'}).then(r=>r.text()).then(h=>{const mm=h.match(/\/a\/pidemas-tarifa-motor-[0-9a-f]+\.js/);if(!mm)throw 0;return new Promise((ok,ko)=>{const t=document.createElement('script');t.src=mm[0];t.onload=()=>ok(window.pdTarifa);t.onerror=ko;document.head.appendChild(t)})}).catch(()=>{TP=null;return null});return TP}
+const linea=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+async function calcular(){
+  const n=++CKS.calc;CKS.del=null;resumen();
+  const o={lat:Number(NEG.latitud),lng:Number(NEG.longitud)},d={lat:CKS.lat,lng:CKS.lng};
+  let km=null,aprox=false;
+  try{const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+o.lng+','+o.lat+';'+d.lng+','+d.lat+'?overview=false&alternatives=true');const j=await r.json();const ds=(j.routes||[]).map(x=>Number(x.distance)).filter(Number.isFinite);if(j.code==='Ok'&&ds.length)km=Math.min(...ds)/1000}catch(_){}
+  if(km==null){km=Math.round(linea(o,d)*1.3*100)/100;aprox=true}
+  if(n!==CKS.calc)return;
+  if(km>40){CKS.del=null;$('rDel').textContent='Fuera de zona';toast('Esa ubicación está fuera de nuestra zona de reparto.');return}
+  let tot=null,zona=null;
+  try{const T=await tarifa();if(T){await T.cargar();const tf=T.calcular({km,destino:d,origen:o,subtotal:subT(),aproximado:aprox});tot=Number(tf.total);zona=tf.zona||null}}catch(_){}
+  if(!Number.isFinite(tot)){tot=Math.max(6,Math.round((6+Math.max(0,km-3)*2)*10)/10)}
+  if(n!==CKS.calc)return;
+  CKS.km=km;CKS.del=tot;CKS.aprox=aprox;CKS.zona=zona;resumen();
+}
+/* pago y comprobante */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pago){CKS.pago=CKS.pago===b.dataset.pago?'':b.dataset.pago;document.querySelectorAll('[data-pago]').forEach(x=>x.classList.toggle('on',x.dataset.pago===CKS.pago));$('vueltoBox').hidden=CKS.pago!=='efectivo'}
+  if(b.dataset.comp){CKS.comp=CKS.comp===b.dataset.comp?'':b.dataset.comp;document.querySelectorAll('[data-comp]').forEach(x=>x.classList.toggle('on',x.dataset.comp===CKS.comp));$('compBol').hidden=CKS.comp!=='boleta';$('compFac').hidden=CKS.comp!=='factura'}
+});
+/* abrir / cerrar */
+function abrirCk(){if(!misItems().length){toast('Agrega algo a tu pedido primero.');return}$('ck').hidden=false;document.body.style.overflow='hidden';try{history.pushState({elx:'ck'},'','#pedido')}catch(_){}rellenar();pintarCk();abrirMapa()}
+function cerrarCk(){$('ck').hidden=true;document.body.style.overflow='';pintarBar();pintarTodo()}
+$('abrirCk').onclick=e=>{e.preventDefault();abrirCk()};
+$('ckX').onclick=()=>{if(history.state&&history.state.elx==='ck')history.back();else cerrarCk()};
+window.addEventListener('popstate',()=>{if(!$('ck').hidden)cerrarCk()});
+const _pt=pintarTodo;pintarTodo=function(){_pt();if(!$('ck').hidden&&!ENVIADO){pintarCk();if(CKS.lat)calcular()}};
+/* enviar */
+let ENVIADO=false,ENVIANDO=false;
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+$('bEnviar').onclick=async()=>{
+  if(ENVIANDO)return;
+  const it=misItems();if(!it.length){toast('Tu pedido está vacío.');return}
+  const nomC=$('fNom').value.trim(),tel=dig($('fTel').value).replace(/^51(?=9\d{8}$)/,''),dir=$('fDir').value.trim();
+  if(nomC.length<2){toast('Escribe tu nombre.');$('fNom').focus();return}
+  if(!/^9\d{8}$/.test(tel)){toast('Escribe tu celular de 9 dígitos (empieza en 9).');$('fTel').focus();return}
+  if(!CKS.lat){toast('Marca dónde entregamos: usa tu ubicación o toca el mapa.');$('mapa').scrollIntoView({block:'center'});return}
+  if(dir.length<4){toast('Escribe la dirección de entrega.');$('fDir').focus();return}
+  if(CKS.del==null){toast('Estamos calculando el delivery, espera un momento.');return}
+  if(!CKS.pago){toast('Elige a quién pagas.');return}
+  const sub=Math.round(subT()*100)/100,del=Math.round(CKS.del*100)/100,tot=Math.round((sub+del)*100)/100;
+  const monto=Number(String($('fMonto').value).replace(',','.'))||0;
+  if(CKS.pago==='efectivo'&&monto<tot){toast('Con cuánto pagas: escribe un monto igual o mayor a '+m(tot)+'.');$('fMonto').focus();return}
+  let comp='';const lim=v=>String(v||'').replace(/\s+[·|]\s+/g,' ').replace(/[{}]/g,'').trim();
+  if(CKS.comp==='boleta'){const d=dig($('fDni').value);if(!/^\d{8}$/.test(d)){toast('Para la boleta escribe un DNI de 8 dígitos.');$('fDni').focus();return}comp='__PIDEMAS_COMPROBANTE__'+JSON.stringify({tipo:'boleta',documento:'DNI',numero:d,nombre:lim(nomC)})}
+  if(CKS.comp==='factura'){const r=dig($('fRuc').value),z=$('fRaz').value.trim();if(!/^(10|15|16|17|20)\d{9}$/.test(r)){toast('Para la factura escribe un RUC válido de 11 dígitos.');$('fRuc').focus();return}if(z.length<3){toast('Escribe la razón social.');$('fRaz').focus();return}comp='__PIDEMAS_COMPROBANTE__'+JSON.stringify({tipo:'factura',documento:'RUC',numero:r,razon_social:lim(z),direccion_fiscal:lim($('fDirF').value)})}
+  if(!sb){toast('Sin conexión. Vuelve a intentarlo.');return}
+  ENVIANDO=true;const b=$('bEnviar');b.disabled=true;b.textContent='Enviando…';
+  const fin=t=>{ENVIANDO=false;b.disabled=false;resumen();if(t)toast(t)};
+  try{
+    /* horario y precios al momento de enviar */
+    const n2=(await api('negocios?id=eq.'+NEG.id+'&select=id,horario,pausado_hasta,activo,tiempo_estimado'))[0];
+    if(!n2||n2.activo===false)return fin('Élixir no está recibiendo pedidos ahora.');
+    Object.assign(NEG,n2);horario();if(!EST.abierto){pintarCk();return fin('Élixir está cerrado ahora. '+EST.txt.replace(/^Cerrado · ?a/,'A')+'.')}
+    const ps=await api('productos_negocio?id=in.('+it.map(x=>x.id).join(',')+')&select=id,precio,disponible,stock');
+    const c=getC();let cambio=[];
+    for(const x of c.filter(x=>String(x.negocio_id)===String(NEG.id))){const p=ps.find(y=>String(y.id)===String(x.id));if(!p||p.disponible===false){cambio.push(x.nombre+' (ya no está disponible)');x.cantidad=0;continue}if(Math.abs(Number(p.precio)-Number(x.precio))>0.009){cambio.push(x.nombre);x.precio=Number(p.precio)}}
+    if(cambio.length){setC(c.filter(x=>x.cantidad>0));return fin('Cambió: '+cambio.join(', ')+'. Revisa el total y vuelve a confirmar.')}
+    const id=uuid(),token=uuid().replace(/-/g,'')+uuid().replace(/-/g,'');
+    /* reservar stock */
+    const res=[];
+    for(const x of it){const {data,error}=await sb.rpc('reservar_stock',{p_pedido:id,p_tabla:'productos_negocio',p_producto:String(x.id),p_variante:null,p_cantidad:Number(x.cantidad)});
+      if(error||!(data===true||(Array.isArray(data)&&data[0]===true))){for(const r of res){try{await sb.rpc('liberar_stock',{p_pedido:id,p_tabla:'productos_negocio',p_producto:r.id,p_variante:null,p_cantidad:r.q})}catch(_){}}return fin('No hay suficiente stock de '+x.nombre+'.')}
+      res.push({id:String(x.id),q:Number(x.cantidad)})}
+    const obs=[$('fObs').value.trim(),CKS.pago==='yape'?'Pago Yape: prefiere coordinar con el negocio por WhatsApp':'','PRODUCTO_MAYOR_18_VERIFICAR_DNI','Pedido desde la página de Élixir',
+      CKS.pago==='efectivo'?'__PIDEMAS_PAGO_EFECTIVO__'+JSON.stringify({monto:monto,vuelto:Math.round((monto-tot)*100)/100,subtotal:sub,delivery:del,total:tot,delivery_original:del,descuento_delivery:0,codigo_descuento:''}):'',
+      comp,'__PIDEMAS_DELIVERY__'+JSON.stringify({aproximado:CKS.aprox,zona:CKS.zona,detalle:null,programado:null,programado_txt:null,km:CKS.km,costo:del,delivery_original:del,descuento_delivery:0,codigo_descuento:''})].filter(Boolean).join(' · ');
+    const pedido={id,token_cliente:token,tipo_pedido:'negocio',negocio_id:NEG.id,estado:'pendiente',motorizado_id:null,pago_confirmado:false,nombre_cliente:nomC,telefono_cliente:tel,direccion_entrega:dir,referencia_entrega:$('fRef').value.trim(),latitud_entrega:CKS.lat,longitud_entrega:CKS.lng,metodo_pago:CKS.pago,subtotal:sub,costo_delivery:del,total:tot,observaciones:obs,comprobante_pago_url:null};
+    const {error}=await sb.from('pedidos').insert(pedido);
+    if(error){for(const r of res){try{await sb.rpc('liberar_stock',{p_pedido:id,p_tabla:'productos_negocio',p_producto:r.id,p_variante:null,p_cantidad:r.q})}catch(_){}}
+      const msg=String(error.message||'');return fin(/DELIVERY|delivery/.test(msg)?'El costo de delivery cambió. Vuelve a marcar tu ubicación.':/PRECIOS/.test(msg)?'Cambiaron los precios. Recarga la página.':/CLIENTE_BLOQUEADO/.test(msg)?'No pudimos registrar tu pedido. Escríbenos por WhatsApp.':'No se pudo enviar tu pedido. Inténtalo de nuevo.')}
+    const det2=it.map(x=>({pedido_id:id,producto_id:null,producto_ref:String(x.id),origen:'negocio',variante:null,nombre_producto:x.nombre,precio_unitario:Number(x.precio),cantidad:Number(x.cantidad),subtotal:Math.round(Number(x.precio)*Number(x.cantidad)*100)/100}));
+    try{await sb.from('detalle_pedidos').insert(det2)}catch(_){}
+    try{const k='pd_tokens_pedido',mm=JSON.parse(localStorage.getItem(k)||'{}');mm[id]=token;localStorage.setItem(k,JSON.stringify(mm))}catch(_){}
+    try{let l={};try{l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){}localStorage.setItem('pidemas_customer_info',JSON.stringify({...l,nombre_cliente:nomC,telefono_cliente:tel,direccion:dir,referencia:$('fRef').value.trim(),lat:CKS.lat,lng:CKS.lng}))}catch(_){}
+    try{localStorage.setItem('pidemas_last_order',JSON.stringify({id,total:tot,metodo_pago:CKS.pago,nombre_cliente:nomC,items:it,latitud_entrega:CKS.lat,longitud_entrega:CKS.lng,estado:'pendiente',pago_confirmado:false}))}catch(_){}
+    ENVIADO=true;ENVIANDO=false;CKS.calc++;
+    setC(getC().filter(x=>String(x.negocio_id)!==String(NEG.id)));
+    const ref='#'+id.slice(0,8).toUpperCase();
+    $('ckCuerpo').innerHTML='<div class="ok"><span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h2 class="mt">¡Pedido enviado!</h2><p>Élixir ya recibió tu pedido y lo confirmará en breve.</p><div class="tk"><div class="li"><span style="color:#C9C0B4">N.º de pedido</span><b>'+ref+'</b></div><div class="li"><span style="color:#C9C0B4">Total</span><b class="pr">'+m(tot)+'</b></div><div class="li"><span style="color:#C9C0B4">Pago</span><b>'+(CKS.pago==='efectivo'?'Al motorizado, en efectivo':'Al negocio, por Yape')+'</b></div></div>'+(CKS.pago==='yape'?'<p>Élixir te escribirá por WhatsApp para coordinar tu Yape.</p>':'')+'<a class="big" href="/seguir/" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px">Seguir mi pedido</a><button type="button" class="sec" id="okVolver">Volver a Élixir</button></div>';
+    $('okVolver').onclick=()=>{location.href='/elixir/'};
+  }catch(e){fin('No se pudo enviar tu pedido. Revisa tu conexión e inténtalo de nuevo.')}
+};
 /* datos en vivo desde Pidemás */
 (async()=>{
   try{
-    const n=await api('negocios?slug=eq.'+SLUG+'&activo=eq.true&select=id,nombre,horario,telefono,direccion,pausado_hasta,tiempo_estimado&limit=1');
+    const n=await api('negocios?slug=eq.'+SLUG+'&activo=eq.true&select=id,nombre,horario,telefono,direccion,pausado_hasta,tiempo_estimado,latitud,longitud&limit=1');
     NEG=n[0];if(!NEG)throw new Error('sin negocio');
     const [cs,ps]=await Promise.all([
       api('categorias_negocio?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=id,nombre,orden&order=orden'),
