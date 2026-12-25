@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Élixir · Licorería Premium en Piura</title>
+<meta name="description" content="Whisky, ron, espumantes y cervezas con delivery en Piura. Pide en Élixir y recibe en tu puerta.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="/elixir/icono.png">
+<link rel="apple-touch-icon" href="/elixir/icono.png">
+<meta property="og:title" content="Élixir · Licorería Premium">
+<meta property="og:description" content="Whisky, ron, espumantes y cervezas con delivery en Piura.">
+<meta property="og:image" content="https://pidemas.pe/elixir/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0B0B;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:#F5B800}
+button{font-family:inherit}
+.w{max-width:520px;margin:0 auto;position:relative}
+.nos{scrollbar-width:none}.nos::-webkit-scrollbar{display:none}
+.mt{font-family:Montserrat,sans-serif}
+.top{display:flex;align-items:center;gap:10px;padding:16px 20px}
+.top .nm{font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;letter-spacing:.06em}
+.pill{margin-left:auto;font-size:12px;font-weight:800;color:#0B0B0B;background:#F5B800;padding:5px 11px;border-radius:999px}
+.hero{position:relative;padding:22px 22px 34px;overflow:hidden}
+.hero .bg{position:absolute;right:-40px;top:20px;width:230px;height:315px;object-fit:contain;opacity:.16;pointer-events:none}
+.kick{font-size:13px;font-weight:800;letter-spacing:.14em;color:#F5B800;position:relative}
+h1{margin:10px 0 0;font-family:Montserrat,sans-serif;font-weight:900;font-size:46px;line-height:1.02;position:relative}
+.lead{margin:14px 0 0;font-size:16px;line-height:1.5;color:#C9C0B4;max-width:290px;position:relative}
+.est{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:#EDE6DC}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ADE80}.dot.off{background:#F87171}
+.cta{position:relative;margin-top:20px;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:#F5B800;color:#0B0B0B;font:800 17px Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+section.s{padding:6px 22px 30px}
+h2{margin:0 0 14px;font-family:Montserrat,sans-serif;font-weight:800;font-size:21px}
+.sub{margin:-8px 0 14px;font-size:14px;color:#C9C0B4}
+.row{display:flex;gap:12px;overflow-x:auto;margin:0 -22px;padding:0 22px}
+.of{flex:none;width:168px;border-radius:18px;background:#151310;border:1px solid #241F18;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ph{height:150px;border-radius:12px;background:#FFFFFF;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain}
+.ph.d{background:#1E1B16}
+.dsc{position:absolute;top:8px;left:8px;padding:4px 9px;border-radius:999px;background:#F5B800;color:#0B0B0B;font-size:12px;font-weight:800}
+.pn{font-size:15px;font-weight:700;line-height:1.25}
+.pd{font-size:13px;color:#C9C0B4;margin-top:-4px}
+.pr{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;color:#F5B800}
+.an{font-size:13px;color:#A39A8E;margin-left:6px}
+.add{min-height:40px;border-radius:12px;border:0;background:#F5B800;color:#0B0B0B;font:800 14px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.add.on{background:#1E1A12;color:#F5B800;border:2px solid #F5B800}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #3A3227;border-radius:12px;padding:3px}
+.qty button{width:34px;height:34px;border-radius:9px;border:0;background:transparent;color:#FFFFFF;font:800 18px Inter,sans-serif;cursor:pointer}
+.qty button.mas{background:#F5B800;color:#0B0B0B}
+.qty b{min-width:18px;text-align:center}
+.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.grp button{min-height:64px;border-radius:14px;border:1px solid #3A3227;background:#151310;color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.grp button.on{border:2px solid #F5B800;background:#1E1A12}
+.grp b{font-family:Montserrat,sans-serif;font-size:18px}.grp span{font-size:12px;font-weight:600;color:#C9C0B4}
+.box{border-radius:18px;background:#151310;border:1px solid #241F18;padding:16px;display:flex;flex-direction:column;gap:10px}
+.li{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.li span b{color:#F5B800}
+.hr{height:1px;background:#241F18}
+.big{width:100%;min-height:52px;border-radius:14px;border:0;background:#F5B800;color:#0B0B0B;font:800 16px Inter,sans-serif;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -22px 14px;padding:0 22px}
+.tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #3A3227;background:transparent;color:#FFFFFF;font:700 14px Inter,sans-serif;cursor:pointer}
+.tabs button.on{background:#F5B800;border-color:#F5B800;color:#0B0B0B}
+.it{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#151310;border:1px solid #241F18}
+.it .ph{width:78px;height:92px;flex:none;border-radius:10px}
+.it .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.it .ac{flex:none}
+.list{display:flex;flex-direction:column;gap:10px}
+.age{border-radius:20px;border:1px solid #4A3B12;background:#1E1A12;padding:18px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.45;color:#EDE6DC;margin:0 22px 30px}
+.age .c{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #F5B800;color:#F5B800;font:900 16px Montserrat,sans-serif;display:flex;align-items:center;justify-content:center}
+footer{padding:22px 22px 130px;border-top:1px solid #241F18;display:flex;flex-direction:column;gap:12px;font-size:13px;color:#A39A8E;text-align:center;line-height:1.5}
+.wa{min-height:48px;border-radius:14px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#0B0B0B 70%,rgba(11,11,11,0));z-index:20}
+.bar a{max-width:488px;margin:0 auto;min-height:60px;border-radius:18px;background:#F5B800;color:#0B0B0B;display:flex;align-items:center;justify-content:space-between;padding:0 20px;text-decoration:none}
+.bar .n{min-width:28px;height:28px;border-radius:8px;background:#0B0B0B;color:#F5B800;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-right:10px}
+.bar[hidden]{display:none}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:24px}
+.ov[hidden]{display:none}
+.ov .m{width:100%;max-width:380px;border-radius:22px;background:#151310;border:1px solid #4A3B12;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ov .m img{width:54px;height:74px;object-fit:contain}
+.ov .m b{font-family:Montserrat,sans-serif;font-size:20px}
+.ov .m p{margin:0;font-size:14px;color:#C9C0B4;line-height:1.5}
+.ov .bt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:6px}
+.ov .bt button{min-height:50px;border-radius:14px;font:800 15px Inter,sans-serif;cursor:pointer}
+.y{border:0;background:#F5B800;color:#0B0B0B}.n2{border:1px solid #3A3227;background:transparent;color:#FFFFFF}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#FFFFFF;color:#0B0B0B;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;z-index:60;max-width:90vw}
+.toast[hidden]{display:none}
+.sk{height:150px;border-radius:18px;background:#151310}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top">
+    <img src="/elixir/logo-dorado.png" alt="" style="width:20px;height:28px;object-fit:contain">
+    <span class="nm">ÉLIXIR</span>
+    <span class="pill">Delivery en Piura</span>
+  </header>
+
+  <section class="hero">
+    <img class="bg" src="/elixir/logo-dorado.png" alt="" aria-hidden="true">
+    <div class="kick">LICORERÍA PREMIUM</div>
+    <h1>Brinda<br>con todo.</h1>
+    <p class="lead">Whisky, ron, espumantes y cervezas. Te lo llevamos a tu puerta en Piura.</p>
+    <div class="est" id="est"><span class="dot"></span><span>Cargando horario…</span></div><br>
+    <a class="cta" href="#catalogo">Haz tu pedido<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="s" id="secOf" hidden>
+    <h2>Ofertas</h2>
+    <div class="row nos" id="ofertas"></div>
+  </section>
+
+  <section class="s" id="secPack" hidden>
+    <h2>Arma tu pack</h2>
+    <p class="sub">Elige cuántos son y te sugerimos qué llevar.</p>
+    <div class="grp" id="grupos"></div>
+    <div class="box" id="pack"></div>
+  </section>
+
+  <section class="s" id="catalogo">
+    <h2>Todo el catálogo</h2>
+    <div class="tabs nos" id="tabs"></div>
+    <div class="list" id="lista"><div class="sk"></div><div class="sk"></div></div>
+  </section>
+
+  <div class="age"><span class="c">18+</span><span>Venta solo para mayores de 18 años. Al entregar, el motorizado revisa tu DNI.</span></div>
+
+  <footer>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <span id="hor">Lunes a sábado</span>
+    <span id="dir"></span>
+    <span>Tomar bebidas alcohólicas en exceso es dañino.<br>Pedidos y delivery con <a href="/" style="font-weight:700;text-decoration:none">pidemas.pe</a> · <a href="/terminos/" style="color:#A39A8E">Términos</a> · <a href="/privacidad/" style="color:#A39A8E">Privacidad</a></span>
+  </footer>
+</div>
+
+<div class="bar" id="bar" hidden><a href="/tienda/?tab=carrito"><span style="display:flex;align-items:center;font-weight:800;font-size:16px"><span class="n" id="barN">0</span>Ver mi pedido</span><b class="mt" style="font-size:18px" id="barT">S/ 0.00</b></a></div>
+
+<div class="ov" id="edad" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
+  <div class="m">
+    <img src="/elixir/logo-dorado.png" alt="">
+    <b id="edT">¿Eres mayor de 18 años?</b>
+    <p id="edP">Élixir vende bebidas alcohólicas. Al entregar, el motorizado revisa tu DNI.</p>
+    <div class="bt" id="edB"><button type="button" class="y" id="edSi">Sí, entrar</button><button type="button" class="n2" id="edNo">No</button></div>
+  </div>
+</div>
+
+<div class="ov" id="cambio" hidden role="dialog" aria-modal="true" aria-labelledby="caT">
+  <div class="m">
+    <b id="caT">Tu carrito tiene productos de otro negocio</b>
+    <p>Un pedido es de un solo negocio. ¿Vacías el carrito y empiezas tu pedido en Élixir?</p>
+    <div class="bt"><button type="button" class="y" id="caSi">Sí, vaciar</button><button type="button" class="n2" id="caNo">No</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function(){
+const SB='https://escxesvzndmyfuteawey.supabase.co',K='sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',SLUG='elixir',CK='pidemas_cart_v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const m=v=>'S/ '+Number(v||0).toFixed(2);
+const api=q=>fetch(SB+'/rest/v1/'+q,{headers:{apikey:K,Authorization:'Bearer '+K}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const BOT='<svg width="34" height="86" viewBox="0 0 44 104" fill="none" stroke="#F5B800" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h12v22c0 6 10 10 10 22v50a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V48c0-12 10-16 10-22z"/></svg>';
+
+/* mayor de 18: una vez por celular */
+try{if(localStorage.getItem('elixir_18')!=='1')$('edad').hidden=false}catch(_){$('edad').hidden=false}
+$('edSi').onclick=()=>{try{localStorage.setItem('elixir_18','1')}catch(_){}$('edad').hidden=true};
+$('edNo').onclick=()=>{$('edT').textContent='Vuelve cuando seas mayor de edad';$('edP').textContent='Esta página es solo para mayores de 18 años.';$('edB').innerHTML='<a class="cta" href="/" style="grid-column:1/-1;justify-content:center;margin:0">Ir a pidemas.pe</a>'};
+
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
+
+/* carrito compartido con la tienda de pidemas.pe */
+const getC=()=>{try{const c=JSON.parse(localStorage.getItem(CK)||'[]');return Array.isArray(c)?c:[]}catch(_){return[]}};
+const setC=c=>{try{localStorage.setItem(CK,JSON.stringify(c))}catch(_){}pintarBar();pintarTodo()};
+let NEG=null,PRODS=[],CATS={},catSel='',grupo=6,pend=null;
+const qtyDe=id=>{const x=getC().find(y=>String(y.id)===String(id)&&y.origen==='negocio');return x?Number(x.cantidad||0):0};
+function otroNegocio(){return getC().some(x=>x.origen!=='negocio'||String(x.negocio_id)!==String(NEG.id))}
+function sumar(lista){ /* lista: [[producto,cantidad]] */
+  if(!NEG)return;
+  if(getC().length&&otroNegocio()){pend=lista;$('cambio').hidden=false;return}
+  const c=getC();
+  for(const [p,q] of lista){
+    const key=String(p.id)+'|negocio';let o=c.find(x=>x.key===key);
+    const ya=o?Number(o.cantidad||0):0,st=Number(p.stock);
+    if(Number.isFinite(st)&&st>=0&&ya+q>st){toast('No hay suficiente stock de '+nom(p));continue}
+    if(o)o.cantidad=ya+q;else c.push({key,id:String(p.id),origen:'negocio',negocio_id:String(NEG.id),nombre:p.nombre,categoria:(CATS[p.categoria_id]||''),precio:Number(p.precio),cantidad:q});
+  }
+  setC(c);toast(lista.length>1?'Pack agregado a tu pedido':'Agregado a tu pedido');
+}
+function restar(p){const c=getC(),i=c.findIndex(x=>x.key===String(p.id)+'|negocio');if(i<0)return;c[i].cantidad=Number(c[i].cantidad||0)-1;if(c[i].cantidad<=0)c.splice(i,1);setC(c)}
+$('caSi').onclick=()=>{$('cambio').hidden=true;try{localStorage.setItem(CK,'[]')}catch(_){}const l=pend;pend=null;if(l)sumar(l)};
+$('caNo').onclick=()=>{$('cambio').hidden=true;pend=null};
+function pintarBar(){const c=NEG?getC().filter(x=>x.origen==='negocio'&&String(x.negocio_id)===String(NEG.id)):[];const n=c.reduce((a,x)=>a+Number(x.cantidad||0),0),t=c.reduce((a,x)=>a+Number(x.precio||0)*Number(x.cantidad||0),0);$('bar').hidden=!n;$('barN').textContent=n;$('barT').textContent=m(t)}
+
+/* textos */
+const tit=s=>String(s||'').toLowerCase().replace(/(^|[\s\-(])([a-záéíóúñü])/g,(a,b,c)=>b+c.toUpperCase());
+const nom=p=>tit(p.nombre);
+function det(p){const r=p.presentacion||{},bits=[];if(p.descripcion)bits.push(p.descripcion);if(r.pack>1)bits.push(r.pack+' '+(r.envase==='lata'?'latas':r.envase==='botella'?'botellas':'unid.')+(r.contenido?' de '+r.contenido+' '+(r.unidad||''):''));else if(r.contenido&&!p.descripcion)bits.push((r.envase?tit(r.envase)+' ':'')+r.contenido+' '+(r.unidad||''));return bits.join(' · ')}
+const foto=p=>p.imagen_url?'<div class="ph"><img src="'+esc(p.imagen_url)+'" alt="" loading="lazy"></div>':'<div class="ph d">'+BOT+'</div>';
+function boton(p){const q=qtyDe(p.id);return q?'<div class="qty"><button type="button" data-menos="'+esc(p.id)+'" aria-label="Quitar uno">−</button><b>'+q+'</b><button type="button" class="mas" data-mas="'+esc(p.id)+'" aria-label="Agregar uno">+</button></div>':'<button type="button" class="add" data-mas="'+esc(p.id)+'">Agregar</button>'}
+
+/* horario: lunes=09:00-22:00|... */
+const DIAS=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'],DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function hora(h){const [a,b]=h.split(':').map(Number);const x=a%12||12;return x+(b?':'+String(b).padStart(2,'0'):'')+(a<12?' a. m.':' p. m.')}
+function horario(){
+  const H={};String(NEG.horario||'').split('|').forEach(s=>{const [d,r]=s.split('=');if(d&&r&&r.includes('-'))H[d.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()]=r.trim().split('-')});
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Lima'}));const mins=now.getHours()*60+now.getMinutes();
+  const toM=t=>{const [a,b]=t.split(':').map(Number);return a*60+(b||0)};
+  const hoy=H[DIAS[now.getDay()]];let abierto=!!(hoy&&mins>=toM(hoy[0])&&mins<toM(hoy[1]));
+  if(NEG.pausado_hasta&&new Date(NEG.pausado_hasta)>new Date())abierto=false;
+  let txt;
+  if(abierto)txt='Abierto · hasta las '+hora(hoy[1])+(NEG.tiempo_estimado?' · '+NEG.tiempo_estimado.replace('–',' a '):'');
+  else{let s='';for(let i=0;i<8;i++){const d=new Date(now);d.setDate(now.getDate()+i);const h=H[DIAS[d.getDay()]];if(!h)continue;if(i===0&&mins>=toM(h[0]))continue;s=(i===0?'hoy':i===1?'mañana':'el '+DN[d.getDay()])+' a las '+hora(h[0]);break}txt='Cerrado'+(s?' · abre '+s:'')}
+  $('est').innerHTML='<span class="dot'+(abierto?'':' off')+'"></span><span>'+esc(txt)+'</span>';
+  const lv=['lunes','martes','miercoles','jueves','viernes','sabado'].every(d=>H[d]&&H[d].join()===(H.lunes||[]).join());
+  $('hor').textContent=lv&&H.lunes?('Lunes a sábado, '+hora(H.lunes[0])+' a '+hora(H.lunes[1])+(H.domingo?' · Domingo, '+hora(H.domingo[0])+' a '+hora(H.domingo[1]):'')):'';
+}
+
+/* secciones */
+function pintarOfertas(){const of=PRODS.filter(p=>Number(p.precio_antes)>Number(p.precio));$('secOf').hidden=!of.length;$('ofertas').innerHTML=of.map(p=>{const pc=Math.round((1-p.precio/p.precio_antes)*100);return '<article class="of">'+foto(p).replace('</div>','<span class="dsc">-'+pc+'%</span></div>')+'<div class="pn">'+esc(nom(p))+'</div><div class="pd">'+esc(det(p))+'</div><div><span class="pr">'+m(p.precio)+'</span><s class="an">'+m(p.precio_antes)+'</s></div>'+boton(p)+'</article>'}).join('')}
+const deCat=re=>PRODS.filter(p=>re.test(CATS[p.categoria_id]||''));
+const cerca=(l,v)=>l.slice().sort((a,b)=>Math.abs(a.precio-v)-Math.abs(b.precio-v))[0];
+function packDe(g){
+  const wh=deCat(/whisk/i),ro=deCat(/ron/i),es=deCat(/espum|champ/i),ce=deCat(/cerve/i);
+  const c6=ce.filter(p=>(p.presentacion||{}).pack===6).sort((a,b)=>a.precio-b.precio)[0]||ce[0],c12=ce.find(p=>(p.presentacion||{}).pack===12)||c6;
+  const w=cerca(wh,95),r=cerca(ro,70),e=es[0];let l=[];
+  if(g===4)l=[[r,1],[c6,2]];else if(g===6)l=[[w,1],[e,1],[c6,2]];else l=[[w,2],[e,2],[c12,2]];
+  return l.filter(x=>x[0]);
+}
+function pintarPack(){
+  const l=packDe(grupo);$('secPack').hidden=l.length<2;
+  $('grupos').innerHTML=[4,6,10].map(n=>'<button type="button" class="'+(n===grupo?'on':'')+'" data-g="'+n+'"><b>'+n+'</b><span>personas</span></button>').join('');
+  const tot=l.reduce((a,[p,q])=>a+p.precio*q,0);
+  $('pack').innerHTML=l.map(([p,q])=>'<div class="li"><span><b>'+q+'×</b> '+esc(nom(p))+' <span style="color:#A39A8E">'+esc(det(p))+'</span></span><b>'+m(p.precio*q)+'</b></div>').join('')+'<div class="hr"></div><div class="li" style="align-items:baseline"><span style="color:#C9C0B4">Total del pack</span><b class="mt" style="font-size:22px;color:#F5B800">'+m(tot)+'</b></div><button type="button" class="big" id="addPack">Agregar el pack a mi pedido</button>';
+}
+function pintarCat(){
+  const ids=[...new Set(PRODS.map(p=>p.categoria_id))].filter(id=>CATS[id]);
+  if(!catSel||!ids.includes(catSel))catSel=ids[0]||'';
+  $('tabs').innerHTML=ids.map(id=>'<button type="button" class="'+(id===catSel?'on':'')+'" data-cat="'+esc(id)+'">'+esc(CATS[id])+'</button>').join('');
+  const l=PRODS.filter(p=>p.categoria_id===catSel);
+  $('lista').innerHTML=l.length?l.map(p=>'<article class="it">'+foto(p)+'<div class="tx"><div class="pn">'+esc(nom(p))+'</div><div class="pd" style="margin:0">'+esc(det(p))+'</div><div style="margin-top:6px"><span class="pr">'+m(p.precio)+'</span>'+(Number(p.precio_antes)>Number(p.precio)?'<s class="an">'+m(p.precio_antes)+'</s>':'')+'</div></div><div class="ac">'+boton(p)+'</div></article>').join(''):'<p style="color:#C9C0B4">Pronto tendremos productos aquí.</p>';
+}
+function pintarTodo(){if(!NEG)return;pintarOfertas();pintarPack();pintarCat()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.mas){const p=PRODS.find(x=>String(x.id)===t.dataset.mas);if(p)sumar([[p,1]])}
+  else if(t.dataset.menos){const p=PRODS.find(x=>String(x.id)===t.dataset.menos);if(p)restar(p)}
+  else if(t.dataset.g){grupo=Number(t.dataset.g);pintarPack()}
+  else if(t.dataset.cat){catSel=t.dataset.cat;pintarCat()}
+  else if(t.id==='addPack'){sumar(packDe(grupo))}
+});
+window.addEventListener('storage',e=>{if(e.key===CK){pintarBar();pintarTodo()}});
+window.addEventListener('pageshow',()=>{pintarBar();pintarTodo()});
+
+/* datos en vivo desde Pidemás */
+(async()=>{
+  try{
+    const n=await api('negocios?slug=eq.'+SLUG+'&activo=eq.true&select=id,nombre,horario,telefono,direccion,pausado_hasta,tiempo_estimado&limit=1');
+    NEG=n[0];if(!NEG)throw new Error('sin negocio');
+    const [cs,ps]=await Promise.all([
+      api('categorias_negocio?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=id,nombre,orden&order=orden'),
+      api('productos_negocio?negocio_id=eq.'+NEG.id+'&disponible=eq.true&select=id,nombre,descripcion,precio,precio_antes,stock,presentacion,imagen_url,categoria_id,orden&order=orden')
+    ]);
+    const ord={};cs.forEach((c,i)=>{CATS[c.id]=c.nombre;ord[c.id]=i});
+    PRODS=ps.filter(p=>CATS[p.categoria_id]&&!(Number.isFinite(Number(p.stock))&&p.stock!==null&&Number(p.stock)<=0)).map(p=>({...p,precio:Number(p.precio),precio_antes:p.precio_antes==null?null:Number(p.precio_antes)})).sort((a,b)=>(ord[a.categoria_id]-ord[b.categoria_id])||((a.orden||0)-(b.orden||0)));
+    horario();
+    const tel=String(NEG.telefono||'').replace(/\D/g,'');if(tel)$('wa').href='https://wa.me/51'+tel.slice(-9)+'?text='+encodeURIComponent('Hola Élixir, vengo de su página.');else $('wa').hidden=true;
+    $('dir').textContent=NEG.direccion||'';
+    pintarBar();pintarTodo();
+  }catch(e){$('lista').innerHTML='<p style="color:#C9C0B4">No pudimos cargar los productos. Revisa tu conexión y vuelve a intentar.</p>';$('est').innerHTML='<span class="dot off"></span><span>Sin conexión</span>'}
+})();
+})();
+</script>
+</body>
+</html>

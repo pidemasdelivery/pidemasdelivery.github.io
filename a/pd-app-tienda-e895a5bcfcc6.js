@@ -1457,6 +1457,9 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
   /* desde el menú inferior de pidemas.pe: /tienda/?tab=buscar */
   try{const q=new URLSearchParams(location.search),t=q.get('tab');if(t==='buscar'||t==='pedidos'||t==='perfil'){q.delete('tab');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
     let n=0;const w=setInterval(()=>{n++;if(root&&root.getElementById('tQ')||n>40){clearInterval(w);try{ir(t)}catch(_){}}},150)}}catch(_){}
+  /* desde páginas de negocios (p. ej. pidemas.pe/elixir): /tienda/?tab=carrito abre el carrito ya armado */
+  try{const q=new URLSearchParams(location.search);if(q.get('tab')==='carrito'){q.delete('tab');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+    let n=0;const w=setInterval(()=>{n++;let ok=false;try{ok=!!(root&&root.getElementById('tQ'))&&CART().length>0}catch(_){}if(ok||n>60){clearInterval(w);if(ok)try{abrir('carrito')}catch(_){}}},150)}}catch(_){}
   window.pdMostrarPerfilCliente=window.pdAbrirCuentaCliente;
   window.pdMisDatos=misDatos;
 
