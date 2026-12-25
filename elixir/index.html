@@ -107,6 +107,15 @@ footer{background:#141C2E;color:#FFFFFF;margin-top:10px}
 .ft1{padding:34px 24px 28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .ft1 .lg{display:flex;align-items:center;gap:10px}.ft1 .lg img{width:26px;height:36px;object-fit:contain}
 .ft1 .lg b{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;letter-spacing:.03em}
+.ft1 .lgF{height:60px;width:auto;max-width:72vw;object-fit:contain;visibility:hidden}.ft1 .lgF.lgV{visibility:visible}
+.soc{width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.sus{width:100%;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.susc{display:flex;align-items:center;background:#FFFFFF;border-radius:999px;padding:4px 4px 4px 20px;border:2px solid #FFFFFF}
+.susc input{flex:1;min-width:0;border:0;outline:0;font:500 17px Inter,sans-serif;color:#1F1A17;background:transparent;height:46px}
+.susc button{width:50px;height:50px;border-radius:50%;border:0;background:#1E2A44;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.susa{display:flex;align-items:center;gap:10px;font-size:15px;color:#EDE6DC;text-align:left}
+.susa input{width:20px;height:20px;accent-color:#B4632A;flex:none}.susa a{color:#FFFFFF}
+.susm{font-size:15px;font-weight:600}
 .wa{width:100%;min-height:52px;border-radius:999px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .fb{padding:24px 24px 6px;display:flex;flex-direction:column;gap:10px}
 .fb h3{margin:0;font-family:Montserrat,sans-serif;font-size:21px}
@@ -213,9 +222,14 @@ body.conbar .waf{bottom:96px}
 <footer>
   <div class="fi">
     <div class="ft1">
-      <span class="lg"><img src="/elixir/logo-dorado.png" alt=""><b>ÉLIXIR</b></span>
-      <b class="mt" style="font-size:21px;line-height:1.25">Recibe nuestras ofertas por WhatsApp</b>
-      <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <img class="lgP lgF" data-blanco="1" crossorigin="anonymous" src="https://escxesvzndmyfuteawey.supabase.co/storage/v1/object/public/restaurantes/productos/0c04314d-4681-4053-a151-a98f5c8fce77/portada-1796442622868.webp" alt="Élixir">
+      <a class="soc" id="wa" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+      <b class="mt" style="font-size:23px;line-height:1.3">¡Suscríbete y recibe<br>las mejores ofertas!</b>
+      <form class="sus" id="sus" novalidate>
+        <div class="susc"><input id="susTel" type="tel" inputmode="numeric" maxlength="11" placeholder="Ingresa tu número" aria-label="Tu número de celular"><button type="submit" aria-label="Suscribirme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+        <label class="susa"><input type="checkbox" id="susOk"> He leído y acepto la <a href="/terminos/">Política de Privacidad</a></label>
+        <span class="susm" id="susM" hidden></span>
+      </form>
     </div>
   </div>
   <div class="stripe" style="height:6px"></div>
@@ -602,7 +616,7 @@ function ver(){im.classList.add('lgV')}
 function recortar(){if(hecho)return;hecho=true;try{var w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,w,h).data,a=w,b=h,e=-1,f=-1;
 for(var y=0;y<h;y++)for(var i=0;i<w;i++){var k=(y*w+i)*4;if(d[k+3]>40&&(d[k]+d[k+1]+d[k+2])<600){if(i<a)a=i;if(i>e)e=i;if(y<b)b=y;if(y>f)f=y}}
 if(e<0){ver();return}var m=2;a=Math.max(0,a-m);b=Math.max(0,b-m);e=Math.min(w-1,e+m);f=Math.min(h-1,f+m);
-var c2=document.createElement('canvas');c2.width=e-a+1;c2.height=f-b+1;c2.getContext('2d').drawImage(c,a,b,c2.width,c2.height,0,0,c2.width,c2.height);
+var c2=document.createElement('canvas');c2.width=e-a+1;c2.height=f-b+1;c2.getContext('2d').drawImage(c,a,b,c2.width,c2.height,0,0,c2.width,c2.height);if(im.dataset.blanco){var x2=c2.getContext('2d'),dd=x2.getImageData(0,0,c2.width,c2.height),q=dd.data;for(var n=0;n<q.length;n+=4){var l=(q[n]+q[n+1]+q[n+2])/3;q[n+3]=Math.round((255-l)*q[n+3]/255);q[n]=q[n+1]=q[n+2]=255}x2.putImageData(dd,0,0)}
 im.onload=ver;im.src=c2.toDataURL('image/png')}catch(_){ver()}}
 if(im.complete&&im.naturalWidth)recortar();else{im.addEventListener('load',recortar);im.addEventListener('error',ver)}
 setTimeout(ver,3000)});
@@ -620,6 +634,17 @@ var base=hs[0].offsetLeft,x=r.scrollLeft,dest=null;
 for(var i=1;i<hs.length;i++){var o=hs[i].offsetLeft-base;if(o>x+4){dest=o;break}}
 if(dest===null||x>=max-4)dest=0;else if(dest>max)dest=max;
 r.scrollTo({left:dest,behavior:'smooth'})})},3000)})();
+</script>
+<script>
+(function(){var f=document.getElementById('sus');if(!f)return;var M=document.getElementById('susM');
+function msg(t,ok){M.textContent=t;M.style.color=ok?'#86EFAC':'#FCA5A5';M.hidden=false}
+f.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('susTel').value.replace(/\D/g,'').slice(-9);
+if(!/^9\d{8}$/.test(t))return msg('Escribe tu celular de 9 dígitos.');
+if(!document.getElementById('susOk').checked)return msg('Acepta la política de privacidad.');
+var bt=f.querySelector('button');bt.disabled=true;
+fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/suscribir_ofertas',{method:'POST',headers:{apikey:'sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',Authorization:'Bearer sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU','Content-Type':'application/json'},body:JSON.stringify({p_negocio:'0c04314d-4681-4053-a151-a98f5c8fce77',p_telefono:t})})
+.then(function(r){if(!r.ok)throw 0;f.querySelector('.susc').hidden=true;f.querySelector('.susa').hidden=true;msg('¡Listo! Te enviaremos las ofertas por WhatsApp.',true)})
+.catch(function(){msg('No se pudo guardar. Intenta otra vez.')}).finally(function(){bt.disabled=false})})})();
 </script>
 </body>
 </html>
