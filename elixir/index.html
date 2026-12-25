@@ -131,9 +131,15 @@ body.conbar .waf{bottom:96px}
 .ov .bt button{min-height:50px;border-radius:14px;font:800 15px Inter,sans-serif;cursor:pointer}
 .y{border:0;background:#1E2A44;color:#FFFFFF}.n2{border:1px solid #E2D6C6;background:#FFFFFF;color:#1F1A17}
 .menu{position:fixed;inset:0;z-index:45;background:rgba(31,26,23,.45)}
-.menu .p{position:absolute;left:0;top:0;bottom:0;width:min(84vw,340px);background:#FFFFFF;padding:18px 18px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
-.menu .p a,.menu .p button.lk{display:flex;align-items:center;min-height:48px;padding:0 6px;font-size:16px;font-weight:600;color:#1F1A17;text-decoration:none;border:0;background:transparent;text-align:left;cursor:pointer;border-bottom:1px solid #F1EAE1;width:100%}
-.menu .p .t{font-size:12px;font-weight:800;letter-spacing:.12em;color:#9A4F1E;margin:16px 6px 4px}
+.menu .p{position:absolute;inset:0;width:100%;background:#FFFFFF;overflow-y:auto;display:flex;flex-direction:column}
+.menu .mh{position:sticky;top:0;background:#FFFFFF;z-index:1;display:flex;align-items:center;justify-content:center;min-height:64px;border-bottom:1px solid #E6E9F0;padding:0 56px}
+.menu .mh .ic{position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+.menu .mh .lgP{height:40px}
+.menu .p a,.menu .p summary{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 22px;font-size:18px;font-weight:700;color:#1F1A17;text-decoration:none;border-bottom:1px solid #E6E9F0;cursor:pointer;list-style:none}
+.menu .p summary::-webkit-details-marker{display:none}
+.menu .p summary svg{transition:transform .2s}
+.menu .p details[open] summary svg{transform:rotate(180deg)}
+.menu .p details a{padding-left:38px;font-size:16px;min-height:54px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1F1A17;color:#FFFFFF;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;z-index:60;max-width:90vw;text-align:center}
 .sk{height:200px;margin:0 16px;border-radius:14px;background:#F7F3EE}
 /* tu pedido */
@@ -223,10 +229,8 @@ body.conbar .waf{bottom:96px}
 <a class="waf" id="waf" href="#" target="_blank" rel="noopener" aria-label="Escribir a Élixir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
 
 <div class="menu" id="menu" hidden><nav class="p" aria-label="Menú de Élixir">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span class="brand" style="flex:none"><img class="lgP" crossorigin="anonymous" src="https://escxesvzndmyfuteawey.supabase.co/storage/v1/object/public/restaurantes/productos/0c04314d-4681-4053-a151-a98f5c8fce77/portada-1796442622868.webp" alt="Élixir"></span><button type="button" class="ic" id="menuX" aria-label="Cerrar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="t">CATEGORÍAS</div>
+  <div class="mh"><button type="button" class="ic" id="menuX" aria-label="Cerrar menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img class="lgP" crossorigin="anonymous" src="https://escxesvzndmyfuteawey.supabase.co/storage/v1/object/public/restaurantes/productos/0c04314d-4681-4053-a151-a98f5c8fce77/portada-1796442622868.webp" alt="Élixir"></div>
   <div id="menuCats"></div>
-  <div class="t">ÉLIXIR</div>
   <a href="/seguir/">Seguir mi pedido</a>
   <a href="#" id="menuWa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   <a href="/">Pedidos con pidemas.pe</a>
@@ -377,7 +381,10 @@ const catIds=()=>[...new Set(PRODS.map(p=>p.categoria_id))].filter(id=>CATS[id])
 function pintarFavs(){
   const ids=catIds();
   $('favRow').innerHTML=ids.map(id=>{const f=PRODS.find(p=>p.categoria_id===id&&p.imagen_url);return '<a class="fav" href="#sec-'+esc(id)+'"><span class="f">'+(f?'<img src="'+esc(f.imagen_url)+'" alt="" loading="lazy">':BOT)+'</span><b>'+esc(CATS[id])+'</b></a>'}).join('');
-  $('menuCats').innerHTML=ids.map(id=>'<a href="#sec-'+esc(id)+'" data-cierra="1">'+esc(CATS[id])+'</a>').join('');
+  const GR=[['Licores',/whisk|ron|pisco|vodka|tequila|gin|licor|cognac|brandy/i],['Vinos y espumantes',/vino|espum|champ/i],['Cervezas',/cervez/i]],CH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',lk=id=>'<a href="#sec-'+esc(id)+'" data-cierra="1">'+esc(CATS[id])+'</a>',usados=new Set();let h='';
+  GR.forEach(([t,re])=>{const g=ids.filter(id=>!usados.has(id)&&re.test(CATS[id]));g.forEach(id=>usados.add(id));if(!g.length)return;h+=g.length===1?lk(g[0]):'<details><summary>'+esc(t)+CH+'</summary>'+g.map(lk).join('')+'</details>'});
+  ids.filter(id=>!usados.has(id)).forEach(id=>{h+=lk(id)});
+  $('menuCats').innerHTML=h;
 }
 const VER={};
 function pintarSecs(){
