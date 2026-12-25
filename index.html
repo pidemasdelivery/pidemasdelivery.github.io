@@ -412,7 +412,11 @@ window.pdCuentaModal=hoja;
 window.pdPerfilPedidos=function(){if(!U)return false;vista();V.sec='ped';V.solo=1;V.ped=null;pCarga();pv();return true};
 if(TND){const fn=function(){hoja()};const pon=()=>{window.pdAbrirCuentaCliente=fn;window.pdMostrarPerfilCliente=fn;window.pdMisDatos=fn};pon();addEventListener('load',pon);setTimeout(pon,1500);
   document.addEventListener('click',e=>{const P=e.composedPath?e.composedPath():[];const t=P.find(x=>x&&x.getAttribute&&x.getAttribute('data-t')==='perfil'&&x.closest&&x.closest('nav.nv'));if(!t)return;e.preventDefault();e.stopImmediatePropagation();hoja()},true)}
-})();
+})();;(function(){if(window.__pdKbCta)return;window.__pdKbCta=1;const st=document.createElement('style');st.textContent='html.pdKb #pdcNav{display:none!important}html.pdKb #csh.cnv .sC{padding-bottom:20px!important}';document.head.appendChild(st);
+  const esCampo=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!/^(button|checkbox|radio|submit|range|color|file)$/i.test(el.type)));
+  const ver=()=>document.documentElement.classList.toggle('pdKb',esCampo(document.activeElement));
+  document.addEventListener('focusin',ver);document.addEventListener('focusout',()=>setTimeout(ver,60))})();
+
 </script>
 
 
@@ -456,6 +460,10 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     a.hidden=false;document.documentElement.style.overflow='hidden';history.pushState({pd:'hor'},'')}
   addEventListener('popstate',()=>{const a=document.getElementById('hAl');if(a&&!a.hidden){a.hidden=true;document.documentElement.style.overflow=''}});
   b.onclick=abrir})();
+(function(){const st=document.createElement('style');st.textContent='html.pdKb .bnv,html.pdKb #pdcNav{display:none!important}html.pdKb body{padding-bottom:0!important}html.pdKb #csh.cnv .sC{padding-bottom:20px!important}';document.head.appendChild(st);
+  const esCampo=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!/^(button|checkbox|radio|submit|range|color|file)$/i.test(el.type)));
+  const ver=()=>document.documentElement.classList.toggle('pdKb',esCampo(document.activeElement));
+  document.addEventListener('focusin',ver);document.addEventListener('focusout',()=>setTimeout(ver,60))})();
 document.getElementById('bnPer').onclick=e=>{if(typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal()}};
 document.getElementById('bnPed').onclick=e=>{if(typeof window.pdPerfilPedidos==='function'&&window.pdPerfilPedidos()){e.preventDefault()}};
 </script>

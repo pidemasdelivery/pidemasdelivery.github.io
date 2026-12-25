@@ -12,3 +12,9 @@ n.addEventListener('click',e=>{const a=e.target.closest('a[data-b]');if(!a)retur
   if(a.dataset.b==='per'&&typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal()}
   if(a.dataset.b==='ped'&&typeof window.pdPerfilPedidos==='function'&&window.pdPerfilPedidos())e.preventDefault()});
 document.body.appendChild(n)})();
+/* con el teclado abierto se esconde el menú inferior, para que no tape ni mueva la pantalla */
+(function(){if(window.__pdKbNav)return;window.__pdKbNav=1;
+const st=document.createElement('style');st.textContent='html.pdKb #pdBnv,html.pdKb .bnv,html.pdKb #pdcNav{display:none!important}html.pdKb body{padding-bottom:0!important}html.pdKb #csh.cnv .sC{padding-bottom:20px!important}';document.head.appendChild(st);
+const esCampo=el=>el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||(el.tagName==='INPUT'&&!/^(button|checkbox|radio|submit|range|color|file)$/i.test(el.type)));
+const ver=()=>{const a=document.activeElement;document.documentElement.classList.toggle('pdKb',esCampo(a))};
+document.addEventListener('focusin',ver);document.addEventListener('focusout',()=>setTimeout(ver,60));})();
