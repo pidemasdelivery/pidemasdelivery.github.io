@@ -121,7 +121,6 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <a href="/" aria-label="Ir al inicio de pidemas.pe" style="min-width:0;flex:1;display:block"><img src="/pidemas-texto.png" alt="pidemas.pe" style="height:26px;width:auto;display:block"></a><div id="cta"></div>
   </header>
   <main class="cu">
-    <a href="/" id="sAtras" class="ind" style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;margin:-6px 0 -6px;font-size:15px;font-weight:700;color:#1F1A17;text-decoration:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Volver</a>
     <h1>Seguir mi pedido</h1>
     <p class="tx">Mira en qué va tu pedido.</p>
     <div id="mios"></div>
@@ -160,11 +159,10 @@ async function mios(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mio
   for(const t in G){try{const {data}=await db.rpc('web_seguir',{p_tel:t,p_ref:null,p_ids:G[t]});R=R.concat(data||[])}catch(_){}}
   /* con sesión: también los pedidos de su cuenta */
   let tk='';try{tk=(JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null')||{}).access_token||'';if(tk){const r=await fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/web_mis_pedidos',{method:'POST',headers:{apikey:'sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:'{}'});if(r.ok){const A=await r.json();if(Array.isArray(A))A.forEach(x=>{if(!R.some(y=>y.id===x.id))R.push(x)})}}}catch(_){}
-  if(!R.length){if(tk)$('mios').innerHTML='<p class="tx ind" style="margin:0">Aún no tienes pedidos en tu cuenta. Los que hagas con tu sesión iniciada aparecerán aquí solos.</p>';return}R.sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));
+  if(!R.length){if(tk)$('mios').innerHTML='<div class="cd" style="gap:4px"><b style="font-size:16px;font-weight:800;color:#1F1A17">Aún no tienes pedidos</b><span style="font-size:14px;color:#6B5E55;line-height:1.45">Los que hagas con tu sesión iniciada aparecen aquí.</span></div>';return}R.sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));
   $('mios').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${R.slice(0,5).map(tarjeta).join('')}</div><p class="tx ind" style="margin:8px 0 0;font-size:13px">Se actualiza solo.</p>`;
   const bf=$('bForm'),fm=$('fBus');if(bf&&fm&&!fm.dataset.abierto){fm.classList.add('hide');bf.classList.remove('hide')}
   clearTimeout(window.__segT);window.__segT=setTimeout(()=>{if(!document.hidden)mios()},30000)}
-$('sAtras').onclick=e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}};
 try{const l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{};let t=String(l.telefono_cliente||'').replace(/\D/g,'');if(!t){const k=Object.keys(localStorage).find(x=>/pidemas-tienda-cliente/.test(x));const ss=k&&JSON.parse(localStorage.getItem(k));const m=ss&&(ss.user||(ss.currentSession&&ss.currentSession.user));t=String(m&&m.user_metadata&&m.user_metadata.phone||'').replace(/\D/g,'')}t=t.replace(/^51(?=9\d{8}$)/,'');if(/^9\d{8}$/.test(t)&&!$('sTel').value)$('sTel').value=t}catch(_){}
 async function buscar(){err('');const t=dig($('sTel').value),r=String($('sRef').value).replace(/[^0-9a-f]/gi,'');
   if(!/^9\d{8}$/.test(t))return err('Escribe tu celular de 9 dígitos.');if(r.length<6)return err('Escribe el código del pedido (8 letras y números).');
@@ -177,6 +175,7 @@ document.addEventListener('click',e=>{if(e.target.id==='sBus')buscar();if(e.targ
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mios()});
 mios();
 </script>
+<script src="/bnav.js?v=202612242132" defer></script>
 <script src="/cuenta.js?v=202612242008" defer></script>
 <script src="/hor.js?v=202612242008" defer></script>
 </body>

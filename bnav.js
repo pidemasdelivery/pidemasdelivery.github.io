@@ -11,6 +11,8 @@ n.innerHTML='<a href="/"><span class="i">'+S('<path d="M3 11l9-7 9 7"/><path d="
 n.addEventListener('click',e=>{const a=e.target.closest('a[data-b]');if(!a)return;
   if(a.dataset.b==='per'&&typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal()}
   if(a.dataset.b==='ped'&&typeof window.pdPerfilPedidos==='function'&&window.pdPerfilPedidos())e.preventDefault()});
+const pa=location.pathname,act=/^\/seguir/.test(pa)?'ped':pa==='/'?'ini':'';if(act){const el=n.querySelector(act==='ped'?'a[data-b=ped]':'a[href="/"]');if(el){el.classList.add('on');el.setAttribute('aria-current','page')}}
+st.textContent+='#pdBnv a.on{color:#C4410C;font-weight:800}#pdBnv a.on .i{background:#FDEBDF}';
 document.body.appendChild(n)})();
 /* con el teclado abierto se esconde el menú inferior, para que no tape ni mueva la pantalla */
 (function(){if(window.__pdKbNav)return;window.__pdKbNav=1;
