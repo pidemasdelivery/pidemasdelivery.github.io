@@ -155,6 +155,11 @@ footer{background:#141C2E;color:#FFFFFF;margin-top:10px}
 .lr{display:flex;flex-direction:column;gap:12px;margin-top:8px}.lr label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:700}.lr input:not([type=checkbox]):not([type=radio]),.lr select,.lr textarea{height:50px;border:1px solid #C9D1E2;border-radius:8px;padding:0 14px;font:500 16px Inter,sans-serif;color:#1F1A17;background:#FFFFFF}
 .lr textarea{height:auto;padding:12px 14px;resize:vertical}.lr2{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px}.lr2 label{min-width:0}.lr input,.lr select,.lr textarea{box-sizing:border-box;width:100%;min-width:0}.lr .lrc{flex-direction:row;align-items:center;gap:10px;font-weight:600}.lrc input{width:20px;height:20px;accent-color:#1E2A44}.lro{display:flex;gap:22px}
 .lrm{font-size:13.5px;color:#4B5568;margin:0}.lre{color:#B42318;font-weight:600;margin:0}
+.sgc{margin:12px 0;padding:16px;border:1px solid #E6E9F0;border-radius:14px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF}.sgc.ok{border-color:#15803D}.sgc.no{border-color:#F3B4B4;background:#FDF5F5}
+.sgh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.sgh b{font-family:Montserrat,sans-serif;font-size:17px;color:#1E2A44}.sgh span{font-size:13.5px;color:#4B5568}
+.sge{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;color:#1F1A17}.sgc.ok .sge{color:#15803D}.sgc.no .sge{color:#B42318}
+.sgb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sgb i{height:8px;border-radius:999px;background:#E6E9F0}.sgb i.on{background:linear-gradient(90deg,#1E2A44,#B4632A)}.sgc.ok .sgb i.on{background:#15803D}
+.sgl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px;color:#8A93A6;text-align:center}.sgl span.on{color:#1F1A17;font-weight:700}.sgc p{margin:0;font-size:15px;color:#4B5568}
 .bnr{padding:6px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bnr .bi{display:block;min-width:0}.bnr .bf{grid-column:1/-1}.bnr .bp{margin:0 -16px}.bnr .bp img{border-radius:0}.bnr img{display:block;width:100%;height:auto;border-radius:14px}
 .wa{width:100%;min-height:52px;border-radius:999px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .fb{padding:24px 24px 6px;display:flex;flex-direction:column;gap:10px}
@@ -275,9 +280,9 @@ body.conbar .waf{bottom:96px}
   </div>
   <div class="stripe" style="height:6px"></div>
   <div class="fi">
-    <div class="fb" style="padding-top:30px"><h3>Nuestra compañía</h3><a href="#i/nosotros">Sobre nosotros</a><a href="#i/delivery">Delivery a domicilio</a><a href="#i/tienda">Información de la tienda</a></div>
+    <div class="fb" style="padding-top:30px"><h3>Nuestra compañía</h3><a href="#i/nosotros">Sobre nosotros</a><a href="#i/delivery">Delivery a domicilio</a><a href="#i/tienda">Horario y contacto</a></div>
     <div class="fb"><h3>Servicio al cliente</h3><a href="#i/preguntas">Preguntas frecuentes</a><a href="#i/terminos">Términos y condiciones</a><a href="#i/privacidad">Política de privacidad</a><a href="#i/cambios">Cambios y devoluciones</a><a href="#i/reclamaciones">Libro de reclamaciones</a></div>
-    <div class="fb"><h3>Atención al cliente</h3><a class="tel" id="telBig" href="#">+51</a><span id="hor"></span><span id="dir"></span><a href="/seguir/">Seguir mi pedido</a></div>
+    <div class="fb"><h3>Atención al cliente</h3><a class="tel" id="telBig" href="#">+51</a><span id="hor"></span><span>Solo delivery: te llevamos tu pedido a tu puerta.</span><a href="#seguir">Seguir mi pedido</a></div>
     <div class="leg"><b>Tomar bebidas alcohólicas en exceso es dañino. Está prohibida la venta de alcohol a menores de 18 años.</b><span>© 2026 · Élixir Licorería Premium · Pedidos con <a href="/">pidemas.pe</a></span></div>
   </div>
 </footer>
@@ -286,7 +291,7 @@ body.conbar .waf{bottom:96px}
 <div class="menu" id="menu" hidden><nav class="p" aria-label="Menú de Élixir">
   <div class="mh"><button type="button" class="ic" id="menuX" aria-label="Cerrar menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b class="mt2">MENÚ</b></div>
   <div id="menuCats"></div>
-  <a href="/seguir/">Seguir mi pedido</a>
+  <a href="#seguir" data-cierra="1">Seguir mi pedido</a>
   <a href="#" id="menuWa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   <a href="/">Pedidos con pidemas.pe</a>
 </nav></div>
@@ -452,11 +457,46 @@ function pintarFavs(){
 }
 const VER={};
 let BANS=[],PMK=null;
+/* seguimiento de pedidos con el diseño de Élixir */
+const SEG={t:null,res:null,err:''};
+function segMios(){let L=[];try{L=JSON.parse(localStorage.getItem('elixir_mios')||'[]')}catch(_){}return L.filter(x=>Date.now()-x.t<30*864e5)}
+function segFase(e){e=String(e||'').toLowerCase();if(/cancel|anul|rechaz|no_entreg/.test(e))return -1;if(/entregad|complet|finaliz/.test(e))return 3;if(/camino|entrega|recog/.test(e))return 2;if(/asign|acept|prepar|listo|confirm/.test(e))return 1;return 0}
+const segF=d=>d?new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(d)).replace(/\u00a0/g,' '):'';
+function segCard(x){const f=segFase(x.estado),T=['Recibido','Preparando','En camino','Entregado'];
+  const est=f<0?'Pedido cancelado':f===3?'Pedido entregado':f===2?(x.moto?esc(x.moto)+' va en camino':'Tu pedido va en camino'):f===1?'Élixir está preparando tu pedido':'Recibimos tu pedido';
+  const nota=f===3?(x.entregado_en?'Entregado el '+segF(x.entregado_en)+'. ¡Salud!':''):f===0?'Élixir lo confirmará en unos minutos.':f===2?'Ten a la mano tu DNI y el pago.':f===1?'Pronto sale con un motorizado de pidemas.pe.':'Si tienes dudas, escríbenos por WhatsApp.';
+  return '<div class="sgc'+(f<0?' no':f===3?' ok':'')+'"><div class="sgh"><b>Pedido #'+esc(x.ref)+'</b><span>'+esc(segF(x.creado_en))+'</span></div><div class="sge">'+est+'</div>'+
+    (f>=0?'<div class="sgb">'+T.map((_,i)=>'<i class="'+(i<=f?'on':'')+'"></i>').join('')+'</div><div class="sgl">'+T.map((t,i)=>'<span class="'+(i<=f?'on':'')+'">'+t+'</span>').join('')+'</div>':'')+(nota?'<p>'+nota+'</p>':'')+'</div>'}
+async function segRpc(tel,ref,ids){const r=await fetch(SB+'/rest/v1/rpc/web_seguir',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({p_tel:tel,p_ref:ref,p_ids:ids})});if(!r.ok)throw new Error('seguir');return r.json()}
+async function segCargar(){const L=segMios(),G={};L.forEach(x=>{(G[x.tel]=G[x.tel]||[]).push(x.id)});let R=[];
+  for(const t in G){try{R=R.concat(await segRpc(t,null,G[t].slice(-10))||[])}catch(_){}}
+  R.sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));SEG.res=R;if(location.hash==='#seguir'&&window.__elxRuta)window.__elxRuta();
+  clearTimeout(SEG.t);SEG.t=setTimeout(()=>{if(location.hash==='#seguir'&&!document.hidden)segCargar()},30000)}
+function vSeg(){const HOME='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>';
+  let h='<nav class="bc" aria-label="Ruta"><a href="#" aria-label="Inicio">'+HOME+'</a><span>Seguir mi pedido</span></nav><div class="vh"><h1 class="vt">Seguir mi pedido</h1></div><div class="ip">';
+  const tieneMios=segMios().length;
+  if(tieneMios){h+='<h2>Tus pedidos</h2>'+(SEG.res==null?'<div class="sk"></div>':SEG.res.length?SEG.res.slice(0,5).map(segCard).join('')+'<p class="lrm">Se actualiza solo cada 30 segundos.</p>':'<p>No encontramos pedidos recientes en este celular.</p>')}
+  let tel='';try{const l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{};tel=String(l.telefono_cliente||'').replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,'')}catch(_){}
+  h+='<h2>'+(tieneMios?'Buscar otro pedido':'Busca tu pedido')+'</h2><p>Escribe el celular con el que pediste y el código del pedido (las 8 letras y números que salen después de «#»).</p>'+
+    '<form class="lr" id="sgF" novalidate><label>Celular<input id="sgTel" type="tel" inputmode="numeric" maxlength="11" value="'+esc(/^9\d{8}$/.test(tel)?tel:'')+'" autocomplete="tel"></label><label>Código del pedido<input id="sgRef" maxlength="12" placeholder="Ej. 3F2A91C0" autocomplete="off" style="text-transform:uppercase"></label><p class="lre" id="sgE"'+(SEG.err?'':' hidden')+'>'+esc(SEG.err)+'</p><button type="submit" class="pad" style="margin:4px 0 0;width:100%">Buscar mi pedido</button></form><div id="sgR"></div>';
+  const tel2=String(NEG&&NEG.telefono||'').replace(/\D/g,'').slice(-9);
+  h+='<div class="ipc"><b>¿Necesitas ayuda?</b><span>Escríbenos y te contamos cómo va tu pedido.</span><a class="ipw" href="'+(tel2?'https://wa.me/51'+tel2:'#')+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>';
+  if(SEG.res==null&&tieneMios&&!SEG.cargando){SEG.cargando=true;segCargar().finally(()=>{SEG.cargando=false})}
+  return h+'</div>'}
+document.addEventListener('submit',async e=>{if(e.target.id!=='sgF')return;e.preventDefault();const E3=$('sgE'),t=String($('sgTel').value).replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''),r=String($('sgRef').value).replace(/[^0-9a-f]/gi,'');E3.hidden=true;
+  const err=x=>{E3.textContent=x;E3.hidden=false};if(!/^9\d{8}$/.test(t))return err('Escribe tu celular de 9 dígitos.');if(r.length<6)return err('Escribe el código del pedido.');
+  const b=e.target.querySelector('button');b.disabled=true;b.textContent='Buscando…';
+  try{const d=await segRpc(t,r,null);if(!d||!d.length)err('No encontramos un pedido con ese celular y código. Revisa los datos o escríbenos.');else{$('sgR').innerHTML=d.map(segCard).join('');try{const L=segMios();d.forEach(x=>{if(!L.some(y=>y.id===x.id))L.push({id:x.id,tel:t,t:Date.now()})});localStorage.setItem('elixir_mios',JSON.stringify(L.slice(-20)))}catch(_){}}}
+  catch(_){err('No se pudo buscar. Revisa tu internet e inténtalo otra vez.')}
+  b.disabled=false;b.textContent='Buscar mi pedido'});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#seguir')segCargar()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#okSeg')){$('ck').hidden=true;document.body.style.overflow=''}});
+
 /* páginas de información (textos desde el admin) */
 function mdHtml(t){const L=String(t||'').split('\n');let h='',ul=false,p=[];const fl=()=>{if(p.length){h+='<p>'+p.map(esc).join('<br>')+'</p>';p=[]}};
   L.forEach(l=>{const x=l.trim();if(/^- /.test(x)){fl();if(!ul){h+='<ul>';ul=true}h+='<li>'+esc(x.slice(2))+'</li>';return}if(ul){h+='</ul>';ul=false}
     if(/^## /.test(x)){fl();h+='<h2>'+esc(x.slice(3))+'</h2>';return}if(!x){fl();return}p.push(x)});fl();if(ul)h+='</ul>';return h}
-const INFO={nosotros:'Sobre nosotros',delivery:'Delivery a domicilio',tienda:'Información de la tienda',preguntas:'Preguntas frecuentes',terminos:'Términos y condiciones',privacidad:'Política de privacidad',cambios:'Cambios y devoluciones',reclamaciones:'Libro de reclamaciones'};
+const INFO={nosotros:'Sobre nosotros',delivery:'Delivery a domicilio',tienda:'Horario y contacto',preguntas:'Preguntas frecuentes',terminos:'Términos y condiciones',privacidad:'Política de privacidad',cambios:'Cambios y devoluciones',reclamaciones:'Libro de reclamaciones'};
 function vInfo(k){const HOME='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>';
   const t=INFO[k];if(!t)return '<p class="vac">Esta página no existe. <a href="#">Volver a Élixir</a></p>';
   let h='<nav class="bc" aria-label="Ruta"><a href="#" aria-label="Inicio">'+HOME+'</a><span>'+esc(t)+'</span></nav><div class="vh"><h1 class="vt">'+esc(t)+'</h1></div><div class="ip">';
@@ -464,11 +504,10 @@ function vInfo(k){const HOME='<svg width="22" height="22" viewBox="0 0 24 24" fi
   const X=PMK.textos||{},EM=PMK.empresa||{},tel=String(NEG&&NEG.telefono||'').replace(/\D/g,'').slice(-9),wa=tel?'https://wa.me/51'+tel:'#';
   const pie='<div class="ipc"><b>¿Tienes dudas?</b><span>Escríbenos y te ayudamos.</span><a class="ipw" href="'+wa+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>';
   if(k==='preguntas'){h+=(X.faq||[]).map(q=>'<details class="faq"><summary>'+esc(q.p)+'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>'+esc(q.r)+'</p></details>').join('')+pie}
-  else if(k==='tienda'){h+='<h2>Dirección</h2><p>'+esc(NEG&&NEG.direccion||'Piura')+'</p>'+(NEG&&NEG.latitud?'<p><a href="https://www.openstreetmap.org/?mlat='+NEG.latitud+'&mlon='+NEG.longitud+'#map=17/'+NEG.latitud+'/'+NEG.longitud+'" target="_blank" rel="noopener">Ver en el mapa</a></p>':'')+
-    '<h2>Horario de atención</h2><p>'+($('hor')?$('hor').innerHTML:'')+'</p><h2>Teléfono y WhatsApp</h2><p><a href="tel:+51'+tel+'">+51 '+tel.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')+'</a></p><h2>Solo delivery</h2><p>No tenemos retiro en tienda. Todos los pedidos se entregan a domicilio con pidemas.pe.</p>'+
+  else if(k==='tienda'){h+='<h2>Solo delivery</h2><p>No tenemos tienda física ni retiro en tienda. Todos los pedidos se entregan a domicilio en Piura con los motorizados de pidemas.pe.</p><h2>Horario de atención</h2><p>'+($('hor')?$('hor').innerHTML:'')+'</p><h2>Teléfono y WhatsApp</h2><p><a href="tel:+51'+tel+'">+51 '+tel.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')+'</a></p>'+
     (EM.razon_social||EM.ruc?'<h2>Datos de la empresa</h2><p>'+[EM.razon_social,EM.ruc?'RUC '+EM.ruc:'',EM.direccion].filter(Boolean).map(esc).join('<br>')+'</p>':'')+pie}
   else if(k==='reclamaciones'){const hoy=new Date().toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'});
-    h+='<p>Conforme al Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones virtual.</p><div class="ipc" style="gap:4px"><b>'+esc(EM.razon_social||'Élixir Licorería Premium')+'</b>'+(EM.ruc?'<span>RUC '+esc(EM.ruc)+'</span>':'')+'<span>'+esc(EM.direccion||NEG&&NEG.direccion||'Piura')+'</span><span>Fecha: '+hoy+'</span></div>'+
+    h+='<p>Conforme al Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones virtual.</p><div class="ipc" style="gap:4px"><b>'+esc(EM.razon_social||'Élixir Licorería Premium')+'</b>'+(EM.ruc?'<span>RUC '+esc(EM.ruc)+'</span>':'')+(EM.direccion?'<span>'+esc(EM.direccion)+'</span>':'')+'<span>Fecha: '+hoy+'</span></div>'+
     '<form id="lrF" class="lr" novalidate><h2>1. Tus datos</h2>'+
     '<label>Nombre y apellidos<input id="lr_nombre" maxlength="120" autocomplete="name"></label>'+
     '<div class="lr2"><label>Documento<select id="lr_doc_tipo"><option>DNI</option><option>CE</option><option>Pasaporte</option><option>RUC</option></select></label><label>Número<input id="lr_documento" inputmode="numeric" maxlength="20"></label></div>'+
@@ -703,12 +742,13 @@ $('bEnviar').onclick=async()=>{
     try{await sb.from('detalle_pedidos').insert(det2)}catch(_){}
     if(cupId){try{await sb.rpc('usar_codigo_delivery',{p_id:cupId,p_pedido:id})}catch(_){}CUP=null}
     try{const k='pd_tokens_pedido',mm=JSON.parse(localStorage.getItem(k)||'{}');mm[id]=token;localStorage.setItem(k,JSON.stringify(mm))}catch(_){}
+    try{const L=segMios();L.push({id,tel:String(tel).replace(/\D/g,'').slice(-9),t:Date.now()});localStorage.setItem('elixir_mios',JSON.stringify(L.slice(-20)));SEG.res=null;const k2='pd_web_mios',W=JSON.parse(localStorage.getItem(k2)||'[]');W.push({id,tel:String(tel).replace(/\D/g,'').slice(-9),t:Date.now()});localStorage.setItem(k2,JSON.stringify(W.slice(-20)))}catch(_){}
     try{let l={};try{l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){}localStorage.setItem('pidemas_customer_info',JSON.stringify({...l,nombre_cliente:nomC,telefono_cliente:tel,direccion:dir,referencia:$('fRef').value.trim(),lat:CKS.lat,lng:CKS.lng}))}catch(_){}
     try{localStorage.setItem('pidemas_last_order',JSON.stringify({id,total:tot,metodo_pago:CKS.pago,nombre_cliente:nomC,items:it,latitud_entrega:CKS.lat,longitud_entrega:CKS.lng,estado:'pendiente',pago_confirmado:false}))}catch(_){}
     ENVIADO=true;ENVIANDO=false;CKS.calc++;
     setC(getC().filter(x=>String(x.negocio_id)!==String(NEG.id)));
     const ref='#'+id.slice(0,8).toUpperCase();
-    $('ckCuerpo').innerHTML='<div class="ok"><span class="ic2"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h2 class="mt">¡Pedido enviado!</h2><p>Élixir ya recibió tu pedido y lo confirmará en breve.</p><div class="tk"><div class="li"><span style="color:#6B5E51">N.º de pedido</span><b>'+ref+'</b></div><div class="li"><span style="color:#6B5E51">Total</span><b class="pr">'+m(tot)+'</b></div><div class="li"><span style="color:#6B5E51">Pago</span><b>'+(CKS.pago==='efectivo'?'Al motorizado, en efectivo':'Al negocio, por Yape')+'</b></div></div>'+(CKS.pago==='yape'?'<p>Élixir te escribirá por WhatsApp para coordinar tu Yape.</p>':'')+'<a class="big" href="/seguir/" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px">Seguir mi pedido</a><button type="button" class="sec" id="okVolver">Volver a Élixir</button></div>';
+    $('ckCuerpo').innerHTML='<div class="ok"><span class="ic2"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h2 class="mt">¡Pedido enviado!</h2><p>Élixir ya recibió tu pedido y lo confirmará en breve.</p><div class="tk"><div class="li"><span style="color:#6B5E51">N.º de pedido</span><b>'+ref+'</b></div><div class="li"><span style="color:#6B5E51">Total</span><b class="pr">'+m(tot)+'</b></div><div class="li"><span style="color:#6B5E51">Pago</span><b>'+(CKS.pago==='efectivo'?'Al motorizado, en efectivo':'Al negocio, por Yape')+'</b></div></div>'+(CKS.pago==='yape'?'<p>Élixir te escribirá por WhatsApp para coordinar tu Yape.</p>':'')+'<a class="big" href="#seguir" id="okSeg" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px">Seguir mi pedido</a><button type="button" class="sec" id="okVolver">Volver a Élixir</button></div>';
     $('okVolver').onclick=()=>{location.href='/elixir/'};
   }catch(e){fin('No se pudo enviar tu pedido. Revisa tu conexión e inténtalo de nuevo.')}
 };
@@ -728,7 +768,6 @@ $('bEnviar').onclick=async()=>{
     PRODS=ps.filter(p=>CATS[p.categoria_id]&&!(Number.isFinite(Number(p.stock))&&p.stock!==null&&Number(p.stock)<=0)).map(p=>({...p,precio:Number(p.precio),precio_antes:p.precio_antes==null?null:Number(p.precio_antes)})).sort((a,b)=>(ord[a.categoria_id]-ord[b.categoria_id])||((a.orden||0)-(b.orden||0)));
     horario();
     const tel=String(NEG.telefono||'').replace(/\D/g,'').slice(-9);if(tel){const w='https://wa.me/51'+tel+'?text='+encodeURIComponent('Hola Élixir, vengo de su página.');['wa','waf','menuWa'].forEach(k=>$(k).href=w);$('telBig').textContent='+51 '+tel.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');$('telBig').href='tel:+51'+tel}else{['wa','waf','menuWa','telBig'].forEach(k=>$(k).hidden=true)}
-    $('dir').textContent=NEG.direccion||'';
     pintarBar();pintarTodo();
   }catch(e){$('secs').innerHTML='<p class="dl" style="padding:0 16px">No pudimos cargar los productos. Revisa tu conexión y vuelve a intentar.</p>';$('est').innerHTML='<span class="dot off"></span><span>Sin conexión</span>'}
 })();
@@ -765,6 +804,7 @@ function vProd(id){var p=PRODS.find(function(x){return String(x.id)===String(id)
   if(rel.length)h+='<section class="s"><div class="sh"><h2>También te puede gustar</h2></div><div class="row nos" id="vRel">'+rel.map(tarjeta).join('')+'</div></section>';
   return h}
 function ruta(){var hs=decodeURIComponent(location.hash||''),m1=hs.match(/^#c\/(.+)$/),m2=hs.match(/^#p\/(.+)$/),m3=hs.match(/^#i\/(.+)$/),v=g('vista'),ini=g('inicio');if(!v||!ini)return;
+  if(hs==='#seguir'){var nv0=v.hidden||v.dataset.r!==hs;if(nv0)SEG.res=null;if(!(g('sgR')&&g('sgR').innerHTML&&!nv0))v.innerHTML=vSeg();v.dataset.r=hs;v.hidden=false;ini.hidden=true;if(nv0)window.scrollTo(0,0);return}
   if(m3){var nv=v.hidden||v.dataset.r!==hs;if(!(g('lrF')&&!nv))v.innerHTML=vInfo(m3[1]);v.dataset.r=hs;v.hidden=false;ini.hidden=true;if(nv)window.scrollTo(0,0);return}
   if(!m1&&!m2){if(!v.hidden){v.hidden=true;ini.hidden=false;v.dataset.r=''}return}
   var nuevo=v.hidden||v.dataset.r!==hs;
