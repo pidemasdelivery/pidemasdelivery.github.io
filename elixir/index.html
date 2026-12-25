@@ -148,6 +148,13 @@ footer{background:#141C2E;color:#FFFFFF;margin-top:10px}
 .cupr button{height:50px;padding:0 20px;border:0;border-radius:8px;background:#1E2A44;color:#FFFFFF;font:700 16px Inter,sans-serif;cursor:pointer}.cupm{display:block;font-size:14px;margin-top:8px}
 .ctt{border-top:1px solid #E6E9F0;padding-top:12px;display:flex;flex-direction:column;gap:4px}.ctt div{display:flex;justify-content:space-between;font:700 18px Inter,sans-serif;color:#1F1A17}.ctt span{font-size:14px;color:#4B5568}
 .ctgo{height:56px;border:0;border-radius:10px;background:#1E2A44;color:#FFFFFF;font:800 17px Inter,sans-serif;cursor:pointer}
+.ip{padding:6px 16px 30px;font-size:16px;line-height:1.6;color:#1F1A17}.ip h2{font-family:Montserrat,sans-serif;font-size:19px;margin:22px 0 6px;color:#1E2A44}.ip p{margin:8px 0}.ip ul{margin:8px 0;padding-left:22px}.ip li{margin:4px 0}.ip a{color:#1E2A44;font-weight:700}
+.ipc{margin:22px 0 0;padding:16px;border-radius:12px;background:#EEF1F7;display:flex;flex-direction:column;gap:8px}.ipc b{font-size:17px}.ipc span{font-size:15px;color:#4B5568}
+.ipw{display:flex;align-items:center;justify-content:center;height:50px;border-radius:10px;background:#15803D;color:#FFFFFF!important;text-decoration:none;font-weight:800;margin-top:6px}
+.faq{border-bottom:1px solid #E6E9F0}.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;font-weight:700;font-size:16.5px;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq[open] summary svg{transform:rotate(180deg)}.faq p{margin:0 0 16px;color:#4B5568}
+.lr{display:flex;flex-direction:column;gap:12px;margin-top:8px}.lr label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:700}.lr input:not([type=checkbox]):not([type=radio]),.lr select,.lr textarea{height:50px;border:1px solid #C9D1E2;border-radius:8px;padding:0 14px;font:500 16px Inter,sans-serif;color:#1F1A17;background:#FFFFFF}
+.lr textarea{height:auto;padding:12px 14px;resize:vertical}.lr2{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px}.lr2 label{min-width:0}.lr input,.lr select,.lr textarea{box-sizing:border-box;width:100%;min-width:0}.lr .lrc{flex-direction:row;align-items:center;gap:10px;font-weight:600}.lrc input{width:20px;height:20px;accent-color:#1E2A44}.lro{display:flex;gap:22px}
+.lrm{font-size:13.5px;color:#4B5568;margin:0}.lre{color:#B42318;font-weight:600;margin:0}
 .bnr{padding:6px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bnr .bi{display:block;min-width:0}.bnr .bf{grid-column:1/-1}.bnr .bp{margin:0 -16px}.bnr .bp img{border-radius:0}.bnr img{display:block;width:100%;height:auto;border-radius:14px}
 .wa{width:100%;min-height:52px;border-radius:999px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .fb{padding:24px 24px 6px;display:flex;flex-direction:column;gap:10px}
@@ -261,16 +268,16 @@ body.conbar .waf{bottom:96px}
       <b class="mt" style="font-size:23px;line-height:1.3">¡Suscríbete y recibe<br>las mejores ofertas!</b>
       <form class="sus" id="sus" novalidate>
         <div class="susc"><input id="susTel" type="tel" inputmode="numeric" maxlength="11" placeholder="Ingresa tu número" aria-label="Tu número de celular"><button type="submit" aria-label="Suscribirme"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
-        <label class="susa"><input type="checkbox" id="susOk"> He leído y acepto la <a href="/terminos/">Política de Privacidad</a></label>
+        <label class="susa"><input type="checkbox" id="susOk"> He leído y acepto la <a href="#i/privacidad">Política de Privacidad</a></label>
         <span class="susm" id="susM" hidden></span>
       </form>
     </div>
   </div>
   <div class="stripe" style="height:6px"></div>
   <div class="fi">
-    <div class="fb" style="padding-top:30px"><a class="tel" id="telBig" href="#">+51</a><span id="hor"></span></div>
-    <div class="fb"><h3>Nuestra tienda</h3><span id="dir"></span><span>Delivery a todo Piura con pidemas.pe</span></div>
-    <div class="fb"><h3>Compra de forma segura</h3><span>Pagas al recibir: en efectivo al motorizado o por Yape a Élixir.</span><a href="/seguir/">Seguir mi pedido</a><a href="/terminos/">Términos y privacidad</a></div>
+    <div class="fb" style="padding-top:30px"><h3>Nuestra compañía</h3><a href="#i/nosotros">Sobre nosotros</a><a href="#i/delivery">Delivery a domicilio</a><a href="#i/tienda">Información de la tienda</a></div>
+    <div class="fb"><h3>Servicio al cliente</h3><a href="#i/preguntas">Preguntas frecuentes</a><a href="#i/terminos">Términos y condiciones</a><a href="#i/privacidad">Política de privacidad</a><a href="#i/cambios">Cambios y devoluciones</a><a href="#i/reclamaciones">Libro de reclamaciones</a></div>
+    <div class="fb"><h3>Atención al cliente</h3><a class="tel" id="telBig" href="#">+51</a><span id="hor"></span><span id="dir"></span><a href="/seguir/">Seguir mi pedido</a></div>
     <div class="leg"><b>Tomar bebidas alcohólicas en exceso es dañino. Está prohibida la venta de alcohol a menores de 18 años.</b><span>© 2026 · Élixir Licorería Premium · Pedidos con <a href="/">pidemas.pe</a></span></div>
   </div>
 </footer>
@@ -444,7 +451,51 @@ function pintarFavs(){
   $('menuCats').innerHTML=h;
 }
 const VER={};
-let BANS=[];
+let BANS=[],PMK=null;
+/* páginas de información (textos desde el admin) */
+function mdHtml(t){const L=String(t||'').split('\n');let h='',ul=false,p=[];const fl=()=>{if(p.length){h+='<p>'+p.map(esc).join('<br>')+'</p>';p=[]}};
+  L.forEach(l=>{const x=l.trim();if(/^- /.test(x)){fl();if(!ul){h+='<ul>';ul=true}h+='<li>'+esc(x.slice(2))+'</li>';return}if(ul){h+='</ul>';ul=false}
+    if(/^## /.test(x)){fl();h+='<h2>'+esc(x.slice(3))+'</h2>';return}if(!x){fl();return}p.push(x)});fl();if(ul)h+='</ul>';return h}
+const INFO={nosotros:'Sobre nosotros',delivery:'Delivery a domicilio',tienda:'Información de la tienda',preguntas:'Preguntas frecuentes',terminos:'Términos y condiciones',privacidad:'Política de privacidad',cambios:'Cambios y devoluciones',reclamaciones:'Libro de reclamaciones'};
+function vInfo(k){const HOME='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>';
+  const t=INFO[k];if(!t)return '<p class="vac">Esta página no existe. <a href="#">Volver a Élixir</a></p>';
+  let h='<nav class="bc" aria-label="Ruta"><a href="#" aria-label="Inicio">'+HOME+'</a><span>'+esc(t)+'</span></nav><div class="vh"><h1 class="vt">'+esc(t)+'</h1></div><div class="ip">';
+  if(!PMK)return h+'<div class="sk"></div></div>';
+  const X=PMK.textos||{},EM=PMK.empresa||{},tel=String(NEG&&NEG.telefono||'').replace(/\D/g,'').slice(-9),wa=tel?'https://wa.me/51'+tel:'#';
+  const pie='<div class="ipc"><b>¿Tienes dudas?</b><span>Escríbenos y te ayudamos.</span><a class="ipw" href="'+wa+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>';
+  if(k==='preguntas'){h+=(X.faq||[]).map(q=>'<details class="faq"><summary>'+esc(q.p)+'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>'+esc(q.r)+'</p></details>').join('')+pie}
+  else if(k==='tienda'){h+='<h2>Dirección</h2><p>'+esc(NEG&&NEG.direccion||'Piura')+'</p>'+(NEG&&NEG.latitud?'<p><a href="https://www.openstreetmap.org/?mlat='+NEG.latitud+'&mlon='+NEG.longitud+'#map=17/'+NEG.latitud+'/'+NEG.longitud+'" target="_blank" rel="noopener">Ver en el mapa</a></p>':'')+
+    '<h2>Horario de atención</h2><p>'+($('hor')?$('hor').innerHTML:'')+'</p><h2>Teléfono y WhatsApp</h2><p><a href="tel:+51'+tel+'">+51 '+tel.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')+'</a></p><h2>Solo delivery</h2><p>No tenemos retiro en tienda. Todos los pedidos se entregan a domicilio con pidemas.pe.</p>'+
+    (EM.razon_social||EM.ruc?'<h2>Datos de la empresa</h2><p>'+[EM.razon_social,EM.ruc?'RUC '+EM.ruc:'',EM.direccion].filter(Boolean).map(esc).join('<br>')+'</p>':'')+pie}
+  else if(k==='reclamaciones'){const hoy=new Date().toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'});
+    h+='<p>Conforme al Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones virtual.</p><div class="ipc" style="gap:4px"><b>'+esc(EM.razon_social||'Élixir Licorería Premium')+'</b>'+(EM.ruc?'<span>RUC '+esc(EM.ruc)+'</span>':'')+'<span>'+esc(EM.direccion||NEG&&NEG.direccion||'Piura')+'</span><span>Fecha: '+hoy+'</span></div>'+
+    '<form id="lrF" class="lr" novalidate><h2>1. Tus datos</h2>'+
+    '<label>Nombre y apellidos<input id="lr_nombre" maxlength="120" autocomplete="name"></label>'+
+    '<div class="lr2"><label>Documento<select id="lr_doc_tipo"><option>DNI</option><option>CE</option><option>Pasaporte</option><option>RUC</option></select></label><label>Número<input id="lr_documento" inputmode="numeric" maxlength="20"></label></div>'+
+    '<label>Domicilio<input id="lr_domicilio" maxlength="250" autocomplete="street-address"></label><label>Celular<input id="lr_telefono" type="tel" inputmode="tel" maxlength="20"></label><label>Correo<input id="lr_correo" type="email" maxlength="120" autocomplete="email"></label>'+
+    '<label class="lrc"><input type="checkbox" id="lr_menor"> Soy menor de edad</label><label id="lrApo" hidden>Nombre del padre, madre o apoderado<input id="lr_apoderado" maxlength="120"></label>'+
+    '<h2>2. Lo que compraste</h2><div class="lro"><label class="lrc"><input type="radio" name="lr_bien" value="producto" checked> Producto</label><label class="lrc"><input type="radio" name="lr_bien" value="servicio"> Servicio</label></div>'+
+    '<label>Código del pedido (opcional)<input id="lr_pedido_ref" maxlength="40" placeholder="Ej. 3F2A91C0"></label><label>Monto reclamado en S/ (opcional)<input id="lr_monto" inputmode="decimal" maxlength="10"></label><label>Descripción del producto o servicio<input id="lr_descripcion" maxlength="500" placeholder="Ej. Whisky Buchanan’s del pedido del 24/12"></label>'+
+    '<h2>3. Tu reclamo o queja</h2><div class="lro"><label class="lrc"><input type="radio" name="lr_tipo" value="reclamo" checked> Reclamo</label><label class="lrc"><input type="radio" name="lr_tipo" value="queja"> Queja</label></div><p class="lrm"><b>Reclamo:</b> no estás conforme con el producto o servicio. <b>Queja:</b> no estás conforme con la atención.</p>'+
+    '<label>Detalle<textarea id="lr_detalle" maxlength="3000" rows="4" placeholder="Cuéntanos qué pasó"></textarea></label><label>¿Qué solicitas?<textarea id="lr_pedido_consumidor" maxlength="2000" rows="3" placeholder="Ej. el cambio del producto"></textarea></label>'+
+    '<p class="lre" id="lrE" hidden></p><button type="submit" class="pad" id="lrB" style="margin:4px 0 0;width:100%">Enviar</button>'+
+    '<p class="lrm">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el Indecopi. Te responderemos en un plazo no mayor a 15 días hábiles.</p></form><div id="lrOk" hidden></div>'}
+  else h+=mdHtml(X[k]||'')+pie;
+  return h+'</div>'}
+document.addEventListener('change',e=>{if(e.target.id==='lr_menor')$('lrApo').hidden=!e.target.checked});
+document.addEventListener('submit',async e=>{if(e.target.id!=='lrF')return;e.preventDefault();const g=i=>($('lr_'+i)||{}).value||'',r=n=>{const x=document.querySelector('input[name=lr_'+n+']:checked');return x?x.value:''},E2=$('lrE');E2.hidden=true;
+  const d={negocio_id:NEG&&NEG.id,nombre:g('nombre'),doc_tipo:g('doc_tipo'),documento:g('documento'),domicilio:g('domicilio'),telefono:g('telefono'),correo:g('correo'),menor:$('lr_menor').checked,apoderado:g('apoderado'),bien:r('bien'),pedido_ref:g('pedido_ref'),monto:g('monto').replace(',','.'),descripcion:g('descripcion'),tipo:r('tipo'),detalle:g('detalle'),pedido_consumidor:g('pedido_consumidor')};
+  const falt=[['nombre','tu nombre'],['documento','tu documento'],['domicilio','tu domicilio'],['telefono','tu celular'],['correo','tu correo'],['descripcion','la descripción'],['detalle','el detalle'],['pedido_consumidor','qué solicitas']].filter(x=>!String(d[x[0]]).trim());
+  const err=t=>{E2.textContent=t;E2.hidden=false};
+  if(falt.length)return err('Completa '+falt.map(x=>x[1]).join(', ')+'.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo.trim()))return err('Revisa tu correo.');
+  if(d.monto&&!(Number(d.monto)>=0))return err('El monto debe ser un número.');
+  if(d.menor&&!d.apoderado.trim())return err('Escribe el nombre de tu padre, madre o apoderado.');
+  const b=$('lrB');b.disabled=true;b.textContent='Enviando…';
+  try{const res=await fetch(SB+'/rest/v1/rpc/pd_registrar_reclamo',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({d})});const j=await res.json();if(!res.ok)throw new Error(j&&j.message||'No se pudo enviar');
+    $('lrF').hidden=true;const w=$('lrOk');w.hidden=false;w.innerHTML='<div class="ipc"><b>'+(d.tipo==='queja'?'Queja':'Reclamo')+' registrado</b><span>Hoja N.° <b>'+esc(j.numero)+'</b></span><span>Te responderemos a '+esc(d.correo)+' en un plazo no mayor a 15 días hábiles. Guarda este número.</span><a class="ipw" href="#" style="background:#1E2A44">Volver a Élixir</a></div>';window.scrollTo(0,0)}
+  catch(x){b.disabled=false;b.textContent='Enviar';err(String(x.message||x).replace(/^Falta completar:.*/,'Completa todos los datos.'))}});
+
 function pintarSecs(){
   const ids=catIds();if(!ids.length){$('secs').innerHTML='<p class="dl" style="padding:0 16px">Pronto tendremos productos aquí.</p>';return}
   const ofs=PRODS.filter(p=>Number(p.precio_antes)>Number(p.precio));
@@ -666,8 +717,8 @@ $('bEnviar').onclick=async()=>{
   try{
     const n=await api('negocios?slug=eq.'+SLUG+'&activo=eq.true&select=id,nombre,horario,telefono,direccion,pausado_hasta,tiempo_estimado,latitud,longitud&limit=1');
     NEG=n[0];if(!NEG)throw new Error('sin negocio');
-    Promise.all([api('pagina_marca?negocio_id=eq.'+NEG.id+'&select=portada_url,etiqueta,titulo,subtitulo'),api('pagina_marca_banners?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=imagen_url,enlace,despues_de,orden,ancho&order=orden')]).then(([pm,bs])=>{
-      const c=pm&&pm[0];if(c){if(c.portada_url)$('hero').style.backgroundImage='url("'+String(c.portada_url).replace(/"/g,'%22')+'")';if(c.etiqueta)$('hKick').textContent=c.etiqueta;if(c.titulo)$('hTit').innerHTML=esc(c.titulo).replace(/\n/g,'<br>');if(c.subtitulo)$('hSub').textContent=c.subtitulo}
+    Promise.all([api('pagina_marca?negocio_id=eq.'+NEG.id+'&select=portada_url,etiqueta,titulo,subtitulo,textos,empresa'),api('pagina_marca_banners?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=imagen_url,enlace,despues_de,orden,ancho&order=orden')]).then(([pm,bs])=>{
+      const c=pm&&pm[0];PMK=c||{textos:{},empresa:{}};if(/^#i\//.test(location.hash)&&window.__elxRuta)window.__elxRuta();if(c){if(c.portada_url)$('hero').style.backgroundImage='url("'+String(c.portada_url).replace(/"/g,'%22')+'")';if(c.etiqueta)$('hKick').textContent=c.etiqueta;if(c.titulo)$('hTit').innerHTML=esc(c.titulo).replace(/\n/g,'<br>');if(c.subtitulo)$('hSub').textContent=c.subtitulo}
       BANS=bs||[];if(BANS.length&&PRODS.length)pintarSecs()}).catch(()=>{});
     const [cs,ps]=await Promise.all([
       api('categorias_negocio?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=id,nombre,orden&order=orden'),
@@ -713,13 +764,14 @@ function vProd(id){var p=PRODS.find(function(x){return String(x.id)===String(id)
   var rel=PRODS.filter(function(x){return String(x.categoria_id)===String(cid)&&x.id!==p.id}).slice(0,10);
   if(rel.length)h+='<section class="s"><div class="sh"><h2>También te puede gustar</h2></div><div class="row nos" id="vRel">'+rel.map(tarjeta).join('')+'</div></section>';
   return h}
-function ruta(){var hs=decodeURIComponent(location.hash||''),m1=hs.match(/^#c\/(.+)$/),m2=hs.match(/^#p\/(.+)$/),v=g('vista'),ini=g('inicio');if(!v||!ini)return;
+function ruta(){var hs=decodeURIComponent(location.hash||''),m1=hs.match(/^#c\/(.+)$/),m2=hs.match(/^#p\/(.+)$/),m3=hs.match(/^#i\/(.+)$/),v=g('vista'),ini=g('inicio');if(!v||!ini)return;
+  if(m3){var nv=v.hidden||v.dataset.r!==hs;if(!(g('lrF')&&!nv))v.innerHTML=vInfo(m3[1]);v.dataset.r=hs;v.hidden=false;ini.hidden=true;if(nv)window.scrollTo(0,0);return}
   if(!m1&&!m2){if(!v.hidden){v.hidden=true;ini.hidden=false;v.dataset.r=''}return}
   var nuevo=v.hidden||v.dataset.r!==hs;
   if(!PRODS.length){v.innerHTML='<div class="sk" style="margin:20px 16px"></div>'}
   else if(m1){v.innerHTML=vCat(m1[1])}else{if(nuevo){VQ=1;VF=0}v.innerHTML=vProd(m2[1])}
   v.dataset.r=hs;v.hidden=false;ini.hidden=true;if(nuevo)window.scrollTo(0,0)}
-window.addEventListener('hashchange',function(){if(!/^#c\//.test(location.hash))VS.abre=false;ruta()});
+window.addEventListener('hashchange',function(){if(!/^#c\//.test(location.hash))VS.abre=false;ruta()});window.__elxRuta=ruta;
 var _pt2=pintarTodo;pintarTodo=function(){_pt2();if(/^#(c|p)\//.test(location.hash))ruta()};
 document.addEventListener('change',function(e){if(e.target.id==='vOrd'){VS.ord=e.target.value;ruta()}});
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
