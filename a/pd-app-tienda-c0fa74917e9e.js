@@ -456,6 +456,7 @@
 .ubV .rs button:last-child{border-bottom:0}.ubV .rs button svg{width:18px;height:18px;flex:none;color:#9A330A}
 .ubV .rs small{display:block;font-weight:400;font-size:12.5px;color:#6B5E55;margin-top:2px}
 .ubV .rs .nada{padding:11px 12px;font-size:13.5px;color:#6B5E55}.ubV .rs .nada.mal{color:#B42318}
+.nota{padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font-size:13.5px;line-height:1.45;color:#1F1A17}
 .ubOk{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;padding:12px 14px}
 .ubOk .pt{width:12px;height:12px;border-radius:50%;background:#C4410C;flex:none;box-shadow:0 0 0 3px #FFF4EC}
 .ubOk .v{flex:1;min-width:0}.ubOk .v small{display:block;font-size:12px;color:#6B5E55;font-weight:600}
@@ -1000,7 +1001,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     if(cqS&&window.__pdCqCharge)hp+=`<div style="display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#E9F6EE;color:#0F5E2E;font-size:14.5px;font-weight:800">✓ Pago aprobado · ${M(window.__pdCqCharge.total||0)}. Toca «Confirmar pedido».</div>`;
     if(pago==='efectivo')hp+=`<div class="fld"><label for="tMon">¿Con cuánto pagas? (para tu vuelto)</label><input id="tMon" inputmode="decimal" value="${E(val('cMontoPago'))}" data-ck="cMontoPago" placeholder="Ej. 100"></div><div id="tVto">${vueltoH()}</div>`;
     if(pago==='yape'&&!cqS){/* con Yape solo se coordina con el negocio: él avisa si el motorizado cobra con su Yape o si ya pagó */const rs=[...document.querySelectorAll('#modal input[name="pdYapeModo"]')].filter(x=>x.value!=='motorizado');{const rn=rs.find(x=>x.value==='negocio');if(rn&&!rn.checked){rn.checked=true;try{rn.dispatchEvent(new Event('change',{bubbles:true}))}catch(_){}}}
-      if(rs.length)hp+=`<div class="opts">${rs.map(x=>{const lb=x.closest('label');const tt=lb?[...lb.querySelectorAll('b,strong')].map(z=>z.textContent.trim())[0]||'':'';const ds=lb?String(lb.textContent||'').replace(tt,'').trim():'';const hid=lb&&(lb.classList.contains('pdOff')||lb.closest('.pdOff'));return hid?'':`<button type="button" class="opt${x.checked?' on':''}" data-yape="${E(x.value)}"><b>${E(tt||(x.value==='negocio'?'Coordinar con el negocio':'Al motorizado al recibir'))}</b><span>${E(ds)}</span></button>`}).join('')}</div>`}
+      hp+=`<div class="nota"><b>Pagas por Yape al negocio.</b> Te escribirá por WhatsApp para que le yapees.</div>`}
 
     if(!is18)h+=`<div class="cd"><div class="lbl">Pago</div>${hp}</div>`;
     else{const prev=F.m18v;F.m18v=on18;const anim=prev===undefined||prev===on18?'':on18?'pdPgAbre .38s ease-out':'pdPgCierra .3s ease-in forwards';
