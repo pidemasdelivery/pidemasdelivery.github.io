@@ -22,4 +22,4 @@ const ver=()=>{const a=document.activeElement;document.documentElement.classList
 document.addEventListener('focusin',ver);document.addEventListener('focusout',()=>setTimeout(ver,60));})();
 
 /* pidemas.pe como app (manifiesto, service worker, instalar) */
-(function(){if(window.__pdApp||document.querySelector('script[src^="/app.js"]'))return;var s=document.createElement('script');s.src='/app.js?v=202612242346';s.defer=true;document.head.appendChild(s)})();
+(function(){if(window.__pdApp||document.querySelector('script[src^="/app.js"]'))return;var s=document.createElement('script');s.src='/app.js?v=202612242352';s.defer=true;document.head.appendChild(s)})();

@@ -2,6 +2,7 @@
    El botón (cualquier elemento con data-pd-instalar) solo aparece si el celular puede instalarla y aún no está instalada. */
 (function(){if(window.__pdApp)return;window.__pdApp=1;
 var d=document,h=d.head;
+try{sessionStorage.setItem('pdAppIni','1')}catch(_){}
 function link(rel,href){if(!d.querySelector('link[rel="'+rel+'"]')){var l=d.createElement('link');l.rel=rel;l.href=href;h.appendChild(l)}}
 link('manifest','/manifest.webmanifest');link('apple-touch-icon','/apple-touch-icon.png');
 if(!d.querySelector('meta[name="apple-mobile-web-app-capable"]')){var m=d.createElement('meta');m.name='apple-mobile-web-app-capable';m.content='yes';h.appendChild(m);var t=d.createElement('meta');t.name='apple-mobile-web-app-title';t.content='pidemas.pe';h.appendChild(t)}
