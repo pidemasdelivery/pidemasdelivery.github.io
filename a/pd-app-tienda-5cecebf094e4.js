@@ -1438,6 +1438,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
   }
   window.pdAbrirCuentaCliente=function(){SES()?ir('perfil'):entrar()};
   window.pdIrTab=function(t){try{ir(t)}catch(_){}};
+  window.pdCarritoN=function(){try{return nCart()}catch(_){return 0}};window.pdAbrirCarrito=function(){if(!CART().length){aviso('Tu carrito está vacío. Elige un negocio y agrega productos.');return false}abrir('carrito');return true};
   /* desde el menú inferior de pidemas.pe: /tienda/?tab=buscar */
   try{const q=new URLSearchParams(location.search),t=q.get('tab');if(t==='buscar'||t==='pedidos'||t==='perfil'){q.delete('tab');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
     let n=0;const w=setInterval(()=>{n++;if(root&&root.getElementById('tQ')||n>40){clearInterval(w);try{ir(t)}catch(_){}}},150)}}catch(_){}
