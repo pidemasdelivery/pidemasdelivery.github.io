@@ -218,8 +218,10 @@
 .loc .tx{flex:1 1 0%;min-width:0;display:flex;flex-direction:column}
 .loc .tx b{font-size:15px}.loc .tx span{font-size:13px;color:#6B5E55}
 .pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pay button{height:52px;border-radius:14px;border:1px solid #F1E4DA;background:#FFFFFF;color:#1F1A17;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-.pay button.on{border:1.5px solid #C4410C;background:#FFF4EC;font-weight:800}
+.pay button{min-height:54px;padding:8px 10px;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;color:#1F1A17;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.pay button small{font-weight:600;font-size:13px;color:#6B5E55}
+.pay button.on small{color:#C4410C}
+.pay button.on{border:2px solid #C4410C;padding:7px 9px;background:#FFF9F5;font-weight:800}
 .ln{display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .ln span{color:#6B5E55}
 .ln.t{border-top:1px solid #F1E4DA;padding-top:8px}
@@ -583,7 +585,8 @@
 .segP .tln .p{padding:5px 0;gap:10px;align-items:center}
 .segP .tln .p .d{width:24px;height:24px;font-size:11.5px}.segP .tln .p .d svg{width:13px;height:13px}
 .segP .tln .p .tx b{font-size:14px}.segP .tln .p .tx span{font-size:12px}
-.segP .cd .lbl{font-size:11px}.segP .cd .ln,.segP .cd .ln span,.segP .cd .ln b{font-size:14px}
+.segP .cd .lbl{font-size:11px}
+.ckP .cd .lbl{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:#1F1A17!important}.segP .cd .ln,.segP .cd .ln span,.segP .cd .ln b{font-size:14px}
 /* --- Tarjeta de pedido en curso (Mis pedidos) --- */
 .oA{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:#FFFFFF;border:1px solid #F1E4DA;box-shadow:0 6px 20px rgba(31,26,23,.07);cursor:pointer;transition:transform .14s}
 .oA:active{transform:none}
@@ -981,7 +984,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     {const LUP='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>';
     const ub=on?`<div class="ub3" style="display:flex;flex-direction:column"><div class="ubOk"><span class="pt"></span><div class="v"><small>Entregar aquí</small><b>${E(val('cDireccion')||'Punto marcado en el mapa')}</b></div><button type="button" class="cb" data-a="mapa">Cambiar</button></div><button type="button" class="mp" data-a="mapa" aria-label="Mover el punto en el mapa" style="height:280px;${ubBig(la,ln)}"><i></i><span>Toca para mover el punto</span></button></div>`
       :`<div class="ubV ub3"><div class="sq">${LUP}<input id="tUbQ" placeholder="Buscar dirección, lugar o enlace" enterkeyhint="search" autocomplete="off" value="${E(UBQ.q)}"></div><div id="tUbRs" class="rs"${UBQ.html?'':' hidden'}>${UBQ.html||''}</div><button type="button" class="b3" data-a="ubpegar">${UB3.link}<span>Pegar enlace de Google Maps</span></button><button type="button" class="b3" data-a="ubic">${busc?'<span class="spin"></span>':IC.gps}<span>${busc?'Buscando tu ubicación…':'Usar mi ubicación actual'}</span></button>${UBQ.tip?'<span class="nt">Mantén presionado el buscador y toca «Pegar».</span>':''}${busc?'<span class="nt">Acepta el permiso si tu celular lo pide.</span>':''}<div class="o3">${UB3.pin}<span>o toca el mapa en el punto exacto</span></div><button type="button" class="mp" data-a="mapa" aria-label="Elegir en el mapa" style="${UB3.bg()}"><i></i><span>Toca para marcar</span></button></div>`;
-    h+=`<div class="cd"><div class="lbl">Dónde entregamos</div>${ub}
+    h+=`<div class="cd"><div class="lbl">¿Dónde entregamos?</div>${ub}
       <div class="fld"><label for="tDir">Dirección</label><input id="tDir" value="${E(val('cDireccion'))}" data-ck="cDireccion" placeholder="Ej. Urb. Miraflores Mz B Lt 7" autocomplete="street-address"></div>
       <div class="fld"><label for="tRef">Referencia</label><input id="tRef" value="${E(val('cReferencia'))}" data-ck="cReferencia" placeholder="Ej. Casa de dos pisos, reja negra"></div></div>`}
     h+=`<div class="cd"><div class="lbl">Tus datos</div><div class="fld"><label for="tNom">Nombre</label><input id="tNom" value="${E(val('cNombre'))}" data-ck="cNombre" autocomplete="name"></div><div class="fld"><label for="tTel">Celular</label><input id="tTel" inputmode="tel" value="${E(val('cTelefono'))}" data-ck="cTelefono" autocomplete="tel" placeholder="9 dígitos"></div>
@@ -994,7 +997,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const cqV=cqOn(),cqS=cqSel(),cqY=pago==='yape'&&!cqS;
     /* Licorería: el interruptor «Soy mayor de 18 años» va dentro de Pago. Al activarlo se despliegan las formas de pago; al apagarlo se recogen. */
     let hp='';
-    hp+=`<div class="pay"${cqV?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':''}><button type="button" class="${pago==='efectivo'?'on':''}" data-pago="efectivo" aria-pressed="${pago==='efectivo'}">Efectivo</button><button type="button" class="${cqY?'on':''}" data-pago="yape" aria-pressed="${cqY}">Yape</button>${cqV?`<button type="button" class="${cqS?'on':''}" data-pago="culqi" aria-pressed="${cqS}" style="line-height:1.15;font-size:14px">Yape en línea</button>`:''}</div>`;
+    hp+=`<div class="pay"${cqV?' style="grid-template-columns:repeat(3,minmax(0,1fr))"':''}><button type="button" class="${pago==='efectivo'?'on':''}" data-pago="efectivo" aria-pressed="${pago==='efectivo'}">Al motorizado<small>En efectivo</small></button><button type="button" class="${cqY?'on':''}" data-pago="yape" aria-pressed="${cqY}">Al negocio<small>Por Yape</small></button>${cqV?`<button type="button" class="${cqS?'on':''}" data-pago="culqi" aria-pressed="${cqS}" style="line-height:1.15;font-size:14px">Yape en línea</button>`:''}</div>`;
     if(cqV&&(cqY||cqS))hp+=`<div style="font-size:13px;color:#6B5E55;margin-top:-2px">${cqS?`Pagas ahora · incluye comisión Culqi: <b style="color:#9A330A">${M(cqFee(cqBase()))}</b>`:'Pagas al recibir · sin recargo'}</div>`;
     if(F.cqMsg)hp+=`<div style="font-size:14px;font-weight:700;color:#9A330A">${E(F.cqMsg)}</div>`;
     if(cqS&&!window.__pdCqCharge)hp+=`<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#FFF4EC;border:1px solid #F1C9B6"><span style="flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#C4410C;color:#fff;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:14.5px;color:#1F1A17">Pago seguro con Culqi</b><span style="font-size:13px;color:#6B5E55;line-height:1.4">Al tocar «Pagar con Yape» se abre la pasarela. Ten a mano tu app Yape: te pedirá tu celular y el código de aprobación (vence en 2 min).</span></span></div>`;
@@ -1003,9 +1006,9 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     if(pago==='yape'&&!cqS){/* con Yape solo se coordina con el negocio: él avisa si el motorizado cobra con su Yape o si ya pagó */const rs=[...document.querySelectorAll('#modal input[name="pdYapeModo"]')].filter(x=>x.value!=='motorizado');{const rn=rs.find(x=>x.value==='negocio');if(rn&&!rn.checked){rn.checked=true;try{rn.dispatchEvent(new Event('change',{bubbles:true}))}catch(_){}}}
       hp+=`<div class="nota"><b>Pagas por Yape al negocio.</b> Te escribirá por WhatsApp para que le yapees.</div>`}
 
-    if(!is18)h+=`<div class="cd"><div class="lbl">Pago</div>${hp}</div>`;
+    if(!is18)h+=`<div class="cd"><div class="lbl">¿A quién pagas?</div>${hp}</div>`;
     else{const prev=F.m18v;F.m18v=on18;const anim=prev===undefined||prev===on18?'':on18?'pdPgAbre .38s ease-out':'pdPgCierra .3s ease-in forwards';
-      h+=`<div class="cd" style="border-color:${on18?'#BFE3CC':'#EBB896'}"><style>@keyframes pdPgAbre{from{max-height:0;opacity:0;transform:translateY(-6px)}to{max-height:1200px;opacity:1;transform:none}}@keyframes pdPgCierra{from{max-height:700px;opacity:1}to{max-height:0;opacity:0}}</style><div class="lbl">Pago</div>
+      h+=`<div class="cd" style="border-color:${on18?'#BFE3CC':'#EBB896'}"><style>@keyframes pdPgAbre{from{max-height:0;opacity:0;transform:translateY(-6px)}to{max-height:1200px;opacity:1;transform:none}}@keyframes pdPgCierra{from{max-height:700px;opacity:1}to{max-height:0;opacity:0}}</style><div class="lbl">¿A quién pagas?</div>
         <button type="button" class="sw${on18?' on':''}" data-a="mayor18" aria-pressed="${on18}" aria-expanded="${on18}"><span class="tx">Soy mayor de 18 años<small style="display:block;font-size:13px;font-weight:500;color:#6B5E55;margin-top:2px">${on18?'Es una licorería: el motorizado te pedirá tu DNI al entregar.':'Es una licorería: actívalo para ver las formas de pago.'}</small></span><i aria-hidden="true"></i></button>
         ${on18?`<div style="display:flex;flex-direction:column;gap:10px;overflow:hidden;${anim?'animation:'+anim:''}">${hp}</div>`:anim?`<div style="display:flex;flex-direction:column;gap:10px;overflow:hidden;animation:${anim}">${hp}</div>`:''}</div>`}
     const tipo=val('cCompTipo')||'ninguno';
@@ -1563,7 +1566,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
     const cx=(root.querySelector('.chsHome')||{}).scrollLeft||0,carM=[...root.querySelectorAll('.pdCarS')].map(z=>[z.scrollLeft,z.__t||0]),vtM=[...root.querySelectorAll('.vtS')].map(z=>z.scrollLeft);
     /* al elegir categoría: la fila de categorías se queda quieta en su sitio */
     const anc=alCat&&root.__pag===pag&&root.querySelector('.chsHome')?root.querySelector('.chsHome').getBoundingClientRect().top:null;
-    const html=`<style>${ESTILO}</style><div class="app${sub==='seguir'?' segP':''}">${v.head}<div class="list">${v.body}</div>${v.foot?`<div class="foot">${v.foot}</div>`:''}${nav()}</div>`;
+    const html=`<style>${ESTILO}</style><div class="app${sub==='seguir'?' segP':''}${sub==='carrito'?' ckP':''}">${v.head}<div class="list">${v.body}</div>${v.foot?`<div class="foot">${v.foot}</div>`:''}${nav()}</div>`;
     /* misma página: solo se cambia lo que cambió (no se rehacen fotos ni estilos; agregar al carrito se siente al instante) */
     if(root.__pag===pag&&root.querySelector(':scope>.app')){try{const t=document.createElement('template');t.innerHTML=html;morfar(root,t.content)}catch(err){console.warn(err);root.innerHTML=html}}
     else root.innerHTML=html;
