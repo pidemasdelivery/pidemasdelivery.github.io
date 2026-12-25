@@ -415,7 +415,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
   if(b.dataset.lug){st.lugar=b.dataset.lug;const x=(CFG.lugares||[]).find(z=>z.nombre===st.lugar);if(x&&isFinite(+x.lat)&&x.lat!=null){st.lug={lat:+x.lat,lng:+x.lng,txt:x.nombre};st.lugSkip=false;st.lugAuto=1}else if(st.lugAuto){st.lug=null;st.lugAuto=0}st.costo=null;guarda();pintar();return}
   const kv=v=>{const i=v.indexOf('|');return [P(+v.slice(0,i)),v.slice(i+1)]};
   if(b.dataset.des){const [o,v]=kv(b.dataset.des);o.destino=v;o.agencia='';err('');guarda();pintar();return}
-  if(b.dataset.ag){const [o,v]=kv(b.dataset.ag);o.agencia=v;st.costo=null;err('');guarda();pintar();return}
+  if(b.dataset.ag){const [o,v]=kv(b.dataset.ag);o.agencia=o.agencia===v?'':v;st.costo=null;err('');guarda();pintar();return}
   if(b.dataset.tp){const [o,v]=kv(b.dataset.tp);o.tipo=v;err('');guarda();pintar();return}
   if(b.dataset.pa){const [o,v]=kv(b.dataset.pa);o.pa=v;err('');guarda();pintar();return}
   if(b.dataset.igual){const o=P(+b.dataset.igual);o.igual=!o.igual;err('');guarda();pintar();return}
