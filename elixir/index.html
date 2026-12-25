@@ -116,7 +116,7 @@ footer{background:#141C2E;color:#FFFFFF;margin-top:10px}
 .susa{display:flex;align-items:center;gap:10px;font-size:15px;color:#EDE6DC;text-align:left}
 .susa input{width:20px;height:20px;accent-color:#B4632A;flex:none}.susa a{color:#FFFFFF}
 .susm{font-size:15px;font-weight:600}
-.bnr{padding:6px 16px 18px}.bnr img{display:block;width:100%;height:auto;border-radius:16px}.bnr a{display:block}
+.bnr{padding:6px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bnr .bi{display:block;min-width:0}.bnr .bf{grid-column:1/-1}.bnr img{display:block;width:100%;height:auto;border-radius:14px}
 .wa{width:100%;min-height:52px;border-radius:999px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .fb{padding:24px 24px 6px;display:flex;flex-direction:column;gap:10px}
 .fb h3{margin:0;font-family:Montserrat,sans-serif;font-size:21px}
@@ -409,7 +409,7 @@ function pintarSecs(){
   const ce=ids.find(id=>/cerve/i.test(CATS[id]));const ceMin=ce?Math.min(...PRODS.filter(p=>p.categoria_id===ce).map(p=>p.precio)):0;
   let h='';
   const sec=(id,titulo,lista)=>{const rid='r-'+id;return '<section class="s" id="sec-'+esc(id)+'"><div class="sh"><span class="pill">'+esc(titulo)+'</span><button type="button" class="ver" data-ver="'+rid+'">'+(VER[rid]?'Ver menos':'Ver todos')+'</button><span class="arr"'+(VER[rid]?' hidden':'')+'>'+AR(rid,-1)+AR(rid,1)+'</span></div><div class="row nos'+(VER[rid]?' grid':'')+'" id="'+rid+'">'+lista.map(tarjeta).join('')+'</div></section>'};
-  const bn=id=>BANS.filter(b=>String(b.despues_de)===String(id)).map(b=>{const im='<img src="'+esc(b.imagen_url)+'" alt="Promoción de Élixir" loading="lazy">';return '<div class="bnr">'+(b.enlace?'<a href="'+esc(b.enlace)+'"'+(/^https?:/.test(b.enlace)?' target="_blank" rel="noopener"':'')+'>'+im+'</a>':im)+'</div>'}).join('');
+  const bn=id=>{const L=BANS.filter(b=>String(b.despues_de)===String(id));if(!L.length)return '';return '<div class="bnr">'+L.map(b=>{const im='<img src="'+esc(b.imagen_url)+'" alt="Promoción de Élixir" loading="lazy">',cl=b.ancho==='mitad'?'bi':'bi bf';return b.enlace?'<a class="'+cl+'" href="'+esc(b.enlace)+'"'+(/^https?:/.test(b.enlace)?' target="_blank" rel="noopener"':'')+'>'+im+'</a>':'<div class="'+cl+'">'+im+'</div>'}).join('')+'</div>'};
   if(ofs.length)h+=sec('ofertas','Ofertas',ofs)+bn('ofertas');
   ids.forEach((id,i)=>{
     h+=sec(id,CATS[id],PRODS.filter(p=>p.categoria_id===id))+bn(id);
@@ -599,7 +599,7 @@ $('bEnviar').onclick=async()=>{
   try{
     const n=await api('negocios?slug=eq.'+SLUG+'&activo=eq.true&select=id,nombre,horario,telefono,direccion,pausado_hasta,tiempo_estimado,latitud,longitud&limit=1');
     NEG=n[0];if(!NEG)throw new Error('sin negocio');
-    Promise.all([api('pagina_marca?negocio_id=eq.'+NEG.id+'&select=portada_url,etiqueta,titulo,subtitulo'),api('pagina_marca_banners?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=imagen_url,enlace,despues_de,orden&order=orden')]).then(([pm,bs])=>{
+    Promise.all([api('pagina_marca?negocio_id=eq.'+NEG.id+'&select=portada_url,etiqueta,titulo,subtitulo'),api('pagina_marca_banners?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=imagen_url,enlace,despues_de,orden,ancho&order=orden')]).then(([pm,bs])=>{
       const c=pm&&pm[0];if(c){if(c.portada_url)$('hero').style.backgroundImage='url("'+String(c.portada_url).replace(/"/g,'%22')+'")';if(c.etiqueta)$('hKick').textContent=c.etiqueta;if(c.titulo)$('hTit').innerHTML=esc(c.titulo).replace(/\n/g,'<br>');if(c.subtitulo)$('hSub').textContent=c.subtitulo}
       BANS=bs||[];if(BANS.length&&PRODS.length)pintarSecs()}).catch(()=>{});
     const [cs,ps]=await Promise.all([
