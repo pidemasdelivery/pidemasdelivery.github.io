@@ -148,7 +148,7 @@ footer{background:#141C2E;color:#FFFFFF;margin-top:10px}
 .cupr button{height:50px;padding:0 20px;border:0;border-radius:8px;background:#1E2A44;color:#FFFFFF;font:700 16px Inter,sans-serif;cursor:pointer}.cupm{display:block;font-size:14px;margin-top:8px}
 .ctt{border-top:1px solid #E6E9F0;padding-top:12px;display:flex;flex-direction:column;gap:4px}.ctt div{display:flex;justify-content:space-between;font:700 18px Inter,sans-serif;color:#1F1A17}.ctt span{font-size:14px;color:#4B5568}
 .ctgo{height:56px;border:0;border-radius:10px;background:#1E2A44;color:#FFFFFF;font:800 17px Inter,sans-serif;cursor:pointer}
-.bnr{padding:6px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bnr .bi{display:block;min-width:0}.bnr .bf{grid-column:1/-1}.bnr img{display:block;width:100%;height:auto;border-radius:14px}
+.bnr{padding:6px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.bnr .bi{display:block;min-width:0}.bnr .bf{grid-column:1/-1}.bnr .bp{margin:0 -16px}.bnr .bp img{border-radius:0}.bnr img{display:block;width:100%;height:auto;border-radius:14px}
 .wa{width:100%;min-height:52px;border-radius:999px;background:#15803D;color:#FFFFFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .fb{padding:24px 24px 6px;display:flex;flex-direction:column;gap:10px}
 .fb h3{margin:0;font-family:Montserrat,sans-serif;font-size:21px}
@@ -451,7 +451,7 @@ function pintarSecs(){
   const ce=ids.find(id=>/cerve/i.test(CATS[id]));const ceMin=ce?Math.min(...PRODS.filter(p=>p.categoria_id===ce).map(p=>p.precio)):0;
   let h='';
   const sec=(id,titulo,lista)=>{const rid='r-'+id;return '<section class="s" id="sec-'+esc(id)+'"><div class="sh"><span class="pill">'+esc(titulo)+'</span><a class="ver" href="#c/'+esc(id)+'">Ver todos</a><span class="arr">'+AR(rid,-1)+AR(rid,1)+'</span></div><div class="row nos" id="'+rid+'">'+lista.map(tarjeta).join('')+'</div></section>'};
-  const bn=id=>{const L=BANS.filter(b=>String(b.despues_de)===String(id));if(!L.length)return '';return '<div class="bnr">'+L.map(b=>{const im='<img src="'+esc(b.imagen_url)+'" alt="Promoción de Élixir" loading="lazy">',cl=b.ancho==='mitad'?'bi':'bi bf';return b.enlace?'<a class="'+cl+'" href="'+esc(b.enlace)+'"'+(/^https?:/.test(b.enlace)?' target="_blank" rel="noopener"':'')+'>'+im+'</a>':'<div class="'+cl+'">'+im+'</div>'}).join('')+'</div>'};
+  const bn=id=>{const L=BANS.filter(b=>String(b.despues_de)===String(id));if(!L.length)return '';return '<div class="bnr">'+L.map(b=>{const im='<img src="'+esc(b.imagen_url)+'" alt="Promoción de Élixir" loading="lazy">',cl=b.ancho==='mitad'?'bi':b.ancho==='pantalla'?'bi bf bp':'bi bf';return b.enlace?'<a class="'+cl+'" href="'+esc(b.enlace)+'"'+(/^https?:/.test(b.enlace)?' target="_blank" rel="noopener"':'')+'>'+im+'</a>':'<div class="'+cl+'">'+im+'</div>'}).join('')+'</div>'};
   if(ofs.length)h+=sec('ofertas','Ofertas',ofs)+bn('ofertas');
   ids.forEach((id,i)=>{
     h+=sec(id,CATS[id],PRODS.filter(p=>p.categoria_id===id))+bn(id);
