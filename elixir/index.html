@@ -449,7 +449,7 @@ function tarjeta(p){const q=qtyDe(p.id),of=Number(p.precio_antes)>Number(p.preci
 const catIds=()=>[...new Set(PRODS.map(p=>p.categoria_id))].filter(id=>CATS[id]);
 function pintarFavs(){
   const ids=catIds();
-  $('favRow').innerHTML=ids.map(id=>{const f=PRODS.find(p=>p.categoria_id===id&&p.imagen_url);return '<a class="fav" href="#sec-'+esc(id)+'"><span class="f">'+(f?'<img src="'+esc(f.imagen_url)+'" alt="" loading="lazy">':BOT)+'</span><b>'+esc(CATS[id])+'</b></a>'}).join('');
+  $('favRow').innerHTML=ids.map(id=>{const fc=PMK&&PMK.fotos_cat&&PMK.fotos_cat[id],f=PRODS.find(p=>p.categoria_id===id&&p.imagen_url),u=fc||(f&&f.imagen_url);return '<a class="fav" href="#c/'+esc(id)+'"><span class="f">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':BOT)+'</span><b>'+esc(CATS[id])+'</b></a>'}).join('');
   const GR=[['Licores',/whisk|ron|pisco|vodka|tequila|gin|licor|cognac|brandy/i],['Vinos y espumantes',/vino|espum|champ/i],['Cervezas',/cervez/i]],CH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',lk=id=>'<a href="#c/'+esc(id)+'" data-cierra="1">'+esc(CATS[id])+'</a>',usados=new Set();let h='';
   GR.forEach(([t,re])=>{const g=ids.filter(id=>!usados.has(id)&&re.test(CATS[id]));g.forEach(id=>usados.add(id));if(!g.length)return;h+=g.length===1?lk(g[0]):'<details><summary>'+esc(t)+CH+'</summary>'+g.map(lk).join('')+'</details>'});
   ids.filter(id=>!usados.has(id)).forEach(id=>{h+=lk(id)});
@@ -757,8 +757,8 @@ $('bEnviar').onclick=async()=>{
   try{
     const n=await api('negocios?slug=eq.'+SLUG+'&activo=eq.true&select=id,nombre,horario,telefono,direccion,pausado_hasta,tiempo_estimado,latitud,longitud&limit=1');
     NEG=n[0];if(!NEG)throw new Error('sin negocio');
-    Promise.all([api('pagina_marca?negocio_id=eq.'+NEG.id+'&select=portada_url,etiqueta,titulo,subtitulo,textos,empresa'),api('pagina_marca_banners?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=imagen_url,enlace,despues_de,orden,ancho&order=orden')]).then(([pm,bs])=>{
-      const c=pm&&pm[0];PMK=c||{textos:{},empresa:{}};if(/^#i\//.test(location.hash)&&window.__elxRuta)window.__elxRuta();if(c){if(c.portada_url)$('hero').style.backgroundImage='url("'+String(c.portada_url).replace(/"/g,'%22')+'")';if(c.etiqueta)$('hKick').textContent=c.etiqueta;if(c.titulo)$('hTit').innerHTML=esc(c.titulo).replace(/\n/g,'<br>');if(c.subtitulo)$('hSub').textContent=c.subtitulo}
+    Promise.all([api('pagina_marca?negocio_id=eq.'+NEG.id+'&select=portada_url,etiqueta,titulo,subtitulo,textos,empresa,fotos_cat'),api('pagina_marca_banners?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=imagen_url,enlace,despues_de,orden,ancho&order=orden')]).then(([pm,bs])=>{
+      const c=pm&&pm[0];PMK=c||{textos:{},empresa:{}};if(PRODS.length&&PMK.fotos_cat&&Object.keys(PMK.fotos_cat).length)pintarFavs();if(/^#i\//.test(location.hash)&&window.__elxRuta)window.__elxRuta();if(c){if(c.portada_url)$('hero').style.backgroundImage='url("'+String(c.portada_url).replace(/"/g,'%22')+'")';if(c.etiqueta)$('hKick').textContent=c.etiqueta;if(c.titulo)$('hTit').innerHTML=esc(c.titulo).replace(/\n/g,'<br>');if(c.subtitulo)$('hSub').textContent=c.subtitulo}
       BANS=bs||[];if(BANS.length&&PRODS.length)pintarSecs()}).catch(()=>{});
     const [cs,ps]=await Promise.all([
       api('categorias_negocio?negocio_id=eq.'+NEG.id+'&activo=eq.true&select=id,nombre,orden&order=orden'),
