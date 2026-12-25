@@ -29,7 +29,8 @@ button{font-family:inherit}
 .ic{width:44px;height:44px;border:0;background:transparent;color:#1F1A17;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:none;border-radius:12px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1F1A17;flex:1;min-width:0}
 .brand img{width:22px;height:30px;object-fit:contain}
-.brand img.lgP{width:auto;height:48px;max-width:min(220px,55vw);object-fit:contain;border-radius:8px}
+.brand img.lgP{width:auto;height:46px;max-width:62vw;object-fit:contain;visibility:hidden}
+.brand img.lgP.lgV{visibility:visible}
 .brand .t1{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;letter-spacing:.03em;line-height:1}
 .brand .t2{display:block;font-size:10px;font-weight:700;letter-spacing:.18em;color:#9A4F1E;margin-top:3px}
 .badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#1E2A44;color:#FFFFFF;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -165,7 +166,7 @@ body.conbar .waf{bottom:96px}
 <header class="hd">
   <div class="hdi">
     <button type="button" class="ic" id="bMenu" aria-label="Menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand" href="/elixir/" aria-label="Élixir, inicio"><img class="lgP" src="https://escxesvzndmyfuteawey.supabase.co/storage/v1/object/public/restaurantes/productos/0c04314d-4681-4053-a151-a98f5c8fce77/portada-1796442622868.webp" alt="Élixir"></a>
+    <a class="brand" href="/elixir/" aria-label="Élixir, inicio"><img class="lgP" crossorigin="anonymous" src="https://escxesvzndmyfuteawey.supabase.co/storage/v1/object/public/restaurantes/productos/0c04314d-4681-4053-a151-a98f5c8fce77/portada-1796442622868.webp" alt="Élixir"></a>
     <button type="button" class="ic" id="bBus" aria-label="Buscar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button type="button" class="ic" id="bCart" aria-label="Ver mi pedido"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="badge" id="cartN" hidden>0</span></button>
   </div>
@@ -587,6 +588,17 @@ $('bEnviar').onclick=async()=>{
   }catch(e){$('secs').innerHTML='<p class="dl" style="padding:0 16px">No pudimos cargar los productos. Revisa tu conexión y vuelve a intentar.</p>';$('est').innerHTML='<span class="dot off"></span><span>Sin conexión</span>'}
 })();
 })();
+</script>
+<script>
+(function(){var im=document.querySelector('img.lgP');if(!im)return;var hecho=false;
+function ver(){im.classList.add('lgV')}
+function recortar(){if(hecho)return;hecho=true;try{var w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,w,h).data,a=w,b=h,e=-1,f=-1;
+for(var y=0;y<h;y++)for(var i=0;i<w;i++){var k=(y*w+i)*4;if(d[k+3]>40&&(d[k]+d[k+1]+d[k+2])<600){if(i<a)a=i;if(i>e)e=i;if(y<b)b=y;if(y>f)f=y}}
+if(e<0){ver();return}var m=2;a=Math.max(0,a-m);b=Math.max(0,b-m);e=Math.min(w-1,e+m);f=Math.min(h-1,f+m);
+var c2=document.createElement('canvas');c2.width=e-a+1;c2.height=f-b+1;c2.getContext('2d').drawImage(c,a,b,c2.width,c2.height,0,0,c2.width,c2.height);
+im.onload=ver;im.src=c2.toDataURL('image/png')}catch(_){ver()}}
+if(im.complete&&im.naturalWidth)recortar();else{im.addEventListener('load',recortar);im.addEventListener('error',ver)}
+setTimeout(ver,3000)})();
 </script>
 </body>
 </html>
