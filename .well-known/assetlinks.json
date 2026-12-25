@@ -17,18 +17,6 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "pe.pidemas.admin",
-      "sha256_cert_fingerprints": [
-        "6F:D6:72:3A:5E:B3:75:A7:98:CD:64:E1:5C:1E:A5:F5:47:2D:32:DC:2D:03:4B:D1:4C:9C:71:EF:4A:0E:63:C0"
-      ]
-    }
-  },
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
       "package_name": "pe.pidemas.motorizado",
       "sha256_cert_fingerprints": [
         "6F:D6:72:3A:5E:B3:75:A7:98:CD:64:E1:5C:1E:A5:F5:47:2D:32:DC:2D:03:4B:D1:4C:9C:71:EF:4A:0E:63:C0"
