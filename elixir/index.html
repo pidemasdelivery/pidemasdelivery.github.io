@@ -11,6 +11,7 @@
 <meta property="og:title" content="Élixir · Licorería Premium">
 <meta property="og:description" content="Whisky, ron, espumantes y cervezas con delivery en Piura.">
 <meta property="og:image" content="https://pidemas.pe/elixir/icono.png">
+<link rel="preload" as="image" href="/elixir/fondo1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -37,14 +38,15 @@ button{font-family:inherit}
 .in:focus{border-color:#7A1F2B}
 textarea.in{padding:12px 14px;min-height:74px;resize:vertical}
 /* portada */
-.hero{position:relative;background:#0B0B0B;color:#FFFFFF;overflow:hidden;padding:44px 20px 28px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
-.hero .bg{position:absolute;right:-10px;top:18px;width:190px;height:260px;object-fit:contain;opacity:.22;pointer-events:none}
-.kick{position:relative;font-size:12px;font-weight:800;letter-spacing:.16em;color:#F5B800}
-h1{position:relative;margin:8px 0 0;font-family:Montserrat,sans-serif;font-weight:900;font-size:40px;line-height:1.02}
-.lead{position:relative;margin:10px 0 0;font-size:15px;line-height:1.5;color:#D9D1C6;max-width:300px}
-.est{position:relative;display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#EDE6DC}
+.hero{position:relative;background:#0B0B0B url(/elixir/fondo1.webp) center/cover no-repeat;color:#FFFFFF;overflow:hidden;padding:44px 20px 28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,11,.92) 0%,rgba(11,11,11,.55) 55%,rgba(11,11,11,.25) 100%)}
+.hero .bg{display:none}
+.kick{position:relative;z-index:1;font-size:12px;font-weight:800;letter-spacing:.16em;color:#F5B800}
+h1{position:relative;z-index:1;margin:8px 0 0;font-family:Montserrat,sans-serif;font-weight:900;font-size:40px;line-height:1.02}
+.lead{position:relative;z-index:1;margin:10px 0 0;font-size:15px;line-height:1.5;color:#D9D1C6;max-width:300px}
+.est{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#EDE6DC}
 .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80}.dot.off{background:#F87171}
-.cta{position:relative;align-self:flex-start;margin-top:16px;min-height:48px;padding:0 22px;border-radius:999px;background:#F5B800;color:#0B0B0B;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;cursor:pointer}
+.cta{position:relative;z-index:1;align-self:flex-start;margin-top:16px;min-height:48px;padding:0 22px;border-radius:999px;background:#F5B800;color:#0B0B0B;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;cursor:pointer}
 /* bloques */
 .s{padding:22px 0 22px;border-top:1px solid #EDE6DD;scroll-margin-top:84px}
 .bn{scroll-margin-top:84px}
@@ -384,8 +386,8 @@ function pintarSecs(){
   if(ofs.length)h+=sec('ofertas','Ofertas',ofs);
   ids.forEach((id,i)=>{
     h+=sec(id,CATS[id],PRODS.filter(p=>p.categoria_id===id));
-    if(i===0)h+='<a class="bn" href="#secPack" style="background:#0B0B0B"><span><span class="k">PARA TU REUNIÓN</span><b>Packs listos<br>para brindar</b></span><img src="/elixir/logo-dorado.png" alt=""></a>';
-    if(i===1&&ce)h+='<a class="bn" href="#sec-'+esc(ce)+'" style="background:#7A1F2B"><span><span class="k">CERVEZAS</span><b>Six packs desde<br>'+m(ceMin)+'</b></span><img src="/elixir/logo-dorado.png" alt=""></a>';
+    if(i===0)h+='<a class="bn" href="#secPack" style="background:linear-gradient(90deg,rgba(11,11,11,.9),rgba(11,11,11,.45)),url(/elixir/fondo2.webp) center/cover"><span><span class="k">PARA TU REUNIÓN</span><b>Packs listos<br>para brindar</b></span><img src="/elixir/logo-dorado.png" alt=""></a>';
+    if(i===1&&ce)h+='<a class="bn" href="#sec-'+esc(ce)+'" style="background:linear-gradient(90deg,rgba(122,31,43,.92),rgba(122,31,43,.55)),url(/elixir/fondo1.webp) center 70%/cover"><span><span class="k">CERVEZAS</span><b>Six packs desde<br>'+m(ceMin)+'</b></span><img src="/elixir/logo-dorado.png" alt=""></a>';
   });
   $('secs').innerHTML=h;
 }
