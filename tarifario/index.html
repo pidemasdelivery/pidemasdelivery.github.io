@@ -248,6 +248,7 @@ html.pdIni main.cu{visibility:hidden}
       <div class="card hide" id="zHecho" style="text-align:center"><div class="ct" id="hT">Aceptaste la tarifa</div><p class="tx" id="hX" style="font-size:14px"></p></div>
       <div id="zDatosC" class="hide"></div>
       <div id="zAdm" class="hide" style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" class="o" id="aPed">Crear pedido de recojo y entrega</button>
         <button type="button" class="o" id="aImg">Enviar imagen al cliente</button>
         <div class="hide"><button type="button" class="b" id="aCopiar">Copiar texto</button><button type="button" class="b" id="aWa">Enviar texto</button></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="b" id="aInv">Invertir puntos</button><button type="button" class="b" id="aNueva">Nueva cotización</button></div>
@@ -459,6 +460,10 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       b.disabled=false;b.textContent=t0};
     $('aCopiar').onclick=async()=>{if(!ultima)return;try{await navigator.clipboard.writeText(txtA());okA('Cotización copiada. Pégala en el chat del cliente.')}catch(_){okA('No se pudo copiar.')}};
     $('aWa').onclick=()=>{if(!ultima)return;const u='https://wa.me/?text='+encodeURIComponent(txtA());try{if(window.parent!==window&&typeof window.parent.pdOpenWhatsApp==='function'){window.parent.pdOpenWhatsApp(u);return}}catch(_){}window.open(u,'_blank')};
+    /* crea un pedido de recojo y entrega con estos dos puntos y la tarifa calculada */
+    $('aPed').onclick=()=>{if(!rec||!ent)return;const pre={cot:{id:null,rlat:rec.lat,rlng:rec.lng,rtxt:rec.txt||'',elat:ent.lat,elng:ent.lng,etxt:ent.txt||'',tarifa:ultima?ultima.total:null}};
+      try{const P=window.parent;if(P!==window&&typeof P.pdCotAPedido==='function'){P.pdCotAPedido(JSON.stringify(pre));return}}catch(_){}
+      okA('Abre el cotizador desde el admin para crear el pedido.')};
     $('aInv').onclick=()=>{if(!rec||!ent)return;const a=rec;rec=ent;ent=a;$('vRec').textContent=rec.txt||'Ubicación marcada';$('vEnt').textContent=ent.txt||'Ubicación marcada';okA('');pintar();calcular()};
     $('aNueva').onclick=()=>{rec=null;ent=null;ultima=null;okA('');try{if(mRec){mRec.remove();mRec=null}}catch(_){}try{if(typeof mEnt!=='undefined'&&mEnt){mEnt.remove();mEnt=null}}catch(_){}paso='rec';show('pRes',false);show('zAdm',false);show('pMarca',true);textos();pintar();window.scrollTo({top:0,behavior:'smooth'})};
   }
