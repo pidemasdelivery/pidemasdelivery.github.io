@@ -286,7 +286,7 @@ function recCard(k){const o=P(k),varios=nPaq()>1,ig=k&&o.igual;
   if(!ig)h+=`<label class="k" for="iRn${k}" style="font-weight:700">Nombre completo</label>${fld('iRn'+k,IC.u,'Como figura en su DNI',o.rn,`maxlength="80" data-pk="${k}|rn"`)}
       <label class="k" for="iRd${k}" style="font-weight:700">DNI</label>${fld('iRd'+k,IC.d,'8 dígitos',o.rdni,`inputmode="numeric" maxlength="8" data-pk="${k}|rdni"`)}
       <label class="k" for="iRt${k}" style="font-weight:700">Celular <small>(opcional)</small></label>${fld('iRt'+k,IC.t,'Ej. 987654321 o +34 612345678',o.rtel,`inputmode="tel" maxlength="20" data-pk="${k}|rtel"`)}`;
-  h+=`<div class="k" style="margin-top:4px">¿Quién paga el envío de la agencia?</div><div class="op"><button type="button" data-pd-no-a data-pa="${k}|pago_en_agencia" class="${o.pa==='pago_en_agencia'?'on':''}">Yo, al dejarlo<small>Pago en agencia</small></button><button type="button" data-pd-no-a data-pa="${k}|pago_a_destino" class="${o.pa==='pago_a_destino'?'on':''}">Quien recibe<small>Pago a destino</small></button></div>
+  h+=`<div class="k" style="margin-top:4px">¿Quién paga el envío de la agencia?</div><div class="op"><button type="button" data-pd-no-a data-pa="${k}|pago_en_agencia" class="${o.pa==='pago_en_agencia'?'on':''}">Pago en agencia<small>Yo, al dejarlo</small></button><button type="button" data-pd-no-a data-pa="${k}|pago_a_destino" class="${o.pa==='pago_a_destino'?'on':''}">Pago a destino<small>Quien recibe</small></button></div>
     ${o.pa==='pago_en_agencia'?'<div class="nota">El motorizado paga el envío en la agencia y te lo cobramos junto con el servicio. Te enviamos la guía y la clave.</div>':''}</div>`;
   return h}
 /* recojo: varios puntos de recojo con una sola entrega (el motorizado elige el orden) */
