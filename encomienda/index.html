@@ -488,7 +488,7 @@ function sincMk(){const q=st[PK];try{if(!q){if(mk){mk.remove();mk=null}return}if
 function textosUbi(){const L0=PK==='lug';
   const RC=PK==='rec';
   const lgN=String(st.lugar||'').trim();
-  $('uT').textContent=RC?'¿Dónde recogemos?':L0?(lgN?'¿Dónde queda '+lgN+'?':'Ubicación del lugar de compra'):TIPO==='compra'?'¿Dónde te llevamos la compra?':TIPO==='recojo'?'¿Dónde entregamos?':'¿Dónde recogemos tu encomienda?';
+  $('uT').textContent=RC?'¿Dónde recogemos?':L0?(PTS().length?'¿Dónde queda el lugar '+(PTS().length+1)+'?':lgN?'¿Dónde queda '+lgN+'?':'Ubicación del lugar de compra'):TIPO==='compra'?'¿Dónde te llevamos la compra?':TIPO==='recojo'?'¿Dónde entregamos?':'¿Dónde recogemos tu encomienda?';
   $('uS').textContent=RC?'Marca el punto donde el motorizado recoge.':TIPO==='recojo'?'Marca el punto donde el motorizado entrega.':L0?'Búscalo o márcalo en el mapa para calcular el delivery.':TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
   $('ubK').textContent=RC?'Recojo':L0?'Lugar de compra':TIPO==='compra'||TIPO==='recojo'?'Entrega':'Recojo';$('iRef').value=(RC?st.refRec:st.ref)||'';$('iRef').closest('.cd').classList.toggle('hide',L0);
   {const qb=$('qB');if(qb)qb.placeholder=cliPaso()?'Buscar cliente, lugar o dirección':'Buscar lugar, dirección o enlace'}
