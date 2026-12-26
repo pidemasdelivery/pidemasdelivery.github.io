@@ -215,7 +215,7 @@ function cierraTodo(){if(V._salta){V._salta=0;return}const mm=document.getElemen
 addEventListener('popstate',cierraTodo);
 async function oauth(p){const m=document.getElementById('sMsg');try{
   if(TND){const f=p==='google'?window.pdIngresarConGoogle:window.pdIngresarConFacebook;if(typeof f==='function'){await f();return}}
-  const o={redirectTo:location.origin+location.pathname+'?v='+Date.now()};
+  const o={redirectTo:location.origin+'/tienda/?v='+Date.now()+'&pdvolver='+encodeURIComponent(location.pathname+location.search.replace(/[?&]v=\d+/,''))};
   if(p==='google')o.queryParams={access_type:'offline',prompt:'select_account'};else o.scopes='email,public_profile';
   const {error}=await sb.auth.signInWithOAuth({provider:p,options:o});if(error)throw error}
   catch(e){if(m)m.textContent='No se pudo iniciar sesión. Inténtalo otra vez.'}}

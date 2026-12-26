@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>/* inicio de sesión hecho desde otra página de pidemas.pe: al terminar, vuelve a esa página */(function(){try{var q=new URLSearchParams(location.search),v=q.get('pdvolver');if(!v)return;if(!/^\/(?!\/)/.test(v)||/^\/tienda(\/|$)/.test(v)){return}
+document.documentElement.style.visibility='hidden';var t0=Date.now(),ir=function(){location.replace(v)};
+(function mira(){var ok=false;try{var x=localStorage.getItem('pidemas-tienda-cliente');ok=!!(x&&JSON.parse(x).access_token)}catch(_){}
+ if(ok||/error/.test(location.search+location.hash)||Date.now()-t0>10000)return ir();setTimeout(mira,150)})()}catch(e){}})();</script>
 <script>/* app instalada: al abrirla siempre empieza en el inicio de pidemas.pe (aunque se haya instalado desde la tienda) */(function(){try{var sa=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(!sa)return;if(sessionStorage.getItem('pdAppIni'))return;sessionStorage.setItem('pdAppIni','1');if(!location.search&&!location.hash&&(document.referrer||'').indexOf(location.origin)!==0){location.replace('/')}}catch(e){}})();</script>
 <script src="/a/pd-boton-a-538076ded11c.js"></script>
 <link rel="stylesheet" id="pd-modal-unico-css" href="/a/pd-modal-unico-css-694db9cea3.css">
@@ -45,7 +49,7 @@
   history.replaceState(history.state,'','/'+s+(r?'?'+r:'')+location.hash);
 }catch(e){}})();
 </script>
-<meta name="pd-version" content="202612250219"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="/a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
+<meta name="pd-version" content="202612261345"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="stylesheet" id="pidemas-estilos" href="/a/pidemas-estilos-css-e8ef5e05d9.css"><style id="pd-splash">/* La segunda carga usa la misma pantalla con el logo: así se ve una sola, sin círculos */html.piCartaCarga{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat fixed!important}html.piCartaCarga body{background:transparent!important}html.piCartaCarga body::before{background:#FFFFFF url(/a/pidemas-logo-47ed7e1bf652.png) center/min(72vw,320px) auto no-repeat!important}html.piCartaCarga body::after{content:none!important;display:none!important}</style><script>(function(){var h=document.documentElement;try{
 var neg=(new URLSearchParams(location.search).get("negocio")||"").trim(),fin=false,t0=Date.now();
 h.classList.add("piCartaCarga");
 function salir(){if(fin)return;fin=true;h.classList.add("piCargaSale");setTimeout(function(){h.classList.remove("piCartaCarga","piCargaSale")},300)}
