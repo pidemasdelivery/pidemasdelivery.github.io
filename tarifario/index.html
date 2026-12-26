@@ -166,7 +166,7 @@ html.pdIni main.cu{visibility:hidden}
     <button type="button" class="hb hide" id="bCuenta">Entrar</button>
       <div id="cta"></div>
   </header>
-<script>(function(){const q=new URLSearchParams(location.search);['logo','neg'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('aria-label','Ir al inicio de pidemas.pe');e.addEventListener('click',()=>{location.href='/'})}});if(['u','t','n','c','r','neg'].some(k=>q.has(k))){document.getElementById('cta').remove();return}const s=document.createElement('script');s.src='/cuenta.js?v=202612261345';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612242352';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);const hr=document.createElement('script');hr.src='/hor.js?v=202612242008';document.body.appendChild(hr)})})();</script>
+<script>(function(){const q=new URLSearchParams(location.search);['logo','neg'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('aria-label','Ir al inicio de pidemas.pe');e.addEventListener('click',()=>{location.href='/'})}});if(['u','t','n','c','r','neg'].some(k=>q.has(k))){document.getElementById('cta').remove();return}const s=document.createElement('script');s.src='/cuenta.js?v=202612261351';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612242352';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);const hr=document.createElement('script');hr.src='/hor.js?v=202612242008';document.body.appendChild(hr)})})();</script>
   <main class="cu">
     <div id="err" class="err hide"></div>
     <div class="pasos hide" id="pdPasos" aria-label="Pasos"></div>
@@ -661,7 +661,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     if(a==='rec'){e.preventDefault();marcarRec()}
     else if(a==='copiar'){e.preventDefault();copiarFijo(b)}
     else if(a==='cuenta'){e.preventDefault();const t=$('tMenu');if(t)t.remove();abrirCuenta()}
-    else if(a==='salir'){e.preventDefault();b.textContent='Cerrando sesión…';db.auth.signOut().finally(()=>location.href='/tarifario/')}
+    else if(a==='salir'){e.preventDefault();pdcConfirma('¿Cerrar sesión?','Tendrás que volver a iniciar sesión para ver tus datos.','Sí, cerrar sesión','No, seguir conectado').then(ok=>{if(!ok)return;b.textContent='Cerrando sesión…';db.auth.signOut().finally(()=>location.href='/tarifario/')})}
     else if(a==='nom'){e.preventDefault();guardarNombre(b)}
     else if(a==='nomEd'){e.preventDefault();$('cNomF').innerHTML='<div style="padding:12px 0;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#6B5E55;font-weight:600">Nombre que ve tu cliente</span><input id="cNom" class="inp" maxlength="60" placeholder="Tu nombre o el de tu negocio" value="'+E(cta.nombre||'')+'"><div class="g2"><button type="button" class="b" data-c="nomNo">Cancelar</button><button type="button" class="o" style="min-height:48px;font-size:15px" data-c="nom">Guardar</button></div></div>';setTimeout(()=>{const x=$('cNom');x.focus();x.select()},30)}
     else if(a==='nomNo'){e.preventDefault();abrirCuenta()}
@@ -970,6 +970,12 @@ function pinta(){try{var st=window.__tarSt?window.__tarSt():null;if(!st)return;
   Z.innerHTML=L.map(function(t,i){var c=i<cur?'ok':i===cur?'on':'';return (i?'<span class="ln'+(i<=cur?' ok':'')+'"></span>':'')+(i===cur?'<span class="s on" aria-current="step"><i>'+(i+1)+'</i>'+t+'</span>':'<span class="s '+c+'" aria-label="Paso '+(i+1)+': '+t+'">'+(i<cur?'✓':(i+1))+'</span>')}).join('')}catch(e){}}
 new MutationObserver(pinta).observe(document.querySelector('main')||document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
 setInterval(pinta,600);pinta()})();
+</script>
+<script>function pdcConfirma(t,s,si,no){if(typeof window.pdConfirmar==='function'&&!document.getElementById('pdcNo'))try{}catch(_){}
+  return new Promise(res=>{const w=document.createElement('div');w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');
+    w.style.cssText='position:fixed;inset:0;z-index:2147483600;background:rgba(31,26,23,.45);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif';
+    w.innerHTML='<div style="width:100%;max-width:360px;background:#FFFFFF;border-radius:20px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:10px;text-align:center;color:#1F1A17"><b style="font-size:18px">'+t+'</b><span style="font-size:14.5px;color:#6B5E55;line-height:1.45">'+s+'</span><button type="button" data-r="1" style="margin-top:8px;height:50px;border:0;border-radius:14px;background:#C4410C;color:#FFFFFF;font:800 15.5px Inter,system-ui,sans-serif;cursor:pointer">'+si+'</button><button type="button" data-r="0" style="height:50px;border:1px solid #E9DFD6;border-radius:14px;background:#FFFFFF;color:#1F1A17;font:700 15px Inter,system-ui,sans-serif;cursor:pointer">'+no+'</button></div>';
+    const fin=v=>{w.remove();res(v)};w.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)fin(b.dataset.r==='1');else if(e.target===w)fin(false)});document.body.appendChild(w)})}
 </script>
 </body>
 </html>
