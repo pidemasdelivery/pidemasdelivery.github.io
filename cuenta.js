@@ -144,7 +144,7 @@ function pv(){const el=document.getElementById('mdv');if(!el)return;const m=(U&&
   if(tab){if(!nv){nv=document.createElement('nav');nv.id='pdcNav';nv.setAttribute('aria-label','Menú principal');sh.appendChild(nv)}
     const S=p=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
     const on=V.sec==='ped'?'ped':'per';
-    const it=[['ini','Inicio',S('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>')],['bus','Buscar',S('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')],['ped','Pedidos',S('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M10 13h4"/>')],['per','Perfil',S('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')]];
+    const it=[['ini','Inicio',S('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>')],['ped','Pedidos',S('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M10 13h4"/>')],['per','Perfil',S('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')]];
     nv.innerHTML=it.map(x=>'<button type="button" data-pd-no-a data-pdc="nav" data-n="'+x[0]+'" class="'+(x[0]===on?'on':'')+'"'+(x[0]===on?' aria-current="page"':'')+'><span class="i">'+x[2]+'</span>'+x[1]+'</button>').join('');
     sh.classList.add('cnv')}
   else{if(nv)nv.remove();sh.classList.remove('cnv')}

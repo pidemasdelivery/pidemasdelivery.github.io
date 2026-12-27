@@ -5,7 +5,6 @@ const st=document.createElement('style');st.textContent='body{padding-bottom:cal
 document.head.appendChild(st);
 const n=document.createElement('nav');n.id='pdBnv';n.setAttribute('aria-label','Menú principal');
 n.innerHTML='<a href="/"><span class="i">'+S('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>')+'</span>Inicio</a>'+
- '<a href="/tienda/?tab=buscar"><span class="i">'+S('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')+'</span>Buscar</a>'+
  '<a href="/seguir/" data-b="ped"><span class="i">'+S('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M10 13h4"/>')+'</span>Pedidos</a>'+
  '<a href="/tienda/?tab=perfil" data-b="per"><span class="i">'+S('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')+'</span>Perfil</a>';
 n.addEventListener('click',e=>{const a=e.target.closest('a[data-b]');if(!a)return;
