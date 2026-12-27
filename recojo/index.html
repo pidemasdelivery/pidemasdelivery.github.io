@@ -267,7 +267,7 @@ function itHtml(f,tit,ph){const L=itRows(f),mon=itMon(f),cw=mon?64:88;
   ${L.length<20?`<button type="button" class="b2" data-pd-no-a data-r="itadd:${f}" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C4410C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar otro producto</button>`:''}</div>`}
 function vCompra0(){return `<h1>${ADM?'Nueva compra':'¿Qué compramos por ti?'}</h1><p class="tx">Dinos dónde comprar y qué necesitas. Un motorizado lo compra y te lo lleva.</p>
   <div class="cd"><label class="k" for="iLug">¿Dónde compramos?</label>${fld('iLug',IC.s,'Ej. Metro de Grau, mercado, botica',st.lugar,'maxlength="150"')}<div id="lSug">${lugSug()}</div>
-  ${itHtml('detalle','¿Qué compramos?','Ej. arroz')}<div class="ay" style="margin-top:-4px">Ej. «3 kg» arroz, «2» leches Gloria, «1» tamal.</div>
+  ${itHtml('detalle','¿Qué compramos?','Ej. arroz')}
   <label class="k" for="iApr">¿Cuánto costaría más o menos? <small>(opcional)</small></label>${fld('iApr',IC.m,'Ej. 40',st.aprox,'inputmode="decimal" maxlength="8"')}
   <div class="ay">Nos ayuda a llevar suficiente dinero para comprar.</div></div>`}
 const P=k=>k?st.paqs[k-1]:st;const nPaq=()=>1+(st.paqs||[]).length;
