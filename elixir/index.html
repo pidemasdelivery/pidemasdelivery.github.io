@@ -871,6 +871,26 @@ fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/suscribir_ofertas',{
 .then(function(r){if(!r.ok)throw 0;f.querySelector('.susc').hidden=true;f.querySelector('.susa').hidden=true;msg('¡Listo! Te enviaremos las ofertas por WhatsApp.',true)})
 .catch(function(){msg('No se pudo guardar. Intenta otra vez.')}).finally(function(){bt.disabled=false})})})();
 </script>
+
+<style>
+/* aparecer al bajar: cada sección entra suave cuando llega a la pantalla */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;will-change:opacity,transform}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+(function(){if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  var SEL='#inicio > section:not(#hero), #inicio > .bnr, #inicio .bnr, #vista > *, #vista section, footer .fi > *';
+  function marca(){document.querySelectorAll(SEL).forEach(function(el){if(el.dataset.rv)return;el.dataset.rv='1';
+    var r=el.getBoundingClientRect();if(r.top<innerHeight*0.92&&r.bottom>0)return; /* lo que ya se ve no se anima */
+    el.classList.add('rv');io.observe(el)})}
+  var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(marca,60)}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',marca);setTimeout(marca,400);
+  /* al cambiar de vista (categoría, producto) se vuelve a animar */
+  addEventListener('hashchange',function(){setTimeout(marca,80)});
+})();
+</script>
 </body>
 
 </html>
