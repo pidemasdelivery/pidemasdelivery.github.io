@@ -604,6 +604,17 @@ window.addEventListener('pageshow',()=>{pintarBar();pintarTodo()});
 
 /* ================= carrito y pago propios de Élixir ================= */
 let sb=null;try{sb=window.supabase.createClient(SB,K,{auth:{storageKey:'pidemas-tienda-cliente',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});window.sb=sb}catch(_){}
+/* pagar en efectivo al motorizado solo con sesión iniciada */
+const logC=()=>{try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');return !!(j&&(j.access_token||j.user||j.currentSession))}catch(_){return false}};
+function pagoUI(){const b=document.querySelector('.op[data-pago="efectivo"],.op[data-login]');if(!b)return;
+  if(logC()){b.dataset.pago='efectivo';delete b.dataset.login;b.style.opacity='';b.innerHTML='Al motorizado<small>En efectivo</small>'}
+  else{if(CKS.pago==='efectivo'){CKS.pago='';b.classList.remove('on');$('vueltoBox').hidden=true}delete b.dataset.pago;b.dataset.login='1';b.style.opacity='.75';b.innerHTML='Al motorizado<small>Inicia sesión para pagar en efectivo</small>'}}
+async function loginEf(p){try{const o={redirectTo:location.origin+'/tienda/?v='+Date.now()+'&pdvolver='+encodeURIComponent('/elixir/')};if(p==='google')o.queryParams={access_type:'offline',prompt:'select_account'};else o.scopes='email,public_profile';
+  const {error}=await sb.auth.signInWithOAuth({provider:p,options:o});if(error)throw error}catch(_){toast('No se pudo iniciar sesión. Inténtalo otra vez.')}}
+function hojaLogin(){let d=$('lgEf');if(!d){d=document.createElement('div');d.id='lgEf';d.style.cssText='position:fixed;inset:0;z-index:90;background:rgba(11,11,11,.55);display:flex;align-items:flex-end;justify-content:center';
+  d.innerHTML='<div style="width:100%;max-width:560px;background:#FFFFFF;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;font-family:Inter,sans-serif"><b style="font-family:Montserrat,sans-serif;font-size:19px;color:#141C2E">Inicia sesión para pagar en efectivo</b><p style="margin:0 0 6px;color:#5B6478;font-size:14.5px;line-height:1.45">Así sabemos quién hace el pedido. Tu carrito se guarda.</p><button type="button" data-lg="google" style="min-height:52px;border-radius:14px;border:1px solid #E2D6C6;background:#FFFFFF;font:700 16px Inter,sans-serif;color:#141C2E;cursor:pointer">Continuar con Google</button><button type="button" data-lg="facebook" style="min-height:52px;border-radius:14px;border:1px solid #E2D6C6;background:#FFFFFF;font:700 16px Inter,sans-serif;color:#141C2E;cursor:pointer">Continuar con Facebook</button><button type="button" data-lg="x" style="min-height:46px;border:0;background:none;font:600 15px Inter,sans-serif;color:#5B6478;cursor:pointer">Ahora no</button></div>';
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(e.target===d||(b&&b.dataset.lg==='x')){d.style.display='none';return}if(b)loginEf(b.dataset.lg)});document.body.appendChild(d)}d.style.display='flex'}
+setTimeout(pagoUI,0);addEventListener('pageshow',()=>setTimeout(pagoUI,0));
 const CKS={lat:null,lng:null,pago:'',comp:'',km:null,del:null,aprox:false,zona:null,calc:0},dig=v=>String(v||'').replace(/\D/g,'');
 const misItems=()=>NEG?getC().filter(x=>x.origen==='negocio'&&String(x.negocio_id)===String(NEG.id)):[];
 const subT=()=>misItems().reduce((a,x)=>a+Number(x.precio||0)*Number(x.cantidad||0),0);
@@ -672,11 +683,12 @@ async function calcular(){
 }
 /* pago y comprobante */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.login){hojaLogin();return}
   if(b.dataset.pago){CKS.pago=CKS.pago===b.dataset.pago?'':b.dataset.pago;document.querySelectorAll('[data-pago]').forEach(x=>x.classList.toggle('on',x.dataset.pago===CKS.pago));$('vueltoBox').hidden=CKS.pago!=='efectivo'}
   if(b.dataset.comp){CKS.comp=CKS.comp===b.dataset.comp?'':b.dataset.comp;document.querySelectorAll('[data-comp]').forEach(x=>x.classList.toggle('on',x.dataset.comp===CKS.comp));$('compBol').hidden=CKS.comp!=='boleta';$('compFac').hidden=CKS.comp!=='factura'}
 });
 /* abrir / cerrar */
-function abrirCk(){if(!misItems().length){toast('Agrega algo a tu pedido primero.');return}$('ck').hidden=false;document.body.style.overflow='hidden';try{history.pushState({elx:'ck'},'','#pedido')}catch(_){}rellenar();pintarCk()}
+function abrirCk(){if(!misItems().length){toast('Agrega algo a tu pedido primero.');return}$('ck').hidden=false;document.body.style.overflow='hidden';try{history.pushState({elx:'ck'},'','#pedido')}catch(_){}rellenar();pintarCk();pagoUI()}
 function cerrarCk(){$('ck').hidden=true;document.body.style.overflow='';pintarBar();pintarTodo()}
 $('abrirCk').onclick=e=>{e.preventDefault();abrirCart()};$('bCart').onclick=()=>abrirCart();
 $('ckX').onclick=()=>{if(history.state&&history.state.elx==='ck')history.back();else cerrarCk()};
@@ -721,6 +733,7 @@ $('bEnviar').onclick=async()=>{
   if(!CKS.pago){toast('Elige a quién pagas.');return}
   const sub=Math.round(subT()*100)/100,del0=Math.round(CKS.del*100)/100,dsc=descDe(del0),cupC=dsc>0?CUP.codigo:'',cupId=dsc>0?CUP.id:null,del=Math.round((del0-dsc)*100)/100,tot=Math.round((sub+del)*100)/100;
   const monto=Number(String($('fMonto').value).replace(',','.'))||0;
+  if(CKS.pago==='efectivo'&&!logC()){pagoUI();toast('Inicia sesión para pagar en efectivo.');return}
   if(CKS.pago==='efectivo'&&monto<tot){toast('Con cuánto pagas: escribe un monto igual o mayor a '+m(tot)+'.');$('fMonto').focus();return}
   let comp='';const lim=v=>String(v||'').replace(/\s+[·|]\s+/g,' ').replace(/[{}]/g,'').trim();
   if(CKS.comp==='boleta'){const d=dig($('fDni').value);if(!/^\d{8}$/.test(d)){toast('Para la boleta escribe un DNI de 8 dígitos.');$('fDni').focus();return}comp='__PIDEMAS_COMPROBANTE__'+JSON.stringify({tipo:'boleta',documento:'DNI',numero:d,nombre:lim(nomC)})}

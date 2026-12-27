@@ -330,8 +330,10 @@ function vRecDatos(){const q=st.qp||'';
     ${st.cobOn?`<label class="k" for="iCob" style="font-weight:700">Monto del producto (S/)</label>${fld('iCob',IC.m,'Ej. 45',st.cob,'inputmode="decimal" maxlength="8"')}<div class="ay">El motorizado lo cobra a quien recibe y te lo entrega.</div>`:'<div class="ay" style="margin-top:0">Actívalo si el motorizado debe cobrar lo que vendes.</div>'}</div>
   ${vjAddBtn()}${cuandoCard()}${motoCard()}${precioCard()}`}
 /* dos formas: paga al motorizado (efectivo) o paga a Pidemás (admin: se coordina; web: Yape) */
-function metOpts(){const pd=ADM?(st.met==='al_final'||st.met==='yape'):st.met==='yape';
-  return `<button type="button" data-pd-no-a data-met="efectivo" class="${st.met==='efectivo'?'on':''}">Al motorizado<small>En efectivo</small></button><button type="button" data-pd-no-a data-met="${ADM?'al_final':'yape'}" class="${pd?'on':''}">A Pidemás<small>${ADM?'Se coordina':'Por Yape'}</small></button>`}
+/* pagar en efectivo al motorizado solo con sesión iniciada (el admin no lo necesita) */
+function LOGC(){try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');return !!(j&&(j.access_token||j.user||j.currentSession))}catch(_){return false}}
+function metOpts(){if(!ADM&&!LOGC()&&st.met==='efectivo')st.met='';const pd=ADM?(st.met==='al_final'||st.met==='yape'):st.met==='yape';
+  return (ADM||LOGC()?`<button type="button" data-pd-no-a data-met="efectivo" class="${st.met==='efectivo'?'on':''}">Al motorizado<small>En efectivo</small></button>`:`<button type="button" data-pd-no-a data-r="loginEf" style="opacity:.75">Al motorizado<small>Inicia sesión para pagar en efectivo</small></button>`)+`<button type="button" data-pd-no-a data-met="${ADM?'al_final':'yape'}" class="${pd?'on':''}">A Pidemás<small>${ADM?'Se coordina':'Por Yape'}</small></button>`}
 function vDatos(){if(TIPO==='recojo')return vRecDatos();
   const pago=TIPO==='compra'
     ?`<div class="cd"><div class="k">${ADM?'¿A quién paga?':'¿A quién pagas?'}</div><div class="op">${metOpts()}</div>${ADM&&(st.met==='al_final'||st.met==='yape')?'<div class="nota">El motorizado no cobra el servicio. Queda en «Por cobrar (Pidemás)» y el pago lo coordinas con el cliente.</div>':''}
@@ -406,10 +408,10 @@ function valida(){if(ADM)return '';/* en el admin se puede crear aunque falten d
   if(MAPAS[st.paso]==='ubi'&&!st.ubi)return TIPO==='compra'?'Marca dónde te llevamos la compra.':TIPO==='recojo'?'Marca dónde entregamos.':'Marca dónde recogemos tu encomienda.';
   if(MAPAS[st.paso]==='lug'&&!st.lug&&!st.lugSkip)return 'Marca en el mapa dónde compramos, o toca «No sé dónde».';
   if(st.paso===ULT){if(!abierto()&&!ADM&&st.cuando!=='prog')return 'Ahora estamos cerrados. Programa tu pedido.';if(st.cuando==='prog'&&(!st.pd||!st.ph))return 'Elige el día y la hora para programar tu pedido.'}
-  if(st.paso===ULT&&TIPO==='recojo'){if(String(st.nom).trim().length<2)return 'Escribe el nombre de quien envía.';if(!t9(st.tel))return 'Revisa el celular de quien envía: 9 dígitos, o con + y código de país.';if(String(st.rn||'').trim().length<2)return 'Escribe el nombre de quien recibe.';if(!t9(st.rtel))return 'Revisa el celular de quien recibe: 9 dígitos, o con + y código de país.';if(!st.qp)return 'Elige quién paga el delivery.';if(!st.met)return 'Elige cómo paga.';if(st.cobOn&&!(Number(String(st.cob).replace(',','.'))>0))return 'Escribe el monto del producto a cobrar.';return ''}
+  if(st.paso===ULT&&TIPO==='recojo'){if(String(st.nom).trim().length<2)return 'Escribe el nombre de quien envía.';if(!t9(st.tel))return 'Revisa el celular de quien envía: 9 dígitos, o con + y código de país.';if(String(st.rn||'').trim().length<2)return 'Escribe el nombre de quien recibe.';if(!t9(st.rtel))return 'Revisa el celular de quien recibe: 9 dígitos, o con + y código de país.';if(!st.qp)return 'Elige quién paga el delivery.';if(!st.met)return 'Elige cómo paga.';if(!ADM&&st.met==='efectivo'&&!LOGC())return 'Inicia sesión para pagar en efectivo.';if(st.cobOn&&!(Number(String(st.cob).replace(',','.'))>0))return 'Escribe el monto del producto a cobrar.';return ''}
   if(st.paso===ULT){if(String(st.nom).trim().length<2)return 'Escribe tu nombre.';if(!t9(st.tel))return 'Escribe tu celular: 9 dígitos, o con + y código de país.';
     if(TIPO==='encomienda'){if(!/^(\d{8}|\d{11})$/.test(dig(st.edni)))return 'Escribe tu DNI (8 dígitos) o RUC (11).';for(let k=0;k<nPaq();k++){const o=P(k),pq=nPaq()>1?' (paquete '+(k+1)+')':'';if(!(k&&o.igual)){if(String(o.rn||'').trim().length<2)return 'Escribe el nombre de quien recibe'+pq+'.';if(!/^\d{8}$/.test(dig(o.rdni)))return 'El DNI de quien recibe tiene 8 dígitos'+pq+'.';if(o.rtel&&!t9(o.rtel))return 'Revisa el celular de quien recibe'+pq+': 9 dígitos, o con + y código de país.'}if(!o.pa)return 'Elige quién paga el envío de la agencia'+pq+'.'}}
-    if(!st.met)return 'Elige cómo pagas.';
+    if(!st.met)return 'Elige cómo pagas.';if(!ADM&&st.met==='efectivo'&&!LOGC())return 'Inicia sesión para pagar en efectivo.';
     if(st.comp==='boleta'&&st.cdoc&&!/^\d{8}$/.test(dig(st.cdoc)))return 'El DNI de la boleta tiene 8 dígitos.';
     if(st.comp==='factura'){if(!/^(10|15|17|20)\d{9}$/.test(dig(st.cdoc)))return 'Escribe un RUC válido de 11 dígitos.';if(String(st.cnom||'').trim().length<2)return 'Escribe la razón social.'}}
   return ''}
@@ -461,6 +463,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-a
   if(b.dataset.rmpaq){st.paqs.splice(+b.dataset.rmpaq-1,1);st.costo=null;err('');guarda();pintar();return}
   if(b.dataset.met){st.met=st.met===b.dataset.met?'':b.dataset.met;err('');pintar();return}
   const r=b.dataset.r;
+  if(r==='loginEf'){guarda();if(typeof window.pdCuentaModal==='function')window.pdCuentaModal();else location.href='/tienda/?tab=perfil';return}
   if(r==='ptadd'){const K=PTK(),RK=PTR(),cur=st[K];if(!cur){err(TIPO==='compra'?'Primero marca en el mapa dónde compramos.':'Primero marca en el mapa dónde recogemos.');return}PTS().push({lat:cur.lat,lng:cur.lng,txt:(K==='lug'&&!PTS().length&&String(st.lugar||'').trim())?String(st.lugar).trim():(cur.txt||''),ref:RK?(st[RK]||''):''});st[K]=null;if(RK)st[RK]='';if(K==='lug')st.lugSkip=false;st.costo=null;err('');guarda();try{$('iRef').value=''}catch(_){}pintar();window.scrollTo({top:0,behavior:'smooth'});return}
   if(r&&r.indexOf('ptdel:')===0){PTS().splice(+r.slice(6),1);st.costo=null;err('');guarda();pintar();return}
   if(r&&r.indexOf('itadd:')===0){const f=r.slice(6);itRows(f).push({c:'',t:''});pintar();setTimeout(()=>{const L=document.querySelectorAll('[data-it^="'+f+'|"][data-it$="|c"]');const x=L[L.length-1];if(x)x.focus()},30);return}
