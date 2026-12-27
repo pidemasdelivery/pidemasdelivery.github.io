@@ -237,7 +237,7 @@ body.conbar .waf{bottom:96px}
 <div class="w" id="vista" hidden></div>
 <div class="w" id="inicio">
   <section class="hero esp" id="hero"><script>
-(function(){var h=document.getElementById('hero');function ap(c){if(!c)return false;h.style.backgroundImage='url("'+String(c.portada_url||'/elixir/fondo1.webp').replace(/"/g,'%22')+'")';h.dataset.pm=JSON.stringify({e:c.etiqueta||'',t:c.titulo||'',s:c.subtitulo||''});return true}
+(function(){var h=document.getElementById('hero');function ap(c){if(!c)return false;h.style.backgroundImage=c.portada_url==='ninguna'?'none':'url("'+String(c.portada_url||'/elixir/fondo1.webp').replace(/"/g,'%22')+'")';h.dataset.pm=JSON.stringify({e:c.etiqueta||'',t:c.titulo||'',s:c.subtitulo||''});return true}
 var c=null;try{c=JSON.parse(localStorage.getItem('elixir_pm')||'null')}catch(_){}
 window.__elxHero=function(x,guarda){ap(x||{});try{if(guarda)localStorage.setItem('elixir_pm',JSON.stringify({portada_url:x&&x.portada_url||'',etiqueta:x&&x.etiqueta||'',titulo:x&&x.titulo||'',subtitulo:x&&x.subtitulo||''}))}catch(_){}
   var d={};try{d=JSON.parse(h.dataset.pm||'{}')}catch(_){}var k=document.getElementById('hKick'),t=document.getElementById('hTit'),s=document.getElementById('hSub');
