@@ -40,13 +40,15 @@ button{font-family:inherit}
 textarea.in{padding:12px 14px;min-height:74px;resize:vertical}
 /* portada */
 .hero.esp>*{opacity:0}.hero>*{transition:opacity .25s}
-.hero{position:relative;background:#141C2E center/cover no-repeat;color:#FFFFFF;overflow:hidden;padding:44px 20px 28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero{position:relative;background:#141C2E center/cover no-repeat;color:#FFFFFF;overflow:hidden;padding:70px 20px 28px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,11,.92) 0%,rgba(11,11,11,.55) 55%,rgba(11,11,11,.25) 100%)}
 .hero .bg{display:none}
 .kick{position:relative;z-index:1;font-size:12px;font-weight:800;letter-spacing:.16em;color:#F5B800}
-h1{position:relative;z-index:1;margin:8px 0 0;font-family:Montserrat,sans-serif;font-weight:900;font-size:40px;line-height:1.02}
+h1{position:relative;z-index:1;margin:8px 0 0;font-family:Montserrat,sans-serif;font-weight:900;font-size:44px;line-height:1.02}
 .lead{position:relative;z-index:1;margin:10px 0 0;font-size:15px;line-height:1.5;color:#D9D1C6;max-width:300px}
-.est{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#EDE6DC}
+.est{position:absolute;z-index:1;top:18px;left:20px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#FFFFFF;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 12px;max-width:calc(100% - 40px);box-sizing:border-box}
+.ctas{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ctas .cta{margin-top:0}
+.cta2[hidden]{display:none}.cta2{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #F5B800;color:#F5B800;font-weight:800;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}
 .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80}.dot.off{background:#F87171}
 .cta{position:relative;z-index:1;align-self:flex-start;margin-top:16px;min-height:48px;padding:0 22px;border-radius:999px;background:#F5B800;color:#0B0B0B;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;cursor:pointer}
 /* bloques */
@@ -250,7 +252,7 @@ setTimeout(function(){if(h.classList.contains('esp'))window.__elxHero(c||{},fals
     <h1 id="hTit">Brinda<br>con todo.</h1>
     <p class="lead" id="hSub">Whisky, ron, espumantes y cervezas con delivery en Piura.</p>
     <div class="est" id="est"><span class="dot"></span><span>Cargando horario…</span></div>
-    <a class="cta" href="#favs">Haz tu pedido<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="ctas"><a class="cta" href="#favs">Haz tu pedido<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="cta2" id="hOfe" href="#sec-ofertas" hidden>Ver ofertas</a></div>
   </section>
 
   <section class="s first" id="resBus" hidden>
@@ -909,6 +911,7 @@ fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/suscribir_ofertas',{
 })();
 </script>
 <script>(function(){function hh(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}hh();addEventListener('load',hh);addEventListener('resize',hh);setTimeout(hh,800)})();</script>
+<script>(function(){function v(){var a=document.getElementById('hOfe');if(a)a.hidden=!document.getElementById('sec-ofertas')}setTimeout(v,600);setTimeout(v,2500);addEventListener('load',v)})();</script>
 </body>
 
 </html>
