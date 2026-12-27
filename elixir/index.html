@@ -50,8 +50,8 @@ h1{position:relative;z-index:1;margin:8px 0 0;font-family:Montserrat,sans-serif;
 .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80}.dot.off{background:#F87171}
 .cta{position:relative;z-index:1;align-self:flex-start;margin-top:16px;min-height:48px;padding:0 22px;border-radius:999px;background:#F5B800;color:#0B0B0B;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;cursor:pointer}
 /* bloques */
-.s{padding:22px 0 22px;border-top:1px solid #EDE6DD;scroll-margin-top:84px}
-.bn{scroll-margin-top:84px}
+.s{padding:22px 0 22px;border-top:1px solid #EDE6DD;scroll-margin-top:var(--hh,84px)}
+.bn{scroll-margin-top:var(--hh,84px)}
 .s.first{border-top:0}
 .sh{display:flex;align-items:center;gap:14px;padding:0 16px 14px}
 .sh h2{margin:0;font-family:Montserrat,sans-serif;font-weight:800;font-size:21px;flex:1;min-width:0}
@@ -891,6 +891,7 @@ fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/suscribir_ofertas',{
   addEventListener('hashchange',function(){setTimeout(marca,80)});
 })();
 </script>
+<script>(function(){function hh(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}hh();addEventListener('load',hh);addEventListener('resize',hh);setTimeout(hh,800)})();</script>
 </body>
 
 </html>
