@@ -872,8 +872,13 @@ document.addEventListener('touchstart',function(e){var r=e.target.closest&&e.tar
 document.addEventListener('touchstart',function(e){var r=fila(e);T=r?{r:r,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true,capture:true});
 document.addEventListener('touchmove',function(e){if(!T)return;var dx=Math.abs(e.touches[0].clientX-T.x),dy=Math.abs(e.touches[0].clientY-T.y);if(dx>8&&dx>dy){P.set(K(T.r),Date.now()+6000);T=null}},{passive:true,capture:true});
 document.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){var r=fila(e);if(r)P.set(K(r),Date.now()+6000)}},{passive:true,capture:true});
+/* cada carrusel avanza solo mientras se ve; al aparecer en pantalla empieza desde el primer producto */
+var VIS=new Map(),OBS=new WeakSet(),io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){var r=en.target;if(!r.isConnected)return;var k=K(r),antes=VIS.get(k);VIS.set(k,en.isIntersecting);
+  if(en.isIntersecting&&!antes&&(P.get(k)||0)<=Date.now()){r.style.scrollBehavior='auto';r.scrollLeft=0;r.style.scrollBehavior='';P.set(k,Date.now()+2500)}})},{threshold:0.35}):null;
+function vigila(){if(!io)return;document.querySelectorAll('.row.nos:not(.grid)').forEach(function(r){if(!OBS.has(r)){OBS.add(r);io.observe(r)}})}
+setInterval(vigila,700);vigila();
 setInterval(function(){if(document.hidden)return;var ck=document.getElementById('ck');if(ck&&!ck.hidden&&ck.offsetParent)return;var ahora=Date.now();
-document.querySelectorAll('.row.nos:not(.grid)').forEach(function(r){if((P.get(K(r))||0)>ahora)return;var hs=r.children;if(hs.length<2)return;var max=r.scrollWidth-r.clientWidth;if(max<4)return;
+document.querySelectorAll('.row.nos:not(.grid)').forEach(function(r){if((P.get(K(r))||0)>ahora)return;if(io&&!VIS.get(K(r)))return;var hs=r.children;if(hs.length<2)return;var max=r.scrollWidth-r.clientWidth;if(max<4)return;
 var base=hs[0].offsetLeft,x=r.scrollLeft,dest=null;
 for(var i=1;i<hs.length;i++){var o=hs[i].offsetLeft-base;if(o>x+4){dest=o;break}}
 if(dest===null||x>=max-4)dest=0;else if(dest>max)dest=max;
