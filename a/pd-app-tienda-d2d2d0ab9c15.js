@@ -701,6 +701,16 @@
 .pyF{border:1px solid #C4410C;border-top:0;border-radius:0 0 18px 18px;overflow:hidden;background:#FFF9F5}
 .pyF iframe{display:block;width:100%;height:calc(100dvh - 170px);min-height:520px;border:0}
 
+/* negocio: solo logo (sin portada) */
+.list .ng.ngL{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px!important;border-radius:18px}
+.list .ng.ngL .lg{width:64px;height:64px;flex:0 0 64px;border-radius:16px;background-color:#FFFFFF;background-size:contain;background-position:center;background-repeat:no-repeat}
+.list .ng.ngL .tx>b{padding-right:0}
+.list .ng.ngL .tx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .ng.ngL .tx small.ngAb{font-size:12.5px;color:#9A330A;font-weight:600}
+.list .ng.ngL>.st{position:static;align-self:flex-start;flex:none;height:24px;line-height:24px;font-size:12px;padding:0 9px}
+.list .ng.ngL>.st.on{background:#E9F6EE;color:#0F5E2E}.list .ng.ngL>.st.off{background:#F6EFE9;color:#6B5E55}.list .ng.ngL>.st.warn{background:#FFF4EC;color:#9A330A}
+.list .fav.ngF3{position:absolute;right:10px;bottom:8px;top:auto;left:auto}
+
 `;
   /* Lo de la tienda vieja que queda debajo se esconde mientras se ve la app nueva */
   const ESTILO_DOC=`html.pdtApp body{overflow:hidden!important}
@@ -903,7 +913,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const d=r=>{const x=dist(r);return x==null?1e9:x};
     L=L.slice().sort((a,b)=>F.filtro==='cerca'?d(a)-d(b):(pos(a)-pos(b))||(abierto(b)-abierto(a))||(fv.includes(String(b.id))-fv.includes(String(a.id)))||nomN(a).localeCompare(nomN(b),'es'));
     if(F.ver==='prod'&&!ql)return vitrinaHtml(L);
-    const filaNeg=(r,s,km,t,f)=>{const cv=r.imagen_url||'';return `<div style="position:relative"><button type="button" class="ng ngC${s.tipo==='off'?' off':''}" data-neg="${E(r.id)}"><span class="ngCi${cv?'':' sin'}"${cv?` style="background-image:url('${E(cv)}');background-position:${/^(100|\d{1,2})% (100|\d{1,2})%$/.test(r.portada_pos||'')?r.portada_pos:'50% 50%'}"`:''}><span class="st ${E(s.tipo)}">${E(s.pill)}</span></span><span class="ngCb"><span class="tx"><b>${nomH(r)}</b><span>${E([catN(r),t,km!=null?km.toFixed(1)+' km':''].filter(Boolean).join(' · '))}</span>${s.tipo==='off'&&/^Abre /.test(s.txt||'')?`<small class="ngAb">${E(s.txt.replace(/\.$/,''))}</small>`:''}</span></span></button><button type="button" class="fav ngF2${f?' on':''}" data-fav="${E(r.id)}" aria-label="${f?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${f}">${IC.heart}</button></div>`};
+    const filaNeg=(r,s,km,t,f)=>`<div style="position:relative"><button type="button" class="ng ngL${s.tipo==='off'?' off':''}" data-neg="${E(r.id)}">${logoHtml(r)}<span class="tx"><b>${nomH(r)}</b><span>${E([catN(r),t,km!=null?km.toFixed(1)+' km':''].filter(Boolean).join(' · '))}</span>${s.tipo==='off'&&/^Abre /.test(s.txt||'')?`<small class="ngAb">${E(s.txt.replace(/\.$/,''))}</small>`:''}</span><span class="st ${E(s.tipo)}">${E(s.pill)}</span></button><button type="button" class="fav ngF3${f?' on':''}" data-fav="${E(r.id)}" aria-label="${f?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${f}">${IC.heart}</button></div>`;
     let h=L.map(r=>{const s=estado(r),km=dist(r),t=tiempo(r),f=fv.includes(String(r.id));return filaNeg(r,s,km,t,f)}).join('');
     /* Igual que la carta de un negocio: los negocios van separados por categoría */
     const cs=[...new Set(L.map(catN).filter(Boolean))];
