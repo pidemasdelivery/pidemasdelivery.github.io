@@ -1404,7 +1404,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const tst=TS?`<div class="tst ${TS.k}" role="status"><span class="ti">${TS.k==='e'?S('<path d="M12 7v6"/><path d="M12 17h.01"/>'):TS.k==='n'?S('<path d="M12 8h.01"/><path d="M12 11v6"/>'):IC.check}</span><span>${E(TS.t)}</span></div>`:'';
     const k=(HO?HO.t+(HO.n||0):'')+'|'+sh+tst;if(k===hKey)return;
     const st=hRoot.querySelector('.hb'),y=st?st.scrollTop:0,mismo=hKey&&HO&&(hKey.startsWith(HO.t+(HO.n||0)+'|')||hRoot.__ho===HO);hRoot.__ho=HO;hKey=k;
-    hRoot.innerHTML=`<style>${ESTILO}${HOJA_CSS}</style>${v&&v.css?v.css:''}${sh}${tst}`;
+    hRoot.innerHTML=`<style>${ESTILO}${HOJA_CSS}${window.__BKC||''}</style>${v&&v.css?v.css:''}${sh}${tst}`;
     {const t=HO?HO.t:null;if(mismo||(t&&hRoot.__qt===t&&Date.now()-(hRoot.__qtT||0)<600000)){hRoot.querySelectorAll('.qs,.hbg').forEach(x=>{x.style.animation='none'})}hRoot.__qt=t;hRoot.__qtT=Date.now()}
     const nb=hRoot.querySelector('.hb');if(nb&&mismo)nb.scrollTop=y;
     if(HO&&HO.despues)try{HO.despues(hRoot)}catch(e){console.warn(e)}
@@ -1682,7 +1682,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
     const cx=(root.querySelector('.chsHome')||{}).scrollLeft||0,carM=[...root.querySelectorAll('.pdCarS')].map(z=>[z.scrollLeft,z.__t||0]),vtM=[...root.querySelectorAll('.vtS')].map(z=>z.scrollLeft);
     /* al elegir categoría: la fila de categorías se queda quieta en su sitio */
     const anc=alCat&&root.__pag===pag&&root.querySelector('.chsHome')?root.querySelector('.chsHome').getBoundingClientRect().top:null;
-    const html=`<style>${ESTILO}${window.__NEGC||''}</style><div class="app${sub==='seguir'?' segP':''}${sub==='carrito'?' ckP':''}">${v.head}<div class="list">${v.body}</div>${v.foot?`<div class="foot">${v.foot}</div>`:''}${nav()}</div>`;
+    const html=`<style>${ESTILO}${window.__NEGC||''}${window.__BKC||''}</style><div class="app${sub==='seguir'?' segP':''}${sub==='carrito'?' ckP':''}">${v.head}<div class="list">${v.body}</div>${v.foot?`<div class="foot">${v.foot}</div>`:''}${nav()}</div>`;
     /* misma página: solo se cambia lo que cambió (no se rehacen fotos ni estilos; agregar al carrito se siente al instante) */
     if(root.__pag===pag&&root.querySelector(':scope>.app')){try{const t=document.createElement('template');t.innerHTML=html;morfar(root,t.content)}catch(err){console.warn(err);root.innerHTML=html}}
     else root.innerHTML=html;
@@ -1911,6 +1911,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
   window.pdAppTienda={pintar,ir,abrirNeg,navH:()=>0,st:()=>({sub,tab,ck:ck(),cls:document.documentElement.className})};
 })();
 
+window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
 .nC{display:flex;flex-direction:column;gap:10px}
 .nCr{display:flex;align-items:center;gap:12px}

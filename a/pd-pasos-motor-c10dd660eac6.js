@@ -27,7 +27,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 @keyframes entra{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 .top{background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
 .row{display:flex;align-items:center;gap:12px}
-.back{width:44px;height:44px;flex:0 0 44px;border-radius:12px;border:1px solid #F1E4DA;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#1F1A17;padding:0;cursor:pointer}
+.back{width:30px;height:44px;flex:0 0 30px;border-radius:0;border:0;background:transparent;display:flex;align-items:center;justify-content:flex-start;color:#1F1A17;padding:0;margin-right:-4px;cursor:pointer}.back svg{width:26px;height:26px}
 .ttl{flex:1 1 0%;min-width:0}
 .kick{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B5E55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h1{font-size:20px;font-weight:800;line-height:1.2}
