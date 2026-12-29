@@ -189,7 +189,6 @@ function pdCerrado(){const H=document.documentElement,fin=()=>{H.classList.remov
     <h1 id="pdCerT">Estamos cerrados</h1><p class="vu">Volvemos a recibir pedidos<b>${pa} a las ${t(HOR.abre)}</b></p>
     <div class="tb">${filas}</div>
     <button type="button" class="bp" id="pdCerP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Programar un pedido</button>
-    <a class="bs" href="/seguir/">Seguir mi pedido</a>
     <p class="nt">Elige el servicio y programa la entrega. Lo atendemos apenas abramos.</p></div>`;
   if(nuevo)document.body.appendChild(el);H.classList.add('pdCerr');
   document.getElementById('pdCerP').onclick=()=>{try{sessionStorage.setItem('pdCerVisto','1')}catch(_){}fin()};
