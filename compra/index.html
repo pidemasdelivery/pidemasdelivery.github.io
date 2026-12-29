@@ -400,7 +400,8 @@ function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
   const map={iLug:'lugar',iDet:'detalle',iApr:'aprox',iEd:'edni',iCd:'cdoc',iCn:'cnom',iCf:'cdir',iCa:'cadm',iRt:'rtel',iNom:'nom',iTel:'tel',iPc:'pc',iQue:'que',iCob:'cob'};
   for(const k in map){const x=v(k);if(x!==undefined)st[map[k]]=x}
   document.querySelectorAll('[data-pk]').forEach(el=>{const [k,f]=el.dataset.pk.split('|');const o=P(+k);if(o)o[f]=el.value});guarda()}
-function valida(){if(ADM)return '';/* en el admin se puede crear aunque falten datos *//* también se acepta el usuario de WhatsApp: @usuario (3 a 35 letras, números, punto o guion bajo) */
+function lugNom(){if(TIPO!=='compra'||MAPAS[st.paso]!=='lug'||PTS().length)return;const qb=$('qB'),q=String((qb&&qb.value)||'').trim(),t=String((st.lug&&st.lug.txt)||'').trim();const nm=t&&!/^ubicaci[oó]n marcada$/i.test(t)?t:(q&&!/^https?:/i.test(q)?q:t);if(nm)st.lugar=nm.slice(0,150)}
+function valida(){lugNom();if(ADM)return '';/* en el admin se puede crear aunque falten datos *//* también se acepta el usuario de WhatsApp: @usuario (3 a 35 letras, números, punto o guion bajo) */
 const esUsu=x=>/^@[a-z0-9._]{3,35}$/i.test(String(x||'').trim())&&/[a-z]/i.test(String(x||''));
 const telN=x=>esUsu(x)?String(x).trim().toLowerCase():dig(x).replace(/^00/,'').replace(/^51(?=9\d{8}$)/,'');
 const telV=x=>esUsu(x)?String(x).trim().toLowerCase():dig(x).slice(-9);
@@ -410,7 +411,7 @@ const t9=x=>esUsu(x)||/^(9\d{8}|[1-9]\d{9,14})$/.test(dig(x).replace(/^00/,'').r
     else if(TIPO==='encomienda'){for(let k=0;k<nPaq();k++){const o=P(k),pq=nPaq()>1?' del paquete '+(k+1):'';if(String(o.destino||'').trim().length<2)return 'Escribe a qué ciudad va'+(pq||' tu encomienda')+'.';if(!o.agencia)return 'Elige la agencia'+pq+'.';if(o.agencia==='otra'&&String(o.ago||'').trim().length<2)return 'Escribe el nombre de la agencia'+pq+'.';if(!o.tipo)return 'Elige el tamaño'+(pq||' de tu encomienda')+'.'}}}
   if(MAPAS[st.paso]==='rec'&&!st.rec)return 'Marca dónde recogemos.';
   if(MAPAS[st.paso]==='ubi'&&!st.ubi)return TIPO==='compra'?'Marca dónde te llevamos la compra.':TIPO==='recojo'?'Marca dónde entregamos.':'Marca dónde recogemos tu encomienda.';
-  if(MAPAS[st.paso]==='lug'&&TIPO==='compra'&&!PTS().length&&String(st.lugar||'').trim().length<2)return 'Escribe dónde compramos.';
+  if(MAPAS[st.paso]==='lug'&&TIPO==='compra'&&!PTS().length&&String(st.lugar||'').trim().length<2)return 'Busca el lugar donde compramos.';
   if(MAPAS[st.paso]==='lug'&&!st.lug&&!st.lugSkip)return 'Marca en el mapa dónde compramos, o toca «No sé dónde».';
   if(st.paso===ULT){if(!abierto()&&!ADM&&st.cuando!=='prog')return 'Ahora estamos cerrados. Programa tu pedido.';if(st.cuando==='prog'&&(!st.pd||!st.ph))return 'Elige el día y la hora para programar tu pedido.'}
   if(st.paso===ULT&&TIPO==='recojo'){if(String(st.nom).trim().length<2)return 'Escribe el nombre de quien envía.';if(!t9(st.tel))return 'Revisa el celular de quien envía: 9 dígitos, con + y código de país, o @usuario de WhatsApp.';if(String(st.rn||'').trim().length<2)return 'Escribe el nombre de quien recibe.';if(!t9(st.rtel))return 'Revisa el celular de quien recibe: 9 dígitos, con + y código de país, o @usuario de WhatsApp.';if(!st.qp)return 'Elige quién paga el delivery.';if(!st.met)return 'Elige cómo paga.';if(!ADM&&st.met==='efectivo'&&!LOGC())return 'Inicia sesión para pagar en efectivo.';if(st.cobOn&&!(Number(String(st.cob).replace(',','.'))>0))return 'Escribe el monto del producto a cobrar.';return ''}
@@ -507,14 +508,14 @@ function iniMapa(){if(mapa)return;mapa=L.map('mapa',{zoomControl:false}).setView
   mapa.on('click',e=>poner({lat:e.latlng.lat,lng:e.latlng.lng}))}
 function sincMk(){const q=st[PK];try{if(!q){if(mk){mk.remove();mk=null}return}if(!mk){mk=L.marker([q.lat,q.lng],{icon:pin(),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const z=mk.getLatLng();st[PK]={lat:z.lat,lng:z.lng,txt:''};st.costo=null;textosUbi();nombre()})}else mk.setLatLng([q.lat,q.lng])}catch(_){}}
 /* compra: el nombre del lugar se escribe en el mismo paso del mapa (antes estaba repetido en el paso 1) */
-function lugUbi(L0){const u=$('uLug');if(!u)return;const on=TIPO==='compra'&&L0&&!PTS().length;if(!on){if(u.innerHTML)u.innerHTML='';return}
+function lugUbi(L0){const u=$('uLug');if(!u)return;if(u.innerHTML)u.innerHTML='';return;/* el nombre del lugar sale del buscador del mapa */
   const il=$('iLug');if(!il){u.innerHTML=`<div class="cd"><label class="k" for="iLug">Nombre del lugar</label>${fld('iLug',IC.s,'Ej. Metro de Grau, mercado, botica',st.lugar,'maxlength="150"')}<div id="lSug">${lugSug()}</div></div>`}
   else if(document.activeElement!==il){il.value=st.lugar||'';$('lSug').innerHTML=lugSug()}}
 function textosUbi(){const L0=PK==='lug';lugUbi(L0);
   const RC=PK==='rec';
   const lgN=String(st.lugar||'').trim();
   $('uT').textContent=RC?'¿Dónde recogemos?':L0?(PTS().length?'¿Dónde queda el lugar '+(PTS().length+1)+'?':'¿Dónde compramos?'):TIPO==='compra'?'¿Dónde te llevamos la compra?':TIPO==='recojo'?'¿Dónde entregamos?':'¿Dónde recogemos tu encomienda?';
-  $('uS').textContent=RC?'Marca el punto donde el motorizado recoge.':TIPO==='recojo'?'Marca el punto donde el motorizado entrega.':L0?(PTS().length?'Búscalo o márcalo en el mapa para calcular el delivery.':'Escribe el lugar y márcalo en el mapa para calcular el delivery.'):TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
+  $('uS').textContent=RC?'Marca el punto donde el motorizado recoge.':TIPO==='recojo'?'Marca el punto donde el motorizado entrega.':L0?'Búscalo o márcalo en el mapa para calcular el delivery.':TIPO==='compra'?'Marca tu ubicación para que el motorizado llegue sin perderse.':'Marca dónde está la encomienda para que el motorizado la recoja.';
   $('ubK').textContent=RC?'Recojo':L0?'Lugar de compra':TIPO==='compra'||TIPO==='recojo'?'Entrega':'Recojo';$('iRef').value=(RC?st.refRec:st.ref)||'';$('iRef').closest('.cd').classList.toggle('hide',L0);
   {const qb=$('qB');if(qb)qb.placeholder=cliPaso()?'Buscar cliente, lugar o dirección':'Buscar lugar, dirección o enlace'}
   const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);if(L0&&!q&&lgN&&!$('qB').value)$('qB').value=lgN;$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
