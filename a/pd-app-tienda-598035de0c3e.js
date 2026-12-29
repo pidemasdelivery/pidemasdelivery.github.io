@@ -931,8 +931,8 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     if(!r&&(window.pdNegNoDisp||R().length))return {head:top('Negocio','No disponible',back('inicio')),body:'<div class="vac">Este negocio no está disponible en la tienda por ahora.</div>'};
     if(!r)return {head:top('Negocio','Cargando…',back('inicio')),body:'<div class="load"><span class="eq" aria-hidden="true"></span>Cargando…</div>'};
     const fv=favs().includes(String(r.id));
-    const head=`<div class="hd h7"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="${window.__LGI}" alt="" class="h7i"><img src="${window.__LGT}" alt="pidemas.pe" class="h7t"></a>${cartBtn()}</div></div>`;
-    const filaN=(()=>{const fv2=favs().includes(String(r.id)),sb=[catN(r),r.ubicacion_publica===false?'Solo delivery':String(r.direccion||'').split(',')[0]].filter(Boolean).join(' · ');return `<div class="nCh">${back('inicio','Volver al inicio')}<span class="nCl">${logoHtml(r,true)}</span><span class="nCt"><b>${E(nomN(r))}</b>${sb?`<span>${E(sb)}</span>`:''}</span><button type="button" class="ib nCf${fv2?' on':''}" data-fav="${E(r.id)}" aria-label="${fv2?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${fv2}">${IC.heart}</button></div>`})();
+    const head=top(nomN(r),'Compra aquí',back('inicio','Volver al inicio'));
+    const filaN=(()=>{const fv2=favs().includes(String(r.id)),sb=[catN(r),r.ubicacion_publica===false?'Solo delivery':String(r.direccion||'').split(',')[0]].filter(Boolean).join(' · ');return `<div class="nCh"><span class="nCl">${logoHtml(r,true)}</span><span class="nCt"><b>${E(nomN(r))}</b>${sb?`<span>${E(sb)}</span>`:''}</span><button type="button" class="ib nCf${fv2?' on':''}" data-fav="${E(r.id)}" aria-label="${fv2?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${fv2}">${IC.heart}</button></div>`})();
     const s=estado(r),c=carta(r.id);
     let h='';
     if(!c.data)return {head,body:h+(c.err?`<div class="err">No se pudo cargar la carta: ${E(c.err)}</div>`:'<div class="load"><span class="eq" aria-hidden="true"></span>Cargando la carta…</div>')};
@@ -1917,7 +1917,7 @@ window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.
 window.__NEGC=`
 .nC{display:flex;flex-direction:column;gap:10px}
 .nCr{display:flex;align-items:center;gap:12px}
-.nCh{display:flex;gap:10px;align-items:center;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:10px 12px 10px 6px}.nCh .bk.bkv{margin-right:-6px!important}.nCl{flex:none;width:44px;height:44px;display:flex}.nCl>*{width:44px!important;height:44px!important;min-width:0!important;border-radius:12px!important;margin:0!important}
+.nCh{display:flex;gap:12px;align-items:center;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:10px 12px}.nCh .bk.bkv{margin-right:-6px!important}.nCl{flex:none;width:44px;height:44px;display:flex}.nCl>*{width:44px!important;height:44px!important;min-width:0!important;border-radius:12px!important;margin:0!important}
 .nCt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nCt b{font-size:18px;font-weight:800;color:#1F1A17;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nCt span{font-size:13px;color:#6B5E55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .row.nCh>.ib.bk.bkv:first-child{border:0!important;background:transparent!important;width:28px!important;height:44px!important;flex:0 0 28px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important}.top .row.nCh>.ib.bk svg{width:26px!important;height:26px!important}.ib.nCf{color:#6B5E55}.ib.nCf.on{color:#C4410C}.ib.nCf.on svg{fill:currentColor}
 .nCg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
