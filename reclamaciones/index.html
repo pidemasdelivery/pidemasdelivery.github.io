@@ -18,7 +18,7 @@ a{color:#C4410C;font-weight:700}
 .nav{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 20px;padding-bottom:2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto;padding:5px 11px;border-radius:999px;border:1px solid #F1E4DA;background:#FFFFFF;color:#6B5E55;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}.nav a.on{background:#FFF4EE;border-color:#F6C9AE;color:#9A330A;font-weight:700}
 .fld{display:flex;flex-direction:column;gap:6px;margin:12px 0}
 .fld label{font-size:15px;font-weight:700;color:#1F1A17}
-.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;border:1.5px solid #F1E4DA;border-radius:14px;padding:12px 14px;background:#FFFFFF;color:#1F1A17}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;border:1px solid #E9DFD6;border-radius:14px;padding:12px 14px;min-height:52px;box-sizing:border-box;background:#FBF7F3;color:#1F1A17}
 .fld textarea{min-height:110px;resize:vertical}
 .opc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .doc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;margin:12px 0}.doc .fld{min-width:0}.doc input,.doc select{width:100%;box-sizing:border-box}
@@ -31,6 +31,10 @@ input,select,textarea{accent-color:#C4410C}
 .opc label:has(input:checked){border-color:#C4410C;background:#FFF4EE}
 .wab{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #CDEBD6;background:#F0FAF3;color:#15803D;font-size:14px;font-weight:700;text-decoration:none}
 @media print{.np{display:none}}
+
+/* formulario dentro de una tarjeta blanca, como los demás formularios */
+#fr{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:16px;margin-top:14px}
+#fr h2:first-child{margin-top:0}
 </style><style id="pd-alinear">.w>a:first-child{display:block;line-height:0}.logo{margin:18px 0 18px!important}.w>.nav{margin:0 0 20px!important;padding:0!important}.w>h1{margin-top:0!important}.pdal-nav a,.nav a{box-sizing:border-box!important;height:27px!important;line-height:1!important;display:inline-flex!important;align-items:center!important;padding:0 11px!important;font-size:12.5px!important}</style><script src="/a/pd-sin-tirar-7c274dd83c.js"></script><script src="/a/pd-sin-copiar-d284ebbfa7.js"></script><style id="pd-cab">.pdTop{margin-bottom:20px!important}.pdTop+header.top{margin-top:-8px!important;padding-top:6px!important}</style><style id="pd-tabs-seg">/* Pestañas: cuadrícula de 2 por 2 (todas se leen completas) */
 html body nav.nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:6px!important;margin:0 0 20px!important;background:#FFFFFF!important;border:1px solid #E9DFD6!important;border-radius:14px!important;overflow:visible!important;box-sizing:border-box!important}
 html body nav.nav a{box-sizing:border-box!important;min-width:0!important;min-height:44px!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:8px 6px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#1F1A17!important;font-size:14px!important;font-weight:600!important;line-height:1.25!important;text-decoration:none!important;white-space:normal!important;box-shadow:none!important}
@@ -38,7 +42,7 @@ html body nav.nav a.on{background:#C4410C!important;color:#FFFFFF!important;font
 @media (min-width:640px){html body nav.nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 <script>addEventListener('DOMContentLoaded',function(){try{var a=document.querySelector('nav.nav a.on'),n=a&&a.parentNode;if(n&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-12}catch(e){}})</script>
-<style id="pd-alinea">@media (max-width:640px){.w>h1,.w>h2,.w>h3,.w>p,.w>ul,.w>ol,.w>form>h2,.w>form>p{margin-left:12px!important;margin-right:12px!important}}</style><link rel="stylesheet" href="/pd-unif.css?v=202612290924"></head><body><header class="pdTop" style="position:sticky;top:0;z-index:1000;background:#FFFFFF;border-bottom:1px solid #F1E4DA;margin:0"><div style="max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center"><a href="/" aria-label="pidemas.pe" style="display:flex;align-items:center;gap:12px;text-decoration:none;line-height:0"><img src="/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;display:block;flex:none"><img src="/pidemas-texto.png" alt="pidemas.pe" height="26" style="height:26px;width:auto;display:block"></a></div></header><div class="w">
+<style id="pd-alinea">@media (max-width:640px){.w>h1,.w>h2,.w>h3,.w>p,.w>ul,.w>ol,.w>form>h2,.w>form>p{margin-left:12px!important;margin-right:12px!important}}</style><link rel="stylesheet" href="/pd-unif.css?v=202612290934"></head><body><header class="pdTop" style="position:sticky;top:0;z-index:1000;background:#FFFFFF;border-bottom:1px solid #F1E4DA;margin:0"><div style="max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center"><a href="/" aria-label="pidemas.pe" style="display:flex;align-items:center;gap:12px;text-decoration:none;line-height:0"><img src="/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;display:block;flex:none"><img src="/pidemas-texto.png" alt="pidemas.pe" height="26" style="height:26px;width:auto;display:block"></a></div></header><div class="w">
 
 <nav class="nav np"><a href="/terminos/">Términos</a><a href="/devoluciones/">Devoluciones</a><a href="/privacidad/">Privacidad</a><a href="/reclamaciones/" class="on" aria-current="page">Libro de Reclamaciones</a></nav>
 <h1>Libro de Reclamaciones</h1>
