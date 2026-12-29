@@ -854,8 +854,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     let c=cot;try{const x=await cargarCot(cot.id);if(x)c=x}catch(_){}
     if(c.pedido&&l==='envia'||l==='recibe'&&c.pedido){dEst[l].abierto=false;if(c.pedido)dEst[l].completo=true;datosEstado(l,'ok');return}
     const ov=document.createElement('div');ov.id='pdDatosOv';
-    ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(31,26,23,.45)';
-    ov.innerHTML='<div role="dialog" aria-modal="true" class="dfH"><div class="dfG"></div>'
+    /* página completa (no hoja que sube desde abajo) */
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:stretch;justify-content:center;background:#FFF9F5';
+    ov.innerHTML='<div role="dialog" aria-modal="true" class="dfH" style="max-height:none;height:100%;border-radius:0;padding-top:calc(env(safe-area-inset-top,0px) + 18px)">'
       +'<div class="dfT">'+(YO&&l==='recibe'?'Datos de tu cliente':d.tit)+'</div><p class="dfX">'+(YO&&l==='recibe'?'El pedido llega a Pidemás con los datos de tu negocio y los de tu cliente.':l==='recibe'&&neg&&neg.slug?'Escribe tu nombre, número y dirección. Tu pedido llega a Pidemás y te avisamos.':d.tx)+'</p>'
       +'<div class="dfC"><label class="dfL"><span>'+(l==='envia'?'Tu nombre o el de tu negocio':YO?'Nombre de tu cliente':'Tu nombre')+'</span><span class="dfI"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><input data-f="n" placeholder="Ej. Ana Torres" maxlength="80" autocomplete="name" value="'+esc(c[d.k+'_nombre']||(l==='envia'?c.nombre:'')||'')+'"></span></label>'
       +'<label class="dfL"><span>'+(YO&&l==='recibe'?'Celular de tu cliente':'Tu celular')+'</span><span class="dfI"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></i><input data-f="t" placeholder="9 dígitos" inputmode="tel" maxlength="16" autocomplete="tel" value="'+esc(c[d.k+'_telefono'])+'"></span></label>'
@@ -864,10 +865,17 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       +'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><button type="button" class="dfOp" data-pd-no-a data-pcx style="flex:0 0 auto;min-height:40px;padding:6px 14px;font-size:13px">Pago exacto</button><span data-vu style="font:600 13px/1.3 PdInter,Inter,system-ui,sans-serif;color:#6B5E55"></span></div></div>'
       +'<div data-pm2x="yape" class="hide" style="margin-top:4px;padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font:500 13px/1.45 PdInter,Inter,system-ui,sans-serif;color:#1F1A17">'+(YO?'<b>Tú coordinas el Yape con tu cliente.</b> Escríbele para pasarle tu número de Yape y confirmar el pago.':'<b>El pago por Yape se coordina con '+esc(neg.nombre||'el negocio')+'.</b> Te escribirán por WhatsApp para pasarte el número y confirmar el pago.')+'</div>'
       +'</div>':'')
+      +'<div class="hide" data-eflog style="padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;display:grid;gap:8px"><div style="font:700 14px/1.4 PdInter,Inter,system-ui,sans-serif;color:#1F1A17">Para pagar en efectivo, entra a tu cuenta.</div><div style="font:500 13px/1.4 PdInter,Inter,system-ui,sans-serif;color:#6B5E55">Es gratis y solo toma un momento. Si no, puedes pagar con Yape.</div><button type="button" class="dfOp" data-pd-no-a data-efl="google" style="min-height:44px">Entrar con Google</button><button type="button" class="dfOp" data-pd-no-a data-efl="facebook" style="min-height:44px">Entrar con Facebook</button></div>'
       +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
       +'<button type="button" class="o dfOk" data-ok>'+(YO&&l==='recibe'?'Crear el pedido':d.btn)+'</button><button type="button" class="dfNo" data-pd-no-a data-no>Ahora no</button></div>';
     document.body.appendChild(ov);
     {const P=window.__pdPerfil;if(P){const f=(k,v)=>{const x=ov.querySelector('[data-f="'+k+'"]');if(x&&!x.value.trim()&&v)x.value=v};f('n',P.nom);f('t',/^9\d{8}$/.test(P.tel)?P.tel:'');f('d',[P.dir,P.ref].filter(Boolean).join(', '))}}
+    /* efectivo al motorizado solo con sesión iniciada (igual que en la tienda) */
+    const LOGC=()=>{if(YO)return true;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');return !!(j&&(j.user||j.currentSession&&j.currentSession.user))}catch(_){return false}};
+    const efBox=ov.querySelector('[data-eflog]');
+    ov.addEventListener('click',e=>{const x=e.target.closest('[data-pm2="efectivo"],[data-g="metodo"][data-v="efectivo"]');if(x&&!LOGC()){e.stopImmediatePropagation();e.preventDefault();efBox.classList.remove('hide');efBox.scrollIntoView({behavior:'smooth',block:'center'});return}
+      const y=e.target.closest('[data-pm2="yape"],[data-g="metodo"][data-v="yape"]');if(y)efBox.classList.add('hide');
+      const g=e.target.closest('[data-efl]');if(g){try{localStorage.setItem('pd_tar_datos',l)}catch(_){}db.auth.signInWithOAuth({provider:g.dataset.efl,options:g.dataset.efl==='google'?{redirectTo:location.href,queryParams:{prompt:'select_account'}}:{redirectTo:location.href,scopes:'email,public_profile'}})}},true);
     const leerPago=l==='envia'?pagoInit(ov,c):null;
     let pm2=null;const TAR=Number(c.tarifa)||0,pcI=ov.querySelector('[data-f="pc"]'),vu=ov.querySelector('[data-vu]'),pcx=ov.querySelector('[data-pcx]');
     const pcVal=()=>{const v=(pcI&&pcI.value||'').replace(',','.').replace(/[^\d.]/g,'');return v?Number(v):NaN};
