@@ -1476,7 +1476,7 @@ async function submitCartOrder(){
   if(!pago){toast('Selecciona un método de pago antes de enviar el pedido.');return}
   const proof=document.getElementById('cProof')?.files?.[0]||null;
   /* Sin un celular válido no se puede pedir: es como contactan al cliente el negocio y el motorizado */
-  if(!/^9\d{8}$/.test(tel.replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''))){toast('Para hacer tu pedido registra tu número de celular (9 dígitos, empieza en 9).');document.getElementById('cTelefono').focus();const v=document.getElementById('tTel');if(v){v.scrollIntoView({block:'center'});v.focus()}return}
+  if(!(/^\s*@[a-z0-9._]{3,35}\s*$/i.test(tel)&&/[a-z]/i.test(tel))&&!/^9\d{8}$/.test(tel.replace(/\D/g,'').replace(/^51(?=9\d{8}$)/,''))){toast('Para hacer tu pedido registra tu celular (9 dígitos, empieza en 9) o tu @usuario de WhatsApp.');document.getElementById('cTelefono').focus();const v=document.getElementById('tTel');if(v){v.scrollIntoView({block:'center'});v.focus()}return}
   if(!name||!tel||!dir){toast('Completa nombre, teléfono y dirección');return}
   // Comprobante: boleta (DNI) o factura (RUC). Se guarda dentro de observaciones con una marca.
   let compMarca='';

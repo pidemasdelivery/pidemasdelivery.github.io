@@ -344,7 +344,7 @@ setTimeout(function(){if(h.classList.contains('esp'))window.__elxHero(c||{},fals
       <div class="ckc">
         <b class="t">Tus datos</b>
         <label><span class="lbl">Nombre</span><input class="in" id="fNom" autocomplete="name" placeholder="Tu nombre"></label>
-        <label><span class="lbl">Celular</span><input class="in" id="fTel" inputmode="tel" autocomplete="tel" placeholder="9 dígitos"></label>
+        <label><span class="lbl">Celular</span><input class="in" id="fTel" inputmode="text" autocapitalize="none" spellcheck="false" maxlength="36" autocomplete="tel" placeholder="9 dígitos o @usuario"></label>
       </div>
       <div class="ckc">
         <b class="t">¿Dónde entregamos?</b>
@@ -621,7 +621,7 @@ let perfil=null;
 function rellenar(){
   let l={};try{l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{}}catch(_){}
   if(!$('fNom').value&&l.nombre_cliente)$('fNom').value=l.nombre_cliente;
-  if(!$('fTel').value&&l.telefono_cliente)$('fTel').value=dig(l.telefono_cliente).replace(/^51(?=9\d{8}$)/,'');
+  if(!$('fTel').value&&l.telefono_cliente)$('fTel').value=/^@/.test(l.telefono_cliente)?l.telefono_cliente:dig(l.telefono_cliente).replace(/^51(?=9\d{8}$)/,'');
   const la=Number(l.lat),lo=Number(l.lng);if(la&&lo)perfil={lat:la,lng:lo,dir:l.direccion||'',ref:l.referencia||''};
   if(sb)sb.auth.getSession().then(r=>{const u=r&&r.data&&r.data.session&&r.data.session.user;if(!u)return;const m=u.user_metadata||{};
     const nom=String(m.full_name||m.name||'').trim(),tel=dig(m.phone||u.phone||'').replace(/^51(?=9\d{8}$)/,'');
@@ -723,9 +723,9 @@ const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-x
 $('bEnviar').onclick=async()=>{
   if(ENVIANDO)return;
   const it=misItems();if(!it.length){toast('Tu pedido está vacío.');return}
-  const nomC=$('fNom').value.trim(),tel=dig($('fTel').value).replace(/^51(?=9\d{8}$)/,''),dir=$('fDir').value.trim();
+  const nomC=$('fNom').value.trim(),telR=$('fTel').value.trim(),usu=/^@[a-z0-9._]{3,35}$/i.test(telR)&&/[a-z]/i.test(telR),tel=usu?telR.toLowerCase():dig(telR).replace(/^51(?=9\d{8}$)/,''),dir=$('fDir').value.trim();
   if(nomC.length<2){toast('Escribe tu nombre.');$('fNom').focus();return}
-  if(!/^9\d{8}$/.test(tel)){toast('Escribe tu celular de 9 dígitos (empieza en 9).');$('fTel').focus();return}
+  if(!usu&&!/^9\d{8}$/.test(tel)){toast('Escribe tu celular de 9 dígitos (empieza en 9) o tu @usuario de WhatsApp.');$('fTel').focus();return}
   if(!CKS.lat){toast('Toca «Usar mi ubicación» para saber dónde entregamos.');$('bGps').scrollIntoView({block:'center'});return}
   if(dir.length<4){toast('Escribe la dirección de entrega.');$('fDir').focus();return}
   if(CKS.del==null){toast('Estamos calculando el delivery, espera un momento.');return}
