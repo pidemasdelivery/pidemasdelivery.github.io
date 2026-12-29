@@ -36,7 +36,7 @@
 .h2x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.h2x b{font-size:15.5px}.h2x small{font-size:13px;color:#6B5E55;line-height:1.35}
 .h2r>svg{color:#8A7B71;flex:none}
 
-.hd.h7{border-bottom:0}
+.hd.h7{border-bottom:1px solid #F1E4DA}
 .h7l{flex:1 1 0%;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
 .h7i{width:40px;height:40px;border-radius:12px;display:block;flex:none}
 .h7t{height:24px;width:auto;display:block}
@@ -668,9 +668,9 @@
 .h2x b{font-size:16px;font-weight:800}.h2x small{font-size:14px}
 
 /* tipo PedidosYa (opción 2) */
-.list>.pyT{display:grid;grid-template-columns:1fr 1fr;margin:-14px -14px 0;background:#FFFFFF;border-bottom:1px solid #F1E4DA}
-.pyT button{all:unset;text-align:center;padding:12px 0;font-size:15px;font-weight:700;color:#8A7B71;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
-.pyT button.on{color:#C4410C;box-shadow:inset 0 -3px 0 #C4410C}
+.list>.pyT{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 0 0;background:#F3EAE3;border-radius:14px;padding:4px}
+.pyT button{all:unset;text-align:center;padding:10px 0;border-radius:11px;font-size:15px;font-weight:700;color:#6B5E55;cursor:pointer}
+.pyT button.on{background:#FFFFFF;color:#C4410C;font-weight:800}
 .list .srch.inicio{border-radius:999px;background:#FFFFFF;height:46px}
 .chsHome.cti .ico{border-radius:50%!important}
 .chsHome.cti button.on .ico{outline-offset:3px}
