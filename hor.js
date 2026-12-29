@@ -11,17 +11,17 @@ function proxAbre(m){if(!cerr(limaF())&&m<HOR.abre)return 'hoy';for(let o=1;o<15
 const est=()=>{const m=limaMin(),ab=!cerr(limaF())&&m>=HOR.abre&&m<HOR.ult;return {m,ab}};
 const st=document.createElement('style');st.textContent=`#bHor{margin-left:auto;position:relative;width:48px;height:48px;flex:0 0 48px;border-radius:12px;border:1px solid #F1E4DA;background:#FFFFFF;color:#1F1A17;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 #bHorP{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:5px;background:#B5A69B;border:2px solid #FFFFFF}
-#hAl{position:fixed;inset:0;z-index:2147482500;background:#FFFFFF;display:flex;align-items:stretch;justify-content:center;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#hAl{position:fixed;inset:0;z-index:2147482500;background:#FFF9F5;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 #hAl[hidden]{display:none}
-#hAl .c{width:100%;max-width:480px;height:100%;overflow:auto;background:#FFFFFF;border-radius:0;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#hAl .hh{flex:none;display:flex;align-items:center;gap:12px;background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 14px}#hAl .hl{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none}#hAl .hl img{width:44px;height:44px;border-radius:12px;display:block}#hAl .hl img.ht{width:auto;height:26px;border-radius:0}#hAl .hx{flex:none;width:46px;height:46px;border-radius:14px;border:1px solid #F1E4DA;background:#FFFFFF;color:#1F1A17;display:flex;align-items:center;justify-content:center;cursor:pointer}#hAl .c{flex:1;width:100%;max-width:560px;margin:0 auto;overflow:auto;background:transparent;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 20px);box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:12px;text-align:left}
 #hAl .ic{width:56px;height:56px;border-radius:50%;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center}
-#hAl h2{margin:0;font-size:20px;font-weight:800;color:#1F1A17}
-#hAl .es{font-size:14px;font-weight:700;border-radius:999px;padding:6px 12px;color:#15803D;background:#ECF7EF}#hAl .es.ce{color:#6B5E55;background:#F6F1EC}
-#hAl .tb{width:100%;margin-top:4px;border:1px solid #F1E4DA;border-radius:16px;padding:4px;box-sizing:border-box}
-#hAl .tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;color:#1F1A17}
+#hAl h2{margin:0;font-size:24px;font-weight:800;color:#1F1A17;line-height:1.2}
+#hAl .es{align-self:flex-start;font-size:13.5px;font-weight:700;border-radius:999px;padding:6px 12px;color:#15803D;background:#ECF7EF}#hAl .es.ce{color:#6B5E55;background:#F6F1EC}
+#hAl .tb{width:100%;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:6px;box-sizing:border-box}
+#hAl .tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:15px;font-weight:600;color:#1F1A17}
 #hAl .tr.ce span:last-child{color:#6B5E55}#hAl .tr.hoy{background:#FDEBDF;color:#9A3412;font-weight:700}#hAl .tr.hoy span:last-child{color:#9A3412}
-#hAl .nt{font-size:13px;color:#6B5E55;line-height:1.4;margin:0}
-#hAl .bp{width:100%;min-height:50px;margin-top:4px;border-radius:14px;border:0;background:#C4410C;color:#FFFFFF;font:inherit;font-size:15px;font-weight:700;cursor:pointer}`;
+#hAl .nt{font-size:14px;color:#6B5E55;line-height:1.45;margin:0}
+#hAl .bp{width:100%;min-height:52px;margin-top:auto;border-radius:14px;border:0;background:#C4410C;color:#FFFFFF;font:inherit;font-size:15px;font-weight:700;cursor:pointer}`;
 document.head.appendChild(st);
 const hd=document.querySelector('header');if(!hd)return;
 const b=document.createElement('button');b.type='button';b.id='bHor';b.setAttribute('aria-label','Ver horario');
@@ -32,9 +32,9 @@ function abrir(){const {m,ab}=est(),D=['Domingo','Lunes','Martes','Miércoles','
   const filas=[1,2,3,4,5,6,0].map(d=>{const c=cerr(fd(d)),fe=c&&d!==0;return '<div class="tr'+(c?' ce':'')+(d===hoy?' hoy':'')+'"><span>'+D[d]+(d===hoy?' · hoy':'')+'</span><span>'+(c?(fe?'Cerrado · feriado':'Cerrado'):t(HOR.abre)+' – '+t(HOR.ult))+'</span></div>'}).join('');
   let a=document.getElementById('hAl');if(!a){a=document.createElement('div');a.id='hAl';a.setAttribute('role','alertdialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-labelledby','hAlT');document.body.appendChild(a);
     a.addEventListener('click',e=>{if(e.target===a||e.target.closest('[data-hc]'))history.back()})}
-  a.innerHTML='<div class="c"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h2 id="hAlT">Nuestro horario</h2>'+
+  a.innerHTML='<div class="hh"><a href="/" class="hl" aria-label="pidemas.pe"><img src="/icon-192.png" alt=""><img src="/pidemas-texto.png" alt="pidemas.pe" class="ht"></a><button type="button" class="hx" data-hc aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="c"><h2 id="hAlT">Nuestro horario</h2>'+
     '<span class="es'+(ab?'':' ce')+'">'+(ab?'Abierto ahora · hasta '+t(HOR.ult):'Cerrado ahora · abrimos '+proxAbre(m)+' a las '+t(HOR.abre))+'</span>'+
-    '<div class="tb">'+filas+'</div><p class="nt">Fuera de horario puedes programar tu pedido y lo atendemos apenas abramos.</p><button type="button" class="bp" data-hc>Entendido</button></div>';
+    '<div class="tb">'+filas+'</div><p class="nt">Fuera de este horario puedes programar tu pedido y lo atendemos apenas abramos.</p><button type="button" class="bp" data-hc>Entendido</button></div>';
   a.hidden=false;document.documentElement.style.overflow='hidden';history.pushState({pd:'hor'},'')}
 addEventListener('popstate',()=>{const a=document.getElementById('hAl');if(a&&!a.hidden){a.hidden=true;document.documentElement.style.overflow=''}});
 b.onclick=abrir})();
