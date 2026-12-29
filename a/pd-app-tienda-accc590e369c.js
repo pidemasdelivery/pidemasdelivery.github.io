@@ -681,7 +681,7 @@
 .list .ng.ngC .ngCi .st.on{background:#FFFFFF;color:#0F5E2E}.list .ng.ngC .ngCi .st.off{background:#FFFFFF;color:#6B5E55}.list .ng.ngC .ngCi .st.warn{background:#FFFFFF;color:#9A330A}
 .ngCb{display:flex;align-items:flex-start;gap:10px;padding:0 12px 12px}
 .list .ng.ngC .ngCb .lg{width:52px;height:52px;flex:0 0 52px;border-radius:14px;margin-top:-22px;background-color:#FFFFFF;border:2px solid #FFFFFF;position:relative}
-.list .ng.ngC .tx{padding-top:8px}
+.list .ng.ngC .tx{padding-top:10px}
 .list .ng.ngC .tx>b{padding-right:0}
 .list .ng.ngC .tx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .list .ng.ngC .tx small.ngAb{font-size:12.5px;color:#9A330A;font-weight:600}
@@ -893,7 +893,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const d=r=>{const x=dist(r);return x==null?1e9:x};
     L=L.slice().sort((a,b)=>F.filtro==='cerca'?d(a)-d(b):(pos(a)-pos(b))||(abierto(b)-abierto(a))||(fv.includes(String(b.id))-fv.includes(String(a.id)))||nomN(a).localeCompare(nomN(b),'es'));
     if(F.ver==='prod'&&!ql)return vitrinaHtml(L);
-    const filaNeg=(r,s,km,t,f)=>{const cv=r.imagen_url||'';return `<div style="position:relative"><button type="button" class="ng ngC${s.tipo==='off'?' off':''}" data-neg="${E(r.id)}"><span class="ngCi${cv?'':' sin'}"${cv?` style="background-image:url('${E(cv)}');background-position:${/^(100|\d{1,2})% (100|\d{1,2})%$/.test(r.portada_pos||'')?r.portada_pos:'50% 50%'}"`:''}><span class="st ${E(s.tipo)}">${E(s.pill)}</span></span><span class="ngCb">${logoHtml(r)}<span class="tx"><b>${nomH(r)}</b><span>${E([catN(r),t,km!=null?km.toFixed(1)+' km':''].filter(Boolean).join(' · '))}</span>${s.tipo==='off'&&/^Abre /.test(s.txt||'')?`<small class="ngAb">${E(s.txt.replace(/\.$/,''))}</small>`:''}</span></span></button><button type="button" class="fav ngF2${f?' on':''}" data-fav="${E(r.id)}" aria-label="${f?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${f}">${IC.heart}</button></div>`};
+    const filaNeg=(r,s,km,t,f)=>{const cv=r.imagen_url||'';return `<div style="position:relative"><button type="button" class="ng ngC${s.tipo==='off'?' off':''}" data-neg="${E(r.id)}"><span class="ngCi${cv?'':' sin'}"${cv?` style="background-image:url('${E(cv)}');background-position:${/^(100|\d{1,2})% (100|\d{1,2})%$/.test(r.portada_pos||'')?r.portada_pos:'50% 50%'}"`:''}><span class="st ${E(s.tipo)}">${E(s.pill)}</span></span><span class="ngCb"><span class="tx"><b>${nomH(r)}</b><span>${E([catN(r),t,km!=null?km.toFixed(1)+' km':''].filter(Boolean).join(' · '))}</span>${s.tipo==='off'&&/^Abre /.test(s.txt||'')?`<small class="ngAb">${E(s.txt.replace(/\.$/,''))}</small>`:''}</span></span></button><button type="button" class="fav ngF2${f?' on':''}" data-fav="${E(r.id)}" aria-label="${f?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${f}">${IC.heart}</button></div>`};
     let h=L.map(r=>{const s=estado(r),km=dist(r),t=tiempo(r),f=fv.includes(String(r.id));return filaNeg(r,s,km,t,f)}).join('');
     /* Igual que la carta de un negocio: los negocios van separados por categoría */
     const cs=[...new Set(L.map(catN).filter(Boolean))];
