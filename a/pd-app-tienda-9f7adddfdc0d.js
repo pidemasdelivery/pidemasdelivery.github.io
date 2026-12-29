@@ -36,10 +36,10 @@
 .h2x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.h2x b{font-size:15.5px}.h2x small{font-size:13px;color:#6B5E55;line-height:1.35}
 .h2r>svg{color:#8A7B71;flex:none}
 
-.hd.h7{border-bottom:1px solid #F1E4DA}
-.h7l{flex:1 1 0%;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
-.h7i{width:40px;height:40px;border-radius:12px;display:block;flex:none}
-.h7t{height:24px;width:auto;display:block}
+.hd.h7{border-bottom:1px solid #F1E4DA;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 14px}
+.h7l{flex:1 1 0%;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.h7i{width:44px;height:44px;border-radius:12px;display:block;flex:none}
+.h7t{height:26px;width:auto;display:block}
 .h7h{background:#C4410C;color:#FFFFFF;margin:-14px -14px 0;padding:14px 16px 40px;display:flex;flex-direction:column;gap:12px}
 .h7d{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;max-width:100%}
 .h7p{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
