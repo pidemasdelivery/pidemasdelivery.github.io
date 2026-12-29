@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head>
+<head><script>/* la tienda es la página principal de pidemas.pe */(function(){try{location.replace("/tienda/"+location.search+location.hash)}catch(e){location.href="/tienda/"}})();</script>
 <style>html.pdCerr{overflow:hidden;background:#FFFFFF}html.pdCerr body>*:not(#pdCer){visibility:hidden}</style>
 <script>/* enlaces antiguos de la tienda (pidemas.pe/?negocio=…) y la app instalada siguen abriendo la tienda */
 (function(){try{var q=new URLSearchParams(location.search),K=['negocio','ver','pedido','calificar','pdfb','fb','wa','culqi','_s'],st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(st||K.some(function(k){return q.has(k)}))location.replace('/tienda/'+location.search+location.hash)}catch(e){}})();
