@@ -667,6 +667,33 @@
 .h2i{flex:0 0 56px;width:56px;height:56px;border-radius:14px}
 .h2x b{font-size:16px;font-weight:800}.h2x small{font-size:14px}
 
+/* tipo PedidosYa (opción 2) */
+.list>.pyT{display:grid;grid-template-columns:1fr 1fr;margin:-14px -14px 0;background:#FFFFFF;border-bottom:1px solid #F1E4DA}
+.pyT button{all:unset;text-align:center;padding:12px 0;font-size:15px;font-weight:700;color:#8A7B71;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.pyT button.on{color:#C4410C;box-shadow:inset 0 -3px 0 #C4410C}
+.list .srch.inicio{border-radius:999px;background:#FFFFFF;height:46px}
+.chsHome.cti .ico{border-radius:50%!important}
+.chsHome.cti button.on .ico{outline-offset:3px}
+.list .ng.ngC{display:block!important;padding:0!important;overflow:hidden;border-radius:18px;text-align:left}
+.ngCi{position:relative;display:block;height:132px;background:#F4E6DC center/cover no-repeat}
+.ngCi.sin{background:#FBE9DF}
+.list .ng.ngC .ngCi .st{position:absolute;right:10px;top:10px;left:auto;height:24px;line-height:24px;font-size:12px;padding:0 9px}
+.list .ng.ngC .ngCi .st.on{background:#FFFFFF;color:#0F5E2E}.list .ng.ngC .ngCi .st.off{background:#FFFFFF;color:#6B5E55}.list .ng.ngC .ngCi .st.warn{background:#FFFFFF;color:#9A330A}
+.ngCb{display:flex;align-items:flex-start;gap:10px;padding:0 12px 12px}
+.list .ng.ngC .ngCb .lg{width:52px;height:52px;flex:0 0 52px;border-radius:14px;margin-top:-22px;background-color:#FFFFFF;border:2px solid #FFFFFF;position:relative}
+.list .ng.ngC .tx{padding-top:8px}
+.list .ng.ngC .tx>b{padding-right:0}
+.list .ng.ngC .tx>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .ng.ngC .tx small.ngAb{font-size:12.5px;color:#9A330A;font-weight:600}
+.list .fav.ngF2{position:absolute;left:10px;top:10px;right:auto;bottom:auto;background:#FFFFFF;border-radius:50%}
+.pyB{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:14px;color:#FFFFFF}
+.pyB b{display:block;font-size:16px;font-weight:800}.pyB small{font-size:13px;opacity:.9}
+.pyB a{flex:none;background:#FFFFFF;color:#185FA5;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;text-decoration:none}
+.pyG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pyS{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;overflow:hidden;text-decoration:none;color:#1F1A17}
+.pySi{height:96px;display:flex;align-items:center;justify-content:center}
+.pySt{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}.pySt b{font-size:15px;font-weight:800}.pySt small{font-size:12.5px;color:#6B5E55;line-height:1.35}
+
 `;
   /* Lo de la tienda vieja que queda debajo se esconde mientras se ve la app nueva */
   const ESTILO_DOC=`html.pdtApp body{overflow:hidden!important}
@@ -829,13 +856,13 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const dir=SES()?dirTxt():'';
     /* diseño 2: dos pestañas, Negocios y Servicios */
     const head=`<div class="hd h7"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="/icon-192.png" alt="" class="h7i"><img src="/pidemas-texto.png" alt="pidemas.pe" class="h7t"></a>${cartBtn()}</div></div>`;
-    const tabs=`<div class="seg h2t" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['neg','Negocios'],['serv','Servicios']].map(([k,t])=>`<button type="button" class="${(F.ht||'neg')===k?'on':''}" data-a="ht:${k}" aria-pressed="${(F.ht||'neg')===k}">${t}</button>`).join('')}</div>`;
+    const tabs=`<div class="pyT" role="tablist">${[['neg','Negocios'],['serv','Servicios']].map(([k,t])=>`<button type="button" class="${(F.ht||'neg')===k?'on':''}" data-a="ht:${k}" aria-pressed="${(F.ht||'neg')===k}">${t}</button>`).join('')}</div>`;
     if(F.ht==='serv'){
       const SV=[['/compra/','Compra','Dinos qué y dónde, lo compramos por ti','#E7F4EA','#15803D','<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>'],
         ['/recojo/','Recojo y entrega','Llevamos lo que quieras de un lugar a otro','#E6F1FB','#185FA5','<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'],
         ['/encomienda/','Encomienda','Enviamos tu paquete a otra ciudad','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
         ['/tarifario/','Cotiza tu delivery','Mira cuánto cuesta antes de pedir','#FBE9DF','#C4410C','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/>']];
-      let hs=tabs+`<div class="h2s">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="h2r"><span class="h2i" style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="h2x"><b>${t}</b><small>${d}</small></span>${IC.chev}</a>`).join('')}</div>`;
+      let hs=tabs+`<div class="pyB" style="background:#185FA5"><span><b>Envía lo que quieras</b><small>Recojo y entrega en todo Piura</small></span><a href="/recojo/">Pedir</a></div><div class="pyG">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="pyS"><span class="pySi" style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="pySt"><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>`;
       hs+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Únete como motorizado</span><small>Trabaja con nosotros</small></a></div>`;
       return {head,body:hs+legalPie()};
     }
@@ -866,7 +893,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const d=r=>{const x=dist(r);return x==null?1e9:x};
     L=L.slice().sort((a,b)=>F.filtro==='cerca'?d(a)-d(b):(pos(a)-pos(b))||(abierto(b)-abierto(a))||(fv.includes(String(b.id))-fv.includes(String(a.id)))||nomN(a).localeCompare(nomN(b),'es'));
     if(F.ver==='prod'&&!ql)return vitrinaHtml(L);
-    const filaNeg=(r,s,km,t,f)=>`<div style="position:relative"><button type="button" class="ng ngA${s.tipo==='off'?' off':''}" data-neg="${E(r.id)}">${logoHtml(r)}<span class="tx"><b>${nomH(r)}</b><span>${E([catN(r),t,km!=null?km.toFixed(1)+' km':''].filter(Boolean).join(' · '))}</span>${s.tipo==='off'&&/^Abre /.test(s.txt||'')?`<small class="ngAb">${E(s.txt.replace(/\.$/,''))}</small>`:''}</span><span class="st ${E(s.tipo)}">${E(s.pill)}</span></button><button type="button" class="fav ngF${f?' on':''}" data-fav="${E(r.id)}" aria-label="${f?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${f}">${IC.heart}</button></div>`;
+    const filaNeg=(r,s,km,t,f)=>{const cv=r.imagen_url||'';return `<div style="position:relative"><button type="button" class="ng ngC${s.tipo==='off'?' off':''}" data-neg="${E(r.id)}"><span class="ngCi${cv?'':' sin'}"${cv?` style="background-image:url('${E(cv)}');background-position:${/^(100|\d{1,2})% (100|\d{1,2})%$/.test(r.portada_pos||'')?r.portada_pos:'50% 50%'}"`:''}><span class="st ${E(s.tipo)}">${E(s.pill)}</span></span><span class="ngCb">${logoHtml(r)}<span class="tx"><b>${nomH(r)}</b><span>${E([catN(r),t,km!=null?km.toFixed(1)+' km':''].filter(Boolean).join(' · '))}</span>${s.tipo==='off'&&/^Abre /.test(s.txt||'')?`<small class="ngAb">${E(s.txt.replace(/\.$/,''))}</small>`:''}</span></span></button><button type="button" class="fav ngF2${f?' on':''}" data-fav="${E(r.id)}" aria-label="${f?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${f}">${IC.heart}</button></div>`};
     let h=L.map(r=>{const s=estado(r),km=dist(r),t=tiempo(r),f=fv.includes(String(r.id));return filaNeg(r,s,km,t,f)}).join('');
     /* Igual que la carta de un negocio: los negocios van separados por categoría */
     const cs=[...new Set(L.map(catN).filter(Boolean))];
