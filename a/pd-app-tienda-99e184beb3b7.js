@@ -869,12 +869,12 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const head=`<div class="hd h7"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="/icon-192.png" alt="" class="h7i"><img src="/pidemas-texto.png" alt="pidemas.pe" class="h7t"></a>${cartBtn()}</div></div>`;
     const tabs=`<div class="seg an" role="tablist" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2px"><span class="ind" data-k="ht" data-i="${F.ht==='serv'?1:0}" style="width:calc((100% - 12px) / 2)"></span>${[['neg','Negocios'],['serv','Servicios']].map(([k,t])=>`<button type="button" class="${(F.ht||'neg')===k?'on':''}" data-a="ht:${k}" aria-pressed="${(F.ht||'neg')===k}">${t}</button>`).join('')}</div>`;
     if(F.ht==='serv'){
-      const SV=[['/compra/','Compra','Dinos qué y dónde, lo compramos por ti','#E7F4EA','#15803D','<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>'],
-        ['/recojo/','Recojo y entrega','Llevamos lo que quieras de un lugar a otro','#E6F1FB','#185FA5','<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'],
-        ['/encomienda/','Encomienda','Enviamos tu paquete a otra ciudad','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
-        ['/tarifario/','Cotiza tu delivery','Mira cuánto cuesta antes de pedir','#FBE9DF','#C4410C','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/>']];
+      const SV=[['/compra/','Quiero que compren por mí','Compra','#E7F4EA','#15803D','<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>'],
+        ['/recojo/','Quiero enviar algo','Recojo y entrega','#E6F1FB','#185FA5','<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'],
+        ['/encomienda/','Quiero mandar a otra ciudad','Encomienda','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
+        ['/tarifario/','Quiero saber cuánto cuesta','Cotiza tu delivery','#FBE9DF','#C4410C','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/>']];
       let hs=tabs+`<div class="pyG">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="pyS"><span class="pySt"><b>${t}</b><small>${d}</small></span>${IC.chev}</a>`).join('')}</div>`;
-      hs+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Únete como motorizado</span><small>Trabaja con nosotros</small></a></div>`;
+      hs+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Trabaja con nosotros</span><small>Únete como motorizado</small></a></div>`;
       return {head,body:hs+legalPie()};
     }
     const buscador=tabs+`<label class="srch inicio">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar</span><input id="tQ" type="search" placeholder="Busca un negocio o un producto" value="${E(F.q)}" data-in="q" autocomplete="off"></label>`;
