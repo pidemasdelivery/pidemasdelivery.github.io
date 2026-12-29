@@ -705,6 +705,15 @@
 .list .ng.ngL>.st.on{background:#E9F6EE;color:#0F5E2E}.list .ng.ngL>.st.off{background:#F6EFE9;color:#6B5E55}.list .ng.ngL>.st.warn{background:#FFF4EC;color:#9A330A}
 .list .fav.ngF3{position:absolute;right:10px;bottom:8px;top:auto;left:auto}
 
+.tw{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.twH{font-size:17px;font-weight:800;margin:0 2px}
+.twG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.twC{background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#1F1A17;min-width:0}
+.twI{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.twC>b{font-size:15px;font-weight:800;line-height:1.25}
+.twC>small{font-size:13px;color:#6B5E55;line-height:1.35}
+.twL{margin-top:auto;padding-top:4px;color:#C4410C;font-weight:800;font-size:13.5px}
+
 `;
   /* Lo de la tienda vieja que queda debajo se esconde mientras se ve la app nueva */
   const ESTILO_DOC=`html.pdtApp body{overflow:hidden!important}
@@ -874,7 +883,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
         ['/encomienda/','Quiero mandar a otra ciudad','Encomienda','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
         ['/tarifario/','Quiero saber cuánto cuesta','Cotiza tu delivery','#FBE9DF','#C4410C','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/>']];
       let hs=tabs+`<div class="pyG">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="pyS"><span class="pySi" style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="pySt"><b>${t}</b><small>${d}</small></span>${IC.chev}</a>`).join('')}</div>`;
-      hs+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Trabaja con nosotros</span><small>Únete como motorizado</small></a></div>`;
+      hs+=`<div class="tw"><b class="twH">Trabaja con Pidemás</b><div class="twG"><a href="/inscripcion/" class="twC"><span class="twI" style="background:#FBEAF0;color:#993556"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></span><b>Inscribe tu negocio</b><small>Vende en la tienda de pidemas.pe</small><span class="twL">Inscribirme ›</span></a><a href="/trabaja/" class="twC"><span class="twI" style="background:#E1F5EE;color:#0F6E56"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M7.5 15.5 11 11h4l2 3"/><path d="M9 8h3l1 3"/><path d="M15 8h3"/></svg></span><b>Trabaja con nosotros</b><small>Únete como motorizado</small><span class="twL">Postular ›</span></a></div></div>`;
       return {head,body:hs+legalPie()};
     }
     const buscador=tabs+`<label class="srch inicio">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar</span><input id="tQ" type="search" placeholder="Busca un negocio o un producto" value="${E(F.q)}" data-in="q" autocomplete="off"></label>`;
