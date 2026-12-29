@@ -128,7 +128,7 @@
     let c=$('ppCerrado');
     if(!c){c=document.createElement('div');c.id='ppCerrado';document.body.appendChild(c);c.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
       if(b.dataset.a==='ver'){c.hidden=true;try{sessionStorage.setItem(clave,'1')}catch(_){}}
-      if(b.dataset.a==='prog'){try{sessionStorage.setItem(clave,'1')}catch(_){}abrirSlots()}})}
+      if(b.dataset.a==='prog'){c.hidden=true;try{sessionStorage.setItem(clave,'1')}catch(_){}}})}
     document.body.classList.add('ppCerradoVisto');
     if(visto){c.hidden=true;return}
     const p=window.pdHorario&&pdHorario.proxima();const logo=document.querySelector('.pidemas-header-logo')?.getAttribute('src')||'';
@@ -136,15 +136,17 @@
       '<p class="vuelve">'+(p?'Volvemos a recibir pedidos<br><b>'+E(p.cuando+(p.cuando==='mañana'?' '+DIAS[(lima().getDay()+1)%7]:'')+' a las '+p.hora)+'</b>':'Por ahora no estamos recibiendo pedidos.')+'</p>'+
       '<div class="sem">'+semana()+'</div>'+
       '<button type="button" class="bt dk" data-a="prog">'+CAL+'Programar un pedido</button>'+
-      '<button type="button" class="bt lt" data-a="ver">Ver los negocios igual</button>'+
-      '<p class="nota">Puedes ver las cartas ahora. Para pedir, programa tu entrega y la enviamos apenas abramos.</p></div>';
+      '<p class="nota">Arma tu pedido y, al pagar, eliges la hora de entrega. Lo atendemos apenas abramos.</p></div>';
     if(c.dataset.h!==html){c.innerHTML=html;c.dataset.h=html}
     c.hidden=false;
   }
   /* ---------- En «Tu pedido» se muestra la hora programada ---------- */
   function checkout(){
     const sh=document.querySelector('#modal .sheet.pdCkV2');if(!sh)return;let k=sh.querySelector('.ppCk');const v=window.__pdProg;
-    if(!v){k?.remove();return}
+    /* sin hora elegida y con Pidemás cerrado: se elige aquí, dentro del pedido */
+    if(!v){if(abiertoPidemas()){k?.remove();return}
+      if(!k){k=document.createElement('div');k.className='ppCk';const ref=sh.querySelector('.ckBody,.ckCard')?.closest('.ckCard')||sh.children[1];(ref?ref.parentElement:sh).insertBefore(k,ref||null);k.addEventListener('click',e=>{if(e.target.closest('button'))abrirSlots()})}
+      const h0=CAL+'<span><b>Estamos cerrados</b><small>Elige cuándo quieres recibir tu pedido.</small></span><button type="button">Elegir hora</button>';if(k.dataset.h!==h0){k.innerHTML=h0;k.dataset.h=h0}return}
     if(!k){k=document.createElement('div');k.className='ppCk';const ref=sh.querySelector('.ckBody,.ckCard')?.closest('.ckCard')||sh.children[1];(ref?ref.parentElement:sh).insertBefore(k,ref||null);k.addEventListener('click',e=>{if(e.target.closest('button'))abrirSlots()})}
     let fu='';try{const bad=negociosReserva().find(r=>!dentroUno(r,v.fecha,v.h*60+v.mi));if(bad)fu=nomNeg(bad)+' no atiende a esa hora'}catch(e){}
     const h='<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span><b>'+(fu?'Revisa el horario':'Entrega programada')+'</b><small>'+E(fu||v.txt)+'</small></span><button type="button">Cambiar</button>';
