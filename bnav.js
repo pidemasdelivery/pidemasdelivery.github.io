@@ -1,5 +1,7 @@
 /* Menú inferior de pidemas.pe (igual al de la tienda) para formularios y cotizador */
 (function(){if(document.getElementById('pdBnv'))return;
+/* dentro del admin (formulario abierto desde el panel) no va el menú de la página pública */
+if(/[?&]pd=admin\b/.test(location.search)||document.documentElement.classList.contains('adm'))return;
 const S=p=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const st=document.createElement('style');st.textContent='body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}#pdBnv{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#FFFFFF;border-top:1px solid #F1E4DA;padding:2px 6px calc(env(safe-area-inset-bottom,0px) + 8px);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}#pdBnv a{position:relative;flex:1 1 0%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 4px;color:#6B5E55;font-size:12px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}#pdBnv a .i{width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}#cta{display:none!important}';
 document.head.appendChild(st);
