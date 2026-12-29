@@ -29,6 +29,13 @@
     star:S('<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>'),wa:S('<path d="M4 20l1.5-4A8 8 0 1 1 8 19z"/>')
   };
   const ESTILO=PdPasos.css+`
+.h2t{margin-bottom:2px}
+.h2s{display:flex;flex-direction:column;gap:10px}
+.h2r{display:flex;align-items:center;gap:12px;padding:14px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:16px;text-decoration:none;color:#1F1A17}
+.h2i{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.h2x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.h2x b{font-size:15.5px}.h2x small{font-size:13px;color:#6B5E55;line-height:1.35}
+.h2r>svg{color:#8A7B71;flex:none}
+
 .hd.h7{border-bottom:0}
 .h7l{flex:1 1 0%;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
 .h7i{width:40px;height:40px;border-radius:12px;display:block;flex:none}
@@ -804,13 +811,19 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
             <button type="button" class="vtN" data-prod="${E(p.id)}" data-pneg="${E(r.id)}"><span class="vtP${an?' of':''}">${M(precioP(p))}${an?` <s>${M(an)}</s>`:''}</span><span class="vtD">${E(p.nombre||'Producto')}</span></button></div>`}).join('')}</div></div>`}).join('')}
   function inicio(){
     const dir=SES()?dirTxt():'';
-    /* diseño 7: cabecera naranja (dirección y saludo), buscador flotante y accesos a los servicios */
-    const u0=SES(),m0=(u0&&u0.user_metadata)||{},nm0=String(m0.full_name||m0.name||'').trim().split(/\s+/)[0]||'';
-    const PIN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+    /* diseño 2: dos pestañas, Negocios y Servicios */
     const head=`<div class="hd h7"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="/icon-192.png" alt="" class="h7i"><img src="/pidemas-texto.png" alt="pidemas.pe" class="h7t"></a>${cartBtn()}</div></div>`;
-    const hero=`<div class="h7h"><button type="button" class="h7d" data-a="${SES()?'perfilDatos':'cuenta'}"><span class="h7p">${PIN}</span><span class="h7dx"><small>Entregar en</small><b>${E(dir||(SES()?'Agrega tu dirección':'Entra para guardar tu dirección'))}</b></span></button><div class="h7g">Hola${nm0?', '+E(nm0):''}<br>¿qué pedimos hoy?</div></div>`;
-    const buscador=hero+`<label class="srch inicio h7s">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar</span><input id="tQ" type="search" placeholder="Busca negocios o productos" value="${E(F.q)}" data-in="q" autocomplete="off"></label>`
-      +(F.q.trim()?'':`<nav class="h7q" aria-label="Servicios">${[['#tL','Tienda','#FBE9DF','#C4410C','<path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/>'],['/compra/','Compra','#E7F4EA','#15803D','<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>'],['/recojo/','Envíos','#E6F1FB','#185FA5','<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'],['/encomienda/','Encomienda','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],['/tarifario/','Cotiza','#F3E8F4','#8A2F7A','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/>']].map(([h,t,bg,co,d])=>h[0]==='#'?`<button type="button" class="h7a" data-a="h7tienda"><span style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>${t}</button>`:`<a class="h7a" href="${h}"><span style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>${t}</a>`).join('')}</nav>`);
+    const tabs=`<div class="seg h2t" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['neg','Negocios'],['serv','Servicios']].map(([k,t])=>`<button type="button" class="${(F.ht||'neg')===k?'on':''}" data-a="ht:${k}" aria-pressed="${(F.ht||'neg')===k}">${t}</button>`).join('')}</div>`;
+    if(F.ht==='serv'){
+      const SV=[['/compra/','Compra','Dinos qué y dónde, lo compramos por ti','#E7F4EA','#15803D','<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>'],
+        ['/recojo/','Recojo y entrega','Llevamos lo que quieras de un lugar a otro','#E6F1FB','#185FA5','<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'],
+        ['/encomienda/','Encomienda','Enviamos tu paquete a otra ciudad','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
+        ['/tarifario/','Cotiza tu delivery','Mira cuánto cuesta antes de pedir','#FBE9DF','#C4410C','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/>']];
+      let hs=tabs+`<div class="h2s">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="h2r"><span class="h2i" style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="h2x"><b>${t}</b><small>${d}</small></span>${IC.chev}</a>`).join('')}</div>`;
+      hs+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Únete como motorizado</span><small>Trabaja con nosotros</small></a></div>`;
+      return {head,body:hs+legalPie()};
+    }
+    const buscador=tabs+`<label class="srch inicio">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar</span><input id="tQ" type="search" placeholder="Busca un negocio o un producto" value="${E(F.q)}" data-in="q" autocomplete="off"></label>`;
     const L=negs();
     if(!L.length)return {head,body:buscador+'<div class="load"><span class="eq" aria-hidden="true"></span>Cargando los negocios…</div>'};
     let h=buscador;
@@ -826,7 +839,6 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     {const nf=F.cat?L.filter(r=>catN(r)===F.cat).length:L.length;h+=`<div class="sec"><h2>${E(F.cat||(F.ver==='prod'?'Productos':'Negocios'))}</h2><span>${F.ver==='prod'?'de '+nf+' '+(nf===1?'negocio':'negocios'):nf+' '+(F.cat?(nf===1?'negocio':'negocios'):'en Piura')}</span></div>`}
     {const si=Math.max(0,['todos','abiertos','cerca'].indexOf(F.filtro));h+=`<div class="seg an" style="grid-template-columns:repeat(3,minmax(0,1fr))"><span class="ind" data-i="${si}" style="width:calc((100% - 16px) / 3)"></span>${[['todos','Todos'],['abiertos','Abiertos'],['cerca','Más cerca']].map(x=>`<button type="button" class="${F.filtro===x[0]?'on':''}" data-fl="${x[0]}">${x[1]}</button>`).join('')}</div>`;}
     h+=`<div id="tL" style="display:flex;flex-direction:column;gap:10px">${filas()}</div>`;
-    if(!F.q.trim())h+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Únete como motorizado</span><small>Trabaja con nosotros</small></a></div>`;
     return {head,body:h+legalPie()};
   }
   function filas(){
@@ -1759,7 +1771,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
       case 'perfilDatos':{misDatos();break}
       case 'perfilPedidos':{ir('pedidos');break}
       case 'cuenta':{try{window.pdAbrirCuentaCliente()}catch(_){}break}
-      case 'h7tienda':{const t=root.getElementById('tL'),c=root.querySelector('.chsHome')||root.querySelector('.verT')||t;if(c)c.scrollIntoView({behavior:'smooth',block:'start'});break}
+      case 'ht:neg':case 'ht:serv':{F.ht=a.dataset.a.slice(3);key='';pintar();break}
       case 'salirCuenta':{if(!(await window.pdConfirmar('¿Cerrar sesión en este teléfono?')))break;try{const {error}=await SB().auth.signOut();if(error)throw error;try{localStorage.removeItem('pidemas_last_order');localStorage.removeItem('pidemas_customer_info')}catch(_){}try{window.pdActualizarCuentaCliente&&window.pdActualizarCuentaCliente(null)}catch(_){}aviso('Sesión cerrada.');C.hist=null;key='';pintar()}catch(e){aviso('No se pudo cerrar la sesión: '+(e.message||''))}break}
       case 'whatsappLogin':{waIr();break}
       case 'facebook':{(async()=>{try{await window.pdIngresarConFacebook()}catch(e){aviso(/provider is not enabled|Unsupported provider/i.test(String(e&&e.message))?'El ingreso con Facebook aún no está activo. Entra con Google por ahora.':'No se pudo abrir Facebook. Inténtalo de nuevo.')}})();break}
