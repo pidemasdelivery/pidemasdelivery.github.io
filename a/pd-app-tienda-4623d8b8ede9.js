@@ -694,6 +694,13 @@
 .pySi{flex:0 0 56px;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
 .pySt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pySt b{font-size:15px;font-weight:800}.pySt small{font-size:12.5px;color:#6B5E55;line-height:1.35}
 
+.pyW{display:flex;flex-direction:column}
+.pyS{font:inherit;text-align:left;width:100%;box-sizing:border-box;cursor:pointer;-webkit-appearance:none;appearance:none}
+.pyW.ab .pyS{border-color:#C4410C;border-radius:18px 18px 0 0}
+.pyW.ab .pyS>svg{transform:rotate(90deg)}
+.pyF{border:1px solid #C4410C;border-top:0;border-radius:0 0 18px 18px;overflow:hidden;background:#FFF9F5}
+.pyF iframe{display:block;width:100%;height:calc(100dvh - 170px);min-height:520px;border:0}
+
 `;
   /* Lo de la tienda vieja que queda debajo se esconde mientras se ve la app nueva */
   const ESTILO_DOC=`html.pdtApp body{overflow:hidden!important}
@@ -862,7 +869,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
         ['/recojo/','Recojo y entrega','Llevamos lo que quieras de un lugar a otro','#E6F1FB','#185FA5','<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'],
         ['/encomienda/','Encomienda','Enviamos tu paquete a otra ciudad','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
         ['/tarifario/','Cotiza tu delivery','Mira cuánto cuesta antes de pedir','#FBE9DF','#C4410C','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/>']];
-      let hs=tabs+`<div class="pyG">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="pyS"><span class="pySi" style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="pySt"><b>${t}</b><small>${d}</small></span>${IC.chev}</a>`).join('')}</div>`;
+      let hs=tabs+`<div class="pyG">${SV.map(([u,t,d,bg,co,ic])=>{const ab=F.svc===u;return `<div class="pyW${ab?' ab':''}"><button type="button" class="pyS" data-svc="${u}" aria-expanded="${ab}"><span class="pySi" style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="pySt"><b>${t}</b><small>${d}</small></span>${IC.chev}</button>${ab?`<div class="pyF"><iframe src="${u}?embed=1" title="${t}" onload="window.pdEmb&&window.pdEmb(this)"></iframe></div>`:''}</div>`}).join('')}</div>`;
       hs+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Únete como motorizado</span><small>Trabaja con nosotros</small></a></div>`;
       return {head,body:hs+legalPie()};
     }
@@ -882,6 +889,9 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     h+=`<div id="tL" style="display:flex;flex-direction:column;gap:10px">${filas()}</div>`;
     return {head,body:h+legalPie()};
   }
+  /* formulario de un servicio dentro de la tienda: sin su cabecera ni su menú de abajo */
+  window.pdEmb=function(fr){try{const d=fr.contentDocument;if(!d)return;const st=d.createElement('style');st.textContent='header.top,#pdBnv,#bHor{display:none!important}body{padding-bottom:16px!important}';d.head.appendChild(st);
+    new MutationObserver(()=>{const b=d.getElementById('pdBnv');if(b)b.style.display='none'}).observe(d.body,{childList:true})}catch(_){}};
   function filas(){
     const ql=F.q.trim().toLowerCase(),fv=favs();
     let L=negs().filter(r=>!F.cat||catN(r)===F.cat);
@@ -1775,6 +1785,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
     const t=e.target.closest('[data-t]');if(t){if(HO&&HO.t!=='listo')try{hojaCerrar(undefined)}catch(_){}ir(t.dataset.t);return}
     const pgb=e.target.closest('[data-prog]');if(pgb){if(pgb.dataset.prog==='quitar'){try{window.pdCancelarProgramado&&window.pdCancelarProgramado()}catch(_){}try{window.pdAviso?window.pdAviso('Listo, ahora pides para entrega inmediata.'):0}catch(_){}}else{try{reservar(window.__pdProgNegId||'')}catch(_){}}key='';pintar();return}
     const fv=e.target.closest('[data-fav]');if(fv){try{window.pdToggleFav(fv.dataset.fav)}catch(_){}favPop=fv.dataset.fav;key='';pintar();return}
+    const sv=e.target.closest('[data-svc]');if(sv){const u=sv.dataset.svc;F.svc=F.svc===u?null:u;key='';pintar();if(F.svc)setTimeout(()=>{try{const b=root.querySelector('[data-svc="'+u+'"]');b&&b.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}},80);return}
     const ng=e.target.closest('[data-neg]');if(ng){expandir(ng);abrirNeg(ng.dataset.neg);return}
     /* + y −: el número cambia al instante; lo demás (carrito, totales) se dibuja justo después */
     {const qb=e.target.closest('.stp [data-add],.stp [data-rem]');if(qb&&!qb.__pdQ){const st=qb.closest('.stp'),b=st&&st.querySelector('b'),n=b?Number(b.textContent)||0:0,nv=n+(qb.hasAttribute('data-add')?1:-1);
