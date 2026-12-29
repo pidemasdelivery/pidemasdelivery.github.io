@@ -672,7 +672,7 @@
 .pyT button{all:unset;text-align:center;padding:10px 0;border-radius:11px;font-size:15px;font-weight:700;color:#6B5E55;cursor:pointer}
 .pyT button.on{background:#FFFFFF;color:#C4410C;font-weight:800}
 .list .srch.inicio{border-radius:999px;background:#FFFFFF;height:46px}
-.chsHome.cti .ico{border-radius:50%!important}
+.chsHome.cti .ico{border-radius:18px!important}
 .chsHome.cti button.on .ico{outline-offset:3px}
 .list .ng.ngC{display:block!important;padding:0!important;overflow:hidden;border-radius:18px;text-align:left}
 .ngCi{position:relative;display:block;height:132px;background:#F4E6DC center/cover no-repeat}
@@ -690,8 +690,8 @@
 .pyB b{display:block;font-size:16px;font-weight:800}.pyB small{font-size:13px;opacity:.9}
 .pyB a{flex:none;background:#FFFFFF;color:#185FA5;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;text-decoration:none}
 .pyG{display:flex;flex-direction:column;gap:10px}
-.pyS{display:flex;align-items:center;gap:12px;padding:16px 14px 16px 16px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;text-decoration:none;color:#1F1A17}.pyS>svg{flex:none;color:#8A7B71}
-.pySi{flex:0 0 56px;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.pyS{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;text-decoration:none;color:#1F1A17}.pyS>svg{flex:none;color:#8A7B71}
+.pySi{flex:0 0 56px;width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center}
 .pySt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pySt b{font-size:15px;font-weight:800}.pySt small{font-size:12.5px;color:#6B5E55;line-height:1.35}
 
 
@@ -873,7 +873,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
         ['/recojo/','Quiero enviar algo','Recojo y entrega','#E6F1FB','#185FA5','<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'],
         ['/encomienda/','Quiero mandar a otra ciudad','Encomienda','#FAEEDA','#854F0B','<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
         ['/tarifario/','Quiero saber cuánto cuesta','Cotiza tu delivery','#FBE9DF','#C4410C','<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/>']];
-      let hs=tabs+`<div class="pyG">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="pyS"><span class="pySt"><b>${t}</b><small>${d}</small></span>${IC.chev}</a>`).join('')}</div>`;
+      let hs=tabs+`<div class="pyG">${SV.map(([u,t,d,bg,co,ic])=>`<a href="${u}" class="pyS"><span class="pySi" style="background:${bg};color:${co}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span class="pySt"><b>${t}</b><small>${d}</small></span>${IC.chev}</a>`).join('')}</div>`;
       hs+=`<div class="h7w"><b>Trabaja con Pidemás</b><a href="/inscripcion/"><span>Inscribe tu negocio</span><small>Vende en la tienda de pidemas.pe</small></a><a href="/trabaja/"><span>Trabaja con nosotros</span><small>Únete como motorizado</small></a></div>`;
       return {head,body:hs+legalPie()};
     }
