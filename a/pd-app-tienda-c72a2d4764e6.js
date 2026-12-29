@@ -1701,6 +1701,8 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
     try{if(typeof hHost!=='undefined'&&hHost){const nv=root.querySelector('.nv'),ft=root.querySelector('.foot');hHost.style.setProperty('--pdTstB',Math.max(nv?nv.offsetHeight:0,ft&&ft.offsetHeight?Math.round(innerHeight-ft.getBoundingClientRect().top):0)+'px')}}catch(_){}
   }
   function ir(t){
+    /* Pedidos sin sesión: se abre la misma ventana de «Mi cuenta» que en Perfil */
+    if(t==='pedidos'&&!SES()&&typeof window.pdAbrirCuentaCliente==='function'){try{window.pdAbrirCuentaCliente();return}catch(_){}}
     /* Sin sesión ya no salta la alerta de iniciar sesión: la misma página de Pedidos o Perfil ofrece entrar, sin insistir */
     /* Mi perfil se edita directo: al tocar Perfil se abren los datos listos para cambiar */
     if(sub&&history.state&&history.state.pdt){ignorarPop=true;history.back()}
