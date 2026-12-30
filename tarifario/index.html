@@ -187,7 +187,7 @@ html.pdIni main.cu{visibility:hidden}
     <button type="button" class="hb hide" id="bCuenta">Entrar</button>
       <div id="cta"></div>
   </header>
-<script>(function(){const q=new URLSearchParams(location.search);['logo','neg'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('aria-label','Ir al inicio de pidemas.pe');e.addEventListener('click',()=>{location.href='/'})}});const CLI=['u','t','n','c','r','neg'].some(k=>q.has(k));if(CLI){const ct=document.getElementById('cta');if(ct)ct.style.display='none'}const s=document.createElement('script');s.src='/cuenta.js?v=202612262325';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612290944';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);if(CLI)return;const hr=document.createElement('script');hr.src='/hor.js?v=202612292336';document.body.appendChild(hr)})})();</script>
+<script>(function(){const q=new URLSearchParams(location.search);['logo','neg'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('aria-label','Ir al inicio de pidemas.pe');e.addEventListener('click',()=>{location.href='/'})}});const CLI=['u','t','n','c','r','neg'].some(k=>q.has(k));if(CLI){const ct=document.getElementById('cta');if(ct)ct.style.display='none'}const s=document.createElement('script');s.src='/cuenta.js?v=202612262325';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612301030';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);if(CLI)return;const hr=document.createElement('script');hr.src='/hor.js?v=202612292336';document.body.appendChild(hr)})})();</script>
   <main class="cu">
     <div id="err" class="err hide"></div>
     <div class="pasos hide" id="pdPasos" aria-label="Pasos"></div>
@@ -902,7 +902,6 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
       +'<button type="button" class="o dfOk" data-ok>'+(YO&&l==='recibe'?'Crear el pedido':d.btn)+'</button><button type="button" class="dfNo" data-pd-no-a data-no>Ahora no</button></div>';
     document.body.appendChild(ov);
-    {const nb=document.getElementById('pdBnv');if(nb){nb.style.zIndex='10000';nb.style.transform='none';nb.style.visibility='visible';nb.style.opacity='1';const dh=ov.querySelector('.dfH');const ph=()=>{if(dh)dh.style.paddingBottom=(nb.offsetHeight+16)+'px'};ph();setTimeout(ph,300)}}
     {const P=window.__pdPerfil;if(P){const f=(k,v)=>{const x=ov.querySelector('[data-f="'+k+'"]');if(x&&!x.value.trim()&&v)x.value=v};f('n',P.nom);f('t',/^9\d{8}$/.test(P.tel)?P.tel:'');f('d',[P.dir,P.ref].filter(Boolean).join(', '))}}
     /* efectivo al motorizado solo con sesión iniciada (igual que en la tienda) */
     const LOGC=()=>{if(YO)return true;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');return !!(j&&(j.access_token||j.user||j.currentSession))}catch(_){return false}};
