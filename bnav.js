@@ -59,7 +59,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* páginas informativas: los bloques aparecen suavemente al bajar (como en Élixir) */
 (function(){if(window.__pdRv)return;window.__pdRv=1;
-if(!/^\/(terminos|privacidad|devoluciones|reclamaciones|eliminar-datos|guia|guia-motorizado|guia-empresas|reglamento-motorizado|trabaja|empresas)\//.test(location.pathname))return;
+if(!/^\/(terminos|privacidad|devoluciones|eliminar-datos|guia|guia-motorizado|guia-empresas|reglamento-motorizado|trabaja|empresas)\//.test(location.pathname))return;
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function ini(){
   const st=document.createElement('style');st.textContent='.pdRv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;will-change:opacity,transform}.pdRv.vis{opacity:1;transform:none}';document.head.appendChild(st);
