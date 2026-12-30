@@ -46,3 +46,15 @@ function ini(){const n=document.querySelector('nav.nav.np');if(!n||n.querySelect
     if(cur)cur.classList.remove('on');a.classList.add('on');pon(a,true);setTimeout(()=>{location.href=a.href},300)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();setTimeout(ini,400)})();
+
+/* páginas informativas: los bloques aparecen suavemente al bajar (como en Élixir) */
+(function(){if(window.__pdRv)return;window.__pdRv=1;
+if(!/^\/(terminos|privacidad|devoluciones|reclamaciones|eliminar-datos|guia|guia-motorizado|guia-empresas|reglamento-motorizado|trabaja|empresas)\//.test(location.pathname))return;
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function ini(){
+  const st=document.createElement('style');st.textContent='.pdRv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;will-change:opacity,transform}.pdRv.vis{opacity:1;transform:none}';document.head.appendChild(st);
+  const SEL='h2,h3,p,ul,ol,section,details,figure,.cd,.card,.box,.tarjeta,.panel,.paso,.pasos,.faq,.grid,table,blockquote';const C=new Set([...document.body.querySelectorAll(SEL)].filter(e=>!e.closest('header,nav,footer,#pdBnv,dialog,[role=dialog],.hide,script,style')));
+  const L=[...C].filter(e=>{for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement)if(C.has(a))return false;return e.getBoundingClientRect().top>innerHeight*0.9&&e.offsetHeight>0});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  L.forEach(e=>{e.classList.add('pdRv');io.observe(e)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(ini,50));else setTimeout(ini,50)})();
