@@ -168,6 +168,16 @@ html.pdIni main.cu{visibility:hidden}
 [data-eflog] .efB{min-height:52px;width:100%;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:12px;font:800 16px PdInter,Inter,system-ui,sans-serif;color:#1F1A17;cursor:pointer}
 [data-eflog] .efL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}[data-eflog] .efL a{color:#C4410C}
 </style>
+<style>#tLogin{z-index:2147483000!important;backdrop-filter:blur(6px)}
+#tLogin .tlIn{border-radius:24px 24px 0 0;gap:12px;font-family:PdInter,Inter,system-ui,sans-serif;color:#1F1A17}
+#tLogin .tlH{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #F1E4DA}
+#tLogin .tlH b{font-size:20px;font-weight:800}
+#tLogin .tlX{width:44px;height:44px;border-radius:14px;border:1px solid #F1E4DA;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#1F1A17;cursor:pointer;padding:0}
+#tLogin .tlT{font-size:20px;font-weight:800;text-align:center;margin-top:4px}
+#tLogin .tlP{margin:0 0 4px;text-align:center;font-size:14.5px;color:#6B5E55;line-height:1.45}
+#tLogin .tlB{min-height:52px;width:100%;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:12px;font:800 16px PdInter,Inter,system-ui,sans-serif;color:#1F1A17;cursor:pointer}
+#tLogin .tlL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}#tLogin .tlL a{color:#C4410C}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -755,9 +765,10 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   function login(){
     const v=$('tLogin');if(v)v.remove();
     const m=document.createElement('div');m.className='sh';m.id='tLogin';
-    m.innerHTML='<div class="in"><div style="display:flex;align-items:center;gap:10px"><h2>Entra a tu cuenta</h2><button type="button" class="x" data-l="x" aria-label="Cerrar">×</button></div>'+
-      '<button type="button" class="bs" data-l="g">'+GI+'Continuar con Google</button><button type="button" class="bs" data-l="f">'+FI+'Continuar con Facebook</button>'+
-      '<div class="mini lm" style="display:none"></div></div>';
+    m.innerHTML='<div class="in tlIn"><div class="tlH"><b>Mi cuenta</b><button type="button" class="tlX" data-l="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+      '<b class="tlT">Inicia sesión</b><p class="tlP">Tus datos se llenan solos en cada pedido y sigues tus pedidos desde cualquier teléfono.</p>'+
+      '<button type="button" class="tlB" data-l="g">'+GI+'Continuar con Google</button><button type="button" class="tlB" data-l="f">'+FI+'Continuar con Facebook</button>'+
+      '<div class="mini lm" style="display:none"></div><p class="tlL">Solo usamos tus datos para tus pedidos. <a href="/privacidad/">Privacidad</a></p></div>';
     document.body.appendChild(m);
     m.addEventListener('click',e=>{if(e.target===m){m.remove();return}const b=e.target.closest('[data-l]');if(!b)return;
       if(b.dataset.l==='x')m.remove();if(b.dataset.l==='g')entrarGoogle();if(b.dataset.l==='f')entrarFacebook()});
