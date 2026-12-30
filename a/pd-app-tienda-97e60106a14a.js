@@ -1917,7 +1917,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
   window.pdAppTienda={pintar,ir,abrirNeg,navH:()=>0,st:()=>({sub,tab,ck:ck(),cls:document.documentElement.className})};
 })();
 
-window.__BKC=`
+window.__BKC=`/* escala de letra única (títulos 20, subtítulos 18, texto 15) */.pt1{font-size:20px!important;line-height:1.2!important}.pt2{font-size:20px!important}.pt2 s{font-size:14px!important}.sec h2,.hzS h2,.dlgp h2{font-size:18px!important}.hz h2,.dlg>div:first-child h2,.bvM h2,.mt b,.kp b,.dlg .okcod b{font-size:20px!important}.qty b,.ln.t b,.vto b,.pmT b,.dias button b,.dlg .segal .st2{font-size:18px!important}.dlg .segal .cdn,.dlg .segal .cdg .cdn,.segP .cdg .cdn,.oAx .cdg .cdn{font-size:24px!important}
 /* Botón atrás único en todo pidemas.pe: solo la flecha, sin cuadro */
 button[aria-label^="Volver"]:not(#_a):not(#_b),a[aria-label^="Volver"]:not(#_a):not(#_b),button[aria-label="Atrás"]:not(#_a):not(#_b),a[aria-label="Atrás"]:not(#_a):not(#_b){border:0!important;background:transparent!important;box-shadow:none!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:44px!important;flex:0 0 32px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;border-radius:0!important;color:#1F1A17!important}
 button[aria-label^="Volver"]:not(#_a):not(#_b) svg,a[aria-label^="Volver"]:not(#_a):not(#_b) svg,button[aria-label="Atrás"]:not(#_a):not(#_b) svg,a[aria-label="Atrás"]:not(#_a):not(#_b) svg{width:26px!important;height:26px!important;stroke-width:2.4!important}
