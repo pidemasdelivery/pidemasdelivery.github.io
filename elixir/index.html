@@ -570,10 +570,13 @@ function packDe(g){
   const c6=ce.filter(p=>(p.presentacion||{}).pack===6).sort((a,b)=>a.precio-b.precio)[0]||ce[0],c12=ce.find(p=>(p.presentacion||{}).pack===12)||c6;
   const w=cerca(wh,95),r=cerca(ro,70),e=es[0];let l=[];
   if(g===4)l=[[r,1],[c6,2]];else if(g===6)l=[[w,1],[e,1],[c6,2]];else l=[[w,2],[e,2],[c12,2]];
-  return l.filter(x=>x[0]);
+  l=l.filter(x=>x[0]);
+  /* si falta algo (por ejemplo no hay ron o cerveza), completa con lo que sí hay para que el pack no desaparezca */
+  if(l.length<2){const q=g===4?1:g===6?1:2;for(const p of [r,w,e,c6].filter(Boolean)){if(l.length>=2)break;if(!l.some(x=>x[0]===p))l.push([p,q])}}
+  return l;
 }
 function pintarPack(){
-  const l=packDe(grupo);$('secPack').hidden=l.length<2;
+  const l=packDe(grupo);if(!l.length&&grupo!==6){grupo=6;return pintarPack()}$('secPack').hidden=!l.length;
   $('grupos').innerHTML=[4,6,10].map(n=>'<button type="button" class="'+(n===grupo?'on':'')+'" data-g="'+n+'"><b>'+n+'</b><span>personas</span></button>').join('');
   const tot=l.reduce((a,[p,q])=>a+p.precio*q,0);
   $('pack').innerHTML=l.map(([p,q])=>'<div class="li"><span><b>'+q+'×</b> '+esc(nom(p))+' <span style="color:#8A7C6E">'+esc(det(p))+'</span></span><b>'+m(p.precio*q)+'</b></div>').join('')+'<div class="hr"></div><div class="li" style="align-items:baseline"><span style="color:#6B5E51">Total del pack</span><b class="mt" style="font-size:22px;color:#1E2A44">'+m(tot)+'</b></div><button type="button" class="big" id="addPack">Agregar el pack a mi pedido</button>';
