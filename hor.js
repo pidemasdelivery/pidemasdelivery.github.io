@@ -21,7 +21,14 @@ const st=document.createElement('style');st.textContent=`#bHor{margin-left:auto;
 #hAl .tr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:15px;font-weight:600;color:#1F1A17}
 #hAl .tr.ce span:last-child{color:#6B5E55}#hAl .tr.hoy{background:#FDEBDF;color:#9A3412;font-weight:700}#hAl .tr.hoy span:last-child{color:#9A3412}
 #hAl .nt{font-size:14px;color:#6B5E55;line-height:1.45;margin:0}
-#hAl .bp{width:100%;min-height:52px;margin-top:6px;border-radius:14px;border:0;background:#C4410C;color:#FFFFFF;font:inherit;font-size:15px;font-weight:700;cursor:pointer}`;
+#hAl .bp{width:100%;min-height:52px;margin-top:6px;border-radius:14px;border:0;background:#C4410C;color:#FFFFFF;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#hAl .sc{background:#FFFFFF;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 8px 22px rgba(31,26,23,.08)}
+#hAl .si{width:48px;height:48px;border-radius:14px;background:#E7F4EA;color:#15803D;display:flex;align-items:center;justify-content:center;margin-bottom:6px}#hAl .si.ce{background:#F3EAE3;color:#6B5E55}
+#hAl .sc h2{font-size:21px}#hAl .sc small{font-size:14px;color:#6B5E55}
+#hAl .tt{font-size:15px;font-weight:800;color:#1F1A17;text-align:left;margin:4px 2px -4px}
+#hAl .tb{border:0!important;box-shadow:0 8px 22px rgba(31,26,23,.06)}
+#hAl .tr{padding:8px 12px!important;font-size:14px!important}
+#hAl .c{text-align:center}`;
 document.head.appendChild(st);
 const hd=document.querySelector('header');if(!hd)return;
 const b=document.createElement('button');b.type='button';b.id='bHor';b.setAttribute('aria-label','Ver horario');
@@ -32,9 +39,8 @@ function abrir(){const {m,ab}=est(),D=['Domingo','Lunes','Martes','Miércoles','
   const filas=[1,2,3,4,5,6,0].map(d=>{const c=cerr(fd(d)),fe=c&&d!==0;return '<div class="tr'+(c?' ce':'')+(d===hoy?' hoy':'')+'"><span>'+D[d]+(d===hoy?' · hoy':'')+'</span><span>'+(c?(fe?'Cerrado · feriado':'Cerrado'):t(HOR.abre)+' – '+t(HOR.ult))+'</span></div>'}).join('');
   let a=document.getElementById('hAl');if(!a){a=document.createElement('div');a.id='hAl';a.setAttribute('role','alertdialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-labelledby','hAlT');document.body.appendChild(a);
     a.addEventListener('click',e=>{if(e.target===a||e.target.closest('[data-hc]'))history.back()})}
-  a.innerHTML='<div class="hh"><a href="/" class="hl" aria-label="pidemas.pe"><img src="/icon-192.png" alt=""><img src="/pidemas-texto.png" alt="pidemas.pe" class="ht"></a></div><div class="c"><h2 id="hAlT">Nuestro horario</h2>'+
-    '<span class="es'+(ab?'':' ce')+'">'+(ab?'Abierto ahora · hasta '+t(HOR.ult):'Cerrado ahora · abrimos '+proxAbre(m)+' a las '+t(HOR.abre))+'</span>'+
-    '<div class="tb">'+filas+'</div><p class="nt">Fuera de este horario puedes programar tu pedido y lo atendemos apenas abramos.</p><button type="button" class="bp" data-hc>Entendido</button></div>';
+  a.innerHTML='<div class="hh"><a href="/" class="hl" aria-label="pidemas.pe"><img src="/icon-192.png" alt=""><img src="/pidemas-texto.png" alt="pidemas.pe" class="ht"></a></div><div class="c"><div class="sc"><span class="si'+(ab?'':' ce')+'">'+(ab?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>')+'</span><h2 id="hAlT">'+(ab?'Abierto ahora':'Cerrado ahora')+'</h2><small>'+(ab?'Recibimos pedidos hasta las '+t(HOR.ult):'Abrimos '+proxAbre(m)+' a las '+t(HOR.abre))+'</small></div>'+
+    '<b class="tt">Nuestro horario</b><div class="tb">'+filas+'</div><p class="nt">Fuera de este horario no recibimos pedidos.</p><button type="button" class="bp" data-hc>Entendido</button></div>';
   a.hidden=false;document.documentElement.style.overflow='hidden';history.pushState({pd:'hor'},'')}
 addEventListener('popstate',()=>{const a=document.getElementById('hAl');if(a&&!a.hidden){a.hidden=true;document.documentElement.style.overflow=''}});
 b.onclick=abrir})();
