@@ -158,7 +158,7 @@ html.pdIni main.cu{visibility:hidden}
 .sg p{margin:0;font-size:14px;color:#6B5E55;line-height:1.4}
 </style>
 <link rel="stylesheet" href="/pd-unif.css?v=202612301150"><style>[data-eflog]:not(.hide){position:fixed;inset:0;z-index:2147483000;display:block}
-[data-eflog] .efBg{position:absolute;inset:0;background:rgba(31,26,23,.45);backdrop-filter:blur(6px)}
+[data-eflog] .efBg{position:absolute;inset:0;background:rgba(31,26,23,.22);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 [data-eflog] .efSh{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#FFFFFF;border-radius:24px 24px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;gap:12px;font-family:PdInter,Inter,system-ui,sans-serif;color:#1F1A17}
 [data-eflog] .efH{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #F1E4DA}
 [data-eflog] .efH b{font-size:20px;font-weight:800}
@@ -168,7 +168,7 @@ html.pdIni main.cu{visibility:hidden}
 [data-eflog] .efB{min-height:52px;width:100%;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:12px;font:800 16px PdInter,Inter,system-ui,sans-serif;color:#1F1A17;cursor:pointer}
 [data-eflog] .efL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}[data-eflog] .efL a{color:#C4410C}
 </style>
-<style>#tLogin{z-index:2147483000!important;backdrop-filter:blur(6px)}
+<style>#tLogin{z-index:2147483000!important;background:rgba(31,26,23,.22)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 #tLogin .tlIn{border-radius:24px 24px 0 0;gap:12px;font-family:PdInter,Inter,system-ui,sans-serif;color:#1F1A17}
 #tLogin .tlH{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #F1E4DA}
 #tLogin .tlH b{font-size:20px;font-weight:800}
@@ -187,7 +187,7 @@ html.pdIni main.cu{visibility:hidden}
     <button type="button" class="hb hide" id="bCuenta">Entrar</button>
       <div id="cta"></div>
   </header>
-<script>(function(){const q=new URLSearchParams(location.search);['logo','neg'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('aria-label','Ir al inicio de pidemas.pe');e.addEventListener('click',()=>{location.href='/'})}});const CLI=['u','t','n','c','r','neg'].some(k=>q.has(k));if(CLI){const ct=document.getElementById('cta');if(ct)ct.style.display='none'}const s=document.createElement('script');s.src='/cuenta.js?v=202612301040';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612301310';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);if(CLI)return;const hr=document.createElement('script');hr.src='/hor.js?v=202612292336';document.body.appendChild(hr)})})();</script>
+<script>(function(){const q=new URLSearchParams(location.search);['logo','neg'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('aria-label','Ir al inicio de pidemas.pe');e.addEventListener('click',()=>{location.href='/'})}});const CLI=['u','t','n','c','r','neg'].some(k=>q.has(k));if(CLI){const ct=document.getElementById('cta');if(ct)ct.style.display='none'}const s=document.createElement('script');s.src='/cuenta.js?v=202612301315';s.defer=true;(function w(){if(window.supabase){document.body.appendChild(s)}else setTimeout(w,200)})();const nb=document.createElement('script');nb.src='/bnav.js?v=202612301310';nb.defer=true;document.addEventListener('DOMContentLoaded',()=>{document.body.appendChild(nb);if(CLI)return;const hr=document.createElement('script');hr.src='/hor.js?v=202612292336';document.body.appendChild(hr)})})();</script>
   <main class="cu">
     <div id="err" class="err hide"></div>
     <div class="pasos hide" id="pdPasos" aria-label="Pasos"></div>
