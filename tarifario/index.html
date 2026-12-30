@@ -613,7 +613,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       const nota=f===3?'Entregado '+segFh(x.entregado_en)+'.':x.programado_para&&f<2&&f>=0?'Programado para '+segFh(x.programado_para)+'.':f===2&&x.moto?esc(x.moto)+' ya va en camino.':f===0?'Pidemás asignará un motorizado y se comunicará contigo.':'';
       {const P=c.pago||{},L=[];L.push(['Recojo',c.env_direccion||c.recojo_txt]);L.push(['Entrega',c.rec_direccion||c.entrega_txt]);
         if(P.quien)L.push(['Paga el delivery',(P.quien==='envia'?'Quien envía':'Quien recibe')+' · '+(P.metodo==='yape'?'Yape':'Efectivo')]);
-        if(P.cobra&&P.monto>0)L.push(['Cobrar producto','S/ '+Number(P.monto).toFixed(2)]);x.det=L}
+        if(P.cobra&&P.monto>0)L.push(['Cobrar producto','S/ '+Number(P.monto).toFixed(2)]);if(P.pagacon>0)L.push(['Paga con','S/ '+Number(P.pagacon).toFixed(2)]);x.det=L}
       const dn=segZona()==='zDatosD';
       if(window.pdSegCard)SEG.html='<div role="status" aria-live="polite" style="display:flex;flex-direction:column;gap:12px">'+(dn?'':'<h1 style="margin:0">Tu pedido</h1>')+window.pdSegCard(x)+(dn?'':'<a class="b" href="/seguir/" style="height:50px">Ver mis pedidos</a>')+'</div>';else SEG.html='<div class="sg" role="status" aria-live="polite"><div class="sgH"><b>Seguimiento · #'+esc(x.ref)+'</b><span>'+esc(segFh(x.creado_en))+'</span></div><div class="sgE'+(f===3?' ok':f<0?' no':'')+'">'+est+'</div>'
         +(f>=0?'<div class="sgB'+(f===3?' ok':'')+'">'+T.map((_,i)=>'<i class="'+(i<=f?'on':'')+'"></i>').join('')+'</div><div class="sgL">'+T.map(t=>'<span>'+t+'</span>').join('')+'</div>':'')+(nota?'<p>'+nota+'</p>':'')+'</div>';
@@ -845,7 +845,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   const KL='font-size:14px;font-weight:800;color:#1F1A17',AY='font-size:13px;color:#6B5E55;line-height:1.4';
   const pagoHtml=()=>'<div class="dfC" style="gap:10px"><div style="'+KL+'">¿Quién paga el delivery?</div><div style="'+TG+'">'+BT('quien','envia','Yo pago<br><small>cuando recogen</small>')+BT('quien','recibe','Mi cliente paga<br><small>cuando le entregan</small>')+'</div>'
     +'<div style="'+KL+';margin-top:4px">¿A quién se paga?</div><div style="'+TG+'">'+BT('metodo','efectivo','Al motorizado<br><small>En efectivo</small>')+BT('metodo','yape','A Pidemás<br><small>Por Yape</small>')+'</div>'
-    +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div style="'+KL+'">¿Con cuánto paga? <small style="font-weight:500;color:#6B5E55">(opcional)</small></div><span class="dfI"><i>S/</i><input data-f="pc" placeholder="Ej. 20" inputmode="decimal" maxlength="8"></span><div style="'+AY+'" data-tot></div></div></div>'
+    +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div style="'+KL+'" data-pcl>¿Con cuánto paga tu cliente?</div><span class="dfI"><i>S/</i><input data-f="pc" placeholder="Ej. 20" inputmode="decimal" maxlength="8"></span><div style="'+AY+'" data-tot></div></div></div>'
     +'<div class="dfC" style="gap:10px"><div style="'+TG+'">'+BT('cobra','si','Cobrar el producto al entregar')+'</div>'
     +'<div class="hide" data-pm style="display:flex;flex-direction:column;gap:8px"><div style="'+KL+'">Monto del producto (S/)</div><span class="dfI"><i>S/</i><input data-f="m" placeholder="Ej. 45" inputmode="decimal" maxlength="8"></span><div style="'+AY+'">El motorizado lo cobra a quien recibe y te lo entrega.</div></div>'
     +'<div style="'+AY+'" data-pn>Actívalo si el motorizado debe cobrar lo que vendes.</div></div>';
@@ -856,9 +856,10 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       ov.querySelectorAll('[data-g]').forEach(b=>{const on=st[b.dataset.g]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
       ov.querySelector('[data-pm]').classList.toggle('hide',st.cobra!=='si');ov.querySelector('[data-pn]').classList.toggle('hide',st.cobra==='si');
       const cob=st.cobra==='si'?num(ov.querySelector('[data-f="m"]').value):0,costo=Number(c.tarifa)||0;
-      const tot=cob>0?Math.round((cob+(st.metodo==='efectivo'&&st.quien==='recibe'?costo:0))*100)/100:costo;
-      const efec=st.metodo==='efectivo'||cob>0,box=ov.querySelector('[data-pc]');box.classList.toggle('hide',!efec);
-      ov.querySelector('[data-tot]').textContent='El motorizado cobra en efectivo '+M(tot)+'.';st.tot=tot;st.cob=cob;st.efec=efec};
+      const cli=Math.round(((st.metodo==='efectivo'&&st.quien==='recibe'?costo:0)+cob)*100)/100,yo=st.metodo==='efectivo'&&st.quien==='envia'?costo:0;
+      const tot=cli>0?cli:yo,efec=tot>0,box=ov.querySelector('[data-pc]');box.classList.toggle('hide',!efec);
+      ov.querySelector('[data-pcl]').innerHTML=cli>0?'¿Con cuánto paga tu cliente? <small style="font-weight:500;color:#6B5E55">(si lo sabes)</small>':'¿Con cuánto pagas? <small style="font-weight:500;color:#6B5E55">(opcional)</small>';
+      ov.querySelector('[data-tot]').textContent=cli>0?'El motorizado le cobra a tu cliente '+M(cli)+(cob>0&&cli>cob?' (producto '+M(cob)+' + delivery '+M(costo)+')':'')+'. Así lleva el vuelto.':'Pagas '+M(yo)+' en efectivo al motorizado cuando recoge.';st.tot=tot;st.cob=cob;st.efec=efec};
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g,v=b.dataset.v;st[g]=g==='cobra'?(st.cobra===v&&v!=='no'?'no':v):(st[g]===v?null:v);pintar()});
     ov.querySelector('[data-f="m"]').addEventListener('input',pintar);pintar();
     return ()=>{
@@ -866,7 +867,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(!st.metodo)return {e:'Elige cómo paga el servicio.'};
       if(st.cobra==='si'&&!(st.cob>0))return {e:'Escribe cuánto cuesta el producto a cobrar.'};
       const pc=num(ov.querySelector('[data-f="pc"]').value);
-      if(pc>0&&st.efec&&pc<st.tot)return {e:'Con cuánto paga el cliente debe ser al menos '+M(st.tot)+'.'};
+      if(pc>0&&st.efec&&pc<st.tot)return {e:'El monto con que se paga debe ser al menos '+M(st.tot)+'.'};
       return {p:{quien:st.quien,metodo:st.metodo,cobra:st.cobra==='si',monto:st.cob,pagacon:st.efec?pc:0}}}}
   const dEst={};
   function datosEstado(l,tipo){

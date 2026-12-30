@@ -164,7 +164,7 @@ async function mios(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mio
     M=M.filter(x=>Date.now()-x.t<30*864e5);for(const x of M.slice(0,6)){try{const {data:c}=await db.rpc('cot_ver',{p_id:x.id});if(!c)continue;
       const P=c.pago||{},det=[['Recojo',c.env_direccion||c.recojo_txt],['Entrega',c.rec_direccion||c.entrega_txt]];
       if(P.quien)det.push(['Paga el delivery',(P.quien==='envia'?'Quien envía':'Quien recibe')+' · '+(P.metodo==='yape'?'Yape':'Efectivo')]);
-      if(P.cobra&&P.monto>0)det.push(['Cobrar producto','S/ '+Number(P.monto).toFixed(2)]);
+      if(P.cobra&&P.monto>0)det.push(['Cobrar producto','S/ '+Number(P.monto).toFixed(2)]);if(P.pagacon>0)det.push(['Paga con','S/ '+Number(P.pagacon).toFixed(2)]);
       if(c.pedido_ref){const {data:Q}=await db.rpc('web_seguir_codigo',{p_ref:c.pedido_ref});(Q||[]).forEach(z=>{z.det=det;const k=R.findIndex(y=>y.id===z.id);if(k>=0)R[k].det=det;else R.push(z)})}
       else{const yo=!!x.yo,nm=c.nombre||'Quien te envió el enlace',ab=yo?'/tarifario/?c='+encodeURIComponent(c.id)+'&t='+encodeURIComponent(x.tk||'1'):'';
         let st,nota,bt='';
