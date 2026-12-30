@@ -907,8 +907,9 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const ql=F.q.trim().toLowerCase(),fv=favs();
     let L=negs().filter(r=>!F.cat||catN(r)===F.cat);
     let prodHits=[];
-    if(ql){const byName=L.filter(r=>(nomN(r)+' '+catN(r)).toLowerCase().includes(ql));
-      prodHits=PR().filter(p=>p.origen==='negocio'&&String(p.nombre||p.nombre_producto||'').toLowerCase().includes(ql)&&L.some(r=>String(r.id)===String(p.negocio_id))).slice(0,8);
+    const nz=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),tk=nz(ql).split(/\s+/).filter(Boolean),hay=t=>{const z=nz(t);return tk.every(w=>z.includes(w))};
+    if(ql){const byName=L.filter(r=>hay(nomN(r)+' '+catN(r)));
+      prodHits=PR().filter(p=>p.origen==='negocio'&&hay(p.nombre||p.nombre_producto||'')&&L.some(r=>String(r.id)===String(p.negocio_id))).slice(0,8);
       const ids=new Set(prodHits.map(p=>String(p.negocio_id)));L=L.filter(r=>byName.includes(r)||ids.has(String(r.id)))}
     if(F.filtro==='abiertos')L=L.filter(abierto);
     const d=r=>{const x=dist(r);return x==null?1e9:x};
@@ -922,7 +923,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
       const partes=L.map(r=>{const s=estado(r),km=dist(r),t=tiempo(r),f=fv.includes(String(r.id));return filaNeg(r,s,km,t,f)});
       h=cs.map(c=>{const G=L.filter(r=>catN(r)===c);return `<div class="catH"><span class="catN">${E(c)}</span><span class="catC">${G.length} negocio${G.length===1?'':'s'}</span></div>`+G.map(r=>partes[L.indexOf(r)]).join('')}).join('');
       const sin=L.filter(r=>!catN(r));if(sin.length)h+=`<div class="catH"><span class="catN">Otros</span><span class="catC">${sin.length}</span></div>`+sin.map(r=>partes[L.indexOf(r)]).join('');}
-    if(prodHits.length)h=`<div class="lbl2">Platos</div>`+prodHits.map(p=>{const r=negPorId(p.negocio_id);return `<button type="button" class="pc" data-prod="${E(p.id)}" data-pneg="${E(p.negocio_id)}"><span class="tx"><b>${E(p.nombre||p.nombre_producto)}</b><span class="ds">${E(r?nomN(r):'')}</span><span class="pr">${M(precioP(p))}</span></span></button>`}).join('')+(L.length?`<div class="lbl2" style="margin-top:6px">Negocios</div>`:'')+h;
+    if(prodHits.length)h=(h?`<div class="lbl2">Negocios</div>`+h+`<div class="lbl2" style="margin-top:6px">Platos</div>`:`<div class="lbl2">Platos</div>`)+prodHits.map(p=>{const r=negPorId(p.negocio_id);return `<button type="button" class="pc" data-prod="${E(p.id)}" data-pneg="${E(p.negocio_id)}"><span class="tx"><b>${E(p.nombre||p.nombre_producto)}</b><span class="ds">${E(r?nomN(r):'')}</span><span class="pr">${M(precioP(p))}</span></span></button>`}).join('');
     return h||`<div class="vac">${ql?'No encontramos «'+E(F.q.trim())+'».':F.filtro==='abiertos'?'No hay negocios abiertos ahora.':'No hay negocios en esta categoría.'}</div>`;
   }
 
@@ -1915,6 +1916,8 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 
 window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
+:has(> label.srch.inicio #tQ:not(:placeholder-shown)) > :is(.sec.antoja,.chsHome,:has(.pmI)){display:none!important}
+
 .nv{border-top-color:transparent!important;box-shadow:0 -6px 20px rgba(31,26,23,.10)}
 
 .srch,.srch.inicio,label.srch.inicio{border:0!important;border-color:transparent!important;background:#FFFFFF!important;box-shadow:0 8px 22px rgba(31,26,23,.12)!important}
