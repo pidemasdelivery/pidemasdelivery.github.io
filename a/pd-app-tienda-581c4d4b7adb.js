@@ -876,7 +876,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
   function inicio(){
     const dir=SES()?dirTxt():'';
     /* diseño 2: dos pestañas, Negocios y Servicios */
-    const head=`<div class="hd h7"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="${window.__LGI}" alt="" class="h7i"><img src="${window.__LGT}" alt="pidemas.pe" class="h7t"></a>${cartBtn()}</div></div>`;
+    const head=`<div class="hd h7"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="${window.__LGI}" alt="" class="h7i"><img src="${window.__LGT}" alt="pidemas.pe" class="h7t"></a>${F.ht==='serv'?`<button type="button" class="ib hzB" data-a="horarioPd" aria-label="Ver nuestro horario">${S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span class="hzP${(()=>{try{return window.pdHorAb&&window.pdHorAb()?' on':''}catch(_){return ''}})()}"></span></button>`:cartBtn()}</div></div>`;
     const tabs=`<div class="seg an" role="tablist" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2px"><span class="ind" data-k="ht" data-i="${F.ht==='serv'?1:0}" style="width:calc((100% - 12px) / 2)"></span>${[['neg','Negocios'],['serv','Servicios']].map(([k,t])=>`<button type="button" class="${(F.ht||'neg')===k?'on':''}" data-a="ht:${k}" aria-pressed="${(F.ht||'neg')===k}">${t}</button>`).join('')}</div>`;
     if(F.ht==='serv'){
       const SV=[['/compra/','Quiero que compren por mí','Compra','#FDEBDF','#C4410C','<path d="M6.3 8h11.4a2 2 0 0 1 2 2.3l-1.3 8.2a3 3 0 0 1-3 2.5H8.6a3 3 0 0 1-3-2.5l-1.3-8.2a2 2 0 0 1 2-2.3z"/><path d="M9 11V6a3 3 0 0 1 6 0v5"/>'],
@@ -1840,6 +1840,7 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
       case 'carrito':if(!CART().length){aviso('Tu carrito está vacío. Elige un negocio y agrega productos.');break}abrir('carrito');break;
       case 'agregar':{const ok=agregar(F.pid,F.qty);if(ok){sub='negocio';key='';pintar()}break}
       case 'horario':{try{window.showRestaurantSchedule(F.neg)}catch(_){}break}
+      case 'horarioPd':{try{window.pdVerHorario&&window.pdVerHorario()}catch(_){}break}
       case 'perfilDatos':{misDatos();break}
       case 'perfilPedidos':{ir('pedidos');break}
       case 'cuenta':{try{window.pdAbrirCuentaCliente()}catch(_){}break}
@@ -1919,6 +1920,8 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 
 window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
+.hzB{position:relative}.hzP{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:5px;background:#B5A69B;border:2px solid #FFFFFF}.hzP.on{background:#15803D}
+
 .nCa{background:#FFFFFF;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(31,26,23,.10)}
 .nCa .nCh{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .nCp{display:flex;flex-wrap:wrap;gap:5px}.nPl svg{width:14px;height:14px}

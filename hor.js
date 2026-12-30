@@ -11,7 +11,8 @@ function proxAbre(m){if(!cerr(limaF())&&m<HOR.abre)return 'hoy';for(let o=1;o<15
 const est=()=>{const m=limaMin(),ab=!cerr(limaF())&&m>=HOR.abre&&m<HOR.ult;return {m,ab}};
 const st=document.createElement('style');st.textContent=`#bHor{margin-left:auto;position:relative;width:48px;height:48px;flex:0 0 48px;border-radius:12px;border:1px solid #F1E4DA;background:#FFFFFF;color:#1F1A17;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 #bHorP{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:5px;background:#B5A69B;border:2px solid #FFFFFF}
-#hAl{position:fixed;inset:0;z-index:2147482500;background:#FFF9F5;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+`;
+const CSS_HAL=`#hAl{all:initial;position:fixed;inset:0;z-index:2147482500;background:#FFF9F5;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 #hAl[hidden]{display:none}
 #hAl .hh{flex:none;display:flex;align-items:center;gap:12px;background:#FFFFFF;border-bottom:1px solid #F1E4DA;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 14px}#hAl .hl{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none}#hAl .hl img{width:44px;height:44px;border-radius:12px;display:block}#hAl .hl img.ht{width:auto;height:26px;border-radius:0}#hAl .hx{flex:none;width:46px;height:46px;border-radius:14px;border:1px solid #F1E4DA;background:#FFFFFF;color:#1F1A17;display:flex;align-items:center;justify-content:center;cursor:pointer}#hAl .c{flex:1;width:100%;max-width:560px;margin:0 auto;overflow:auto;background:transparent;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 20px);box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;text-align:center}
 #hAl .ic{width:56px;height:56px;border-radius:50%;background:#FDEBDF;color:#C4410C;display:flex;align-items:center;justify-content:center}
@@ -28,19 +29,25 @@ const st=document.createElement('style');st.textContent=`#bHor{margin-left:auto;
 #hAl .tt{font-size:15px;font-weight:800;color:#1F1A17;text-align:left;margin:4px 2px -4px}
 #hAl .tb{border:0!important;box-shadow:0 8px 22px rgba(31,26,23,.06)}
 #hAl .tr{padding:8px 12px!important;font-size:14px!important}
-#hAl .c{text-align:center}`;
+#hAl .c{text-align:center}
+#hAl *{box-sizing:border-box}`;
 document.head.appendChild(st);
-const hd=document.querySelector('header');if(!hd)return;
-const b=document.createElement('button');b.type='button';b.id='bHor';b.setAttribute('aria-label','Ver horario');
+const hd=document.querySelector('header');const NOH=!hd||!!window.__pdHorSinBoton;
+window.pdVerHorario=()=>abrir();window.pdHorAb=()=>est().ab;
+let b=null;if(!NOH){
+b=document.createElement('button');b.type='button';b.id='bHor';b.setAttribute('aria-label','Ver horario');
 b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="bHorP"></span>';
 const cta=document.getElementById('cta');if(cta&&cta.parentNode===hd){hd.insertBefore(b,cta);cta.style.marginLeft='10px'}else hd.appendChild(b);
 const punto=()=>{const p=document.getElementById('bHorP');if(p)p.style.background=est().ab?'#15803D':'#B5A69B'};punto();setInterval(punto,60000);
+}
+let HOST=null,SR=null;function sr(){if(!SR){HOST=document.createElement('pd-hor');HOST.style.cssText='position:fixed;inset:0;z-index:2147482500;display:none';document.body.appendChild(HOST);SR=HOST.attachShadow({mode:'open'});const s2=document.createElement('style');s2.textContent=CSS_HAL;SR.appendChild(s2)}return SR}
+function cerrarH(){const a=SR&&SR.getElementById('hAl');if(a)a.hidden=true;if(HOST)HOST.style.display='none';document.documentElement.style.overflow=''}
 function abrir(){const {m,ab}=est(),D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],hoy=dow(limaF()),fd=d=>limaF((d-hoy+7)%7);
   const filas=[1,2,3,4,5,6,0].map(d=>{const c=cerr(fd(d)),fe=c&&d!==0;return '<div class="tr'+(c?' ce':'')+(d===hoy?' hoy':'')+'"><span>'+D[d]+(d===hoy?' · hoy':'')+'</span><span>'+(c?(fe?'Cerrado · feriado':'Cerrado'):t(HOR.abre)+' – '+t(HOR.ult))+'</span></div>'}).join('');
-  let a=document.getElementById('hAl');if(!a){a=document.createElement('div');a.id='hAl';a.setAttribute('role','alertdialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-labelledby','hAlT');document.body.appendChild(a);
-    a.addEventListener('click',e=>{if(e.target===a||e.target.closest('[data-hc]'))history.back()})}
+  let a=sr().getElementById('hAl');if(!a){a=document.createElement('div');a.id='hAl';a.setAttribute('role','alertdialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-labelledby','hAlT');SR.appendChild(a);
+    a.addEventListener('click',e=>{if(e.target===a||e.target.closest('[data-hc]')){if(NOH)cerrarH();else history.back()}})}
   a.innerHTML='<div class="c"><div class="sc"><span class="si'+(ab?'':' ce')+'">'+(ab?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>')+'</span><h2 id="hAlT">'+(ab?'Abierto ahora':'Cerrado ahora')+'</h2><small>'+(ab?'Recibimos pedidos hasta las '+t(HOR.ult):'Abrimos '+proxAbre(m)+' a las '+t(HOR.abre))+'</small></div>'+
     '<b class="tt">Nuestro horario</b><div class="tb">'+filas+'</div><p class="nt">Fuera de este horario no recibimos pedidos.</p><button type="button" class="bp" data-hc>Entendido</button></div>';
-  a.hidden=false;document.documentElement.style.overflow='hidden';history.pushState({pd:'hor'},'')}
-addEventListener('popstate',()=>{const a=document.getElementById('hAl');if(a&&!a.hidden){a.hidden=true;document.documentElement.style.overflow=''}});
-b.onclick=abrir})();
+  HOST.style.display='block';a.hidden=false;document.documentElement.style.overflow='hidden';if(!NOH)history.pushState({pd:'hor'},'')}
+addEventListener('popstate',()=>{const a=SR&&SR.getElementById('hAl');if(a&&!a.hidden)cerrarH()});
+if(b)b.onclick=abrir})();
