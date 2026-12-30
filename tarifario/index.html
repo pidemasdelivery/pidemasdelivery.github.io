@@ -874,6 +874,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     /* efectivo al motorizado solo con sesión iniciada (igual que en la tienda) */
     const LOGC=()=>{if(YO)return true;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');return !!(j&&(j.access_token||j.user||j.currentSession))}catch(_){return false}};
     const efBox=ov.querySelector('[data-eflog]');
+    {const eb=ov.querySelector('[data-g="metodo"][data-v="efectivo"]');if(eb&&!LOGC()){eb.innerHTML='Efectivo<br><small>Inicia sesión</small>';const g=eb.parentElement;if(g&&efBox&&g.nextSibling!==efBox){g.parentElement.insertBefore(efBox,g.nextSibling)}}}
     ov.addEventListener('click',e=>{const x=e.target.closest('[data-pm2="efectivo"],[data-g="metodo"][data-v="efectivo"]');if(x&&!LOGC()){e.stopImmediatePropagation();e.preventDefault();efBox.classList.remove('hide');efBox.scrollIntoView({behavior:'smooth',block:'center'});return}
       const y=e.target.closest('[data-pm2="yape"],[data-g="metodo"][data-v="yape"]');if(y)efBox.classList.add('hide');
       const g=e.target.closest('[data-efl]');if(g){try{localStorage.setItem('pd_tar_datos',l)}catch(_){}db.auth.signInWithOAuth({provider:g.dataset.efl,options:g.dataset.efl==='google'?{redirectTo:location.href,queryParams:{prompt:'select_account'}}:{redirectTo:location.href,scopes:'email,public_profile'}})}},true);
