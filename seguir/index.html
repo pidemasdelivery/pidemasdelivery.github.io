@@ -140,7 +140,7 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <span>© <span id="anio">2026</span> GRUPO PIDEMAS E.I.R.L. · RUC 20614781468</span>
   </footer>
 </div>
-<script src="/segcard.js?v=202612242008"></script>
+<script src="/segcard.js?v=202612300152"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=supabase.createClient('https://escxesvzndmyfuteawey.supabase.co','sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',{auth:{persistSession:false,autoRefreshToken:false}});
@@ -160,11 +160,20 @@ async function mios(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mio
   /* con sesión: también los pedidos de su cuenta */
   let tk='';try{tk=(JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null')||{}).access_token||'';if(tk){const r=await fetch('https://escxesvzndmyfuteawey.supabase.co/rest/v1/rpc/web_mis_pedidos',{method:'POST',headers:{apikey:'sb_publishable_pCP210JJcN3NP3a6Y2c--w_c7C0PjaU',Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:'{}'});if(r.ok){const A=await r.json();if(Array.isArray(A))A.forEach(x=>{if(!R.some(y=>y.id===x.id))R.push(x)})}}}catch(_){}
   /* cotizaciones que el cliente completó: muestran el pedido cuando quien envió el enlace lo confirma */
-  let CQ=[];try{let M=JSON.parse(localStorage.getItem('pd_cot_mias')||'[]');const qc=new URLSearchParams(location.search).get('cot');if(qc&&!M.some(x=>x.id===qc)){M.unshift({id:qc,t:Date.now()});localStorage.setItem('pd_cot_mias',JSON.stringify(M.slice(0,10)))}
-    M=M.filter(x=>Date.now()-x.t<30*864e5);for(const x of M.slice(0,5)){try{const {data:c}=await db.rpc('cot_ver',{p_id:x.id});if(!c)continue;
-      if(c.pedido_ref){const {data:P}=await db.rpc('web_seguir_codigo',{p_ref:c.pedido_ref});(P||[]).forEach(z=>{if(!R.some(y=>y.id===z.id))R.push(z)})}
-      else if(c.estado==='aceptada')CQ.push(c)}catch(_){}}}catch(_){}
-  const cqH=CQ.map(c=>`<div class="pe"><div class="h"><b>Recojo y entrega · cotización</b><span>${E(fh(c.respondido_en||c.creado_en))}</span></div><div class="est">Esperando confirmación</div><p>Ya enviaste tus datos. ${E(c.nombre||'Quien te envió el enlace')} confirma el pedido y aquí verás cómo avanza.${c.tarifa!=null?' Delivery: S/ '+Number(c.tarifa).toFixed(2)+'.':''}</p></div>`).join('');
+  let CQ=[];try{let M=JSON.parse(localStorage.getItem('pd_cot_mias')||'[]');if(!Array.isArray(M))M=[];const qc=new URLSearchParams(location.search).get('cot');if(qc&&!M.some(x=>x.id===qc)){M.unshift({id:qc,t:Date.now()});localStorage.setItem('pd_cot_mias',JSON.stringify(M.slice(0,10)))}
+    M=M.filter(x=>Date.now()-x.t<30*864e5);for(const x of M.slice(0,6)){try{const {data:c}=await db.rpc('cot_ver',{p_id:x.id});if(!c)continue;
+      const P=c.pago||{},det=[['Recojo',c.env_direccion||c.recojo_txt],['Entrega',c.rec_direccion||c.entrega_txt]];
+      if(P.quien)det.push(['Paga el delivery',(P.quien==='envia'?'Quien envía':'Quien recibe')+' · '+(P.metodo==='yape'?'Yape':'Efectivo')]);
+      if(P.cobra&&P.monto>0)det.push(['Cobrar producto','S/ '+Number(P.monto).toFixed(2)]);
+      if(c.pedido_ref){const {data:Q}=await db.rpc('web_seguir_codigo',{p_ref:c.pedido_ref});(Q||[]).forEach(z=>{z.det=det;const k=R.findIndex(y=>y.id===z.id);if(k>=0)R[k].det=det;else R.push(z)})}
+      else{const yo=!!x.yo,nm=c.nombre||'Quien te envió el enlace',ab=yo?'/tarifario/?c='+encodeURIComponent(c.id)+'&t='+encodeURIComponent(x.tk||'1'):'';
+        let st,nota,bt='';
+        if(c.estado==='rechazada'){st=yo?'Tu cliente rechazó':'Rechazaste la tarifa';nota='';CQ.push({c,det,st,nota,off:1});continue}
+        if(yo){if(c.estado==='aceptada'){st='Falta confirmar';nota='Tu cliente aceptó la tarifa. Completa tus datos y confirma para que llegue a Pidemás.';bt='Confirmar pedido'}
+          else{st='Esperando a tu cliente';nota='Tu cliente todavía no abre el enlace o no acepta la tarifa.';bt='Ver cotización'}}
+        else{if(c.estado!=='aceptada')continue;st='Esperando confirmación';nota='Ya enviaste tus datos. '+nm+' confirma el pedido y aquí verás cómo avanza.'}
+        CQ.push({c,det,st,nota,href:ab,bt})}}catch(_){}}}catch(_){}
+  const cqH=CQ.map(q=>window.pdCotCard?window.pdCotCard({id:q.c.id,creado_en:q.c.respondido_en||q.c.creado_en,tarifa:q.c.tarifa,estado:q.st,nota:q.nota,href:q.href,boton:q.bt,det:q.det,off:q.off}):'').join('');
   if(!R.length&&cqH){$('mios').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${cqH}</div><p class="tx ind" style="margin:8px 0 0;font-size:13px">Se actualiza solo.</p>`;const bf=$('bForm'),fm=$('fBus');if(bf&&fm&&!fm.dataset.abierto){fm.classList.add('hide');bf.classList.remove('hide')}clearTimeout(window.__segT);window.__segT=setTimeout(()=>{if(!document.hidden)mios()},15000);return}
   if(!R.length){if(tk)$('mios').innerHTML='<div class="cd" style="gap:4px"><b style="font-size:16px;font-weight:800;color:#1F1A17">Aún no tienes pedidos</b><span style="font-size:14px;color:#6B5E55;line-height:1.45">Los que hagas con tu sesión iniciada aparecen aquí.</span></div>';return}R.sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));
   $('mios').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${cqH}${R.slice(0,5).map(tarjeta).join('')}</div><p class="tx ind" style="margin:8px 0 0;font-size:13px">Se actualiza solo.</p>`;

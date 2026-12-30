@@ -4,7 +4,7 @@
 <script src="/a/pd-boton-a-538076ded11c.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}</style>
+<style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}body.conPed #pDueno>:not(h1):not(#zDatosD):not(#dNueva),body.conPed #pRes>:not(#zDatosC),body.conPed #mapa,body.conPed #pdPasos,body.conPed #bVolver,body.conPed #pMarca,body.conPed #pComp{display:none!important}</style>
 <script>/* Si Chrome abre la página en «Sitio de escritorio» en un celular, la ajusta al ancho del teléfono */
 (function(){function f(){try{var d=document.documentElement,sw=Math.min(screen.width,screen.height)>0?screen.width:0,w=window.innerWidth;
 var tactil=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
@@ -291,7 +291,7 @@ html.pdIni main.cu{visibility:hidden}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/segcard.js?v=202612242008"></script>
+<script src="/segcard.js?v=202612300152"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* Misma sesión que la tienda: si ya entró en pidemas.pe, aquí también */
@@ -591,6 +591,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     try{const nm=$('iNom').value.trim();const {data,error}=await db.rpc('cot_crear',{p_lat:rec.lat,p_lng:rec.lng,p_txt:rec.txt||'',p_nombre:nm,p_disp:DISP});
       if(error&&/bloqueado/.test(String(error.message||''))){try{w&&w.close()}catch(_){}bloqueado();return}if(error||!data)throw error||new Error('sin datos');
       try{localStorage.setItem('pd_cot_ultima',JSON.stringify({id:data.id,t:data.token,en:Date.now()}))}catch(_){}
+      try{let M=JSON.parse(localStorage.getItem('pd_cot_mias')||'[]');if(!Array.isArray(M))M=[];M=M.filter(x=>x.id!==data.id&&Date.now()-x.t<30*864e5);M.unshift({id:data.id,t:Date.now(),tk:data.token,yo:1});localStorage.setItem('pd_cot_mias',JSON.stringify(M.slice(0,10)))}catch(_){}
       history.replaceState(null,'','?c='+data.id+'&t='+data.token);cotTok=data.token;
       const wa='https://wa.me/?text='+encodeURIComponent(['Hola 👋','*Calcula el costo de tu delivery*'+(nm?' desde *'+nm+'*':'')+'.','','Abre este enlace, marca tu ubicación y acepta la tarifa:',urlCli(data.id)].join('\n'));
       await verDueno(data.id);
@@ -610,8 +611,13 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       const f=segFase(x.estado),T=['Recibido','Asignado','En camino','Entregado'];
       const est=f<0?'Cancelado':f===3?'Entregado':f===2?'En camino':f===1?(x.moto?'Asignado a '+esc(x.moto):'Asignado'):x.programado_para?'Programado':'Recibido, buscando motorizado';
       const nota=f===3?'Entregado '+segFh(x.entregado_en)+'.':x.programado_para&&f<2&&f>=0?'Programado para '+segFh(x.programado_para)+'.':f===2&&x.moto?esc(x.moto)+' ya va en camino.':f===0?'Pidemás asignará un motorizado y se comunicará contigo.':'';
-      if(window.pdSegCard)SEG.html='<div role="status" aria-live="polite">'+window.pdSegCard(x)+'</div>';else SEG.html='<div class="sg" role="status" aria-live="polite"><div class="sgH"><b>Seguimiento · #'+esc(x.ref)+'</b><span>'+esc(segFh(x.creado_en))+'</span></div><div class="sgE'+(f===3?' ok':f<0?' no':'')+'">'+est+'</div>'
+      {const P=c.pago||{},L=[];L.push(['Recojo',c.env_direccion||c.recojo_txt]);L.push(['Entrega',c.rec_direccion||c.entrega_txt]);
+        if(P.quien)L.push(['Paga el delivery',(P.quien==='envia'?'Quien envía':'Quien recibe')+' · '+(P.metodo==='yape'?'Yape':'Efectivo')]);
+        if(P.cobra&&P.monto>0)L.push(['Cobrar producto','S/ '+Number(P.monto).toFixed(2)]);x.det=L}
+      const dn=segZona()==='zDatosD';
+      if(window.pdSegCard)SEG.html='<div role="status" aria-live="polite" style="display:flex;flex-direction:column;gap:12px">'+(dn?'':'<h1 style="margin:0">Tu pedido</h1>')+window.pdSegCard(x)+(dn?'':'<a class="b" href="/seguir/" style="height:50px">Ver mis pedidos</a>')+'</div>';else SEG.html='<div class="sg" role="status" aria-live="polite"><div class="sgH"><b>Seguimiento · #'+esc(x.ref)+'</b><span>'+esc(segFh(x.creado_en))+'</span></div><div class="sgE'+(f===3?' ok':f<0?' no':'')+'">'+est+'</div>'
         +(f>=0?'<div class="sgB'+(f===3?' ok':'')+'">'+T.map((_,i)=>'<i class="'+(i<=f?'on':'')+'"></i>').join('')+'</div><div class="sgL">'+T.map(t=>'<span>'+t+'</span>').join('')+'</div>':'')+(nota?'<p>'+nota+'</p>':'')+'</div>';
+      document.body.classList.add('conPed');{const h=document.querySelector('#pDueno>h1');if(h)h.textContent='Tu pedido'}
       if(f===3||f<0){SEG.fin=true;clearInterval(SEG.t);SEG.t=null}
       const z=$(segZona());if(z){z.innerHTML=SEG.html;z.classList.remove('hide');z.style.display='block';show('zHecho',false)}}catch(_){}}
   function pintarDueno(c){
@@ -936,7 +942,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
         if(w&&!w.closed){w.location.href=wa}else{location.href=wa}}
       try{window.pdExito&&window.pdExito(l==='envia'?'Pedido enviado a Pidemás':'Datos enviados')}catch(_){}
       /* el cliente terminó su parte: guardamos la cotización y lo llevamos a Pedidos para ver el seguimiento */
-      if(l==='recibe'&&!YO){try{let M=JSON.parse(localStorage.getItem('pd_cot_mias')||'[]');M=M.filter(x=>x.id!==cot.id&&Date.now()-x.t<30*864e5);M.unshift({id:cot.id,t:Date.now()});localStorage.setItem('pd_cot_mias',JSON.stringify(M.slice(0,10)))}catch(_){}
+      if(l==='recibe'&&!YO){try{let M=JSON.parse(localStorage.getItem('pd_cot_mias')||'[]');if(!Array.isArray(M))M=[];M=M.filter(x=>x.id!==cot.id&&Date.now()-x.t<30*864e5);M.unshift({id:cot.id,t:Date.now()});localStorage.setItem('pd_cot_mias',JSON.stringify(M.slice(0,10)))}catch(_){}
         setTimeout(()=>{location.href='/seguir/?cot='+encodeURIComponent(cot.id)},1200)}};
     setTimeout(()=>{try{q('[data-f="n"]').focus()}catch(_){}},150);
   }
