@@ -1,5 +1,8 @@
 /* Mismo diseño que la tienda (pidemas.pe) para todas las páginas públicas.
    No se usa en Élixir, admin, negocio ni motorizado. */
+/* Cambio de página suave: sin pantalla en blanco al pasar de la tienda a un servicio */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 html,body{background:#FFF9F5}
 body{color:#1F1A17;-webkit-font-smoothing:antialiased}
 
