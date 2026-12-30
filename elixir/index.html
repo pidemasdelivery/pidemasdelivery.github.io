@@ -667,7 +667,7 @@ $('bGps').onclick=()=>{const b=$('bGps');if(!navigator.geolocation){toast('Tu ce
 $('bMia').onclick=()=>{if(!perfil)return;if(perfil.dir)$('fDir').value=perfil.dir;if(perfil.ref&&!$('fRef').value)$('fRef').value=perfil.ref;poner(perfil.lat,perfil.lng,perfil.dir||null)};
 /* delivery: misma tarifa de pidemas.pe (motor de tarifas de la tienda) */
 let TP=null;
-function tarifa(){if(window.pdTarifa)return Promise.resolve(window.pdTarifa);if(TP)return TP;TP=fetch('/tienda/',{cache:'no-store'}).then(r=>r.text()).then(h=>{const mm=h.match(/\/a\/pidemas-tarifa-motor-[0-9a-f]+\.js/);if(!mm)throw 0;return new Promise((ok,ko)=>{const t=document.createElement('script');t.src=mm[0];t.onload=()=>ok(window.pdTarifa);t.onerror=ko;document.head.appendChild(t)})}).catch(()=>{TP=null;return null});return TP}
+function tarifa(){if(window.pdTarifa)return Promise.resolve(window.pdTarifa);if(TP)return TP;TP=fetch('/',{cache:'no-store'}).then(r=>r.text()).then(h=>{const mm=h.match(/\/a\/pidemas-tarifa-motor-[0-9a-f]+\.js/);if(!mm)throw 0;return new Promise((ok,ko)=>{const t=document.createElement('script');t.src=mm[0];t.onload=()=>ok(window.pdTarifa);t.onerror=ko;document.head.appendChild(t)})}).catch(()=>{TP=null;return null});return TP}
 const linea=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 async function calcular(){
   const n=++CKS.calc;CKS.del=null;resumen();
