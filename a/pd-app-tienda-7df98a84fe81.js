@@ -876,7 +876,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
   function inicio(){
     const dir=SES()?dirTxt():'';
     /* diseño 2: dos pestañas, Negocios y Servicios */
-    const head=`<div class="hd h7 nxh"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="${window.__LGI}" alt="" class="h7i"><img src="${window.__LGT}" alt="pidemas.pe" class="h7t"></a>${F.ht!=='serv'?`<label for="tQ" class="ib nxS" aria-label="Buscar">${IC.search}</label>`:''}${cartBtn()}</div></div>`;
+    const head=`<div class="hd h7"><div class="hrow"><a href="/" aria-label="Ir al inicio" class="h7l"><img src="${window.__LGI}" alt="" class="h7i"><img src="${window.__LGT}" alt="pidemas.pe" class="h7t"></a>${cartBtn()}</div></div>`;
     const tabs=`<div class="seg an" role="tablist" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2px"><span class="ind" data-k="ht" data-i="${F.ht==='serv'?1:0}" style="width:calc((100% - 12px) / 2)"></span>${[['neg','Negocios'],['serv','Servicios']].map(([k,t])=>`<button type="button" class="${(F.ht||'neg')===k?'on':''}" data-a="ht:${k}" aria-pressed="${(F.ht||'neg')===k}">${t}</button>`).join('')}</div>`;
     if(F.ht==='serv'){
       const SV=[['/compra/','Quiero que compren por mí','Compra','#FDEBDF','#C4410C','<path d="M6.3 8h11.4a2 2 0 0 1 2 2.3l-1.3 8.2a3 3 0 0 1-3 2.5H8.6a3 3 0 0 1-3-2.5l-1.3-8.2a2 2 0 0 1 2-2.3z"/><path d="M9 11V6a3 3 0 0 1 6 0v5"/>'],
@@ -887,9 +887,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
       hs+=`<div class="tw"><b class="twH">Trabaja con Pidemás</b><div class="twG"><a href="/inscripcion/" class="twC"><span class="twI" style="background:#FBEAF0;color:#993556"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></span><b>Inscribe tu negocio</b><small>Vende en la tienda de pidemas.pe</small><span class="twL">Inscribirme ›</span></a><a href="/trabaja/" class="twC"><span class="twI" style="background:#E1F5EE;color:#0F6E56"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M7.5 15.5 11 11h4l2 3"/><path d="M9 8h3l1 3"/><path d="M15 8h3"/></svg></span><b>Trabaja con nosotros</b><small>Únete como motorizado</small><span class="twL">Postular ›</span></a></div></div>`;
       return {head,body:hs+legalPie()};
     }
-    const abPd=(()=>{try{return typeof window.pdServicioAbierto==='function'?!!window.pdServicioAbierto():true}catch(_){return true}})();
-    const hero=`<div class="nxHero"><span class="nxSt${abPd?'':' off'}"><i></i>${abPd?'Abierto · hasta las 9:30 p. m.':'Cerrado · abrimos a las 9 a. m.'}</span><div class="nxK">DELIVERY EN PIURA</div><h1 class="nxT">Pide lo<br>que quieras.</h1><p class="nxP">Comida, licores, regalos y mandados a tu puerta.</p><div class="nxB"><button type="button" class="nxB1" data-a="nxNeg">Haz tu pedido ${S('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button><button type="button" class="nxB2" data-a="ht:serv">Servicios</button></div></div>`;
-    const buscador=hero+`<label class="srch inicio">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar</span><input id="tQ" type="search" placeholder="Busca un negocio o un producto" value="${E(F.q)}" data-in="q" autocomplete="off"></label>`;
+    const buscador=tabs+`<label class="srch inicio">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">Buscar</span><input id="tQ" type="search" placeholder="Busca un negocio o un producto" value="${E(F.q)}" data-in="q" autocomplete="off"></label>`;
     const L=negs();
     if(!L.length)return {head,body:buscador+'<div class="load"><span class="eq" aria-hidden="true"></span>Cargando los negocios…</div>'};
     let h=buscador;
@@ -897,12 +895,10 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     if(o){const n=negPorId(o.negocio_id);h+=`<button type="button" class="curso" data-seg="${E(o.id)}"><span class="ci">${S('<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')}</span><span class="ct"><span class="vivo"><i></i>Pedido en curso · ${E(etiqueta(o))}</span><b style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(n?nomN(n):'Tu pedido')}${o.total!=null?' · '+M(o.total):''}</b><span style="font-size:14px;font-weight:800;color:#1F1A17">Ver seguimiento</span></span>${S('<path d="m9 6 6 6-6 6"/>')}</button>`}
     {const pv=null;if(pv)h+=`<div class="pdProgBar" role="status"><span class="pi">${S('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>')}</span><span class="pt"><b>Pedido programado</b><small>${E(pv.txt||'')}</small></span><button type="button" data-prog="cambiar">Cambiar</button><button type="button" class="q" data-prog="quitar">Pedir ahora</button></div>`}
     if(!F.q.trim())h+=promosHtml('');
-    if(!F.q.trim()){const OF=PR().filter(p=>p.origen==='negocio'&&antesP(p)>precioP(p)&&negPorId(p.negocio_id)).sort((a,b)=>(1-precioP(b)/antesP(b))-(1-precioP(a)/antesP(a))).slice(0,12);
-      if(OF.length)h+=`<div class="nxSh"><span class="nxPill">Ofertas</span></div><div class="nxRow">${OF.map(p=>{const r=negPorId(p.negocio_id),ft=fotoP(p),a=antesP(p),pr=precioP(p);return `<button type="button" class="nxPc" data-prod="${E(p.id)}" data-pneg="${E(p.negocio_id)}"><span class="nxIm"${ft?` style="background-image:url('${E(ft)}')"`:''}>${ft?'':ICFOTO}</span><span class="nxAd" aria-hidden="true">${IC.plus}</span><span class="nxPr">${M(pr)}<s>${M(a)}</s></span><span class="nxAh">Ahorra ${M(a-pr)}</span><span class="nxNm">${E(p.nombre||p.nombre_producto||'')}</span><span class="nxNg">${E(r?nomN(r):'')}</span></button>`}).join('')}</div>`}
     const cats=[...new Set(L.map(catN).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
     if(cats.length>1)h+=`<div class="sec antoja"><h2>¿Qué se te antoja?</h2></div><div class="chsHome cti" role="group" aria-label="Categorías"><button type="button" class="${!F.cat?'on':''}" data-cat="" aria-pressed="${!F.cat}"><span class="ico">${S('<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>')}</span><span class="lb">Todos</span></button>${cats.map(c=>`<button type="button" class="${F.cat===c?'on':''}" data-cat="${E(c)}" aria-pressed="${F.cat===c}"><span class="ico" style="background:${catCol(c)[0]};color:${catCol(c)[1]}">${catIcon(c)}</span><span class="lb">${E(c)}</span></button>`).join('')}</div>`;
     F.ver='neg';
-    {const nf=F.cat?L.filter(r=>catN(r)===F.cat).length:L.length;h+=`<div class="sec nxSec" id="nxNeg"><h2 class="nxPill">${E(F.cat||(F.ver==='prod'?'Productos':'Negocios'))}</h2><span>${F.ver==='prod'?'de '+nf+' '+(nf===1?'negocio':'negocios'):nf+' '+(F.cat?(nf===1?'negocio':'negocios'):'en Piura')}</span></div>`}
+    {const nf=F.cat?L.filter(r=>catN(r)===F.cat).length:L.length;h+=`<div class="sec"><h2>${E(F.cat||(F.ver==='prod'?'Productos':'Negocios'))}</h2><span>${F.ver==='prod'?'de '+nf+' '+(nf===1?'negocio':'negocios'):nf+' '+(F.cat?(nf===1?'negocio':'negocios'):'en Piura')}</span></div>`}
     {const si=Math.max(0,['todos','abiertos','cerca'].indexOf(F.filtro));h+=`<div class="seg an" style="grid-template-columns:repeat(3,minmax(0,1fr))"><span class="ind" data-i="${si}" style="width:calc((100% - 16px) / 3)"></span>${[['todos','Todos'],['abiertos','Abiertos'],['cerca','Más cerca']].map(x=>`<button type="button" class="${F.filtro===x[0]?'on':''}" data-fl="${x[0]}">${x[1]}</button>`).join('')}</div>`;}
     h+=`<div id="tL" style="display:flex;flex-direction:column;gap:10px">${filas()}</div>`;
     return {head,body:h+legalPie()};
@@ -1844,7 +1840,6 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
       case 'carrito':if(!CART().length){aviso('Tu carrito está vacío. Elige un negocio y agrega productos.');break}abrir('carrito');break;
       case 'agregar':{const ok=agregar(F.pid,F.qty);if(ok){sub='negocio';key='';pintar()}break}
       case 'horario':{try{window.showRestaurantSchedule(F.neg)}catch(_){}break}
-      case 'nxNeg':{const g=root.getElementById('nxNeg');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});break}
       case 'perfilDatos':{misDatos();break}
       case 'perfilPedidos':{ir('pedidos');break}
       case 'cuenta':{try{window.pdAbrirCuentaCliente()}catch(_){}break}
@@ -1924,37 +1919,6 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 
 window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
-.nxh .nxS{background:transparent!important;border:0!important;box-shadow:none!important}
-.catH .catN{display:inline-flex!important;align-items:center;gap:6px;background:#C4410C;color:#FFFFFF!important;border-radius:14px;padding:6px 14px;font-size:18px!important;font-weight:900!important}
-.catH .catN svg{color:#FFFFFF}
-.catH .catC{background:transparent!important;color:#6B5E55!important;font-weight:700}
-.pc .ad,.pc.nf .ph .ad{border-radius:50%!important;background:#FFFFFF!important;color:#C4410C!important;border:2px solid #C4410C!important;box-shadow:none!important}
-.pc.en .ad,.pc .stp{background:#C4410C}
-
-.hd.h7.nxh{border-bottom:4px solid #F59E0B!important}
-.nxh .nxS{margin-left:auto;margin-right:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.nxHero{margin:-16px -16px 4px;background:#9A330A;color:#FFFFFF;padding:18px 20px 24px;display:flex;flex-direction:column;gap:6px}
-.nxSt{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700}
-.nxSt i{width:9px;height:9px;border-radius:50%;background:#4ADE80}.nxSt.off i{background:#FCA5A5}
-.nxK{font-size:12.5px;letter-spacing:.18em;color:#FCD34D;font-weight:800;margin-top:12px}
-.nxT{margin:0;font-size:40px;line-height:1.02;font-weight:900;letter-spacing:-.02em;color:#FFFFFF}
-.nxP{margin:4px 0 10px;font-size:15px;line-height:1.4;color:#FDE5D6}
-.nxB{display:flex;gap:10px;flex-wrap:wrap}
-.nxB1,.nxB2{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-size:15.5px;font-weight:800}
-.nxB1{background:#FFFFFF;color:#9A330A}.nxB1 svg{width:20px;height:20px}
-.nxB2{border:2px solid #FCD34D;color:#FCD34D}
-.nxSh{display:flex;align-items:center;gap:10px;margin-top:8px}
-.nxPill,.sec.nxSec h2.nxPill{display:inline-block;background:#C4410C!important;color:#FFFFFF!important;border-radius:14px;padding:7px 16px;font-size:19px!important;font-weight:900!important;margin:0}
-.sec.nxSec{align-items:center}
-.nxRow{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 10px;scroll-snap-type:x mandatory}.nxRow::-webkit-scrollbar{display:none}
-.nxPc{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 160px;scroll-snap-align:start;position:relative;background:#FFFFFF;border:1px solid #F1E4DA;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px}
-.nxIm{display:flex;align-items:center;justify-content:center;height:120px;border-radius:12px;background:#FFF5EE center/contain no-repeat;color:#C9A892}
-.nxAd{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:2px solid #C4410C;background:#FFFFFF;color:#C4410C;display:flex;align-items:center;justify-content:center}.nxAd svg{width:18px;height:18px}
-.nxPr{font-size:18px;font-weight:900;color:#1F1A17;margin-top:6px}.nxPr s{font-size:12.5px;color:#9C8F86;font-weight:600;margin-left:6px}
-.nxAh{align-self:flex-start;background:#C4410C;color:#FFFFFF;font-size:12px;font-weight:800;padding:3px 8px}
-.nxNm{font-size:14px;color:#1F1A17;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nxNg{font-size:12.5px;color:#8A7B71}
-
 .nCa{background:#FFFFFF;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(31,26,23,.10)}
 .nCa .nCh{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .nCp{display:flex;flex-wrap:wrap;gap:5px}.nPl svg{width:14px;height:14px}
@@ -1973,7 +1937,7 @@ window.__NEGC=`
 .pyG .pySi{flex:0 0 64px!important;width:64px!important;height:64px!important;border-radius:16px!important}
 .pyG .pySi svg{width:25px!important;height:25px!important}
 
-:has(> label.srch.inicio #tQ:not(:placeholder-shown)) > :is(.sec.antoja,.chsHome,:has(.pmI),.nxHero,.nxSh,.nxRow){display:none!important}
+:has(> label.srch.inicio #tQ:not(:placeholder-shown)) > :is(.sec.antoja,.chsHome,:has(.pmI)){display:none!important}
 
 .nv{border-top-color:transparent!important;box-shadow:0 -6px 20px rgba(31,26,23,.10)}
 
