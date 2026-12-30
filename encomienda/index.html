@@ -443,6 +443,10 @@ async function enviar(){const b=$('bSig');
     if(ADM&&TIPO==='compra'&&st.lug&&String(st.lugar||'').trim())try{const lx=(CFG.lugares||[]).find(z=>norm(z.nombre)===norm(st.lugar));if(lx&&lx.lat==null){admDb().rpc('lugar_ubicacion_guardar',{p_nombre:lx.nombre,p_lat:st.lug.lat,p_lng:st.lug.lng}).then(()=>{lx.lat=st.lug?st.lug.lat:null},()=>{})}}catch(_){}
     if(p.programar)data.prog=fechaTxt(st.pd,st.ph);guardaMio(data);guardaUlt();
     if(ADM&&st.cotId&&data&&data.id){try{admDb().rpc('cot_pedido_vincular',{p_id:st.cotId,p_pedido:data.id}).then(()=>{},()=>{})}catch(_){}}
+    if(ADM)try{/* admin: guarda solo los clientes nuevos (por celular) */const d=admDb();if(d){const L=await cargaCli();const tiene=t=>L.some(c=>!c.neg&&dig(c.t).slice(-9)===t);
+      const nuevos=[];const add=(n,t,o,ref)=>{t=dig(t).replace(/^51(?=9\d{8}$)/,'');n=String(n||'').trim();if(n.length<2||!/^9\d{8}$/.test(t)||tiene(t)||nuevos.some(x=>x.telefono===t))return;nuevos.push({nombre_completo:n.slice(0,80),telefono:t,direccion:o&&o.txt?String(o.txt).slice(0,200):null,latitud:o?o.lat:null,longitud:o?o.lng:null,referencia:ref||null})};
+      add(st.nom,st.tel,TIPO==='recojo'?st.rec:st.ubi,TIPO==='recojo'?st.refRec:st.ref);if(TIPO==='recojo')add(st.rn,st.rtel,st.ubi,st.ref);
+      if(nuevos.length){const r=await d.from('clientes').insert(nuevos);if(!r.error){CLI=null;data.cliNuevos=nuevos.length}}}}catch(_){}
     if(ADM){Object.assign(st,DEF());st.ok=data}/* admin: el siguiente pedido empieza sin los datos del anterior */
     st.ok=data;st.cuando='ya';st.pd='';st.ph='';st.lugar=st.detalle=st.aprox=st.contenido=st.rn=st.rdni=st.rtel=st.pc='';st.agencia='';st.tipo='';st.paqs=[];st.pts=[];st.it_detalle=null;st.it_que=null;st.rec=null;st.refRec='';st.que='';st.qp='';st.cob='';st.cobOn=false;st.cadm='';st.moto='';st.cliN='';st.cliD='';st.cliQ='';st.cliEN='';st.cliED='';st.cliEQ='';st.ubi=null;st.lug=null;st.lugSkip=false;st.costo=null;st.km=null;st.ref='';guarda();err('');pintar();window.scrollTo({top:0,behavior:'smooth'})}
   catch(e){try{win&&win.close()}catch(_){}const m=String(e&&e.message||e);b.disabled=false;pintar();
@@ -544,6 +548,17 @@ async function buscar(){const q=$('qB').value.trim();if(q.length<2)return;if(coo
       if(!st[PK]){const msg='Elegiste a '+(c.n||'el cliente')+'. No tiene ubicación guardada: márcala en el mapa.';if(c.ur&&!entCli()){cliLink(c).then(ok=>{if(!ok)err('No pudimos leer el enlace de ubicación de '+(c.n||'el cliente')+'. Márcala en el mapa.')})}else err(msg)}return}
     const a=e.target.closest('[data-s]');if(a){const x=loc[+a.dataset.s];poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));return}
     const b=e.target.closest('[data-i]');if(!b)return;const x=L2[+b.dataset.i];poner({lat:+x.lat,lng:+x.lon},String(x.display_name||'').split(',').slice(0,2).join(','))}}
+/* admin: al escribir nombre o celular en Datos, sugiere clientes registrados */
+if(ADM){const SG={iNom:['nom','tel'],iTel:['nom','tel'],iRn0:['rn','rtel'],iRt0:['rn','rtel']};let tS=null;
+  const cerrar=()=>{const x=document.getElementById('pdCliSg');if(x)x.remove()};
+  document.addEventListener('input',e=>{const el=e.target;if(!el||!SG[el.id])return;clearTimeout(tS);tS=setTimeout(async()=>{cerrar();const v=el.value.trim(),q=norm(v),qd=dig(v);if(q.length<2&&qd.length<3)return;
+    const L=await cargaCli();const R2=L.map((c,i)=>[c,i]).filter(([c])=>!c.neg&&(norm(c.n).includes(q)&&q.length>=2||(qd.length>=3&&dig(c.t).includes(qd)))).slice(0,5);if(!R2.length||document.activeElement!==el)return;
+    const box=document.createElement('div');box.id='pdCliSg';box.className='sg';box.style.cssText='margin-top:6px';
+    box.innerHTML=R2.map(([c,i])=>`<button type="button" data-pd-no-a data-csg="${i}"><b>${E(c.n||'Cliente')}</b><small style="display:block;font-size:12.5px;color:#6B5E55">${E(c.t||'')}${c.d?' · '+E(c.d):''}</small></button>`).join('');
+    (el.closest('.fi')||el).after(box);
+    box.onmousedown=ev=>ev.preventDefault();
+    box.onclick=ev=>{const b=ev.target.closest('[data-csg]');if(!b)return;const c=L[+b.dataset.csg];if(!c)return;const [kn,kt]=SG[el.id];st[kn]=c.n;st[kt]=telN(c.t);cerrar();guarda();pintar()}},250)});
+  document.addEventListener('focusout',e=>{if(e.target&&SG[e.target.id])setTimeout(cerrar,200)})}
 let tQ=null;$('qB').addEventListener('input',()=>{clearTimeout(tQ);const v=$('qB').value;tQ=setTimeout(buscar,/https?:\/\//i.test(v)?150:650)});
 $('qB').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tQ);buscar()}});
 $('bPeg').onclick=async()=>{let v='';try{v=(await navigator.clipboard.readText()||'').trim()}catch(_){}
