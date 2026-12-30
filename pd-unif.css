@@ -1,3 +1,4 @@
+@font-face{font-family:"PdInter";font-style:normal;font-weight:100 549;font-display:swap;src:local("Inter Medium"),local("Inter-Medium"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"PdInter";font-style:normal;font-weight:550 749;font-display:swap;src:local("Inter Bold"),local("Inter-Bold"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"PdInter";font-style:normal;font-weight:750 1000;font-display:swap;src:local("Inter ExtraBold"),local("Inter-ExtraBold"),url(https://cdn.jsdelivr.net/fontsource/fonts/inter@5/latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Mismo diseño que la tienda (pidemas.pe) para todas las páginas públicas.
    No se usa en Élixir, admin, negocio ni motorizado. */
 /* Cambio de página suave: sin pantalla en blanco al pasar de la tienda a un servicio */
@@ -62,3 +63,9 @@ button[aria-label^="Volver"]:not(#_a):not(#_b) svg,a[aria-label^="Volver"]:not(#
 /* REGLA: tarjetas y buscadores sin sombra, solo borde fino */
 .cd,.card,.heroCard,.fila,.hor,.pasos,.box,.tarjeta,.panel,section.card,details,.dfC,.pdSc,.ubiCard,.ubOk,.sq,.srch,.pdSelQ{box-shadow:none!important;border:1px solid #F1E4DA!important}
 .cd .cd,.card .card,.cd .card,.card .cd,.dfC .dfC{border-color:#F1E4DA!important}
+
+/* Pestañas de páginas legales: mismo diseño que Negocios / Servicios de la tienda */
+html body nav.nav.np.np{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;padding:4px!important;border-radius:14px!important;background:#F6EFE9!important;border:0!important;box-shadow:none!important}
+html body nav.nav.np.np a{min-height:40px!important;height:auto!important;padding:6px 8px!important;border-radius:10px!important;border:0!important;background:transparent!important;color:#6B5E55!important;font-family:PdInter,Inter,system-ui,sans-serif!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important;box-shadow:none!important;transition:background-color .2s ease,box-shadow .2s ease,color .2s ease,transform .14s ease}
+html body nav.nav.np.np a:active{transform:scale(.97)}
+html body nav.nav.np.np a.on{background:#FFFFFF!important;color:#1F1A17!important;font-weight:800!important;box-shadow:0 4px 12px rgba(31,26,23,.10)!important}
