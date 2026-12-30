@@ -242,9 +242,10 @@ let CLI=null,MOTOS=null;
 function usarCli(c){if(!c)return;st.cliN=c.n;st.cliD=c.d||'';st.nom=c.n;st.tel=telN(c.t);if(c.doc)st.edni=dig(c.doc);
   const ll=(c.lat!=null&&c.lng!=null&&isFinite(+c.lat))?{lat:+c.lat,lng:+c.lng}:null;const ur=c.ur&&coords(c.ur);
   const pt=TIPO==='compra'?(ll||ur):(ur||ll);if(pt){const o2={lat:pt.lat,lng:pt.lng,txt:(TIPO!=='compra'&&c.dr)||c.d||c.n};if(TIPO==='recojo'){st.rec=o2;if(esMapa()&&PK==='rec'){sincMk();try{mapa.setView([o2.lat,o2.lng],16)}catch(_){}}}else{st.ubi=o2;if(esMapa()&&PK==='ubi'){sincMk();try{mapa.setView([o2.lat,o2.lng],16)}catch(_){}}}st.costo=null}
-  if(c.ref){if(TIPO==='recojo')st.refRec=c.ref;else st.ref=c.ref}if(c.que)st.que=c.que;if(c.costo)st.cadm=String(c.costo);if(c.quien)st.qp=c.quien}
+  if(c.ref&&!/^\s*https?:\/\/\S+\s*$/.test(c.ref)){if(TIPO==='recojo')st.refRec=c.ref;else st.ref=c.ref}if(c.que)st.que=c.que;if(c.costo)st.cadm=String(c.costo);if(c.quien)st.qp=c.quien}
+const lnk=v=>{const m=String(v||'').match(/https?:\/\/[^\s]+/i);return m&&/maps|goo\.gl|g\.co|google\./i.test(m[0])?m[0]:''};/* enlace de Google Maps guardado en referencia o dirección */
 async function cargaCli(){if(CLI)return CLI;const d=admDb();if(!d)return CLI=[];try{const [a,b]=await Promise.all([d.from('clientes').select('id,nombre_completo,telefono,documento,direccion,latitud,longitud,referencia,direccion_recojo,ubicacion_recojo_url,activo'),d.from('negocios').select('id,nombre,telefono,direccion,latitud,longitud')]);
-  CLI=((a.data||[]).filter(c=>c.activo!==false).map(c=>({n:String(c.nombre_completo||'').trim(),t:c.telefono,doc:c.documento,d:c.direccion,lat:c.latitud,lng:c.longitud,ur:c.ubicacion_recojo_url,dr:c.direccion_recojo}))).concat((b.data||[]).map(x=>({n:String(x.nombre||'').trim(),t:x.telefono,d:x.direccion,lat:x.latitud,lng:x.longitud,neg:1})))}catch(_){CLI=[]}return CLI}
+  CLI=((a.data||[]).filter(c=>c.activo!==false).map(c=>({n:String(c.nombre_completo||'').trim(),t:c.telefono,doc:c.documento,d:c.direccion,lat:c.latitud,lng:c.longitud,ur:c.ubicacion_recojo_url||lnk(c.referencia)||lnk(c.direccion),dr:c.direccion_recojo}))).concat((b.data||[]).map(x=>({n:String(x.nombre||'').trim(),t:x.telefono,d:x.direccion,lat:x.latitud,lng:x.longitud,neg:1})))}catch(_){CLI=[]}return CLI}
 async function cargaMotos(){if(MOTOS)return MOTOS;const d=admDb();if(!d)return MOTOS=[];try{const r=await d.from('motorizados').select('id,nombre_completo,telefono,activo').order('nombre_completo');MOTOS=(r.data||[]).filter(x=>x.activo!==false)}catch(_){MOTOS=[]}return MOTOS}
 /* admin, recojo y entrega: al elegir un cliente con ubicación guardada en el paso de recojo, pasa solo a «Entrega» */
 function trasCli(){if(ADM&&TIPO==='recojo'&&!EDIT&&MAPAS[st.paso]==='rec'&&st.rec&&st.paso<ULT){st.paso++;try{window.scrollTo({top:0,behavior:'smooth'})}catch(_){}}}
@@ -252,7 +253,7 @@ const entCli=()=>TIPO==='recojo'&&MAPAS[st.paso]==='ubi';
 function usarCliEnt(c){if(!c)return;st.cliEN=c.n;st.cliED=c.d||'';st.rn=c.n;st.rtel=telN(c.t);
   const ll=(c.lat!=null&&c.lng!=null&&isFinite(+c.lat))?{lat:+c.lat,lng:+c.lng}:null;const ur=c.ur&&coords(c.ur);const pt=ll||ur;
   if(pt){st.ubi={lat:pt.lat,lng:pt.lng,txt:c.d||c.n};if(esMapa()&&PK==='ubi'){sincMk();try{mapa.setView([pt.lat,pt.lng],16)}catch(_){}}st.costo=null}
-  if(c.ref)st.ref=c.ref}
+  if(c.ref&&!/^\s*https?:\/\/\S+\s*$/.test(c.ref))st.ref=c.ref}
 function cliCard(){if(!ADM)return '';
   if(entCli())return `<div class="cd"><label class="k" for="iCli">Buscar cliente que recibe <small>(opcional)</small></label>${fld('iCli',IC.u,'Nombre o celular',st.cliEQ||'','autocomplete="off"')}<div id="cliR"></div><div class="ay">Al elegirlo se llenan el nombre y celular de quien recibe y su ubicación guardada.</div></div>`;
   return `<div class="cd"><label class="k" for="iCli">Buscar cliente registrado <small>(opcional)</small></label>${fld('iCli',IC.u,'Nombre o celular',st.cliQ||'','autocomplete="off"')}<div id="cliR"></div><div class="ay">Al elegirlo se llenan su nombre, celular, DNI y su ubicación guardada.</div></div>`}
@@ -554,7 +555,7 @@ async function buscar(){const q=$('qB').value.trim();if(q.length<2)return;if(coo
   const osmH=(L2||[]).map((x,i)=>`<button type="button" data-pd-no-a data-i="${i}">${E(String(x.display_name||'').split(',').slice(0,3).join(','))}</button>`).join('');
   r0.innerHTML=cliH+locH+osmH||(soloNum?'<div class="cargando">No hay clientes con ese número.</div>':L2===null?'<div class="cargando">No se pudo buscar. Revisa tu internet o toca el mapa.</div>':'<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>');show('rB',true);
   r0.onclick=e=>{const cb=e.target.closest('[data-cb]');if(cb){const c=(CLI||[])[+cb.dataset.cb];if(!c)return;if(entCli())usarCliEnt(c);else{usarCli(c);trasCli()}show('rB',false);$('qB').value='';guarda();pintar();
-      if(!st[PK]){const msg='Elegiste a '+(c.n||'el cliente')+'. No tiene ubicación guardada: márcala en el mapa.';if(c.ur&&!entCli()){cliLink(c).then(ok=>{if(!ok)err('No pudimos leer el enlace de ubicación de '+(c.n||'el cliente')+'. Márcala en el mapa.')})}else err(msg)}return}
+      if(!st[PK]){const msg='Elegiste a '+(c.n||'el cliente')+'. No tiene ubicación guardada: márcala en el mapa.';if(c.ur){err('Buscando la ubicación de '+(c.n||'el cliente')+'…');cliLink(c).then(ok=>{if(ok)err('');else err('No pudimos leer el enlace de ubicación de '+(c.n||'el cliente')+'. Márcala en el mapa.')})}else err(msg)}return}
     const a=e.target.closest('[data-s]');if(a){const x=loc[+a.dataset.s];poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));return}
     const b=e.target.closest('[data-i]');if(!b)return;const x=L2[+b.dataset.i];poner({lat:+x.lat,lng:+x.lon},String(x.display_name||'').split(',').slice(0,2).join(','))}}
 /* admin: al escribir nombre o celular en Datos, sugiere clientes registrados */
