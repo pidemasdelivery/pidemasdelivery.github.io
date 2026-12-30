@@ -11,7 +11,9 @@ n.innerHTML='<a href="/"><span class="i">'+S('<path d="M3 11l9-7 9 7"/><path d="
  '<a href="/tienda/?tab=perfil" data-b="per"><span class="i">'+S('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')+'</span>Perfil</a>';
 n.addEventListener('click',e=>{const a=e.target.closest('a[data-b]');if(!a)return;
   if(a.dataset.b==='per'&&typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal()}
-  if(a.dataset.b==='ped'&&typeof window.pdPerfilPedidos==='function'&&window.pdPerfilPedidos())e.preventDefault()});
+  if(a.dataset.b==='ped'){let ok=false;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');ok=!!(j&&(j.access_token||j.user||j.currentSession))}catch(_){}
+    if(!ok&&typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal();return}
+    if(typeof window.pdPerfilPedidos==='function'&&window.pdPerfilPedidos())e.preventDefault()}});
 const pa=location.pathname,act=/^\/seguir/.test(pa)?'ped':'ini';if(act){const el=n.querySelector(act==='ped'?'a[data-b=ped]':'a[href="/"]');if(el){el.classList.add('on');el.setAttribute('aria-current','page')}}
 st.textContent+='#pdBnv a.on{color:#C4410C;font-weight:800;border-bottom-color:#C4410C}';
 const hs=[...document.querySelectorAll('header.pdTop,header.top')].filter(h=>!h.closest('#pdDatosOv')),hd=hs[0];

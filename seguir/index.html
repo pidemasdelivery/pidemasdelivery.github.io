@@ -124,12 +124,12 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
   <main class="cu">
     <h1>Mis pedidos</h1>
     <p class="tx">Mira en qué va tu pedido.</p>
-    <div id="sLog" class="hide" style="padding:28px 16px;text-align:center;color:#6B5E55;font-size:15px;border-radius:18px;border:1px dashed #E3CFC2;background:#FFFFFF;display:flex;flex-direction:column;gap:12px;align-items:center"><b style="font-size:17px;color:#1F1A17">Inicia sesión para ver tus pedidos</b><span>Tus pedidos quedan guardados en tu cuenta de Google.</span><button type="button" id="sLogB" style="height:54px;border-radius:14px;border:1px solid #F1E4DA;background:#FFFFFF;color:#1F1A17;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-family:inherit;width:100%">Iniciar sesión</button></div>
+    <p id="sLog" class="tx hide" style="margin:0">Inicia sesión para ver tus pedidos. <a href="#" id="sLogB" style="color:#C4410C;font-weight:700">Iniciar sesión</a></p>
     <script>/* como en la tienda: Pedidos pide iniciar sesión (salvo el enlace directo de una cotización) */
     (function(){let ok=false;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');ok=!!(j&&(j.access_token||j.user||j.currentSession))}catch(_){}
       if(ok||/[?&]cot=/.test(location.search))return;window.__pdSinSesion=1;
-      document.write('<style>#mios,#bForm,#fBus,#res,main.cu>p.tx{display:none!important}#sLog{display:flex!important}</style>');
-      document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sLogB')){if(typeof window.pdCuentaModal==='function')window.pdCuentaModal();else location.href='/tienda/?tab=perfil'}})})();</script>
+      document.write('<style>#mios,#bForm,#fBus,#res,main.cu>p.tx{display:none!important}#sLog{display:block!important}</style>');
+      const abre=()=>{if(typeof window.pdCuentaModal==='function'){window.pdCuentaModal();return true}return false};document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sLogB')){e.preventDefault();abre()}});let n=0;const t=setInterval(()=>{if(abre()||++n>40)clearInterval(t)},150)})();</script>
     <div id="mios"></div>
     <button type="button" class="b2 hide" id="bForm" style="width:100%">Buscar otro pedido con su código</button>
     <div class="cd" id="fBus">
@@ -197,7 +197,7 @@ document.addEventListener('click',e=>{if(e.target.id==='sBus')buscar();if(e.targ
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mios()});
 if(!window.__pdSinSesion)mios();
 </script>
-<script src="/bnav.js?v=202612301200" defer></script>
+<script src="/bnav.js?v=202612301230" defer></script>
 <script src="/cuenta.js?v=202612301040" defer></script>
 <script src="/hor.js?v=202612292336" defer></script>
 </body>
