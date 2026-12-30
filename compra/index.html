@@ -445,7 +445,7 @@ async function enviar(){const b=$('bSig');
     if(ADM&&TIPO==='compra'&&st.lug&&String(st.lugar||'').trim())try{const lx=(CFG.lugares||[]).find(z=>norm(z.nombre)===norm(st.lugar));if(lx&&lx.lat==null){admDb().rpc('lugar_ubicacion_guardar',{p_nombre:lx.nombre,p_lat:st.lug.lat,p_lng:st.lug.lng}).then(()=>{lx.lat=st.lug?st.lug.lat:null},()=>{})}}catch(_){}
     if(p.programar)data.prog=fechaTxt(st.pd,st.ph);guardaMio(data);guardaUlt();
     if(ADM&&st.cotId&&data&&data.id){try{admDb().rpc('cot_pedido_vincular',{p_id:st.cotId,p_pedido:data.id}).then(()=>{},()=>{})}catch(_){}}
-    if(ADM)try{/* admin: guarda solo los clientes nuevos (por celular) */const d=admDb();if(d){const L=await cargaCli();const tiene=t=>L.some(c=>!c.neg&&dig(c.t).slice(-9)===t);
+    if(ADM)try{/* admin: guarda solo los clientes nuevos (por celular) */const d=admDb();if(d){const L=await cargaCli();const tiene=t=>L.some(c=>dig(c.t).slice(-9)===t);
       const nuevos=[];const add=(n,t,o,ref)=>{t=dig(t).replace(/^51(?=9\d{8}$)/,'');n=String(n||'').trim();if(n.length<2||!/^9\d{8}$/.test(t)||tiene(t)||nuevos.some(x=>x.telefono===t))return;nuevos.push({nombre_completo:n.slice(0,80),telefono:t,direccion:o&&o.txt?String(o.txt).slice(0,200):null,latitud:o?o.lat:null,longitud:o?o.lng:null,referencia:ref||null})};
       add(st.nom,st.tel,TIPO==='recojo'?st.rec:st.ubi,TIPO==='recojo'?st.refRec:st.ref);if(TIPO==='recojo')add(st.rn,st.rtel,st.ubi,st.ref);
       if(nuevos.length){const r=await d.from('clientes').insert(nuevos);if(!r.error){CLI=null;data.cliNuevos=nuevos.length}}}}catch(_){}
@@ -558,12 +558,12 @@ async function buscar(){const q=$('qB').value.trim();if(q.length<2)return;if(coo
 if(ADM){const SG={iNom:['nom','tel'],iTel:['nom','tel'],iRn0:['rn','rtel'],iRt0:['rn','rtel']};let tS=null;
   const cerrar=()=>{const x=document.getElementById('pdCliSg');if(x)x.remove()};
   document.addEventListener('input',e=>{const el=e.target;if(!el||!SG[el.id])return;clearTimeout(tS);tS=setTimeout(async()=>{cerrar();const v=el.value.trim(),q=norm(v),qd=dig(v);if(q.length<2&&qd.length<3)return;
-    const L=await cargaCli();const R2=L.map((c,i)=>[c,i]).filter(([c])=>!c.neg&&(norm(c.n).includes(q)&&q.length>=2||(qd.length>=3&&dig(c.t).includes(qd)))).slice(0,5);if(!R2.length||document.activeElement!==el)return;
+    const L=await cargaCli();const R2=L.map((c,i)=>[c,i]).filter(([c])=>(norm(c.n).includes(q)&&q.length>=2||(qd.length>=3&&dig(c.t).includes(qd)))).sort((x,y)=>(norm(x[0].n).startsWith(q)?0:1)-(norm(y[0].n).startsWith(q)?0:1)).slice(0,6);if(!R2.length||document.activeElement!==el)return;
     const box=document.createElement('div');box.id='pdCliSg';box.className='sg';box.style.cssText='margin-top:6px';
-    box.innerHTML=R2.map(([c,i])=>`<button type="button" data-pd-no-a data-csg="${i}"><b>${E(c.n||'Cliente')}</b><small style="display:block;font-size:12.5px;color:#6B5E55">${E(c.t||'')}${c.d?' · '+E(c.d):''}</small></button>`).join('');
+    box.innerHTML=R2.map(([c,i])=>`<button type="button" data-pd-no-a data-csg="${i}"><b>${E(c.n||'Cliente')}</b>${c.neg?' <small style="color:#C4410C;font-weight:800">Negocio</small>':''}<small style="display:block;font-size:12.5px;color:#6B5E55">${E(c.t||'')}${c.d?' · '+E(c.d):''}</small></button>`).join('');
     (el.closest('.fi')||el).after(box);
     box.onmousedown=ev=>ev.preventDefault();
-    box.onclick=ev=>{const b=ev.target.closest('[data-csg]');if(!b)return;const c=L[+b.dataset.csg];if(!c)return;const [kn,kt]=SG[el.id];st[kn]=c.n;st[kt]=telN(c.t);cerrar();guarda();pintar()}},250)});
+    box.onclick=ev=>{const b=ev.target.closest('[data-csg]');if(!b)return;const c=L[+b.dataset.csg];if(!c)return;const [kn,kt]=SG[el.id];st[kn]=c.n;st[kt]=telN(c.t);if(c.lat!=null&&isFinite(+c.lat)&&+c.lat){const o={lat:+c.lat,lng:+c.lng,txt:c.d||c.n};if(kn==='nom'&&TIPO==='recojo'&&!st.rec){st.rec=o;st.costo=null}else if(kn==='rn'&&!st.ubi){st.ubi=o;st.costo=null}}cerrar();guarda();pintar()}},250)});
   document.addEventListener('focusout',e=>{if(e.target&&SG[e.target.id])setTimeout(cerrar,200)})}
 let tQ=null;$('qB').addEventListener('input',()=>{clearTimeout(tQ);const v=$('qB').value;tQ=setTimeout(buscar,/https?:\/\//i.test(v)?150:650)});
 $('qB').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tQ);buscar()}});
