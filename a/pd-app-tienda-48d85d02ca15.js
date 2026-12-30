@@ -932,7 +932,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     if(!r&&(window.pdNegNoDisp||R().length))return {head:top('Negocio','No disponible',back('inicio')),body:'<div class="vac">Este negocio no está disponible en la tienda por ahora.</div>'};
     if(!r)return {head:top('Negocio','Cargando…',back('inicio')),body:'<div class="load"><span class="eq" aria-hidden="true"></span>Cargando…</div>'};
     const fv=favs().includes(String(r.id));
-    const head=top(nomN(r),'Compra aquí',back('inicio','Volver al inicio'));
+    const head=top(nomN(r),'Elige tus productos',back('inicio','Volver al inicio'));
     const filaN=(()=>{const fv2=favs().includes(String(r.id)),sb=[catN(r),r.ubicacion_publica===false?'Solo delivery':String(r.direccion||'').split(',')[0]].filter(Boolean).join(' · ');return `<div class="nCh"><span class="nCl">${logoHtml(r,true)}</span><span class="nCt"><b>${E(nomN(r))}</b>${sb?`<span>${E(sb)}</span>`:''}</span><button type="button" class="ib nCf${fv2?' on':''}" data-fav="${E(r.id)}" aria-label="${fv2?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${fv2}">${IC.heart}</button></div>`})();
     const s=estado(r),c=carta(r.id);
     let h='';
@@ -1086,7 +1086,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
   function vueltoH(){try{const n=x=>Number(String(x||'').replace(',','.').replace(/[^\d.]/g,''))||0;const res=lineasResumen();const tot=res?n(res[res.length-1][1]):totCart();const m=n(val('cMontoPago'));if(!m||!tot)return '';const d=Math.round((m-tot)*100)/100;
     return d<0?`<div class="vto bad"><span>Te faltan</span><b>${M(-d)}</b></div>`:`<div class="vto"><span>Tu vuelto</span><b>${M(d)}</b></div>`}catch(_){return ''}}
   function carrito(){
-    const head=top(cartNeg()?nomN(negPorId(cartNeg())):'Tu carrito','Tu pedido',back('volver'));
+    const head=top(cartNeg()?nomN(negPorId(cartNeg())):'Tu carrito','Confirma y paga',back('volver'));
     const L=CART();
     if(!L.length){cerrarCk();return {head,body:'<div class="vac">Tu carrito está vacío. Elige un negocio y agrega productos.</div><button type="button" class="b o" data-a="inicio">Ver negocios</button>'}}
     abrirCk();
