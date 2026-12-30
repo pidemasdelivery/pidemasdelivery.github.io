@@ -157,7 +157,18 @@ html.pdIni main.cu{visibility:hidden}
 .sgL{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px;color:#8A7B70;font-weight:600}
 .sg p{margin:0;font-size:14px;color:#6B5E55;line-height:1.4}
 </style>
-<link rel="stylesheet" href="/pd-unif.css?v=202612300015"></head>
+<link rel="stylesheet" href="/pd-unif.css?v=202612300015"><style>[data-eflog]:not(.hide){position:fixed;inset:0;z-index:2147483000;display:block}
+[data-eflog] .efBg{position:absolute;inset:0;background:rgba(31,26,23,.45);backdrop-filter:blur(6px)}
+[data-eflog] .efSh{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#FFFFFF;border-radius:24px 24px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;gap:12px;font-family:PdInter,Inter,system-ui,sans-serif;color:#1F1A17}
+[data-eflog] .efH{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #F1E4DA}
+[data-eflog] .efH b{font-size:20px;font-weight:800}
+[data-eflog] .efX{width:44px;height:44px;border-radius:14px;border:1px solid #F1E4DA;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#1F1A17;cursor:pointer;padding:0}
+[data-eflog] .efT{font-size:20px;font-weight:800;text-align:center;margin-top:4px}
+[data-eflog] .efP{margin:0 0 4px;text-align:center;font-size:14.5px;color:#6B5E55;line-height:1.45}
+[data-eflog] .efB{min-height:52px;width:100%;border-radius:14px;border:1px solid #E9DFD6;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:12px;font:800 16px PdInter,Inter,system-ui,sans-serif;color:#1F1A17;cursor:pointer}
+[data-eflog] .efL{margin:2px 0 0;text-align:center;font-size:12.5px;color:#6B5E55}[data-eflog] .efL a{color:#C4410C}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -866,7 +877,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       +'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><button type="button" class="dfOp" data-pd-no-a data-pcx style="flex:0 0 auto;min-height:40px;padding:6px 14px;font-size:13px">Pago exacto</button><span data-vu style="font:600 13px/1.3 PdInter,Inter,system-ui,sans-serif;color:#6B5E55"></span></div></div>'
       +'<div data-pm2x="yape" class="hide" style="margin-top:4px;padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;font:500 13px/1.45 PdInter,Inter,system-ui,sans-serif;color:#1F1A17">'+(YO?'<b>Tú coordinas el Yape con tu cliente.</b> Escríbele para pasarle tu número de Yape y confirmar el pago.':'<b>El pago por Yape se coordina con '+esc(neg.nombre||'el negocio')+'.</b> Te escribirán por WhatsApp para pasarte el número y confirmar el pago.')+'</div>'
       +'</div>':'')
-      +'<div class="hide" data-eflog style="padding:12px 14px;border-radius:14px;background:#FFF6EF;border:1px solid #F1E4DA;display:grid;gap:8px"><div style="font:700 14px/1.4 PdInter,Inter,system-ui,sans-serif;color:#1F1A17">Para pagar en efectivo, entra a tu cuenta.</div><div style="font:500 13px/1.4 PdInter,Inter,system-ui,sans-serif;color:#6B5E55">Es gratis y solo toma un momento. Si no, puedes pagar con Yape.</div><button type="button" class="dfOp" data-pd-no-a data-efl="google" style="min-height:44px">Entrar con Google</button><button type="button" class="dfOp" data-pd-no-a data-efl="facebook" style="min-height:44px">Entrar con Facebook</button></div>'
+      +'<div class="hide" data-eflog><div class="efBg" data-efx></div><div class="efSh" role="dialog" aria-modal="true" aria-label="Inicia sesión"><div class="efH"><b>Mi cuenta</b><button type="button" class="efX" data-pd-no-a data-efx aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><b class="efT">Inicia sesión</b><p class="efP">Para pagar en efectivo entra a tu cuenta. Tus datos se llenan solos en cada pedido.</p><button type="button" class="efB" data-pd-no-a data-efl="google"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</button><button type="button" class="efB" data-pd-no-a data-efl="facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#FFFFFF" d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8h-2v2.4h2v6z"/></svg>Continuar con Facebook</button><p class="efL">Solo usamos tus datos para tus pedidos. <a href="/privacidad/">Privacidad</a></p></div></div>'
       +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
       +'<button type="button" class="o dfOk" data-ok>'+(YO&&l==='recibe'?'Crear el pedido':d.btn)+'</button><button type="button" class="dfNo" data-pd-no-a data-no>Ahora no</button></div>';
     document.body.appendChild(ov);
@@ -874,8 +885,9 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     /* efectivo al motorizado solo con sesión iniciada (igual que en la tienda) */
     const LOGC=()=>{if(YO)return true;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');return !!(j&&(j.access_token||j.user||j.currentSession))}catch(_){return false}};
     const efBox=ov.querySelector('[data-eflog]');
-    {const eb=ov.querySelector('[data-g="metodo"][data-v="efectivo"]');if(eb&&!LOGC()){eb.innerHTML='Efectivo<br><small>Toca para iniciar sesión</small>';const g=eb.parentElement;if(g&&efBox&&g.nextSibling!==efBox){g.parentElement.insertBefore(efBox,g.nextSibling)}}}
-    ov.addEventListener('click',e=>{const x=e.target.closest('[data-pm2="efectivo"],[data-g="metodo"][data-v="efectivo"]');if(x&&!LOGC()){e.stopImmediatePropagation();e.preventDefault();const AC=window.pdCuentaModal||window.pdAbrirCuentaCliente;if(typeof AC==='function'){try{localStorage.setItem('pd_tar_datos',l)}catch(_){}AC();return}efBox.classList.remove('hide');efBox.scrollIntoView({behavior:'smooth',block:'center'});return}
+    {const eb=ov.querySelector('[data-g="metodo"][data-v="efectivo"]');if(eb&&!LOGC()){eb.innerHTML='Efectivo<br><small>Toca para iniciar sesión</small>';}}
+    ov.addEventListener('click',e=>{const x=e.target.closest('[data-pm2="efectivo"],[data-g="metodo"][data-v="efectivo"]');if(x&&!LOGC()){e.stopImmediatePropagation();e.preventDefault();efBox.classList.remove('hide');return}
+      if(e.target.closest('[data-efx]')){efBox.classList.add('hide');return}
       const y=e.target.closest('[data-pm2="yape"],[data-g="metodo"][data-v="yape"]');if(y)efBox.classList.add('hide');
       const g=e.target.closest('[data-efl]');if(g){try{localStorage.setItem('pd_tar_datos',l)}catch(_){}db.auth.signInWithOAuth({provider:g.dataset.efl,options:g.dataset.efl==='google'?{redirectTo:location.href,queryParams:{prompt:'select_account'}}:{redirectTo:location.href,scopes:'email,public_profile'}})}},true);
     const leerPago=l==='envia'?pagoInit(ov,c):null;
