@@ -68,3 +68,6 @@ function ini(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   L.forEach(e=>{e.classList.add('pdRv');io.observe(e)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(ini,50));else setTimeout(ini,50)})();
+
+/* selectores segmentados con el mismo diseño y efecto de la tienda */
+(function(){if(window.__pdSeg||document.querySelector('script[src^="/pd-seg.js"]'))return;var s=document.createElement('script');s.src='/pd-seg.js?v=1';s.defer=true;document.head.appendChild(s)})();
