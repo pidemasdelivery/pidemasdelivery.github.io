@@ -836,22 +836,23 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       '','Ya está registrado en la página; solo falta asignar motorizado.'].filter((x,i,a)=>x!==''||(a[i-1]!==''&&a[i-1]!==undefined)).join('\n')}
   /* pago del servicio: quién paga, cómo, si se cobra un producto y con cuánto paga el cliente */
   const TG='display:flex;gap:8px',BT=(g,v,t)=>'<button type="button" class="dfOp" data-pd-no-a data-g="'+g+'" data-v="'+v+'">'+t+'</button>';
-  const pagoHtml=()=>'<div class="dfC" style="gap:8px"><div class="ct" style="font-size:15px">¿Cómo pagas el delivery?</div>'
-    +'<div class="tx" style="font-size:13px">¿Quién paga el delivery?</div><div style="'+TG+'">'+BT('quien','envia','Yo pago<br><small>cuando recogen</small>')+BT('quien','recibe','Mi cliente paga<br><small>cuando le entregan</small>')+'</div>'
-    +'<div class="tx" style="font-size:13px">¿A quién pagas?</div><div style="'+TG+'">'+BT('metodo','efectivo','Al motorizado<br><small>En efectivo</small>')+BT('metodo','yape','Por Yape<br><small>Te pasamos el número</small>')+'</div>'
-    +'<div class="tx" style="font-size:13px">¿Tu cliente paga un producto al recibir?</div><div style="'+TG+'">'+BT('cobra','no','No')+BT('cobra','si','Sí, cobrar producto')+'</div>'
-    +'<div class="hide" data-pm><span class="dfI"><i>S/</i><input data-f="m" placeholder="¿Cuánto cuesta el producto?" inputmode="decimal" maxlength="8"></span></div>'
-    +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div class="ct" style="font-size:14px" data-tot></div><span class="dfI"><i>S/</i><input data-f="pc" placeholder="¿Con cuánto paga? (para el vuelto)" inputmode="decimal" maxlength="8"></span></div></div>';
+  const KL='font-size:14px;font-weight:800;color:#1F1A17',AY='font-size:13px;color:#6B5E55;line-height:1.4';
+  const pagoHtml=()=>'<div class="dfC" style="gap:10px"><div style="'+KL+'">¿Quién paga el delivery?</div><div style="'+TG+'">'+BT('quien','envia','Quien envía<br><small>Al recoger</small>')+BT('quien','recibe','Quien recibe<br><small>Al entregar</small>')+'</div>'
+    +'<div style="'+KL+';margin-top:4px">¿A quién paga?</div><div style="'+TG+'">'+BT('metodo','efectivo','Al motorizado<br><small>En efectivo</small>')+BT('metodo','yape','A Pidemás<br><small>Por Yape</small>')+'</div>'
+    +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div style="'+KL+'">¿Con cuánto paga? <small style="font-weight:500;color:#6B5E55">(opcional)</small></div><span class="dfI"><i>S/</i><input data-f="pc" placeholder="Ej. 20" inputmode="decimal" maxlength="8"></span><div style="'+AY+'" data-tot></div></div></div>'
+    +'<div class="dfC" style="gap:10px"><div style="'+TG+'">'+BT('cobra','si','Cobrar el producto al entregar')+'</div>'
+    +'<div class="hide" data-pm style="display:flex;flex-direction:column;gap:8px"><div style="'+KL+'">Monto del producto (S/)</div><span class="dfI"><i>S/</i><input data-f="m" placeholder="Ej. 45" inputmode="decimal" maxlength="8"></span><div style="'+AY+'">El motorizado lo cobra a quien recibe y te lo entrega.</div></div>'
+    +'<div style="'+AY+'" data-pn>Actívalo si el motorizado debe cobrar lo que vendes.</div></div>';
   const num=v=>{const x=Number(String(v||'').replace(',','.'));return Number.isFinite(x)&&x>0?Math.round(x*100)/100:0};
   function pagoInit(ov,c){
     const st={quien:null,metodo:null,cobra:'no'};
     const pintar=()=>{
       ov.querySelectorAll('[data-g]').forEach(b=>{const on=st[b.dataset.g]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-      ov.querySelector('[data-pm]').classList.toggle('hide',st.cobra!=='si');
+      ov.querySelector('[data-pm]').classList.toggle('hide',st.cobra!=='si');ov.querySelector('[data-pn]').classList.toggle('hide',st.cobra==='si');
       const cob=st.cobra==='si'?num(ov.querySelector('[data-f="m"]').value):0,costo=Number(c.tarifa)||0;
       const tot=cob>0?Math.round((cob+(st.metodo==='efectivo'&&st.quien==='recibe'?costo:0))*100)/100:costo;
       const efec=st.metodo==='efectivo'||cob>0,box=ov.querySelector('[data-pc]');box.classList.toggle('hide',!efec);
-      ov.querySelector('[data-tot]').textContent='Total a cobrar en efectivo: '+M(tot);st.tot=tot;st.cob=cob;st.efec=efec};
+      ov.querySelector('[data-tot]').textContent='El motorizado cobra en efectivo '+M(tot)+'.';st.tot=tot;st.cob=cob;st.efec=efec};
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g,v=b.dataset.v;st[g]=g==='cobra'?(st.cobra===v&&v!=='no'?'no':v):(st[g]===v?null:v);pintar()});
     ov.querySelector('[data-f="m"]').addEventListener('input',pintar);pintar();
     return ()=>{
