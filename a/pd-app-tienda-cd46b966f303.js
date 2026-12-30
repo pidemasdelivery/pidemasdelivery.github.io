@@ -1603,11 +1603,9 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
   /* ---------- menú y pintado ---------- */
   function nav(){
     if(sub==='negocio'||sub==='producto'||sub==='carrito'||sub==='seguir')return '';
-    const SV='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-7H8M14 6h3l1 4"/></svg>';
-    const act=k=>!sub&&(k==='servicios'?tab==='inicio'&&F.ht==='serv':k==='inicio'?tab==='inicio'&&F.ht!=='serv':tab===k);
-    const curso=ultimoPedido(),n=nCart();
-    const b=x=>`<button type="button" data-t="${x[0]}" class="${act(x[0])?'on':''}"${act(x[0])?' aria-current="page"':''}><span class="i">${x[2]}</span>${x[1]}${x[0]==='pedidos'&&curso?'<span class="bd">1</span>':''}</button>`;
-    return `<nav class="nv nvO" aria-label="Menú principal">${b(['inicio','Inicio',IC.home])}${b(['pedidos','Pedidos',IC.box])}<span class="nvC"><button type="button" data-a="carrito" aria-label="Ver tu pedido${n?', '+n+' producto'+(n===1?'':'s'):''}">${IC.cart}${n?`<span class="bd">${n}</span>`:''}</button></span>${b(['servicios','Servicios',SV])}${b(['perfil','Perfil',IC.user])}</nav>`;
+    const it=[['inicio','Inicio',IC.home],['pedidos','Pedidos',IC.box],['perfil','Perfil',IC.user]];
+    const curso=ultimoPedido();
+    return `<nav class="nv" aria-label="Menú principal">${it.map(x=>`<button type="button" data-t="${x[0]}" class="${!sub&&tab===x[0]?'on':''}"${!sub&&tab===x[0]?' aria-current="page"':''}><span class="i">${x[2]}</span>${x[1]}${x[0]==='pedidos'&&curso?'<span class="bd" style="top:2px;right:calc(50% - 26px)">1</span>':''}</button>`).join('')}</nav>`;
   }
   const IGN=new Set(['pdAppShell','ppCerrado','cartaModalNegocio','pdCartaCartBar','toast']);
   function tapada(){
@@ -1727,8 +1725,6 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
     if(t==='buscar'){tab='inicio';key='';pintar();setTimeout(()=>{const i=root&&root.getElementById('tQ');if(i)i.focus()},50);return}
     if(t==='pedidos'){if(SES())historial(true);tab='pedidos';key='';pintar();/* sin pedidos: la misma página de Pedidos lo dice, sin ventana encima de otra página */
       const t0=Date.now(),iv=setInterval(()=>{const k=C.hist;if(k&&!k.busy){clearInterval(iv);if(tab==='pedidos'){key='';pintar()}}else if(Date.now()-t0>12000)clearInterval(iv)},150);return}
-    if(t==='servicios'){tab='inicio';F.ht='serv';key='';pintar();return}
-    if(t==='inicio')F.ht='neg';
     tab=t;key='';pintar();
   }
   function alertaSinPedidos(){hojaAbrir({t:'sinped',view(){return {dlg:true,title:'Aún no tienes pedidos',
@@ -1920,17 +1916,6 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
 .nv{border-top-color:transparent!important;box-shadow:0 -6px 20px rgba(31,26,23,.10)}
-
-.nv.nvO{position:relative;background:#C4410C;border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 20px rgba(196,65,12,.22);padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 8px);align-items:flex-end}
-.nv.nvO>button{color:rgba(255,255,255,.78);font-size:11.5px;font-weight:600;padding:6px 0 2px}
-.nv.nvO>button span.i{background:transparent!important;height:28px;width:44px}
-.nv.nvO>button.on{color:#FFFFFF;font-weight:800}
-.nv.nvO>button.on span.i{background:rgba(255,255,255,.18)!important}
-.nv.nvO .bd{background:#FFFFFF;color:#C4410C;top:0;right:calc(50% - 22px)}
-.nvC{flex:0 0 72px;position:relative;align-self:stretch}
-.nvC>button{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:#C4410C;color:#FFFFFF;border:5px solid #FFF9F5;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px rgba(196,65,12,.40);cursor:pointer;padding:0;box-sizing:border-box}
-.nvC>button svg{width:24px;height:24px}
-.nvC .bd{position:absolute;top:-4px;right:-4px;background:#FFFFFF!important;color:#C4410C!important;border:2px solid #C4410C}
 
 .srch,.srch.inicio,label.srch.inicio{border:0!important;border-color:transparent!important;background:#FFFFFF!important;box-shadow:0 8px 22px rgba(31,26,23,.12)!important}
 .list .ng.ngL,.pc,.pyS,.twC,.nCh,.nCs,.cd,.card{border-color:transparent!important;box-shadow:0 8px 24px rgba(31,26,23,.12)!important}
