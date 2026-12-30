@@ -484,10 +484,11 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
     $('aWa').onclick=()=>{if(!ultima)return;const u='https://wa.me/?text='+encodeURIComponent(txtA());try{if(window.parent!==window&&typeof window.parent.pdOpenWhatsApp==='function'){window.parent.pdOpenWhatsApp(u);return}}catch(_){}window.open(u,'_blank')};
     /* crea un pedido de recojo y entrega con estos dos puntos y la tarifa calculada */
     $('aPed').onclick=()=>{if(!rec||!ent)return;const pre={cot:{id:(typeof ultConsulta==='string'&&ultConsulta.length>30)?ultConsulta:null,rlat:rec.lat,rlng:rec.lng,rtxt:rec.txt||'',elat:ent.lat,elng:ent.lng,etxt:ent.txt||'',tarifa:ultima?ultima.total:null}};
+      {const S=window.__cliSel||{},ok=(c,p)=>c&&p&&String(p.txt||'').indexOf(c.n)===0;if(ok(S.rec,rec)){pre.cot.rnom=S.rec.n;pre.cot.rtel=S.rec.t}else if(ok(S.ent,rec)){pre.cot.rnom=S.ent.n;pre.cot.rtel=S.ent.t}if(ok(S.ent,ent)){pre.cot.enom=S.ent.n;pre.cot.etel=S.ent.t}else if(ok(S.rec,ent)){pre.cot.enom=S.rec.n;pre.cot.etel=S.rec.t}}
       try{const P=window.parent;if(P!==window&&typeof P.pdCotAPedido==='function'){P.pdCotAPedido(JSON.stringify(pre));return}}catch(_){}
       okA('Abre el cotizador desde el admin para crear el pedido.')};
     $('aInv').onclick=()=>{if(!rec||!ent)return;const a=rec;rec=ent;ent=a;$('vRec').textContent=rec.txt||'Ubicación marcada';$('vEnt').textContent=ent.txt||'Ubicación marcada';okA('');pintar();calcular()};
-    $('aNueva').onclick=()=>{rec=null;ent=null;ultima=null;okA('');try{if(mRec){mRec.remove();mRec=null}}catch(_){}try{if(typeof mEnt!=='undefined'&&mEnt){mEnt.remove();mEnt=null}}catch(_){}paso='rec';show('pRes',false);show('zAdm',false);show('pMarca',true);textos();pintar();window.scrollTo({top:0,behavior:'smooth'})};
+    $('aNueva').onclick=()=>{window.__cliSel={};rec=null;ent=null;ultima=null;okA('');try{if(mRec){mRec.remove();mRec=null}}catch(_){}try{if(typeof mEnt!=='undefined'&&mEnt){mEnt.remove();mEnt=null}}catch(_){}paso='rec';show('pRes',false);show('zAdm',false);show('pMarca',true);textos();pintar();window.scrollTo({top:0,behavior:'smooth'})};
   }
   /* perfil del cliente con sesión (la misma de la tienda): su dirección guardada y sus datos */
   window.__pdPerfil=null;
@@ -553,7 +554,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       return R.map(([c,i])=>`<button type="button" data-pd-no-a data-ci="${i}"><b>${esc2(c.n||'Cliente')}</b> <small style="font-size:11.5px;font-weight:800;color:#1E3A8A;background:#EEF4FF;border-radius:999px;padding:2px 7px">${c.neg?'Negocio':'Cliente'}</small><small style="display:block;font-size:12.5px;color:#6B5E55">${esc2([dg(c.t).slice(-9),(paso==='rec'&&c.dr)||c.d].filter(Boolean).join(' · ')||'Sin datos')}${tieneUbi(c)?'':' · sin ubicación'}</small></button>`).join('')};
     window.__cliElegir=async i=>{const c=(await cargaCli())[i];if(!c)return;elegirCli(c)};
     $('rCli').addEventListener('click',async e=>{const b=e.target.closest('[data-ci]');if(!b)return;const c=(await cargaCli())[+b.dataset.ci];if(!c)return;show('rCli',false);$('qCli').value='';elegirCli(c)});
-    async function elegirCli(c){const txt=[c.n,(paso==='rec'&&c.dr)||c.d].filter(Boolean).join(' · ');const pt=ptDe(c,paso);
+    async function elegirCli(c){const txt=[c.n,(paso==='rec'&&c.dr)||c.d].filter(Boolean).join(' · ');(window.__cliSel=window.__cliSel||{})[paso==='rec'?'rec':'ent']=c;const pt=ptDe(c,paso);
       if(pt&&typeof pt==='object'){poner(pt,txt);return}
       if(pt){$('qPegar').value=pt;await $('bPegarIr').onclick();return}
       const dir=(paso==='rec'&&c.dr)||c.d;
