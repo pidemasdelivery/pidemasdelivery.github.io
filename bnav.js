@@ -62,7 +62,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if(!/^\/(terminos|privacidad|devoluciones|eliminar-datos|guia|guia-motorizado|guia-empresas|reglamento-motorizado|trabaja|empresas)\//.test(location.pathname))return;
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function ini(){
-  const st=document.createElement('style');st.textContent='.pdRv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;will-change:opacity,transform}.pdRv.vis{opacity:1;transform:none}';document.head.appendChild(st);
+  const st=document.createElement('style');st.textContent='.pdRv{opacity:0;transform:translateY(80px) scale(.92);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform}.pdRv.vis{opacity:1;transform:none}';document.head.appendChild(st);
   const SEL='h2,h3,p,ul,ol,section,details,figure,.cd,.card,.box,.tarjeta,.panel,.paso,.pasos,.faq,.grid,table,blockquote';const C=new Set([...document.body.querySelectorAll(SEL)].filter(e=>!e.closest('header,nav,footer,#pdBnv,dialog,[role=dialog],.hide,script,style')));
   const L=[...C].filter(e=>{for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement)if(C.has(a))return false;return e.getBoundingClientRect().top>innerHeight*0.9&&e.offsetHeight>0});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
