@@ -34,3 +34,12 @@ nav.nav.np a.on{background:#FFFFFF!important;color:#1F1A17!important;font-weight
 /* Escala de letra única (igual que la tienda): título 20, sección 18, tarjeta 16, texto 15, pequeño 13 */
 body{font-size:15px}
 small{font-size:13px}
+
+/* Misma distancia corta (12 px) entre la cabecera y el contenido en todas las páginas */
+main.cu{padding-top:12px!important}
+main.cu>:first-child:not([hidden]){margin-top:0!important}
+main.cu h1:first-child,main.cu .col>h1:first-child{margin-top:0!important}
+main.cu>#hor:empty{display:none!important}
+.w>nav.nav:first-child,.w>nav.nav.np{margin-top:-8px!important}
+body>.hero:first-of-type,header+.hero,header~section.hero:first-of-type{margin-top:-11px!important}
+section.hero#inicio{margin-top:-4px!important}

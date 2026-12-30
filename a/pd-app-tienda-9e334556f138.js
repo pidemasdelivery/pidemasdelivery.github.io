@@ -1920,6 +1920,8 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 
 window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
+.app>.list{padding-top:12px!important}
+
 .hzB{position:relative}.hzP{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:5px;background:#B5A69B;border:2px solid #FFFFFF}.hzP.on{background:#15803D}
 
 .nCa{background:#FFFFFF;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(31,26,23,.10)}
