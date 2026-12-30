@@ -931,7 +931,10 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       if(l==='envia'){let c2=null;try{c2=await cargarCot(cot.id)}catch(_){}
         const wa='https://wa.me/'+WA_PD+'?text='+encodeURIComponent(waPedido(c2||c));pidio(cot.id);
         if(w&&!w.closed){w.location.href=wa}else{location.href=wa}}
-      try{window.pdExito&&window.pdExito(l==='envia'?'Pedido enviado a Pidemás':'Datos enviados')}catch(_){}};
+      try{window.pdExito&&window.pdExito(l==='envia'?'Pedido enviado a Pidemás':'Datos enviados')}catch(_){}
+      /* el cliente terminó su parte: guardamos la cotización y lo llevamos a Pedidos para ver el seguimiento */
+      if(l==='recibe'&&!YO){try{let M=JSON.parse(localStorage.getItem('pd_cot_mias')||'[]');M=M.filter(x=>x.id!==cot.id&&Date.now()-x.t<30*864e5);M.unshift({id:cot.id,t:Date.now()});localStorage.setItem('pd_cot_mias',JSON.stringify(M.slice(0,10)))}catch(_){}
+        setTimeout(()=>{location.href='/seguir/?cot='+encodeURIComponent(cot.id)},1200)}};
     setTimeout(()=>{try{q('[data-f="n"]').focus()}catch(_){}},150);
   }
   function datosMostrar(zid,mio){if(mio==='recibe'&&!dEst.recibe){dEst.recibe={};datosAbrir('recibe')}}
