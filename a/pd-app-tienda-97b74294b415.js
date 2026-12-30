@@ -1918,9 +1918,9 @@ window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.
 window.__NEGC=`
 .twI{width:40px!important;height:40px!important;border-radius:12px!important}.twI svg{width:20px!important;height:20px!important}
 
-.cti button{flex:0 0 70px!important;gap:6px!important}
-.cti .ico{width:60px!important;height:60px!important;border-radius:16px!important}
-.cti .ico svg{width:25px!important;height:25px!important}
+.cti button{flex:0 0 64px!important;gap:6px!important}
+.cti .ico{width:40px!important;height:40px!important;border-radius:12px!important}
+.cti .ico svg{width:20px!important;height:20px!important}
 .cti .lb{font-size:12.5px!important}
 .pyG .pyS{padding:10px 14px 10px 12px!important}
 .pyG .pySi{flex:0 0 40px!important;width:40px!important;height:40px!important;border-radius:12px!important}
