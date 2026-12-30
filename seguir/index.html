@@ -127,7 +127,6 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <div id="mios"></div>
     <button type="button" class="b2 hide" id="bForm" style="width:100%">Buscar otro pedido con su código</button>
     <div class="cd" id="fBus">
-      <label class="k" for="sTel">Tu celular</label><div class="fi"><input id="sTel" type="tel" inputmode="numeric" maxlength="12" placeholder="Ej. 987654321" autocomplete="tel"></div>
       <label class="k" for="sRef">Código del pedido</label><div class="fi"><input id="sRef" maxlength="9" placeholder="Ej. AB12CD34" autocapitalize="characters" autocomplete="off"></div>
       <div style="font-size:13px;color:#6B5E55;margin-top:-6px">Está en el mensaje de confirmación de tu pedido.</div>
       <div id="err" class="err hide"></div>
@@ -164,12 +163,12 @@ async function mios(){let L=[];try{L=JSON.parse(localStorage.getItem('pd_web_mio
   $('mios').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${R.slice(0,5).map(tarjeta).join('')}</div><p class="tx ind" style="margin:8px 0 0;font-size:13px">Se actualiza solo.</p>`;
   const bf=$('bForm'),fm=$('fBus');if(bf&&fm&&!fm.dataset.abierto){fm.classList.add('hide');bf.classList.remove('hide')}
   clearTimeout(window.__segT);window.__segT=setTimeout(()=>{if(!document.hidden)mios()},30000)}
-try{const l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{};let t=String(l.telefono_cliente||'').replace(/\D/g,'');if(!t){const k=Object.keys(localStorage).find(x=>/pidemas-tienda-cliente/.test(x));const ss=k&&JSON.parse(localStorage.getItem(k));const m=ss&&(ss.user||(ss.currentSession&&ss.currentSession.user));t=String(m&&m.user_metadata&&m.user_metadata.phone||'').replace(/\D/g,'')}t=t.replace(/^51(?=9\d{8}$)/,'');if(/^9\d{8}$/.test(t)&&!$('sTel').value)$('sTel').value=t}catch(_){}
-async function buscar(){err('');const t=dig($('sTel').value),r=String($('sRef').value).replace(/[^0-9a-f]/gi,'');
-  if(!/^9\d{8}$/.test(t))return err('Escribe tu celular de 9 dígitos.');if(r.length<6)return err('Escribe el código del pedido (8 letras y números).');
+try{const l=JSON.parse(localStorage.getItem('pidemas_customer_info')||'null')||{};let t=String(l.telefono_cliente||'').replace(/\D/g,'');if(!t){const k=Object.keys(localStorage).find(x=>/pidemas-tienda-cliente/.test(x));const ss=k&&JSON.parse(localStorage.getItem(k));const m=ss&&(ss.user||(ss.currentSession&&ss.currentSession.user));t=String(m&&m.user_metadata&&m.user_metadata.phone||'').replace(/\D/g,'')}t=t.replace(/^51(?=9\d{8}$)/,'');}catch(_){}
+async function buscar(){err('');const r=String($('sRef').value).replace(/[^0-9a-f]/gi,'');
+  if(r.length!==8)return err('Escribe el código del pedido (8 letras y números).');
   const b=$('sBus');b.disabled=true;b.textContent='Buscando…';
-  try{const {data,error}=await db.rpc('web_seguir',{p_tel:t,p_ref:r,p_ids:null});if(error)throw error;
-    $('res').innerHTML=(data&&data.length)?`<div style="display:flex;flex-direction:column;gap:10px">${data.map(tarjeta).join('')}</div>`:'';if(!data||!data.length)err('No encontramos un pedido con ese celular y código. Revisa los datos o escríbenos.')}
+  try{const {data,error}=await db.rpc('web_seguir_codigo',{p_ref:r});if(error)throw error;
+    $('res').innerHTML=(data&&data.length)?`<div style="display:flex;flex-direction:column;gap:10px">${data.map(tarjeta).join('')}</div>`:'';if(!data||!data.length)err('No encontramos un pedido con ese código. Revísalo o escríbenos.')}
   catch(e){err('No se pudo buscar. Revisa tu internet e inténtalo otra vez.')}
   b.disabled=false;b.textContent='Buscar mi pedido'}
 document.addEventListener('click',e=>{if(e.target.id==='sBus')buscar();if(e.target.closest&&e.target.closest('#bForm')){const fm=$('fBus');fm.dataset.abierto='1';fm.classList.remove('hide');$('bForm').classList.add('hide')}});
