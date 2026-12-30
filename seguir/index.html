@@ -128,8 +128,11 @@ h2{font-size:17px;font-weight:800;margin:14px 2px 0}
     <script>/* como en la tienda: Pedidos pide iniciar sesión (salvo el enlace directo de una cotización) */
     (function(){let ok=false;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');ok=!!(j&&(j.access_token||j.user||j.currentSession))}catch(_){}
       if(ok||/[?&]cot=/.test(location.search))return;window.__pdSinSesion=1;
-      document.write('<style>#mios,#bForm,#fBus,#res,main.cu>p.tx{display:none!important}#sLog{display:block!important}</style>');
-      const abre=()=>{if(typeof window.pdCuentaModal==='function'){window.pdCuentaModal();return true}return false};document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sLogB')){e.preventDefault();abre()}});let n=0;const t=setInterval(()=>{if(abre()||++n>40)clearInterval(t)},150)})();</script>
+      document.write('<style>main.cu,footer{visibility:hidden!important}</style>');
+      const abre=()=>{if(typeof window.pdCuentaModal==='function'){window.pdCuentaModal();return true}return false};document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sLogB')){e.preventDefault();abre()}});const salir=()=>{let r=null;try{r=document.referrer&&new URL(document.referrer)}catch(_){}if(r&&r.origin===location.origin&&history.length>1)history.back();else location.replace('/')};
+      let n=0,vio=false;const t=setInterval(()=>{if(abre()||++n>40){clearInterval(t);
+        /* si cierra la ventana sin iniciar sesión, vuelve a la página anterior (no se queda en Mis pedidos) */
+        const w=setInterval(()=>{const sh=document.getElementById('csh');const on=sh&&sh.classList.contains('on');if(on)vio=true;else if(vio){clearInterval(w);let ok2=false;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');ok2=!!(j&&(j.access_token||j.user||j.currentSession))}catch(_){}if(ok2)location.reload();else salir()}},250)}},150)})();</script>
     <div id="mios"></div>
     <button type="button" class="b2 hide" id="bForm" style="width:100%">Buscar otro pedido con su código</button>
     <div class="cd" id="fBus">
@@ -197,7 +200,7 @@ document.addEventListener('click',e=>{if(e.target.id==='sBus')buscar();if(e.targ
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mios()});
 if(!window.__pdSinSesion)mios();
 </script>
-<script src="/bnav.js?v=202612301300" defer></script>
+<script src="/bnav.js?v=202612301310" defer></script>
 <script src="/cuenta.js?v=202612301040" defer></script>
 <script src="/hor.js?v=202612292336" defer></script>
 </body>

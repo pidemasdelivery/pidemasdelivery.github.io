@@ -18,7 +18,9 @@ n.addEventListener('click',e=>{const ai=e.target.closest('a[href="/"]');if(ai){t
   const a=e.target.closest('a[data-b]');if(!a)return;
   if(a.dataset.b==='per'&&typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal()}
   if(a.dataset.b==='ped'){let ok=false;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');ok=!!(j&&(j.access_token||j.user||j.currentSession))}catch(_){}
-    if(!ok&&typeof window.pdCuentaModal==='function'){e.preventDefault();window.pdCuentaModal();return}
+    if(!ok){e.preventDefault();if(typeof window.pdCuentaModal==='function'){window.pdCuentaModal();return}
+      if(!document.querySelector('script[src^="/cuenta.js"]')){const c=document.createElement('script');c.src='/cuenta.js';document.head.appendChild(c)}
+      let k=0;const t=setInterval(()=>{if(typeof window.pdCuentaModal==='function'){clearInterval(t);window.pdCuentaModal()}else if(++k>40)clearInterval(t)},120);return}
     if(typeof window.pdPerfilPedidos==='function'&&window.pdPerfilPedidos())e.preventDefault()}});
 const pa=location.pathname,act=/^\/seguir/.test(pa)?'ped':'ini';if(act){const el=n.querySelector(act==='ped'?'a[data-b=ped]':'a[href="/"]');if(el){el.classList.add('on');el.setAttribute('aria-current','page')}}
 st.textContent+='#pdBnv a.on{color:#C4410C;font-weight:800;border-bottom-color:#C4410C}';
