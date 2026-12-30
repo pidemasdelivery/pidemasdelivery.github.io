@@ -161,6 +161,9 @@ const $=id=>document.getElementById(id);
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M=n=>'S/ '+(Number(n)||0).toFixed(2);
 const dig=v=>String(v||'').replace(/\D/g,'');
+const esUsu=x=>/^@[a-z0-9._]{3,35}$/i.test(String(x||'').trim())&&/[a-z]/i.test(String(x||''));
+const telN=x=>esUsu(x)?String(x).trim().toLowerCase():dig(x).replace(/^00/,'').replace(/^51(?=9\d{8}$)/,'');
+const telV=x=>esUsu(x)?String(x).trim().toLowerCase():dig(x).slice(-9);/* globales: también los usan el buscador de clientes y las sugerencias del admin */
 const show=(id,v)=>$(id).classList.toggle('hide',!v);
 const err=t=>{const e=$('err');if(!t){e.classList.add('hide');return}e.textContent=t;e.classList.remove('hide');try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}};
 const WA_PD='51986233533';
