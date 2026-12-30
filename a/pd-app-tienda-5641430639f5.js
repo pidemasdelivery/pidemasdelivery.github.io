@@ -1916,15 +1916,15 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 
 window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
-.twI{width:40px!important;height:40px!important;border-radius:12px!important}.twI svg{width:20px!important;height:20px!important}
+.twI{width:60px!important;height:60px!important;border-radius:16px!important}.twI svg{width:25px!important;height:25px!important}
 
-.cti button{flex:0 0 64px!important;gap:6px!important}
-.cti .ico{width:40px!important;height:40px!important;border-radius:12px!important}
-.cti .ico svg{width:20px!important;height:20px!important}
+.cti button{flex:0 0 70px!important;gap:6px!important}
+.cti .ico{width:60px!important;height:60px!important;border-radius:16px!important}
+.cti .ico svg{width:25px!important;height:25px!important}
 .cti .lb{font-size:12.5px!important}
 .pyG .pyS{padding:10px 14px 10px 12px!important}
-.pyG .pySi{flex:0 0 40px!important;width:40px!important;height:40px!important;border-radius:12px!important}
-.pyG .pySi svg{width:20px!important;height:20px!important}
+.pyG .pySi{flex:0 0 60px!important;width:60px!important;height:60px!important;border-radius:16px!important}
+.pyG .pySi svg{width:25px!important;height:25px!important}
 
 :has(> label.srch.inicio #tQ:not(:placeholder-shown)) > :is(.sec.antoja,.chsHome,:has(.pmI)){display:none!important}
 
