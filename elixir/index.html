@@ -873,15 +873,14 @@ document.addEventListener('touchmove',function(e){if(!T)return;var dx=Math.abs(e
 document.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){var r=fila(e);if(r)P.set(K(r),Date.now()+6000)}},{passive:true,capture:true});
 /* cada carrusel avanza solo mientras se ve; al aparecer en pantalla empieza desde el primer producto */
 var VIS=new Map(),OBS=new WeakSet(),io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){var r=en.target;if(!r.isConnected)return;var k=K(r),antes=VIS.get(k);VIS.set(k,en.isIntersecting);
-  if(en.isIntersecting&&!antes&&(P.get(k)||0)<=Date.now()){r.style.scrollBehavior='auto';r.scrollLeft=0;r.style.scrollBehavior='';P.set(k,Date.now()+1500)}})},{threshold:0.35}):null;
+  })},{threshold:0.35}):null;var PASO=0;
 function vigila(){if(!io)return;document.querySelectorAll('.row.nos:not(.grid)').forEach(function(r){if(!OBS.has(r)){OBS.add(r);io.observe(r)}})}
 setInterval(vigila,700);vigila();
-setInterval(function(){if(document.hidden)return;var ck=document.getElementById('ck');if(ck&&!ck.hidden&&ck.offsetParent)return;var ahora=Date.now();
-document.querySelectorAll('.row.nos:not(.grid)').forEach(function(r){if((P.get(K(r))||0)>ahora)return;if(io&&!VIS.get(K(r)))return;var hs=r.children;if(hs.length<2)return;var max=r.scrollWidth-r.clientWidth;if(max<4)return;
-var base=hs[0].offsetLeft,x=r.scrollLeft,dest=null;
-for(var i=1;i<hs.length;i++){var o=hs[i].offsetLeft-base;if(o>x+4){dest=o;break}}
-if(dest===null||x>=max-4)dest=0;else if(dest>max)dest=max;
-r.scrollTo({left:dest,behavior:'smooth'})})},3000)})();
+setInterval(function(){if(document.hidden)return;var ck=document.getElementById('ck');if(ck&&!ck.hidden&&ck.offsetParent)return;var ahora=Date.now();PASO++;
+document.querySelectorAll('.row.nos:not(.grid)').forEach(function(r){if((P.get(K(r))||0)>ahora)return;var hs=r.children;if(hs.length<2)return;var max=r.scrollWidth-r.clientWidth;if(max<4)return;
+var base=hs[0].offsetLeft,pos=[0];for(var i=1;i<hs.length;i++){var o=Math.min(hs[i].offsetLeft-base,max);if(o>pos[pos.length-1]+4)pos.push(o);if(o>=max)break}
+var dest=pos[PASO%pos.length];if(io&&!VIS.get(K(r))){r.style.scrollBehavior='auto';r.scrollLeft=dest;r.style.scrollBehavior='';return}
+r.scrollTo({left:dest,behavior:'smooth'})})},2000)})();
 </script>
 <script>
 (function(){var f=document.getElementById('sus');if(!f)return;var M=document.getElementById('susM');
