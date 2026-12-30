@@ -838,7 +838,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   const pagoHtml=()=>'<div class="dfC" style="gap:8px"><div class="ct" style="font-size:15px">¿Cómo pagas el delivery?</div>'
     +'<div class="tx" style="font-size:13px">¿Quién paga el delivery?</div><div style="'+TG+'">'+BT('quien','envia','Yo pago<br><small>cuando recogen</small>')+BT('quien','recibe','Mi cliente paga<br><small>cuando le entregan</small>')+'</div>'
     +'<div class="tx" style="font-size:13px">¿A quién pagas?</div><div style="'+TG+'">'+BT('metodo','efectivo','Al motorizado<br><small>En efectivo</small>')+BT('metodo','yape','Por Yape<br><small>Te pasamos el número</small>')+'</div>'
-    +'<div style="display:none">'+BT('cobra','no','No')+BT('cobra','si','Sí')+'</div>'
+    +'<div class="tx" style="font-size:13px">¿Tu cliente paga un producto al recibir?</div><div style="'+TG+'">'+BT('cobra','no','No')+BT('cobra','si','Sí, cobrar producto')+'</div>'
     +'<div class="hide" data-pm><span class="dfI"><i>S/</i><input data-f="m" placeholder="¿Cuánto cuesta el producto?" inputmode="decimal" maxlength="8"></span></div>'
     +'<div class="hide" data-pc style="display:flex;flex-direction:column;gap:8px"><div class="ct" style="font-size:14px" data-tot></div><span class="dfI"><i>S/</i><input data-f="pc" placeholder="¿Con cuánto paga? (para el vuelto)" inputmode="decimal" maxlength="8"></span></div></div>';
   const num=v=>{const x=Number(String(v||'').replace(',','.'));return Number.isFinite(x)&&x>0?Math.round(x*100)/100:0};
@@ -892,6 +892,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       +'<div class="mini hide" data-er style="color:#B42318;font-weight:700;text-align:center"></div>'
       +'<button type="button" class="o dfOk" data-ok>'+(YO&&l==='recibe'?'Crear el pedido':d.btn)+'</button><button type="button" class="dfNo" data-pd-no-a data-no>Ahora no</button></div>';
     document.body.appendChild(ov);
+    {const nb=document.getElementById('pdBnv');if(nb&&nb.offsetHeight){nb.style.zIndex='10000';ov.style.bottom=nb.offsetHeight+'px'}}
     {const P=window.__pdPerfil;if(P){const f=(k,v)=>{const x=ov.querySelector('[data-f="'+k+'"]');if(x&&!x.value.trim()&&v)x.value=v};f('n',P.nom);f('t',/^9\d{8}$/.test(P.tel)?P.tel:'');f('d',[P.dir,P.ref].filter(Boolean).join(', '))}}
     /* efectivo al motorizado solo con sesión iniciada (igual que en la tienda) */
     const LOGC=()=>{if(YO)return true;try{const j=JSON.parse(localStorage.getItem('pidemas-tienda-cliente')||'null');return !!(j&&(j.access_token||j.user||j.currentSession))}catch(_){return false}};
