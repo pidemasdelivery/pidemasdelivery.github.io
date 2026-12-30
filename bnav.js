@@ -42,17 +42,17 @@ document.addEventListener('focusin',ver);document.addEventListener('focusout',()
 /* pestañas de páginas legales: la pestaña blanca se desliza como Negocios / Servicios de la tienda */
 (function(){if(window.__pdNpInd)return;window.__pdNpInd=1;
 function ini(){const n=document.querySelector('nav.nav.np');if(!n||n.querySelector('.pdInd'))return;
-  const st=document.createElement('style');st.textContent='html body nav.nav.np.np{position:relative!important}html body nav.nav.np.np .pdInd{position:absolute;z-index:0;border-radius:10px;background:#FFFFFF;box-shadow:0 4px 12px rgba(31,26,23,.10);transition:left .34s cubic-bezier(.3,1.3,.5,1),top .34s cubic-bezier(.3,1.3,.5,1),width .34s cubic-bezier(.3,1.3,.5,1),height .34s cubic-bezier(.3,1.3,.5,1);pointer-events:none}html body nav.nav.np.np a{position:relative;z-index:1}html body nav.nav.np.np.pdI a.on{background:transparent!important;box-shadow:none!important}';document.head.appendChild(st);
+  const st=document.createElement('style');st.textContent='html body nav.nav.np.np{position:relative!important;view-transition-name:pdLegalTabs}::view-transition-group(pdLegalTabs){animation-duration:0s}html body nav.nav.np.np .pdInd{position:absolute;z-index:0;border-radius:10px;background:#FFFFFF;box-shadow:0 4px 12px rgba(31,26,23,.10);transition:left .34s cubic-bezier(.3,1.3,.5,1),top .34s cubic-bezier(.3,1.3,.5,1),width .34s cubic-bezier(.3,1.3,.5,1),height .34s cubic-bezier(.3,1.3,.5,1);pointer-events:none}html body nav.nav.np.np a{position:relative;z-index:1}html body nav.nav.np.np.pdI a.on{background:transparent!important;box-shadow:none!important}';document.head.appendChild(st);
   const ind=document.createElement('i');ind.className='pdInd';ind.setAttribute('aria-hidden','true');n.prepend(ind);
   const pon=(a,anim)=>{if(!a)return;if(!anim)ind.style.transition='none';ind.style.left=a.offsetLeft+'px';ind.style.top=a.offsetTop+'px';ind.style.width=a.offsetWidth+'px';ind.style.height=a.offsetHeight+'px';if(!anim){void ind.offsetWidth;ind.style.transition=''}};
   /* viene de otra pestaña: arranca donde estaba y se desliza a la nueva */
-  let prev=null;try{prev=sessionStorage.getItem('pdNpPrev');sessionStorage.removeItem('pdNpPrev')}catch(_){}
-  const on=n.querySelector('a.on');const pa=prev&&[...n.querySelectorAll('a')].find(a=>a.getAttribute('href')===prev);
+  try{sessionStorage.removeItem('pdNpPrev')}catch(_){}
+  const on=n.querySelector('a.on');
   n.classList.add('pdI');
-  if(pa&&pa!==on){pon(pa,false);requestAnimationFrame(()=>requestAnimationFrame(()=>pon(on,true)))}else pon(on,false);
+  pon(on,false);/* ya se deslizó antes de cambiar de página: aquí solo se queda quieta (sin segundo brinco) */
   addEventListener('resize',()=>pon(n.querySelector('a.on'),false));
   n.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.classList.contains('on')||e.metaKey||e.ctrlKey)return;e.preventDefault();
-    const cur=n.querySelector('a.on');try{sessionStorage.setItem('pdNpPrev',cur?cur.getAttribute('href'):'')}catch(_){}
+    const cur=n.querySelector('a.on');
     if(cur)cur.classList.remove('on');a.classList.add('on');pon(a,true);setTimeout(()=>{location.href=a.href},300)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();setTimeout(ini,400)})();
