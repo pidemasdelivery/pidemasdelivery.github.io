@@ -9,3 +9,7 @@ small{font-size:13px}
 button[aria-label^="Volver"]:not(#_a):not(#_b),a[aria-label^="Volver"]:not(#_a):not(#_b),button[aria-label="Atrás"]:not(#_a):not(#_b),a[aria-label="Atrás"]:not(#_a):not(#_b){border:0!important;background:transparent!important;box-shadow:none!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:44px!important;flex:0 0 32px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;border-radius:0!important;color:#1F1A17!important}
 button[aria-label^="Volver"]:not(#_a):not(#_b) svg,a[aria-label^="Volver"]:not(#_a):not(#_b) svg,button[aria-label="Atrás"]:not(#_a):not(#_b) svg,a[aria-label="Atrás"]:not(#_a):not(#_b) svg{width:26px!important;height:26px!important;stroke-width:2.4!important}
 .cd,.card,.box,.panel{background-color:#FFFFFF!important}
+
+/* Sombra única para todas las tarjetas (igual que la tienda) */
+.cd,.card,.heroCard,.fila,.hor,.pasos,.box,.tarjeta,.panel,section.card,details,.dfC,.pdSc{border-color:transparent!important;box-shadow:0 8px 24px rgba(31,26,23,.12)!important}
+.cd .cd,.card .card,.cd .card,.card .cd,.dfC .dfC{box-shadow:none!important;border-color:#F1E4DA!important}

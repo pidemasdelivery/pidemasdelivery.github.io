@@ -50,3 +50,7 @@ button[aria-label^="Volver"]:not(#_a):not(#_b) svg,a[aria-label^="Volver"]:not(#
 
 /* Todas las tarjetas en blanco para que se distingan del fondo crema */
 .cd,.card,.heroCard,.fila,.hor,.op,.pasos,.box,.tarjeta,.panel,section.card,details{background-color:#FFFFFF!important}
+
+/* Sombra única para todas las tarjetas (igual que la tienda) */
+.cd,.card,.heroCard,.fila,.hor,.pasos,.box,.tarjeta,.panel,section.card,details,.dfC,.pdSc{border-color:transparent!important;box-shadow:0 8px 24px rgba(31,26,23,.12)!important}
+.cd .cd,.card .card,.cd .card,.card .cd,.dfC .dfC{box-shadow:none!important;border-color:#F1E4DA!important}
