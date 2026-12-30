@@ -58,3 +58,7 @@ button[aria-label^="Volver"]:not(#_a):not(#_b) svg,a[aria-label^="Volver"]:not(#
 /* Buscadores con la misma sombra que las tarjetas */
 .sq,.srch,.pdSelQ{background:#FFFFFF!important;border-color:transparent!important;box-shadow:0 8px 24px rgba(31,26,23,.12)!important}
 .ubiCard,.ubOk{border-color:transparent!important;box-shadow:0 8px 24px rgba(31,26,23,.12)!important}
+
+/* REGLA: tarjetas y buscadores sin sombra, solo borde fino */
+.cd,.card,.heroCard,.fila,.hor,.pasos,.box,.tarjeta,.panel,section.card,details,.dfC,.pdSc,.ubiCard,.ubOk,.sq,.srch,.pdSelQ{box-shadow:none!important;border:1px solid #F1E4DA!important}
+.cd .cd,.card .card,.cd .card,.card .cd,.dfC .dfC{border-color:#F1E4DA!important}

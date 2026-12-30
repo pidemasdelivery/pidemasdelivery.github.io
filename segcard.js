@@ -2,8 +2,8 @@
    window.pdSegCard(x) con x de web_seguir / web_mis_pedidos: {id,ref,tipo,estado,creado_en,asignado_en,en_camino_en,entregado_en,moto,costo} */
 (function(){if(window.pdSegCard)return;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const css=`.pdSc{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:#FFFFFF;border:1px solid transparent;box-shadow:0 8px 24px rgba(31,26,23,.12);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1F1A17;text-align:left}
-.pdSc.fin{box-shadow:0 8px 24px rgba(31,26,23,.12)}.pdSc.x{opacity:.75}
+const css=`.pdSc{box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:22px;background:#FFFFFF;border:1px solid #F1E4DA;box-shadow:none;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1F1A17;text-align:left}
+.pdSc.fin{box-shadow:none}.pdSc.x{opacity:.75}
 .pdSc .h{display:flex;align-items:center;gap:12px}
 .pdSc .lg{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#FFF4EC;border:1px solid #F1E4DA;display:flex;align-items:center;justify-content:center;color:#C4410C;box-sizing:border-box}
 .pdSc .lg svg{width:22px;height:22px}
