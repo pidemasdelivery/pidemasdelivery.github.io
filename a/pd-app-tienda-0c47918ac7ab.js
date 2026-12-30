@@ -942,8 +942,8 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     const phC=/belleza|cuidado|farmac|botica|ropa|moda|tecnolog|celular|ferreter|librer|mascota|veterin|regalo|perfum|cosm|hogar|bazar|juguet|calzad|zapat|accesori|joyer|óptic|optic/i.test(catN(r)||'')?'Buscar un producto':'Buscar en la carta';
     {const fv2=favs().includes(String(r.id)),ds=String(r.descripcion||'').trim(),ab2=F.descAb===String(r.id),sb=[catN(r),r.ubicacion_publica===false?'Solo delivery':String(r.direccion||'').split(',')[0]].filter(Boolean).join(' · ');
       const hoy=s.tipo==='off'&&s.txt?String(s.txt).replace(/^abre hoy a las /i,'Abre ').replace(/^abre /i,'Abre '):(s.pill||'');
-      h+=`<div class="nC">${filaN}`+
-        `<div class="nCg"><button type="button" class="nCs" data-a="horario"><small>Hoy · ver horario</small><b class="${E(s.tipo)}">${E(String(hoy).replace(/\.$/,''))}</b></button>${tiempo(r)?`<div class="nCs"><small>Entrega</small><b>${E(String(tiempo(r)))}</b></div>`:''}</div>`+
+      const MO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',RL='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+      h+=`<div class="nCa">${filaN}<div class="nCp"><span class="nPl ${E(s.tipo)}">${s.tipo==='off'?MO:RL}${E(String(hoy).replace(/\.$/,'').replace(/ a las /i,' '))}</span>${tiempo(r)?`<span class="nPl">${RL}${E(String(tiempo(r)))}</span>`:''}<button type="button" class="nPl nPh" data-a="horario">Horario ›</button></div>`+
         (ds?`<div class="nCd"${ab2?'':' style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"'}>${E(ds)}</div>${ds.length>70?`<button type="button" class="lnk nCm" data-a="vermas" aria-expanded="${ab2}">${ab2?'Ver menos':'Ver más'}</button>`:''}`:'')+`</div>`}
     if(!F.nq.trim())h+=promosHtml(r.id);
     h+=`<label class="srch">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">${E(phC)}</span><input id="tNq" type="search" placeholder="${E(phC)}" value="${E(F.nq)}" data-in="nq" autocomplete="off"></label>`;
@@ -1919,6 +1919,14 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
 
 window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
+.nCa{background:#FFFFFF;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(31,26,23,.10)}
+.nCa .nCh{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.nCp{display:flex;flex-wrap:wrap;gap:5px}.nPl svg{width:14px;height:14px}
+.nPl{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:6px 8px;white-space:nowrap;background:#F3EAE3;color:#6B5E55}
+.nPl.on{background:#E7F4EA;color:#15803D}.nPl.off{background:#FDEBDF;color:#9A3412}
+.nPh{color:#C4410C;cursor:pointer}
+.nCa .nCd{font-size:13.5px;padding:0}.nCa .nCm{font-size:13.5px;margin-top:-6px}
+
 .twI{width:64px!important;height:64px!important;border-radius:16px!important}.twI svg{width:25px!important;height:25px!important}
 
 .cti button{flex:0 0 74px!important;gap:6px!important}
