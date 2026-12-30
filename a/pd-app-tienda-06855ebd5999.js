@@ -1918,7 +1918,11 @@ ${ben(sv('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d
   window.pdAppTienda={pintar,ir,abrirNeg,navH:()=>0,st:()=>({sub,tab,ck:ck(),cls:document.documentElement.className})};
 })();
 
-window.__BKC=`.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
+window.__BKC=`
+/* Botón atrás único en todo pidemas.pe: solo la flecha, sin cuadro */
+button[aria-label^="Volver"]:not(#_a):not(#_b),a[aria-label^="Volver"]:not(#_a):not(#_b),button[aria-label="Atrás"]:not(#_a):not(#_b),a[aria-label="Atrás"]:not(#_a):not(#_b){border:0!important;background:transparent!important;box-shadow:none!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:44px!important;flex:0 0 32px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;border-radius:0!important;color:#1F1A17!important}
+button[aria-label^="Volver"]:not(#_a):not(#_b) svg,a[aria-label^="Volver"]:not(#_a):not(#_b) svg,button[aria-label="Atrás"]:not(#_a):not(#_b) svg,a[aria-label="Atrás"]:not(#_a):not(#_b) svg{width:26px!important;height:26px!important;stroke-width:2.4!important}
+.top .row>.ib.bk.bkv.bkv:first-child,.bk.bkv.bkv.bkv.bkv.bkv.bkv,.qx.bk.bk.bk.bk.bk.bk{border:0!important;background:transparent!important;box-shadow:none!important;width:30px!important;height:44px!important;flex:0 0 30px!important;padding:0!important;margin-right:-4px!important;justify-content:flex-start!important;border-radius:0!important}.top .row>.ib.bk svg,.bk.bkv svg{width:26px!important;height:26px!important;stroke-width:2.4!important}`;
 window.__NEGC=`
 .app>.list{padding-top:12px!important}
 
