@@ -58,4 +58,5 @@ function ini(){const n=document.querySelector('nav.nav.np');if(!n||n.querySelect
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();setTimeout(ini,400)})();
 
 /* selectores segmentados con el mismo diseño y efecto de la tienda */
+(function(){if(window.__pdSel||document.querySelector('script[src^="/pd-sel.js"]'))return;var s=document.createElement('script');s.src='/pd-sel.js?v=202612311740';s.defer=true;document.head.appendChild(s)})();
 (function(){if(window.__pdSeg||document.querySelector('script[src^="/pd-seg.js"]'))return;var s=document.createElement('script');s.src='/pd-seg.js?v=1';s.defer=true;document.head.appendChild(s)})();
