@@ -1051,16 +1051,11 @@ setInterval(pinta,600);pinta()})();
 <script src="/pd-autollenar.js?v=202612300108" defer></script>
 <script>/* Cotiza paso 1 (diseño B): buscador arriba y botones abajo, dentro del mapa. El mapa no se mueve de lugar: se envuelve una vez y los controles se muestran solo al marcar */
 (function(){const $=id=>document.getElementById(id);
-function arma(){const pm=$('pMarca'),mp=$('mapa'),uc=pm&&pm.querySelector('.ubiCard');if(!pm||!mp||!uc||$('ubiB'))return;
-  const box=document.createElement('div');box.id='ubiB';mp.parentNode.insertBefore(box,mp);box.appendChild(mp);
-  const top=document.createElement('div');top.className='mTop';const bot=document.createElement('div');bot.className='mBot';
-  ['zCli','rCli'].forEach(i=>{const e=$(i);if(e)top.appendChild(e)});const sq=$('qBuscar')&&$('qBuscar').closest('.sq');if(sq)top.appendChild(sq);['rBuscar','pegGTip'].forEach(i=>{const e=$(i);if(e)top.appendChild(e)});
-  const aq=$('bAqui');if(aq)bot.appendChild(aq);const g=document.createElement('div');g.className='g2';['bPegarG','bMia'].forEach(i=>{const e=$(i);if(e)g.appendChild(e)});bot.appendChild(g);
-  box.appendChild(top);box.appendChild(bot);const tm=$('tMapa');if(tm)box.after(tm);uc.style.display='none';
+function arma(){const pm=$('pMarca'),mp=$('mapa');if(!pm||!mp||$('ubiB'))return;
+  const box=document.createElement('div');box.id='ubiB';mp.parentNode.insertBefore(box,mp);box.appendChild(mp);const tm=null;
   const pc=$('pComp'),fc=pc&&pc.querySelector('.fila');if(pc&&fc){const ct=document.createElement('div');ct.className='cTop';ct.appendChild(fc);box.appendChild(ct);(tm||box).after(pc);
     let a2=null;const pon2=()=>{const on=!pc.classList.contains('hide');if(on===a2)return;a2=on;box.classList.toggle('cp',on);setTimeout(()=>dispatchEvent(new Event('resize')),30);setTimeout(()=>dispatchEvent(new Event('resize')),350)};
     pon2();new MutationObserver(pon2).observe(pc,{attributes:true,attributeFilter:['class']})}
-  let ant=null;const pon=()=>{const on=!pm.classList.contains('hide');if(on===ant)return;ant=on;box.classList.toggle('mk',on);if(tm)tm.style.display=on?'':'none';setTimeout(()=>dispatchEvent(new Event('resize')),30);setTimeout(()=>dispatchEvent(new Event('resize')),350)};
-  pon();new MutationObserver(pon).observe(pm,{attributes:true,attributeFilter:['class']})}
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arma);else arma()})();</script></body>
 </html>
