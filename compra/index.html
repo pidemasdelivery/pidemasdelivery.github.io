@@ -513,7 +513,7 @@ let mapa=null,mk=null;const PIURA={lat:-5.1945,lng:-80.6328};
 function pin(){return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:'<span style="display:block;width:22px;height:22px;border-radius:50%;background:#C4410C;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)"></span>'})}
 function iniMapa(){if(mapa)return;mapa=L.map('mapa',{zoomControl:false}).setView([PIURA.lat,PIURA.lng],13);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
-  mapa.on('click',e=>poner({lat:e.latlng.lat,lng:e.latlng.lng}))}
+  mapa.on('click',e=>{const x=SITIO_PEND,p={lat:e.latlng.lat,lng:e.latlng.lng};if(x){sitioGuardar(p);poner(p,x.n+(x.d?' · '+x.d:''))}else poner(p)})}
 function sincMk(){const q=st[PK];try{if(!q){if(mk){mk.remove();mk=null}return}if(!mk){mk=L.marker([q.lat,q.lng],{icon:pin(),draggable:true}).addTo(mapa);mk.on('dragend',()=>{const z=mk.getLatLng();st[PK]={lat:z.lat,lng:z.lng,txt:''};st.costo=null;textosUbi();nombre()})}else mk.setLatLng([q.lat,q.lng])}catch(_){}}
 /* compra: el nombre del lugar se escribe en el mismo paso del mapa (antes estaba repetido en el paso 1) */
 function lugUbi(L0){const u=$('uLug');if(!u)return;if(u.innerHTML)u.innerHTML='';return;/* el nombre del lugar sale del buscador del mapa */
@@ -529,7 +529,15 @@ function textosUbi(){const L0=PK==='lug';lugUbi(L0);
   const q=st[PK];show('ubOk',!!q);show('ubiCard',!q);if(L0&&!q&&lgN&&!$('qB').value)$('qB').value=lgN;$('bAqui').classList.toggle('late',!q);if(q)$('ubV').textContent=q.txt||'Ubicación marcada'}
 async function nombre(){const p=st[PK];if(!p)return;try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=es&lat='+p.lat+'&lon='+p.lng);const j=await r.json();const a=j.address||{};
   const u=[...new Set([a.road||a.pedestrian||a.neighbourhood,a.house_number,a.suburb||a.neighbourhood||a.city_district].filter(Boolean))].join(', ');if(u&&st[PK]===p){p.txt=u;$('ubV').textContent=u;guarda()}}catch(_){}}
-function poner(p,txt,sinNombre){err('');st[PK]={lat:+p.lat,lng:+p.lng,txt:txt||''};if(PK==='lug'){st.lugSkip=false;st.lugAuto=0}st.costo=null;show('rB',false);$('qB').value='';
+
+/* lugar registrado que todavía no tiene su punto: se busca por su dirección; si no se encuentra, se pide tocar el mapa (y el admin lo deja guardado) */
+let SITIO_PEND=null;
+async function sitioSinPunto(x){show('rB',false);$('qB').value='';SITIO_PEND=x;err('Buscando '+x.n+'…');
+  if(x.d){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=pe&accept-language=es&viewbox=-80.85,-4.95,-80.45,-5.35&bounded=1&q='+encodeURIComponent(x.d+', Piura'));const L=await r.json();
+    if(L&&L[0]){poner.__k=1;try{poner({lat:+L[0].lat,lng:+L[0].lon},x.n+' · '+x.d)}finally{poner.__k=0}err('Ubicamos '+x.n+' por su dirección. Si no es el punto exacto, toca el mapa donde está.');return}}catch(_){}}
+  err('Elegiste '+x.n+'. Todavía no tiene su punto guardado: tócalo en el mapa.')}
+function sitioGuardar(p){const x=SITIO_PEND;if(!x)return;SITIO_PEND=null;if(!ADM||x.t!=='Lugar')return;try{const d=admDb();if(d)d.rpc('lugar_ubicacion_guardar',{p_nombre:x.n,p_lat:+p.lat,p_lng:+p.lng}).then(()=>{x.lat=+p.lat;x.lng=+p.lng},()=>{})}catch(_){}}
+function poner(p,txt,sinNombre){err('');if(!poner.__k)SITIO_PEND=null;st[PK]={lat:+p.lat,lng:+p.lng,txt:txt||''};if(PK==='lug'){st.lugSkip=false;st.lugAuto=0}st.costo=null;show('rB',false);$('qB').value='';
   if(mapa){sincMk();mapa.setView([p.lat,p.lng],16)}
   textosUbi();guarda();if(!txt&&!sinNombre)nombre()}
 const coords=v=>{const m=/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/.exec(decodeURIComponent(String(v||'')))||/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/.exec(String(v||''));return m?{lat:+m[1],lng:+m[2]}:null};
@@ -556,7 +564,7 @@ async function buscar(){const q=$('qB').value.trim();if(q.length<2)return;if(coo
   r0.innerHTML=cliH+locH+osmH||(soloNum?'<div class="cargando">No hay clientes con ese número.</div>':L2===null?'<div class="cargando">No se pudo buscar. Revisa tu internet o toca el mapa.</div>':'<div class="cargando">No encontramos esa dirección. Prueba con otra o toca el mapa.</div>');show('rB',true);
   r0.onclick=e=>{const cb=e.target.closest('[data-cb]');if(cb){const c=(CLI||[])[+cb.dataset.cb];if(!c)return;if(entCli())usarCliEnt(c);else{usarCli(c);trasCli()}show('rB',false);$('qB').value='';guarda();pintar();
       if(!st[PK]){const msg='Elegiste a '+(c.n||'el cliente')+'. No tiene ubicación guardada: márcala en el mapa.';if(c.ur){err('Buscando la ubicación de '+(c.n||'el cliente')+'…');cliLink(c).then(ok=>{if(ok)err('');else err('No pudimos leer el enlace de ubicación de '+(c.n||'el cliente')+'. Márcala en el mapa.')})}else err(msg)}return}
-    const a=e.target.closest('[data-s]');if(a){const x=loc[+a.dataset.s];poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));return}
+    const a=e.target.closest('[data-s]');if(a){const x=loc[+a.dataset.s];if(x.lat!=null&&x.lng!=null){poner({lat:+x.lat,lng:+x.lng},x.n+(x.d?' · '+x.d:''));return}sitioSinPunto(x);return}
     const b=e.target.closest('[data-i]');if(!b)return;const x=L2[+b.dataset.i];poner({lat:+x.lat,lng:+x.lon},String(x.display_name||'').split(',').slice(0,2).join(','))}}
 /* admin: al escribir nombre o celular en Datos, sugiere clientes registrados */
 if(ADM){const SG={iNom:['nom','tel'],iTel:['nom','tel'],iRn0:['rn','rtel'],iRt0:['rn','rtel']};let tS=null;
