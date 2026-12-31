@@ -126,7 +126,7 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
 .pill{flex:none;font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#F5EEE8;color:#6B5E55}
 .pill.ok{background:#E8F5EC;color:#15803D}.pill.vi{background:#EEF4FF;color:#1E3A8A}.pill.pe{background:#FFF4EC;color:#C4410C}.pill.no{background:#FDECEC;color:#B42318}
 .res .tag{font-size:11.5px;font-weight:800;color:#C4410C;background:#FFF4EC;border-radius:999px;padding:2px 7px}.res .sub{display:block;font-size:12.5px;color:#6B5E55}
-</style>
+.vRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch}.vRow>.vB{width:auto!important;margin:0!important;padding:0 14px!important;gap:6px;display:flex;align-items:center;justify-content:center;white-space:nowrap}.vRow>:not(.vB){margin:0!important;width:100%!important}#vRowE:has(#bAtr.hide){grid-template-columns:minmax(0,1fr)}</style>
 <link rel="stylesheet" href="/pd-unif.css?v=202612301150"></head><body>
 <div class="wrap">
   <header class="top">
@@ -184,7 +184,7 @@ select.sel{width:100%;min-height:52px;border-radius:14px;border:1px solid #E9DFD
           <p class="ay" style="margin:0 4px">El delivery se cobra a tu empresa en la liquidación. Lo cobrado contra entrega te lo rendimos ahí mismo.</p>
         </section>
 
-        <div class="pie" id="pie"><button type="button" class="bs2 hide" id="bAtr">Atrás</button><button type="button" class="o" id="bSig">Siguiente</button></div>
+        <div class="pie" id="pie"><div class="vRow" id="vRowE"><button type="button" class="bs2 vB hide" id="bAtr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Volver</button><button type="button" class="o" id="bSig">Siguiente</button></div></div>
       </div>
 
       <!-- ===== Mis entregas ===== -->

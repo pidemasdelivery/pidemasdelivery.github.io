@@ -4,7 +4,7 @@
 <script src="/a/pd-boton-a-538076ded11c.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}</style>
+<style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}.vRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch}.vRow>.vB{width:auto!important;margin:0!important;padding:0 14px!important;gap:6px;display:flex;align-items:center;justify-content:center;white-space:nowrap}.vRow>:not(.vB){margin:0!important;width:100%!important}</style>
 <script>/* Si Chrome abre la página en «Sitio de escritorio» en un celular, la ajusta al ancho del teléfono */
 (function(){function f(){try{var d=document.documentElement,sw=Math.min(screen.width,screen.height)>0?screen.width:0,w=window.innerWidth;
 var tactil=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
@@ -397,7 +397,8 @@ function pintar(){pasos();{const h=$('hor');if(h)h.innerHTML=st.ok?'':vHor()}
   if(ADM&&!st.ok&&st.paso===ULT&&MOTOS==null)cargaMotos().then(()=>{if(st.paso===ULT){lee();pintar()}});
   {const u=$('uCli');if(u)u.innerHTML=''}/* clientes: se buscan en el mismo buscador de la ubicación */
   $('vista').innerHTML=st.ok?vListo():esUbi?'':st.paso===0?(TIPO==='compra'?vCompra0():vEnc0()):vDatos();
-  $('pie').innerHTML=st.ok?'':(`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>`)+`${TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':''}${st.paso>0?'<button type="button" class="bs2" data-pd-no-a data-r="atras">Volver</button>':''}`;
+  {const M=st.ok?'':`<button type="button" class="o" data-pd-no-a data-r="sig" id="bSig">${st.paso<ULT?'Siguiente':EDIT?'Guardar cambios':ADM?'Crear el pedido':TIPO==='compra'?'Pedir mi compra':TIPO==='recojo'?'Pedir el delivery':'Pedir recojo de encomienda'}</button>`,V=st.paso>0?'<button type="button" class="bs2 vB" data-pd-no-a data-r="atras"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Volver</button>':'',SL=TIPO==='compra'&&st.paso===1&&!st.lug?'<button type="button" class="bs2" data-pd-no-a data-r="sinlug">No sé dónde, que Pidemás elija</button>':'';
+  $('pie').innerHTML=(V&&M?`<div class="vRow">${V}${M}</div>`:M+V)+SL;}
 }
 /* ---------- validar y avanzar ---------- */
 function lee(){const v=id=>{const e=$(id);return e?e.value:undefined};
