@@ -4,7 +4,7 @@
 <script src="/a/pd-boton-a-538076ded11c.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}body.conPed #pDueno>:not(h1):not(#zDatosD):not(#dNueva),body.conPed #pRes>:not(#zDatosC),body.conPed #mapa,body.conPed #pdPasos,body.conPed #bVolver,body.conPed #pMarca,body.conPed #pComp{display:none!important}#ubiB{position:relative;height:max(380px,calc(100vh - 330px));border-radius:18px;overflow:hidden;border:1px solid #F1E4DA}#ubiB>#mapa{position:absolute!important;inset:0;height:auto!important;border:0!important;border-radius:0!important;margin:0!important}#ubiB .mTop{position:absolute;left:10px;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:8px}#ubiB .mBot{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;display:flex;flex-direction:column;gap:8px}#ubiB .mBot .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ubiB .mBot .g2>.hide+*{grid-column:1/3}#ubiB .mBot .pegG,#ubiB .mBot .aquiB{height:46px!important;font-size:14px!important;padding:0 8px}#ubiB .res{max-height:min(46vh,320px);overflow-y:auto}#ubiB .leaflet-bottom{bottom:110px}html body .ubiCard.ubiB{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}#ubiB .mBot .g2:has(#bMia.hide){grid-template-columns:1fr}</style>
+<style>html,body{overscroll-behavior:none}html{touch-action:pan-x pan-y}body.conPed #pDueno>:not(h1):not(#zDatosD):not(#dNueva),body.conPed #pRes>:not(#zDatosC),body.conPed #mapa,body.conPed #pdPasos,body.conPed #bVolver,body.conPed #pMarca,body.conPed #pComp{display:none!important}#ubiB{position:relative}#ubiB .mTop,#ubiB .mBot{display:none}#ubiB.mk #mapa{height:max(380px,calc(100vh - 330px))!important}#ubiB.mk .mTop{position:absolute;left:10px;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:8px}#ubiB.mk .mBot{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;display:flex;flex-direction:column;gap:8px}#ubiB .mBot .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ubiB .mBot .g2:has(#bMia.hide){grid-template-columns:1fr}#ubiB .mBot .pegG,#ubiB .mBot .aquiB{height:46px!important;font-size:14px!important;padding:0 8px}#ubiB .res{max-height:min(46vh,320px);overflow-y:auto}#ubiB.mk .leaflet-bottom{bottom:110px}#tMapa{margin-top:-4px}</style>
 <script>/* Si Chrome abre la página en «Sitio de escritorio» en un celular, la ajusta al ancho del teléfono */
 (function(){function f(){try{var d=document.documentElement,sw=Math.min(screen.width,screen.height)>0?screen.width:0,w=window.innerWidth;
 var tactil=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
@@ -1046,15 +1046,15 @@ setInterval(pinta,600);pinta()})();
     const fin=v=>{w.remove();res(v)};w.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)fin(b.dataset.r==='1');else if(e.target===w)fin(false)});document.body.appendChild(w)})}
 </script>
 <script src="/pd-autollenar.js?v=202612300108" defer></script>
-<script>/* Cotiza paso 1 (diseño B): buscador arriba y botones abajo, dentro del mapa */
+<script>/* Cotiza paso 1 (diseño B): buscador arriba y botones abajo, dentro del mapa. El mapa no se mueve de lugar: se envuelve una vez y los controles se muestran solo al marcar */
 (function(){const $=id=>document.getElementById(id);
 function arma(){const pm=$('pMarca'),mp=$('mapa'),uc=pm&&pm.querySelector('.ubiCard');if(!pm||!mp||!uc||$('ubiB'))return;
-  const anc=document.createComment('mapa');mp.parentNode.insertBefore(anc,mp);
-  const box=document.createElement('div');box.id='ubiB';const top=document.createElement('div');top.className='mTop';const bot=document.createElement('div');bot.className='mBot';
+  const box=document.createElement('div');box.id='ubiB';mp.parentNode.insertBefore(box,mp);box.appendChild(mp);
+  const top=document.createElement('div');top.className='mTop';const bot=document.createElement('div');bot.className='mBot';
   ['zCli','rCli'].forEach(i=>{const e=$(i);if(e)top.appendChild(e)});const sq=$('qBuscar')&&$('qBuscar').closest('.sq');if(sq)top.appendChild(sq);['rBuscar','pegGTip'].forEach(i=>{const e=$(i);if(e)top.appendChild(e)});
   const aq=$('bAqui');if(aq)bot.appendChild(aq);const g=document.createElement('div');g.className='g2';['bPegarG','bMia'].forEach(i=>{const e=$(i);if(e)g.appendChild(e)});bot.appendChild(g);
-  const tm=$('tMapa');uc.classList.add('ubiB');uc.appendChild(box);box.appendChild(top);box.appendChild(bot);if(tm)uc.appendChild(tm);
-  const pon=()=>{const vis=!pm.classList.contains('hide');if(vis&&mp.parentNode!==box){box.insertBefore(mp,box.firstChild);dispatchEvent(new Event('resize'))}else if(!vis&&mp.parentNode===box){anc.parentNode.insertBefore(mp,anc.nextSibling);dispatchEvent(new Event('resize'))}};
-  pon();new MutationObserver(pon).observe(pm,{attributes:true,attributeFilter:['class']});setTimeout(()=>dispatchEvent(new Event('resize')),400)}
+  box.appendChild(top);box.appendChild(bot);const tm=$('tMapa');if(tm)box.after(tm);uc.style.display='none';
+  let ant=null;const pon=()=>{const on=!pm.classList.contains('hide');if(on===ant)return;ant=on;box.classList.toggle('mk',on);if(tm)tm.style.display=on?'':'none';setTimeout(()=>dispatchEvent(new Event('resize')),30);setTimeout(()=>dispatchEvent(new Event('resize')),350)};
+  pon();new MutationObserver(pon).observe(pm,{attributes:true,attributeFilter:['class']})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arma);else arma()})();</script></body>
 </html>
