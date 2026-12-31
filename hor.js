@@ -23,11 +23,11 @@ const CSS_HAL=`#hAl{all:initial;position:fixed;inset:0;z-index:2147482500;backgr
 #hAl .tr.ce span:last-child{color:#6B5E55}#hAl .tr.hoy{background:#FDEBDF;color:#9A3412;font-weight:700}#hAl .tr.hoy span:last-child{color:#9A3412}
 #hAl .nt{font-size:14px;color:#6B5E55;line-height:1.45;margin:0}
 #hAl .bp{width:100%;min-height:52px;margin-top:6px;border-radius:14px;border:0;background:#C4410C;color:#FFFFFF;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-#hAl .sc{background:#FFFFFF;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 8px 22px rgba(31,26,23,.08)}
+#hAl .sc{background:#FFFFFF;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:none;border:1px solid #F1E4DA}
 #hAl .si{width:48px;height:48px;border-radius:14px;background:#E7F4EA;color:#15803D;display:flex;align-items:center;justify-content:center;margin-bottom:6px}#hAl .si.ce{background:#F3EAE3;color:#6B5E55}
 #hAl .sc h2{font-size:21px}#hAl .sc small{font-size:14px;color:#6B5E55}
 #hAl .tt{font-size:15px;font-weight:800;color:#1F1A17;text-align:left;margin:4px 2px -4px}
-#hAl .tb{border:0!important;box-shadow:0 8px 22px rgba(31,26,23,.06)}
+#hAl .tb{border:1px solid #F1E4DA!important;box-shadow:none!important}
 #hAl .tr{padding:8px 12px!important;font-size:14px!important}
 #hAl .c{text-align:center}
 #hAl *{box-sizing:border-box}`;
