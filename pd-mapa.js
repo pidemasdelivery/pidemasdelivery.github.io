@@ -4,10 +4,11 @@
   if(window.__pdMapaA)return;window.__pdMapaA=1;
   if(/^\/elixir(\/|$)/.test(location.pathname))return;/* Élixir tiene su propia marca */
   var css='.uA2{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:0!important;width:100%}'+
-  '.uA2>button{width:100%!important;min-width:0!important;margin:0!important;height:44px!important;min-height:44px!important;padding:0 8px!important;border-radius:12px!important;font-size:14px!important;font-weight:700!important;gap:6px!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;overflow:hidden;box-shadow:none!important;outline:none}'+
+  '.uA2>button{width:100%!important;min-width:0!important;margin:0!important;height:44px!important;min-height:44px!important;padding:0 8px!important;border-radius:12px!important;font-size:14px!important;font-weight:700!important;gap:6px!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;overflow:visible!important;position:relative!important;box-shadow:none!important;outline:none}'+
   '.uA2>button.hide,.uA2>button[hidden]{display:flex!important}'+
   '.uA2>button svg{flex:none;width:18px!important;height:18px!important}'+
   '.uA2>button>span{overflow:hidden;text-overflow:ellipsis}'+
+  '.uA2>.uAq.late{border:1px solid #C4410C!important}.uA2>.uAq.late::after{content:"";position:absolute;inset:-1px;border-radius:12px;pointer-events:none;animation:uAqP 1.6s ease-out infinite}@keyframes uAqP{0%{box-shadow:0 0 0 0 rgba(196,65,12,.45)}100%{box-shadow:0 0 0 12px rgba(196,65,12,0)}}@media (prefers-reduced-motion:reduce){.uA2>.uAq.late::after{animation:none;box-shadow:0 0 0 4px rgba(196,65,12,.25)}}'+
   '.uAc{gap:8px!important;padding:10px!important}.uAc .sq{height:44px!important;min-height:44px!important}'+
   '.uAh{display:none!important}'+
   '.uJ{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-bottom:0!important;padding-bottom:8px!important}'+
@@ -34,7 +35,7 @@
       var card=aq.parentNode;card.classList.add('uAc');
       var row=document.createElement('div');row.className='uA2';
       var first=card.children[[].indexOf.call(card.children,aq)<[].indexOf.call(card.children,peg)?[].indexOf.call(card.children,aq):[].indexOf.call(card.children,peg)];
-      card.insertBefore(row,first);row.appendChild(aq);row.appendChild(peg);
+      card.insertBefore(row,first);row.appendChild(aq);row.appendChild(peg);aq.classList.add('uAq');if(!/\blate\b/.test(document.documentElement.innerHTML.slice(0,0))&&!aq.classList.contains('late')&&!aq.__uL){aq.__uL=1;var usaLate=[].some.call(document.styleSheets,function(ss){try{return [].some.call(ss.cssRules,function(r){return /\.late\b/.test(r.selectorText||'')})}catch(_){return false}});if(!usaLate){aq.classList.add('late');aq.addEventListener('click',function(){aq.classList.remove('late')},{once:true})}}
       rotula(aq,'Mi ubicación','<svg viewBox="0 0 24 24" fill="none" stroke="#C4410C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>');
       rotula(peg,'Pegar enlace',LNK);
       [].slice.call(card.children).forEach(function(e){if(e!==row&&/toca el mapa/.test(txt(e))&&!e.querySelector('input,button'))e.classList.add('uAh')});
