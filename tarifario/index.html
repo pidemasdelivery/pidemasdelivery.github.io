@@ -960,6 +960,15 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   $('bEnviar').addEventListener('click',()=>{if(/wa\.me\/51986233533/.test($('bEnviar').href))pidio(ultConsulta)});
   $('bAcepto').onclick=async()=>{const b=$('bAcepto');b.disabled=true;await responder('aceptada');b.disabled=false};
   $('bRechazo').onclick=async()=>{const b=$('bRechazo');b.disabled=true;await responder('rechazada');b.disabled=false};
+  /* admin con enlace del cliente (opción B): un solo botón «Aceptar y crear pedido»; abajo Volver y Rechazar */
+  (function(){if(!ADM)return;const z=$('zResp'),pc=z&&z.closest('.card'),rj=$('bRechazo');if(!z||!pc||!rj)return;
+    const st=document.createElement('style');st.textContent='body.ayOn #zResp,body.ayOn #aPed{display:none!important}#bAyC{display:none;width:100%;align-items:center;justify-content:center;gap:8px;margin:0}body.ayOn #bAyC{display:flex}body.ayOn .vRow>#bRechazo{display:flex!important;align-items:center;justify-content:center;gap:6px;height:50px!important;min-height:50px!important;margin:0!important;border-radius:14px!important;font-size:15px!important}';document.head.appendChild(st);
+    const bt=document.createElement('button');bt.type='button';bt.className='o';bt.id='bAyC';bt.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Aceptar y crear pedido';pc.after(bt);
+    const mk=document.createComment('rj');rj.before(mk);
+    bt.onclick=async()=>{bt.disabled=true;try{await responder('aceptada')}finally{bt.disabled=false}if(!$('zHecho').classList.contains('hide'))$('aPed').onclick()};
+    const pon=()=>{const on=!z.classList.contains('hide')&&!$('pRes').classList.contains('hide');document.body.classList.toggle('ayOn',on);const v=$('bVolver'),row=v&&v.parentNode&&v.parentNode.classList.contains('vRow')?v.parentNode:null;
+      if(on&&row){if(rj.parentNode!==row)row.insertBefore(rj,v.nextSibling)}else if(rj.previousSibling!==mk)mk.after(rj)};
+    new MutationObserver(()=>{clearTimeout(pon.t);pon.t=setTimeout(pon,60)}).observe(document.querySelector('main')||document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});pon()})();
 
   /* ---------- inicio ---------- */
   async function inicio(){
