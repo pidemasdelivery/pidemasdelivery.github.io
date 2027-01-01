@@ -961,12 +961,12 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   $('bAcepto').onclick=async()=>{const b=$('bAcepto');b.disabled=true;await responder('aceptada');b.disabled=false};
   $('bRechazo').onclick=async()=>{const b=$('bRechazo');b.disabled=true;await responder('rechazada');b.disabled=false};
   /* admin con enlace del cliente (opción B): un solo botón «Aceptar y crear pedido»; abajo Volver y Rechazar */
-  (function(){if(!ADM)return;const z=$('zResp'),pc=z&&z.closest('.card'),rj=$('bRechazo');if(!z||!pc||!rj)return;
-    const st=document.createElement('style');st.textContent='body.ayOn #zResp,body.ayOn #aPed{display:none!important}#bAyC{display:none;width:100%;align-items:center;justify-content:center;gap:8px;margin:0}body.ayOn #bAyC{display:flex}body.ayOn .vRow>#bRechazo{display:flex!important;align-items:center;justify-content:center;gap:6px;height:50px!important;min-height:50px!important;margin:0!important;border-radius:14px!important;font-size:15px!important}';document.head.appendChild(st);
+  (function(){const z=$('zResp'),pc=z&&z.closest('.card'),rj=$('bRechazo');if(!z||!pc||!rj)return;
+    const st=document.createElement('style');st.textContent='body.ayOn #zResp,body.ayOn #aPed{display:none!important}#bAyC{display:none;width:100%;align-items:center;justify-content:center;gap:8px;margin:0}body.ayOn #bAyC{display:flex}body.ayOn .vRow{grid-template-columns:1fr 1fr!important}body.ayOn .vRow>#bVolver{width:100%!important}body.ayOn .vRow>#bRechazo{display:flex!important;width:100%!important;align-items:center;justify-content:center;gap:6px;height:50px!important;min-height:50px!important;margin:0!important;border-radius:14px!important;font-size:15px!important}';document.head.appendChild(st);
     const bt=document.createElement('button');bt.type='button';bt.className='o';bt.id='bAyC';bt.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Aceptar y crear pedido';pc.after(bt);
     const mk=document.createComment('rj');rj.before(mk);
-    bt.onclick=async()=>{bt.disabled=true;try{await responder('aceptada')}finally{bt.disabled=false}if(!$('zHecho').classList.contains('hide'))$('aPed').onclick()};
-    const pon=()=>{const on=!z.classList.contains('hide')&&!$('pRes').classList.contains('hide');document.body.classList.toggle('ayOn',on);const v=$('bVolver'),row=v&&v.parentNode&&v.parentNode.classList.contains('vRow')?v.parentNode:null;
+    bt.onclick=async()=>{if(!ADM){$('bAcepto').click();return}bt.disabled=true;try{await responder('aceptada')}finally{bt.disabled=false}if(!$('zHecho').classList.contains('hide'))$('aPed').onclick()};
+    const pon=()=>{const on=!z.classList.contains('hide')&&!$('pRes').classList.contains('hide')&&!rj.classList.contains('hide');document.body.classList.toggle('ayOn',on);const v=$('bVolver'),row=v&&v.parentNode&&v.parentNode.classList.contains('vRow')?v.parentNode:null;
       if(on&&row){if(rj.parentNode!==row)row.insertBefore(rj,v.nextSibling)}else if(rj.previousSibling!==mk)mk.after(rj)};
     new MutationObserver(()=>{clearTimeout(pon.t);pon.t=setTimeout(pon,60)}).observe(document.querySelector('main')||document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});pon()})();
 
@@ -1032,7 +1032,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   const VROW=document.createElement('div');VROW.className='vRow';VROW.style.marginTop='12px';const VMARK={};
   function vVuelve(e){const m=VMARK[e.id];if(m&&e.previousSibling!==m)m.after(e)}
   function vAcomoda(){const b=$('bVolver');let t=null;for(const i of ['bYoEnt','bEnviar','aPed']){const e=$(i);if(!e)continue;if(!VMARK[i]){VMARK[i]=document.createComment(i);e.before(VMARK[i])}
-      const sec=VMARK[i].parentNode&&VMARK[i].parentNode.closest('section');const vis=!e.classList.contains('hide')&&!(sec&&sec.classList.contains('hide'))&&getComputedStyle(e).display!=='none';if(vis&&!t)t=e;else if(e.parentNode===VROW)vVuelve(e)}
+      const anc=VMARK[i].parentNode;const vis=!e.classList.contains('hide')&&!(anc&&anc.closest&&anc.closest('.hide'))&&getComputedStyle(e).display!=='none';if(vis&&!t)t=e;else if(e.parentNode===VROW)vVuelve(e)}
     if(VROW.parentNode!==VHOME.parentNode||VROW.previousSibling!==VHOME)VHOME.after(VROW);
     if(!b.classList.contains('hide')){if(b.parentNode!==VROW)VROW.insertBefore(b,VROW.firstChild)}else if(b.parentNode===VROW)VROW.after(b);
     if(t&&t.parentNode!==VROW)VROW.appendChild(t);else if(!t)[...VROW.children].forEach(x=>{if(x!==b)vVuelve(x)});
