@@ -860,7 +860,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
         </button>`};
     return `<div class="pdCar pmCar" aria-label="Promociones"><div class="pdCarS">${L.map(it).join('')}</div>${L.length>1?`<div class="pdCarD pmD">${L.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:'<div></div>'}</div>`}
   /* ---------- vitrina del inicio: cada negocio con sus productos deslizables ---------- */
-  function vitrina(force){return cargar('vitrina',async()=>{const db=SB();if(!db)return [];const q=await db.from('productos_negocio').select('*').eq('disponible',true).order('orden',{ascending:true}).limit(900);if(q.error)return [];
+  function vitrina(force){return cargar('vitrina',async()=>{const db=SB();if(!db)return [];const q=await db.from('productos_negocio').select('*').eq('disponible',true).not('imagen_url','is',null).neq('imagen_url','').order('orden',{ascending:true}).limit(900);if(q.error)return [];
     const L=(q.data||[]).filter(p=>fotoP(p)).map(x=>({...x,origen:'negocio'}));
     try{const ids=new Set(L.map(x=>String(x.id)));products=PR().filter(x=>!(x.origen==='negocio'&&ids.has(String(x.id)))).concat(L)}catch(e){}
     return L},force)}
