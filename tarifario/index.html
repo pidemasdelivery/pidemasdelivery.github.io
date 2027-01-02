@@ -255,6 +255,7 @@ html.pdIni main.cu{visibility:hidden}
     <section id="pRes" class="hide" style="display:flex;flex-direction:column;gap:12px">
       <div class="ruta"><div class="fila" id="fRec"><span class="pt" style="background:#C4410C"></span><div style="flex:1;min-width:0"><span class="k">Recojo</span><span class="v" id="vRec">—</span></div><button type="button" class="lnk hide" id="cRec">Cambiar</button></div>
       <div class="fila"><span class="pt" style="background:#1F1A17"></span><div style="flex:1;min-width:0"><span class="k" id="kEnt">Tu ubicación</span><span class="v" id="vEnt">—</span></div><button type="button" class="lnk" id="cEnt">Cambiar</button></div></div>
+      <div id="zAdic" class="hide" style="display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid #F1E4DA;border-radius:16px;background:#fff"><span style="flex:1;min-width:0;font-size:13px;font-weight:700;color:#6B5E55;line-height:1.3">Zona de difícil acceso<span style="display:block;font-weight:500">Monto adicional</span></span><button type="button" id="zaMen" aria-label="Bajar monto" style="width:36px;height:36px;border-radius:10px;border:1px solid #F1E4DA;background:#fff;color:#1F1A17;font:700 20px inherit;cursor:pointer">−</button><b id="zaVal" style="min-width:64px;text-align:center;font-size:15px">S/ 0.00</b><button type="button" id="zaMas" aria-label="Subir monto" style="width:36px;height:36px;border-radius:10px;border:1px solid #F1E4DA;background:#fff;color:#C4410C;font:700 20px inherit;cursor:pointer">+</button></div>
       <div class="card" style="align-items:stretch">
         <div class="ct" style="text-align:center">Costo del delivery</div>
         <div class="precio" id="precio">S/ —</div>
@@ -392,8 +393,8 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       const notas=[];if(R.nocturno&&R.nocturno.activo&&!t.detalle.some(x=>/nocturno/i.test(x.concepto)))notas.push('De '+R.nocturno.desde+' a '+R.nocturno.hasta+' se suma '+M(R.nocturno.monto)+'.');
       if(R.lluvia&&R.lluvia.activo)notas.push('Hoy hay recargo por lluvia.');
       $('notaN').textContent=notas.join(' ');
-      ultima=t;
-      if(ADM){show('kmTx',true);show('det',t.detalle&&t.detalle.length>0);show('notaN',!!$('notaN').textContent)}
+      baseT=t;ultima=conExtra(t);if(ZEXTRA>0){$('precio').textContent=M(ultima.total);$('det').innerHTML=ultima.detalle.map(x=>'<div class="li"><span>'+E(x.concepto)+'</span><b>'+M(x.monto)+'</b></div>').join('')}
+      if(ADM){show('kmTx',true);show('det',ultima.detalle&&ultima.detalle.length>0);show('notaN',!!$('notaN').textContent);show('zAdic',true);$('zaVal').textContent=M(ZEXTRA)}
       if(neg&&neg.cot){show('bEnviar',false);show('enviaTx',false);show('zHecho',false);show('zResp',true);if(YO){$('bAcepto').textContent='Crear el pedido';show('bRechazo',false)}try{if(neg.enlace&&!cot)await cotEnlace();else if(neg.slug&&!cot)await cotNegocio()}catch(e2){if(id!==calc)return;const m=String(e2&&e2.message||'');
           if(/bloqueado/.test(m))return;show('zResp',false);err(/demasiadas/.test(m)?'Hiciste muchas cotizaciones seguidas desde este celular. Espera unos minutos e inténtalo otra vez.':'No se pudo preparar tu pedido. Revisa tu internet e inténtalo otra vez.');return}
         responder('cotizada')}
@@ -488,7 +489,7 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
       try{const P=window.parent;if(P!==window&&typeof P.pdCotAPedido==='function'){P.pdCotAPedido(JSON.stringify(pre));return}}catch(_){}
       okA('Abre el cotizador desde el admin para crear el pedido.')};
     $('aInv').onclick=()=>{if(!rec||!ent)return;const a=rec;rec=ent;ent=a;$('vRec').textContent=rec.txt||'Ubicación marcada';$('vEnt').textContent=ent.txt||'Ubicación marcada';okA('');pintar();calcular()};
-    $('aNueva').onclick=()=>{window.__cliSel={};rec=null;ent=null;ultima=null;okA('');try{if(mRec){mRec.remove();mRec=null}}catch(_){}try{if(typeof mEnt!=='undefined'&&mEnt){mEnt.remove();mEnt=null}}catch(_){}paso='rec';show('pRes',false);show('zAdm',false);show('pMarca',true);textos();pintar();window.scrollTo({top:0,behavior:'smooth'})};
+    $('aNueva').onclick=()=>{window.__cliSel={};rec=null;ent=null;ultima=null;baseT=null;ZEXTRA=0;okA('');try{if(mRec){mRec.remove();mRec=null}}catch(_){}try{if(typeof mEnt!=='undefined'&&mEnt){mEnt.remove();mEnt=null}}catch(_){}paso='rec';show('pRes',false);show('zAdm',false);show('pMarca',true);textos();pintar();window.scrollTo({top:0,behavior:'smooth'})};
   }
   /* perfil del cliente con sesión (la misma de la tienda): su dirección guardada y sus datos */
   window.__pdPerfil=null;
@@ -807,6 +808,11 @@ window.db=window.supabase.createClient('https://escxesvzndmyfuteawey.supabase.co
   $('cRec2').onclick=()=>{show('cEnlaceUno',true);show('zMiEnlace',false);show('hCot',false);$('bYoEnt').textContent='Prefiero marcar yo la entrega';$('bYoEnt').className='b';show('pComp',false);show('pMarca',true);paso='rec';rec=null;if(mRec){mRec.remove();mRec=null}textos();window.scrollTo({top:0,behavior:'smooth'})};
   /* cliente: responde la cotización */
   let ultima=null;
+  /* Admin: monto adicional por zona de difícil acceso, sumado a mano a la cotización */
+  let baseT=null,ZEXTRA=0;
+  function conExtra(t){if(!t||!(ZEXTRA>0))return t;const n=Object.assign({},t);n.detalle=(t.detalle||[]).concat([{concepto:'Zona de difícil acceso',monto:ZEXTRA}]);n.total=Math.round((Number(t.total)+ZEXTRA)*100)/100;return n}
+  function zaPinta(){if(!baseT)return;ultima=conExtra(baseT);$('precio').textContent=M(ultima.total);$('det').innerHTML=ultima.detalle.map(x=>'<div class="li"><span>'+E(x.concepto)+'</span><b>'+M(x.monto)+'</b></div>').join('');show('det',ultima.detalle.length>0);$('zaVal').textContent=M(ZEXTRA)}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#zaMas,#zaMen');if(!b)return;ZEXTRA=Math.max(0,ZEXTRA+(b.id==='zaMas'?1:-1));zaPinta()});
   async function responder(estado){
     if(!cot||!ent||!ultima)return;
     const {data,error}=await db.rpc('cot_responder',{p_id:cot.id,p_lat:ent.lat,p_lng:ent.lng,p_txt:ent.txt||'',p_km:ultima.km,p_tarifa:ultima.total,p_detalle:ultima.detalle,p_estado:estado});
