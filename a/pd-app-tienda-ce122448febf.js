@@ -6,15 +6,23 @@ window.__LGI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYCAYAAABxlTA0
    tarifa, los descartables, los descuentos y el envío del pedido siguen siendo los mismos. */
 (function(){
   if(window.__pdAppTienda||!window.PdPasos)return;window.__pdAppTienda=1;
-/* Portadas tipo letrero (fondo liso, p. ej. un logo): se muestran completas en vez de recortadas */
+/* Portadas tipo letrero (fondo liso, p. ej. un logo): se recorta al dibujo y se muestra completo y centrado */
   const PF_FONDO={},PF_VISTO={};
   const pfTodos=()=>[document,typeof root!=='undefined'&&root,typeof hRoot!=='undefined'&&hRoot].filter(Boolean).flatMap(r=>[...r.querySelectorAll('.nCbg[data-pf]')]);
-  function pfRevisar(){pfTodos().forEach(el=>{const u=el.dataset.pf;if(PF_FONDO[u]){el.style.backgroundSize='contain';el.style.backgroundColor=PF_FONDO[u];return}if(PF_VISTO[u])return;PF_VISTO[u]=1;
-    const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const W=60,H=Math.max(8,Math.round(60*im.naturalHeight/im.naturalWidth)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
-      const px=(x,y)=>{const i=(y*W+x)*4;return [d[i],d[i+1],d[i+2]]};const B=[];for(let x=0;x<W;x++){B.push(px(x,0),px(x,H-1))}for(let y=0;y<H;y++){B.push(px(0,y),px(W-1,y))}
-      const m=[0,1,2].map(k=>B.reduce((a,b)=>a+b[k],0)/B.length);const liso=B.every(b=>Math.abs(b[0]-m[0])+Math.abs(b[1]-m[1])+Math.abs(b[2]-m[2])<36);
-      if(liso){PF_FONDO[u]='rgb('+m.map(Math.round).join(',')+')';pfTodos().forEach(e=>{if(e.dataset.pf===u){e.style.backgroundSize='contain';e.style.backgroundColor=PF_FONDO[u]}})}}catch(_){}};im.src=u})}
-  setInterval(()=>{try{pfRevisar()}catch(_){}},700);
+  function pfAplicar(e,f){const W=e.offsetWidth,H=Math.max(20,e.offsetHeight-16);if(!W)return;
+    const iw=f.w,ih=f.h,bw=f.b[2]*iw,bh=f.b[3]*ih,k=Math.min(W*0.8/bw,H*0.78/bh),sw=iw*k,sh=ih*k;
+    const x=W/2-(f.b[0]*iw+bw/2)*k,y=H/2-(f.b[1]*ih+bh/2)*k;
+    e.style.backgroundColor=f.c;e.style.backgroundSize=sw.toFixed(1)+'px '+sh.toFixed(1)+'px';e.style.backgroundPosition=x.toFixed(1)+'px '+y.toFixed(1)+'px'}
+  function pfRevisar(){pfTodos().forEach(el=>{const u=el.dataset.pf;if(PF_FONDO[u]){pfAplicar(el,PF_FONDO[u]);return}if(PF_VISTO[u])return;PF_VISTO[u]=1;
+    const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const W=240,H=Math.max(8,Math.round(W*im.naturalHeight/im.naturalWidth)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
+      const px=(x,y)=>{const i=(y*W+x)*4;return [d[i],d[i+1],d[i+2],d[i+3]]};const B=[];for(let x=0;x<W;x+=2){B.push(px(x,0),px(x,H-1))}for(let y=0;y<H;y+=2){B.push(px(0,y),px(W-1,y))}
+      const m=[0,1,2].map(k=>B.reduce((a,b)=>a+b[k],0)/B.length),df=q=>Math.abs(q[0]-m[0])+Math.abs(q[1]-m[1])+Math.abs(q[2]-m[2]);
+      if(!B.every(q=>df(q)<36))return;
+      let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=px(x,y);if(q[3]>40&&df(q)>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+      if(x1<0)return;
+      PF_FONDO[u]={c:'rgb('+m.map(Math.round).join(',')+')',w:im.naturalWidth,h:im.naturalHeight,b:[x0/W,y0/H,(x1-x0+1)/W,(y1-y0+1)/H]};
+      pfTodos().forEach(e=>{if(e.dataset.pf===u)pfAplicar(e,PF_FONDO[u])})}catch(_){}};im.src=u})}
+  setInterval(()=>{try{pfRevisar()}catch(_){}},250);
   const U=PdPasos.util,E=U.E,M=U.money;
   const $=id=>document.getElementById(id);
   const R=()=>{try{return Array.isArray(restaurants)?restaurants:[]}catch(e){return []}};
@@ -952,7 +960,7 @@ html.pdtApp body:not(#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdNo#pdN
     {const fv2=favs().includes(String(r.id)),ds=String(r.descripcion||'').trim(),ab2=F.descAb===String(r.id),sb=[catN(r),r.ubicacion_publica===false?'Solo delivery':String(r.direccion||'').split(',')[0]].filter(Boolean).join(' · ');
       const hoy=s.tipo==='off'&&s.txt?String(s.txt).replace(/^abre hoy a las /i,'Abre ').replace(/^abre /i,'Abre '):(s.pill||'');
       const MO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',RL='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-      h+=`<div class="nCa">${r.imagen_url?`<span class="nCbg" aria-hidden="true" data-pf="${E(r.imagen_url)}" style="background-image:url('${E(r.imagen_url)}');background-position:${E(r.portada_pos||'50% 50%')}${PF_FONDO[r.imagen_url]?`;background-size:contain;background-color:${PF_FONDO[r.imagen_url]}`:''}"></span>`:''}${filaN}<div class="nCp"><span class="nPl ${E(s.tipo)}">${s.tipo==='off'?MO:RL}${E(String(hoy).replace(/\.$/,'').replace(/ a las /i,' '))}</span>${tiempo(r)?`<span class="nPl">${RL}${E(String(tiempo(r)))}</span>`:''}<button type="button" class="nPl nPh" data-a="horario">Horario ›</button></div>`+`</div>`}
+      h+=`<div class="nCa">${r.imagen_url?`<span class="nCbg" aria-hidden="true" data-pf="${E(r.imagen_url)}" style="background-image:url('${E(r.imagen_url)}');background-position:${E(r.portada_pos||'50% 50%')}${PF_FONDO[r.imagen_url]?`;background-color:${PF_FONDO[r.imagen_url].c}`:''}"></span>`:''}${filaN}<div class="nCp"><span class="nPl ${E(s.tipo)}">${s.tipo==='off'?MO:RL}${E(String(hoy).replace(/\.$/,'').replace(/ a las /i,' '))}</span>${tiempo(r)?`<span class="nPl">${RL}${E(String(tiempo(r)))}</span>`:''}<button type="button" class="nPl nPh" data-a="horario">Horario ›</button></div>`+`</div>`}
     if(!F.nq.trim())h+=promosHtml(r.id);
     h+=`<label class="srch nCq">${IC.search}<span style="position:absolute;width:1px;height:1px;overflow:hidden">${E(phC)}</span><input id="tNq" type="search" placeholder="${E(phC)}" value="${E(F.nq)}" data-in="nq" autocomplete="off"></label>`;
     const grupos=gruposCarta(cats,prods);
