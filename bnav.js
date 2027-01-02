@@ -59,5 +59,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* selectores segmentados con el mismo diseño y efecto de la tienda */
 (function(){if(window.__pdMapaA||document.querySelector('script[src^="/pd-mapa.js"]'))return;var s=document.createElement('script');s.src='/pd-mapa.js?v=202612311815';s.defer=true;document.head.appendChild(s)})();
-(function(){if(window.__pdSel||document.querySelector('script[src^="/pd-sel.js"]'))return;var s=document.createElement('script');s.src='/pd-sel.js?v=202701010052';s.defer=true;document.head.appendChild(s)})();
+(function(){if(window.__pdSel||document.querySelector('script[src^="/pd-sel.js"]'))return;var s=document.createElement('script');s.src='/pd-sel.js?v=202701020915';s.defer=true;document.head.appendChild(s)})();
 (function(){if(window.__pdSeg||document.querySelector('script[src^="/pd-seg.js"]'))return;var s=document.createElement('script');s.src='/pd-seg.js?v=1';s.defer=true;document.head.appendChild(s)})();
